@@ -1,0 +1,749 @@
+{
+  "date": "2026-12-11",
+  "window_start": "2026-11-21",
+  "intro": {
+    "en": "The inaugural edition selects five works from a 21-day opening scan. This issue covers specification delivery, harness costs, release-derived training and code review.",
+    "zh": "创刊号在首轮 21 天检索窗口选出五项工作，涵盖规格交付、框架成本、版本派生训练数据和代码评审。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What did the agent actually deliver?",
+        "zh": "智能体究竟交付了多少？"
+      },
+      "summary": {
+        "en": "Spec2Repo separates passing tests from full delivery. FineCR separates finding issues from acting on feedback.",
+        "zh": "Spec2Repo 区分通过测试和完整交付，FineCR 区分主动发现问题和按意见修订。"
+      },
+      "links": [
+        {
+          "id": "spec2repo-v2",
+          "label": {
+            "en": "Spec2Repo",
+            "zh": "Spec2Repo"
+          }
+        },
+        {
+          "id": "finecr-v1",
+          "label": {
+            "en": "FineCR",
+            "zh": "FineCR"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Compare costs with the runtime in view",
+        "zh": "比较成本时同时记录运行框架"
+      },
+      "summary": {
+        "en": "HarnessTax measures overhead across runtimes. git-harness provides a narrower paired comparison with both mean and median cost.",
+        "zh": "HarnessTax 比较运行框架的开销，git-harness 提供了更窄的配对对照，并同时报告成本均值与中位数。"
+      },
+      "links": [
+        {
+          "id": "harnesstax-v1",
+          "label": {
+            "en": "HarnessTax",
+            "zh": "HarnessTax"
+          }
+        },
+        {
+          "id": "git-harness-v2",
+          "label": {
+            "en": "git-harness",
+            "zh": "git-harness"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "spec2repo-v2",
+      "work_id": "arxiv:2612.13254",
+      "version": "v2",
+      "published": "2026-12-08",
+      "type": "paper",
+      "title": {
+        "en": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+        "zh": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications"
+      },
+      "byline": "Chuan Xiao et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "summary": {
+        "en": "One configuration passed 91.9% of tests yet completed only 13 of 150 tasks.",
+        "zh": "同一配置通过 91.9% 的测试，完整解决 150 项任务中的 13 项。"
+      },
+      "problem": {
+        "en": "Can an agent implement a behavioral specification from an empty workspace?",
+        "zh": "智能体能否从空工作区出发实现行为规格？"
+      },
+      "method": {
+        "en": "Test public interfaces and group tests by capability. Complete tasks require all specified capabilities.",
+        "zh": "通过公开接口测试行为，将测试按功能归组，只有交付全部功能才算完成任务。"
+      },
+      "outcome": {
+        "en": "The result changes sharply as the success criterion moves from individual tests to full task delivery.",
+        "zh": "成功判据从单项测试提高到整题交付时，结果明显下降。"
+      },
+      "caveat": {
+        "en": "The greenfield benchmark measures functional delivery in five languages. It leaves existing-repository maintenance and team review outside its scope.",
+        "zh": "基准衡量五种语言的从零功能交付，范围未覆盖现有仓库维护和团队评审。"
+      },
+      "update": {
+        "date": "2026-12-09",
+        "summary": {
+          "en": "v2 uses the Spec2Repo name. The original submission was titled SpecBench.",
+          "zh": "修订版使用 Spec2Repo 名称。初版标题为 SpecBench。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Claude Opus 5 + mini-swe-agent. The study evaluated six models with two scaffolds on 150 tasks and 1,962 capabilities.",
+            "zh": "表中配置为 Claude Opus 5 + mini-swe-agent。研究在 150 项任务和 1,962 项功能上评测了六个模型和两种框架。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "en": "Versioned paper results",
+            "zh": "版本化论文结果"
+          },
+          "url": "https://arxiv.org/html/2612.13254v2#S4"
+        },
+        {
+          "label": {
+            "en": "Publication and version dates",
+            "zh": "发表与修订日期"
+          },
+          "url": "https://arxiv.org/abs/2612.13254"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Versioned evaluation and explicit comparisons. Applicability depends on the tested tasks and settings.",
+          "zh": "评测版本与对照明确，适用范围取决于任务和设置。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Test, capability and task completion",
+            "zh": "测试、功能与任务完成度"
+          },
+          "caption": {
+            "en": "Figure 5, Table 3 and the conclusion. The three rows have different denominators.",
+            "zh": "见图 5、表 3 和结论。三行采用不同分母。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Unit tests passed",
+                "zh": "单测通过"
+              },
+              "values": [
+                "91.9%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Capabilities completed",
+                "zh": "功能完成"
+              },
+              "values": [
+                "73.2%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Full tasks resolved",
+                "zh": "完整解决的任务"
+              },
+              "values": [
+                "13/150 (8.7%)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harnesstax-v1",
+      "work_id": "arxiv:2612.05657",
+      "version": "v1",
+      "published": "2026-12-03",
+      "type": "paper",
+      "title": {
+        "en": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+        "zh": "HarnessTax: How Much Does the Harness Matter for Coding Agents?"
+      },
+      "byline": "Melissa Z. Pan et al.",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "summary": {
+        "en": "On Terminal-Bench 4.0, Claude Code cost about 2.1× as much per run as Pi with the same Claude Fable 5 model.",
+        "zh": "在 Terminal-Bench 4.0 上固定 Claude Fable 5 后，Claude Code 的单次成本约为 Pi 的 2.1 倍。"
+      },
+      "problem": {
+        "en": "How much do harness choices change cost and success?",
+        "zh": "运行框架会在多大程度上改变成本和成功率？"
+      },
+      "method": {
+        "en": "Compare fixed models across Claude Code, Codex and Pi, and vary runtime components to analyze cost drivers.",
+        "zh": "在 Claude Code、Codex 和 Pi 之间固定模型做对照，并逐项更改运行组件来分析成本。"
+      },
+      "outcome": {
+        "en": "The featured comparison shows about 1.3× the main-agent turns and 2.1× the cost. The study detected no statistically significant success-rate gap in this comparison.",
+        "zh": "这组对照中主智能体轮次约为 1.3 倍，平均成本约为 2.1 倍；研究未检测到显著成功率差异。"
+      },
+      "caveat": {
+        "en": "Costs depend on versions, task mix and pricing. The statistical comparison leaves equivalence unresolved.",
+        "zh": "成本随版本、任务组合和计价变化。这项统计对比未确定等效性。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Eight models, three harnesses and four benchmarks. The highlighted run uses Claude Code 2.1.224 and Pi 0.86.1 through an API gateway without turn caps.",
+            "zh": "研究覆盖八个模型、三个框架、四个基准。表中使用 Claude Code 2.1.224 和 Pi 0.86.1，经 API 网关运行且无轮次上限。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "en": "Versioned paper results",
+            "zh": "版本化论文结果"
+          },
+          "url": "https://arxiv.org/html/2612.05657v1#S4"
+        },
+        {
+          "label": {
+            "en": "Publication and version dates",
+            "zh": "发表与修订日期"
+          },
+          "url": "https://arxiv.org/abs/2612.05657"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Versioned evaluation and explicit comparisons. Applicability depends on the tested tasks and settings.",
+          "zh": "评测版本与对照明确，适用范围取决于任务和设置。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Claude Code relative to Pi",
+            "zh": "Claude Code 相对 Pi 的运行开销"
+          },
+          "caption": {
+            "en": "Figure 5 compares the two harnesses on Terminal-Bench 4.0 with Claude Fable 5. Pi is the denominator.",
+            "zh": "图 5 在 Terminal-Bench 4.0 上使用 Claude Fable 5 对照两个框架，以 Pi 为分母。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Main-agent turns",
+                "zh": "主智能体轮次"
+              },
+              "values": [
+                "≈1.3×"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mean cost per run",
+                "zh": "单次平均成本"
+              },
+              "values": [
+                "≈2.1×"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-harness-v2",
+      "work_id": "arxiv:2611.40368",
+      "version": "v2",
+      "published": "2026-11-30",
+      "type": "github",
+      "title": {
+        "en": "Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness",
+        "zh": "Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness"
+      },
+      "byline": "Hejian Sang",
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "summary": {
+        "en": "The open-source harness stores conversation and workspace state together in Git. Its author reports lower mean API cost than Pi in one paired sweep.",
+        "zh": "开源框架将对话与工作区状态一起保存到 Git 中。作者在一轮配对评测中报告了低于 Pi 的平均 API 成本。"
+      },
+      "problem": {
+        "en": "Can an agent rewind code and conversation together and export a run as one artifact?",
+        "zh": "能否同步回退代码和对话，并将运行记录打包导出？"
+      },
+      "method": {
+        "en": "Store turns, outputs and workspace snapshots as Git objects, with run history exportable as a Git bundle.",
+        "zh": "将对话轮次、工具输出和工作区快照保存为 Git 对象，运行历史可用 Git bundle 导出。"
+      },
+      "outcome": {
+        "en": "The exact McNemar test gave p = 0.549. Mean cost fell while median cost rose slightly.",
+        "zh": "精确 McNemar 检验得 p = 0.549。平均成本下降，中位数略升。"
+      },
+      "caveat": {
+        "en": "One seed and a revised runtime limit what the sweep establishes about repeatability.",
+        "zh": "全量评测用了一个种子和调整后的运行配置，对结果可重复性的证据有限。"
+      },
+      "update": {
+        "date": "2026-12-08",
+        "summary": {
+          "en": "The card cites the revised v2 results and uses the paper’s full 89-task comparison.",
+          "zh": "本卡引用 v2 修订版，并采用文中覆盖全部 89 项任务的对照。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Terminal-Bench v2.1, 89 tasks, one seed, same reasoning model and timeouts between harnesses. Author’s 10:1 cache pricing.",
+            "zh": "Terminal-Bench v2.1 共 89 项任务，单种子，两个框架采用相同推理模型与超时设置。使用作者的 10:1 缓存计价。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "en": "Versioned paper results",
+            "zh": "版本化论文结果"
+          },
+          "url": "https://arxiv.org/html/2611.40368v2#S4"
+        },
+        {
+          "label": {
+            "en": "Publication and version dates",
+            "zh": "发表与修订日期"
+          },
+          "url": "https://arxiv.org/abs/2611.40368"
+        },
+        {
+          "label": {
+            "en": "Open-source repository",
+            "zh": "开源仓库"
+          },
+          "url": "https://github.com/HJSang/git-harness"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Inspectable primary evidence with limits on generalization or replication.",
+          "zh": "一手证据可核对，泛化或重复验证仍有局限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Paired 89-task sweep",
+            "zh": "89 项任务的配对评测"
+          },
+          "caption": {
+            "en": "Author’s Table 4. API cost is in US dollars.",
+            "zh": "见作者表 4。API 成本单位为美元。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Tasks passed",
+                "zh": "通过任务数"
+              },
+              "values": [
+                "Pi 76/89 · git-harness 79/89"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mean API cost per task",
+                "zh": "平均单题 API 成本"
+              },
+              "values": [
+                "Pi $0.282 · git-harness $0.238"
+              ]
+            },
+            {
+              "label": {
+                "en": "Median API cost per task",
+                "zh": "单题 API 成本中位数"
+              },
+              "values": [
+                "Pi $0.141 · git-harness $0.150"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "releasesynth-v1",
+      "work_id": "arxiv:2612.01824",
+      "version": "v1",
+      "published": "2026-12-01",
+      "type": "paper",
+      "title": {
+        "en": "ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents",
+        "zh": "ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents"
+      },
+      "byline": "Man Ho Lam et al.",
+      "topics": [
+        "long-horizon",
+        "training",
+        "benchmarks"
+      ],
+      "summary": {
+        "en": "Feature-sized training tasks mined from software releases improved all three tested Qwen models on DeepSWE v1.1.",
+        "zh": "从软件发布中提取的功能级训练任务，提高了三个受测 Qwen 模型在 DeepSWE v1.1 上的分数。"
+      },
+      "problem": {
+        "en": "Where can training obtain executable tasks larger than typical issue fixes?",
+        "zh": "从哪里获得规模超过典型 issue 修复、又能执行验证的训练任务？"
+      },
+      "method": {
+        "en": "Decompose changes between releases into features. The authors generated 45,262 tasks and obtained successful teacher trajectories for 19,461.",
+        "zh": "将发布之间的变更分解为功能。作者生成 45,262 项任务，其中 19,461 项产出了成功的教师轨迹。"
+      },
+      "outcome": {
+        "en": "Qwen3.6-27B improved 20.0 percentage points over its own baseline.",
+        "zh": "Qwen3.6-27B 较其自身基线提升 20.0 个百分点。"
+      },
+      "caveat": {
+        "en": "Gains vary by starting checkpoint and harness. The strongest of the three starting models improved by 4.1 percentage points in this benchmark.",
+        "zh": "提升幅度随基础检查点和框架变化。三款基础模型中起点最高的一款，在这项评测中提升 4.1 个百分点。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Each original checkpoint is compared with its supervised fine-tuned counterpart on DeepSWE v1.1. See Tables 1 and 4 for Claude Code results and scaffold sensitivity.",
+            "zh": "在 DeepSWE v1.1 上比较各基础模型和对应的监督微调模型。Claude Code 结果和运行框架敏感性见表 1、表 4。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "en": "Versioned paper results",
+            "zh": "版本化论文结果"
+          },
+          "url": "https://arxiv.org/html/2612.01824v1#S4"
+        },
+        {
+          "label": {
+            "en": "Publication and version dates",
+            "zh": "发表与修订日期"
+          },
+          "url": "https://arxiv.org/abs/2612.01824"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Inspectable primary evidence with limits on generalization or replication.",
+          "zh": "一手证据可核对，泛化或重复验证仍有局限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "DeepSWE v1.1 before and after training",
+            "zh": "训练前后的 DeepSWE v1.1 结果"
+          },
+          "caption": {
+            "en": "Author’s Table 1. Each model is compared with its own base checkpoint.",
+            "zh": "见作者表 1。每个模型与自身的基础检查点比较。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Qwen3.6-35B-A3B",
+                "zh": "Qwen3.6-35B-A3B"
+              },
+              "values": [
+                "0.0% → 13.9%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Qwen3.6-27B",
+                "zh": "Qwen3.6-27B"
+              },
+              "values": [
+                "13.3% → 33.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Qwen3.8-27B",
+                "zh": "Qwen3.8-27B"
+              },
+              "values": [
+                "42.2% → 46.3%"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finecr-v1",
+      "work_id": "arxiv:2612.01019",
+      "version": "v1",
+      "published": "2026-12-01",
+      "type": "paper",
+      "title": {
+        "en": "FineCR: A Fine-Grained Benchmark for Evaluating LLMs on Raising Code Review and its Resolution",
+        "zh": "FineCR: A Fine-Grained Benchmark for Evaluating LLMs on Raising Code Review and its Resolution"
+      },
+      "byline": "Taufiqul Islam Khan et al.",
+      "topics": [
+        "review",
+        "benchmarks"
+      ],
+      "summary": {
+        "en": "On one review dataset, finding every reference issue was harder for the tested models than addressing given feedback.",
+        "zh": "在同一套评审数据中，对受测模型来说，找齐参考问题比按给定意见修改更难。"
+      },
+      "problem": {
+        "en": "Can the same underlying review evidence support both issue finding and patch revision?",
+        "zh": "能否用同一批评审证据来评价发现问题和修订补丁？"
+      },
+      "method": {
+        "en": "Map 500 actionable review comments from 240 real PRs to resolution commits. Evaluate issue generation and patch resolution separately.",
+        "zh": "将 240 个真实 PR 中的 500 条可执行评审意见与修订提交对应，分别评估发现问题和修订补丁。"
+      },
+      "outcome": {
+        "en": "GPT-5.6 Luna found every reference issue in 160 of 349 instances. The patch judge accepted 86.0% in the revision task.",
+        "zh": "GPT-5.6 Luna 在 349 个样例中的 160 个找齐参考问题。在修订任务中，判分器接受了 86.0% 的补丁。"
+      },
+      "caveat": {
+        "en": "The outcomes use different success criteria. The patch metric relies on a judge on Python repository examples.",
+        "zh": "两项结果使用不同的判据。补丁指标依赖判分器对 Python 仓库样例的评估。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Three models. Finding issues uses an issue-level LLM judge; patch revision uses the Review-Requirement Satisfaction Judge.",
+            "zh": "三个模型参与评测。发现问题采用问题级 LLM 判分，修订补丁采用评审要求满足度判分器。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "en": "Versioned paper results",
+            "zh": "版本化论文结果"
+          },
+          "url": "https://arxiv.org/html/2612.01019v1#S5"
+        },
+        {
+          "label": {
+            "en": "Publication and version dates",
+            "zh": "发表与修订日期"
+          },
+          "url": "https://arxiv.org/abs/2612.01019"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Inspectable primary evidence with limits on generalization or replication.",
+          "zh": "一手证据可核对，泛化或重复验证仍有局限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Review generation and revision",
+            "zh": "发现评审问题与修订补丁"
+          },
+          "caption": {
+            "en": "Author-reported GPT-5.6 Luna results. The two rows use different criteria.",
+            "zh": "作者报告的 GPT-5.6 Luna 结果，两行采用不同判据。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Instances with all reference issues raised",
+                "zh": "找齐全部参考问题的样例"
+              },
+              "values": [
+                "45.8% (160/349)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Patches judged correct",
+                "zh": "被判为正确的补丁"
+              },
+              "values": [
+                "86.0%"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

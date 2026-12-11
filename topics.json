@@ -1,0 +1,26 @@
+{
+  "benchmarks": {
+    "en": "Benchmarks",
+    "zh": "基准评测"
+  },
+  "long-horizon": {
+    "en": "Long-horizon development",
+    "zh": "长程开发"
+  },
+  "harnesses": {
+    "en": "Agent harnesses",
+    "zh": "运行框架"
+  },
+  "cost": {
+    "en": "Cost and efficiency",
+    "zh": "成本与效率"
+  },
+  "training": {
+    "en": "Training data",
+    "zh": "训练数据"
+  },
+  "review": {
+    "en": "Code review",
+    "zh": "代码评审"
+  }
+}

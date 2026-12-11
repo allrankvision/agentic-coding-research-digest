@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Coding Research Digest</title>
+<style>
+  :root {
+    color-scheme: light; --paper:#f3f6fc; --ink:#14223a; --accent:#264fa7;
+    --muted:#4b5d77; --line:#d8e1ef; --panel:#edf3ff; --white:#fff;
+    font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.6; }
+  .shell { max-width:1130px; margin:auto; padding:0 clamp(16px, 5vw, 55px); }
+  header {
+    background-color:#f6f9ff;
+    background-image:
+      linear-gradient(90deg,#f8faff 12%,#f8fafff0 45%,#f8faff55 100%),
+      radial-gradient(circle,#6384c077 1px,transparent 1px),
+      radial-gradient(circle at 80% 20%,#bdd1ff 0,transparent 65%);
+    background-size:auto,18px 18px,auto;
+    padding:28px 0 46px;
+    border-top:4px solid var(--accent);
+    border-bottom:1px solid var(--line);
+  }
+  .controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+  label { display:flex; align-items:center; gap:10px; }
+  label[for="edition"] { max-width:100%; }
+  #edition { min-width:0; text-overflow:ellipsis; }
+  button,select { font:inherit; color:inherit; background:var(--white); border:1px solid #a2b5d4; border-radius:6px; padding:6px 12px; }
+  button { cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--accent); color:var(--white); border-color:var(--accent); }
+  :focus-visible { outline:3px solid #6549a5; outline-offset:3px; }
+  h1,h2 { font-family:Georgia, "Songti SC", serif; margin:0; line-height:1.08; letter-spacing:-.025em; }
+  h1 { font-size:clamp(2.3rem, 7vw, 5.05rem); margin:34px 0 14px; }
+  #intro { max-width:65ch; font-size:1.08rem; margin:0 0 16px; color:#364966; }
+  #window { color:var(--muted); font-size:.85rem; margin:0; }
+  main.shell { padding-top:26px; padding-bottom:40px; }
+  .section-title { font-size:1.45rem; margin-bottom:12px; }
+  .briefing { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:clamp(18px, 4vw, 26px); margin-bottom:22px; }
+  .briefing-points { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .briefing h3 { margin-bottom:5px; }
+  .briefing p { margin:0; }
+  .briefing-links { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:7px; font-size:.84rem; }
+  .topic-section { margin-bottom:19px; }
+  .topic-buttons { display:flex; flex-wrap:wrap; gap:7px; }
+  .topic-buttons button { border-radius:999px; padding:3px 11px; font-size:.86rem; }
+  .topic-count { margin:8px 0 0; font-size:.83rem; color:var(--muted); }
+  article { background:var(--white); border:1px solid var(--line); border-radius:14px; margin-bottom:20px; padding:clamp(18px, 4vw, 34px); }
+  article:target { border-color:var(--accent); }
+  .meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; color:var(--muted); font-size:.83rem; margin-bottom:12px; }
+  .type { background:var(--panel); color:var(--accent); padding:2px 9px; border-radius:5px; font-weight:700; }
+  .rank { margin-inline-start:auto; color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; }
+  h2 { font-size:clamp(1.65rem, 4vw, 2.65rem); text-wrap:balance; }
+  .summary { font-weight:590; margin:12px 0 22px; max-width:83ch; }
+  .rating { border-top:1px solid var(--line); margin-top:20px; padding-top:12px; font-size:.88rem; }
+  .rating summary { cursor:pointer; color:var(--accent); font-weight:650; }
+  .rating ul { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; padding:0; list-style:none; }
+  .rating p { margin:0 0 6px; max-width:80ch; color:var(--muted); }
+  .details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 24px; margin:0; }
+  dd { margin:0; }
+  dt { font-size:.86rem; font-weight:750; color:var(--accent); }
+  .method-notes { margin:0 0 22px; padding:16px; border:1px solid var(--line); border-radius:9px; }
+  .method-notes .details > :last-child { grid-column:1 / -1; }
+  .figures { display:grid; gap:12px; margin:22px 0; }
+  figure { min-width:0; margin:0; border:1px solid var(--line); background:var(--panel); border-radius:9px; padding:17px; }
+  h3 { font-size:1rem; margin:0 0 12px; }
+  figcaption { font-size:.82rem; color:var(--muted); margin-top:13px; }
+  .figure-preview { display:grid; justify-items:center; gap:8px; width:100%; padding:10px; color:var(--accent); }
+  .figure-preview img { display:block; max-width:100%; height:auto; max-height:clamp(140px, 24vw, 230px); object-fit:contain; }
+  .figure-preview span { font-size:.85rem; font-weight:650; }
+  .figure-action { color:var(--accent); font-size:.85rem; font-weight:650; margin-top:10px; }
+  .figure-viewer { width:min(95vw,1520px); max-width:none; max-height:92vh; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--white); color:var(--ink); }
+  .figure-viewer::backdrop { background:#14223abf; }
+  .figure-viewer-bar { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--white); }
+  .figure-viewer-scroll { overflow:auto; padding:12px; }
+  .figure-viewer-scroll img { display:block; width:100%; min-width:900px; height:auto; }
+  .figure-viewer-scroll :is(.reading,.flow li,.panels li) { font-size:1.05rem; }
+  .figure-viewer-scroll .track { height:12px; }
+  .figure-credit { display:block; margin-top:5px; }
+  .figure-reference { margin:0; }
+  .figure-reference a { display:inline-block; margin-top:8px; font-weight:650; }
+  .bars,.flow,.panels { padding:0; list-style:none; margin:0; }
+  .bar + .bar { margin-top:8px; }
+  .reading { display:flex; justify-content:space-between; gap:10px; font-size:.85rem; }
+  .track { display:block; height:7px; background:#d5e1f6; border-radius:10px; overflow:hidden; }
+  .track span { display:block; height:100%; background:var(--accent); }
+  .scale { display:flex; justify-content:space-between; color:var(--muted); font-size:.74rem; margin-top:4px; }
+  .flow li,.panels li { border-left:3px solid var(--accent); background:#f8faff; padding:7px 10px; font-size:.88rem; }
+  .flow li + li { position:relative; margin-top:14px; }
+  .flow li + li::before { content:""; position:absolute; left:10px; top:-13px; height:8px; width:1px; background:var(--accent); }
+  .panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .panels span { display:block; color:var(--muted); }
+  .matrix { overflow-x:auto; }
+  .matrix table { width:100%; border-collapse:separate; border-spacing:3px; font-size:.83rem; }
+  .matrix th,.matrix td { padding:5px 8px; border-radius:4px; text-align:center; }
+  .matrix th:first-child { text-align:start; }
+  .matrix td { background:rgb(58 108 218 / var(--heat, 0.06)); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .sources { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin-top:12px; font-size:.87rem; }
+  a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+  .sources strong { color:var(--muted); }
+  @media(max-width:700px) { .details,.briefing-points { grid-template-columns:1fr; } }
+  @media(min-width:760px) {
+    .flow { display:flex; gap:22px; }
+    .flow li { flex:1; min-width:0; }
+    .flow li + li { margin-top:0; }
+    .flow li + li::before { content:"→"; left:-20px; top:50%; transform:translateY(-50%); width:auto; height:auto; background:none; color:var(--accent); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <div class="controls">
+      <label for="edition"><span id="edition-label">Edition</span> <select id="edition"></select></label>
+      <div id="language" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">简体中文</button>
+      </div>
+    </div>
+    <h1 id="heading">Agentic Coding Research Digest</h1>
+    <p id="intro"></p>
+    <p id="window"></p>
+  </div>
+</header>
+<main class="shell">
+  <section id="briefing" class="briefing" aria-labelledby="briefing-title" hidden>
+    <h2 id="briefing-title" class="section-title"></h2>
+    <div id="briefing-points" class="briefing-points"></div>
+  </section>
+  <section id="topic-section" class="topic-section" aria-labelledby="topic-title" hidden>
+    <h2 id="topic-title" class="section-title"></h2>
+    <div id="topic-buttons" class="topic-buttons" role="group" aria-labelledby="topic-title"></div>
+    <p id="topic-count" class="topic-count" role="status"></p>
+  </section>
+  <section id="items" aria-label="Research items"></section>
+</main>
+<dialog id="figure-viewer" class="figure-viewer" aria-labelledby="figure-viewer-title">
+  <div class="figure-viewer-bar">
+    <strong id="figure-viewer-title"></strong>
+    <form method="dialog"><button id="figure-viewer-close" autofocus>Close</button></form>
+  </div>
+  <div id="figure-viewer-content" class="figure-viewer-scroll" tabindex="0" role="region" aria-labelledby="figure-viewer-title"></div>
+</dialog>
+<noscript><p class="shell">Enable JavaScript to read the digest. 请启用 JavaScript 阅读简报。</p></noscript>
+<script id="topic-data" type="application/json">{"benchmarks": {"en": "Benchmarks", "zh": "基准评测"}, "long-horizon": {"en": "Long-horizon development", "zh": "长程开发"}, "harnesses": {"en": "Agent harnesses", "zh": "运行框架"}, "cost": {"en": "Cost and efficiency", "zh": "成本与效率"}, "training": {"en": "Training data", "zh": "训练数据"}, "review": {"en": "Code review", "zh": "代码评审"}}</script>
+<script id="edition-data" type="application/json">[{"date": "2026-12-11", "window_start": "2026-11-21", "intro": {"en": "The inaugural edition selects five works from a 21-day opening scan. This issue covers specification delivery, harness costs, release-derived training and code review.", "zh": "创刊号在首轮 21 天检索窗口选出五项工作，涵盖规格交付、框架成本、版本派生训练数据和代码评审。"}, "briefing": [{"title": {"en": "What did the agent actually deliver?", "zh": "智能体究竟交付了多少？"}, "summary": {"en": "Spec2Repo separates passing tests from full delivery. FineCR separates finding issues from acting on feedback.", "zh": "Spec2Repo 区分通过测试和完整交付，FineCR 区分主动发现问题和按意见修订。"}, "links": [{"id": "spec2repo-v2", "label": {"en": "Spec2Repo", "zh": "Spec2Repo"}}, {"id": "finecr-v1", "label": {"en": "FineCR", "zh": "FineCR"}}]}, {"title": {"en": "Compare costs with the runtime in view", "zh": "比较成本时同时记录运行框架"}, "summary": {"en": "HarnessTax measures overhead across runtimes. git-harness provides a narrower paired comparison with both mean and median cost.", "zh": "HarnessTax 比较运行框架的开销，git-harness 提供了更窄的配对对照，并同时报告成本均值与中位数。"}, "links": [{"id": "harnesstax-v1", "label": {"en": "HarnessTax", "zh": "HarnessTax"}}, {"id": "git-harness-v2", "label": {"en": "git-harness", "zh": "git-harness"}}]}], "items": [{"id": "spec2repo-v2", "work_id": "arxiv:2612.13254", "version": "v2", "published": "2026-12-08", "type": "paper", "title": {"en": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications", "zh": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications"}, "byline": "Chuan Xiao et al.", "topics": ["benchmarks", "long-horizon"], "summary": {"en": "One configuration passed 91.9% of tests yet completed only 13 of 150 tasks.", "zh": "同一配置通过 91.9% 的测试，完整解决 150 项任务中的 13 项。"}, "problem": {"en": "Can an agent implement a behavioral specification from an empty workspace?", "zh": "智能体能否从空工作区出发实现行为规格？"}, "method": {"en": "Test public interfaces and group tests by capability. Complete tasks require all specified capabilities.", "zh": "通过公开接口测试行为，将测试按功能归组，只有交付全部功能才算完成任务。"}, "outcome": {"en": "The result changes sharply as the success criterion moves from individual tests to full task delivery.", "zh": "成功判据从单项测试提高到整题交付时，结果明显下降。"}, "caveat": {"en": "The greenfield benchmark measures functional delivery in five languages. It leaves existing-repository maintenance and team review outside its scope.", "zh": "基准衡量五种语言的从零功能交付，范围未覆盖现有仓库维护和团队评审。"}, "update": {"date": "2026-12-09", "summary": {"en": "v2 uses the Spec2Repo name. The original submission was titled SpecBench.", "zh": "修订版使用 Spec2Repo 名称。初版标题为 SpecBench。"}}, "method_details": [{"label": {"en": "Configuration and protocol", "zh": "配置与评测口径"}, "detail": {"en": "Claude Opus 5 + mini-swe-agent. The study evaluated six models with two scaffolds on 150 tasks and 1,962 capabilities.", "zh": "表中配置为 Claude Opus 5 + mini-swe-agent。研究在 150 项任务和 1,962 项功能上评测了六个模型和两种框架。"}}, {"label": {"en": "Evidence attribution", "zh": "证据归属"}, "detail": {"en": "Author-reported evaluation", "zh": "作者报告的评测"}}], "sources": [{"label": {"en": "Versioned paper results", "zh": "版本化论文结果"}, "url": "https://arxiv.org/html/2612.13254v2#S4"}, {"label": {"en": "Publication and version dates", "zh": "发表与修订日期"}, "url": "https://arxiv.org/abs/2612.13254"}], "rating": {"evidence": 5, "contribution": 4, "relevance": 5, "rationale": {"en": "Versioned evaluation and explicit comparisons. Applicability depends on the tested tasks and settings.", "zh": "评测版本与对照明确，适用范围取决于任务和设置。"}, "total": 94}, "visuals": [{"kind": "table", "source": 0, "title": {"en": "Test, capability and task completion", "zh": "测试、功能与任务完成度"}, "caption": {"en": "Figure 5, Table 3 and the conclusion. The three rows have different denominators.", "zh": "见图 5、表 3 和结论。三行采用不同分母。"}, "row_heading": {"en": "Measure", "zh": "指标"}, "columns": [{"en": "Reported result", "zh": "报告结果"}], "rows": [{"label": {"en": "Unit tests passed", "zh": "单测通过"}, "values": ["91.9%"]}, {"label": {"en": "Capabilities completed", "zh": "功能完成"}, "values": ["73.2%"]}, {"label": {"en": "Full tasks resolved", "zh": "完整解决的任务"}, "values": ["13/150 (8.7%)"]}]}]}, {"id": "harnesstax-v1", "work_id": "arxiv:2612.05657", "version": "v1", "published": "2026-12-03", "type": "paper", "title": {"en": "HarnessTax: How Much Does the Harness Matter for Coding Agents?", "zh": "HarnessTax: How Much Does the Harness Matter for Coding Agents?"}, "byline": "Melissa Z. Pan et al.", "topics": ["harnesses", "benchmarks", "cost"], "summary": {"en": "On Terminal-Bench 4.0, Claude Code cost about 2.1× as much per run as Pi with the same Claude Fable 5 model.", "zh": "在 Terminal-Bench 4.0 上固定 Claude Fable 5 后，Claude Code 的单次成本约为 Pi 的 2.1 倍。"}, "problem": {"en": "How much do harness choices change cost and success?", "zh": "运行框架会在多大程度上改变成本和成功率？"}, "method": {"en": "Compare fixed models across Claude Code, Codex and Pi, and vary runtime components to analyze cost drivers.", "zh": "在 Claude Code、Codex 和 Pi 之间固定模型做对照，并逐项更改运行组件来分析成本。"}, "outcome": {"en": "The featured comparison shows about 1.3× the main-agent turns and 2.1× the cost. The study detected no statistically significant success-rate gap in this comparison.", "zh": "这组对照中主智能体轮次约为 1.3 倍，平均成本约为 2.1 倍；研究未检测到显著成功率差异。"}, "caveat": {"en": "Costs depend on versions, task mix and pricing. The statistical comparison leaves equivalence unresolved.", "zh": "成本随版本、任务组合和计价变化。这项统计对比未确定等效性。"}, "method_details": [{"label": {"en": "Configuration and protocol", "zh": "配置与评测口径"}, "detail": {"en": "Eight models, three harnesses and four benchmarks. The highlighted run uses Claude Code 2.1.224 and Pi 0.86.1 through an API gateway without turn caps.", "zh": "研究覆盖八个模型、三个框架、四个基准。表中使用 Claude Code 2.1.224 和 Pi 0.86.1，经 API 网关运行且无轮次上限。"}}, {"label": {"en": "Evidence attribution", "zh": "证据归属"}, "detail": {"en": "Author-reported evaluation", "zh": "作者报告的评测"}}], "sources": [{"label": {"en": "Versioned paper results", "zh": "版本化论文结果"}, "url": "https://arxiv.org/html/2612.05657v1#S4"}, {"label": {"en": "Publication and version dates", "zh": "发表与修订日期"}, "url": "https://arxiv.org/abs/2612.05657"}], "rating": {"evidence": 5, "contribution": 4, "relevance": 5, "rationale": {"en": "Versioned evaluation and explicit comparisons. Applicability depends on the tested tasks and settings.", "zh": "评测版本与对照明确，适用范围取决于任务和设置。"}, "total": 94}, "visuals": [{"kind": "table", "source": 0, "title": {"en": "Claude Code relative to Pi", "zh": "Claude Code 相对 Pi 的运行开销"}, "caption": {"en": "Figure 5 compares the two harnesses on Terminal-Bench 4.0 with Claude Fable 5. Pi is the denominator.", "zh": "图 5 在 Terminal-Bench 4.0 上使用 Claude Fable 5 对照两个框架，以 Pi 为分母。"}, "row_heading": {"en": "Measure", "zh": "指标"}, "columns": [{"en": "Reported result", "zh": "报告结果"}], "rows": [{"label": {"en": "Main-agent turns", "zh": "主智能体轮次"}, "values": ["≈1.3×"]}, {"label": {"en": "Mean cost per run", "zh": "单次平均成本"}, "values": ["≈2.1×"]}]}]}, {"id": "finecr-v1", "work_id": "arxiv:2612.01019", "version": "v1", "published": "2026-12-01", "type": "paper", "title": {"en": "FineCR: A Fine-Grained Benchmark for Evaluating LLMs on Raising Code Review and its Resolution", "zh": "FineCR: A Fine-Grained Benchmark for Evaluating LLMs on Raising Code Review and its Resolution"}, "byline": "Taufiqul Islam Khan et al.", "topics": ["review", "benchmarks"], "summary": {"en": "On one review dataset, finding every reference issue was harder for the tested models than addressing given feedback.", "zh": "在同一套评审数据中，对受测模型来说，找齐参考问题比按给定意见修改更难。"}, "problem": {"en": "Can the same underlying review evidence support both issue finding and patch revision?", "zh": "能否用同一批评审证据来评价发现问题和修订补丁？"}, "method": {"en": "Map 500 actionable review comments from 240 real PRs to resolution commits. Evaluate issue generation and patch resolution separately.", "zh": "将 240 个真实 PR 中的 500 条可执行评审意见与修订提交对应，分别评估发现问题和修订补丁。"}, "outcome": {"en": "GPT-5.6 Luna found every reference issue in 160 of 349 instances. The patch judge accepted 86.0% in the revision task.", "zh": "GPT-5.6 Luna 在 349 个样例中的 160 个找齐参考问题。在修订任务中，判分器接受了 86.0% 的补丁。"}, "caveat": {"en": "The outcomes use different success criteria. The patch metric relies on a judge on Python repository examples.", "zh": "两项结果使用不同的判据。补丁指标依赖判分器对 Python 仓库样例的评估。"}, "method_details": [{"label": {"en": "Configuration and protocol", "zh": "配置与评测口径"}, "detail": {"en": "Three models. Finding issues uses an issue-level LLM judge; patch revision uses the Review-Requirement Satisfaction Judge.", "zh": "三个模型参与评测。发现问题采用问题级 LLM 判分，修订补丁采用评审要求满足度判分器。"}}, {"label": {"en": "Evidence attribution", "zh": "证据归属"}, "detail": {"en": "Author-reported evaluation", "zh": "作者报告的评测"}}], "sources": [{"label": {"en": "Versioned paper results", "zh": "版本化论文结果"}, "url": "https://arxiv.org/html/2612.01019v1#S5"}, {"label": {"en": "Publication and version dates", "zh": "发表与修订日期"}, "url": "https://arxiv.org/abs/2612.01019"}], "rating": {"evidence": 4, "contribution": 4, "relevance": 5, "rationale": {"en": "Inspectable primary evidence with limits on generalization or replication.", "zh": "一手证据可核对，泛化或重复验证仍有局限。"}, "total": 84}, "visuals": [{"kind": "table", "source": 0, "title": {"en": "Review generation and revision", "zh": "发现评审问题与修订补丁"}, "caption": {"en": "Author-reported GPT-5.6 Luna results. The two rows use different criteria.", "zh": "作者报告的 GPT-5.6 Luna 结果，两行采用不同判据。"}, "row_heading": {"en": "Measure", "zh": "指标"}, "columns": [{"en": "Reported result", "zh": "报告结果"}], "rows": [{"label": {"en": "Instances with all reference issues raised", "zh": "找齐全部参考问题的样例"}, "values": ["45.8% (160/349)"]}, {"label": {"en": "Patches judged correct", "zh": "被判为正确的补丁"}, "values": ["86.0%"]}]}]}, {"id": "releasesynth-v1", "work_id": "arxiv:2612.01824", "version": "v1", "published": "2026-12-01", "type": "paper", "title": {"en": "ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents", "zh": "ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents"}, "byline": "Man Ho Lam et al.", "topics": ["long-horizon", "training", "benchmarks"], "summary": {"en": "Feature-sized training tasks mined from software releases improved all three tested Qwen models on DeepSWE v1.1.", "zh": "从软件发布中提取的功能级训练任务，提高了三个受测 Qwen 模型在 DeepSWE v1.1 上的分数。"}, "problem": {"en": "Where can training obtain executable tasks larger than typical issue fixes?", "zh": "从哪里获得规模超过典型 issue 修复、又能执行验证的训练任务？"}, "method": {"en": "Decompose changes between releases into features. The authors generated 45,262 tasks and obtained successful teacher trajectories for 19,461.", "zh": "将发布之间的变更分解为功能。作者生成 45,262 项任务，其中 19,461 项产出了成功的教师轨迹。"}, "outcome": {"en": "Qwen3.6-27B improved 20.0 percentage points over its own baseline.", "zh": "Qwen3.6-27B 较其自身基线提升 20.0 个百分点。"}, "caveat": {"en": "Gains vary by starting checkpoint and harness. The strongest of the three starting models improved by 4.1 percentage points in this benchmark.", "zh": "提升幅度随基础检查点和框架变化。三款基础模型中起点最高的一款，在这项评测中提升 4.1 个百分点。"}, "method_details": [{"label": {"en": "Configuration and protocol", "zh": "配置与评测口径"}, "detail": {"en": "Each original checkpoint is compared with its supervised fine-tuned counterpart on DeepSWE v1.1. See Tables 1 and 4 for Claude Code results and scaffold sensitivity.", "zh": "在 DeepSWE v1.1 上比较各基础模型和对应的监督微调模型。Claude Code 结果和运行框架敏感性见表 1、表 4。"}}, {"label": {"en": "Evidence attribution", "zh": "证据归属"}, "detail": {"en": "Author-reported evaluation", "zh": "作者报告的评测"}}], "sources": [{"label": {"en": "Versioned paper results", "zh": "版本化论文结果"}, "url": "https://arxiv.org/html/2612.01824v1#S4"}, {"label": {"en": "Publication and version dates", "zh": "发表与修订日期"}, "url": "https://arxiv.org/abs/2612.01824"}], "rating": {"evidence": 4, "contribution": 4, "relevance": 5, "rationale": {"en": "Inspectable primary evidence with limits on generalization or replication.", "zh": "一手证据可核对，泛化或重复验证仍有局限。"}, "total": 84}, "visuals": [{"kind": "table", "source": 0, "title": {"en": "DeepSWE v1.1 before and after training", "zh": "训练前后的 DeepSWE v1.1 结果"}, "caption": {"en": "Author’s Table 1. Each model is compared with its own base checkpoint.", "zh": "见作者表 1。每个模型与自身的基础检查点比较。"}, "row_heading": {"en": "Measure", "zh": "指标"}, "columns": [{"en": "Reported result", "zh": "报告结果"}], "rows": [{"label": {"en": "Qwen3.6-35B-A3B", "zh": "Qwen3.6-35B-A3B"}, "values": ["0.0% → 13.9%"]}, {"label": {"en": "Qwen3.6-27B", "zh": "Qwen3.6-27B"}, "values": ["13.3% → 33.3%"]}, {"label": {"en": "Qwen3.8-27B", "zh": "Qwen3.8-27B"}, "values": ["42.2% → 46.3%"]}]}]}, {"id": "git-harness-v2", "work_id": "arxiv:2611.40368", "version": "v2", "published": "2026-11-30", "type": "github", "title": {"en": "Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness", "zh": "Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness"}, "byline": "Hejian Sang", "topics": ["harnesses", "cost"], "summary": {"en": "The open-source harness stores conversation and workspace state together in Git. Its author reports lower mean API cost than Pi in one paired sweep.", "zh": "开源框架将对话与工作区状态一起保存到 Git 中。作者在一轮配对评测中报告了低于 Pi 的平均 API 成本。"}, "problem": {"en": "Can an agent rewind code and conversation together and export a run as one artifact?", "zh": "能否同步回退代码和对话，并将运行记录打包导出？"}, "method": {"en": "Store turns, outputs and workspace snapshots as Git objects, with run history exportable as a Git bundle.", "zh": "将对话轮次、工具输出和工作区快照保存为 Git 对象，运行历史可用 Git bundle 导出。"}, "outcome": {"en": "The exact McNemar test gave p = 0.549. Mean cost fell while median cost rose slightly.", "zh": "精确 McNemar 检验得 p = 0.549。平均成本下降，中位数略升。"}, "caveat": {"en": "One seed and a revised runtime limit what the sweep establishes about repeatability.", "zh": "全量评测用了一个种子和调整后的运行配置，对结果可重复性的证据有限。"}, "update": {"date": "2026-12-08", "summary": {"en": "The card cites the revised v2 results and uses the paper’s full 89-task comparison.", "zh": "本卡引用 v2 修订版，并采用文中覆盖全部 89 项任务的对照。"}}, "method_details": [{"label": {"en": "Configuration and protocol", "zh": "配置与评测口径"}, "detail": {"en": "Terminal-Bench v2.1, 89 tasks, one seed, same reasoning model and timeouts between harnesses. Author’s 10:1 cache pricing.", "zh": "Terminal-Bench v2.1 共 89 项任务，单种子，两个框架采用相同推理模型与超时设置。使用作者的 10:1 缓存计价。"}}, {"label": {"en": "Evidence attribution", "zh": "证据归属"}, "detail": {"en": "Author-reported evaluation", "zh": "作者报告的评测"}}], "sources": [{"label": {"en": "Versioned paper results", "zh": "版本化论文结果"}, "url": "https://arxiv.org/html/2611.40368v2#S4"}, {"label": {"en": "Publication and version dates", "zh": "发表与修订日期"}, "url": "https://arxiv.org/abs/2611.40368"}, {"label": {"en": "Open-source repository", "zh": "开源仓库"}, "url": "https://github.com/HJSang/git-harness"}], "rating": {"evidence": 4, "contribution": 4, "relevance": 5, "rationale": {"en": "Inspectable primary evidence with limits on generalization or replication.", "zh": "一手证据可核对，泛化或重复验证仍有局限。"}, "total": 84}, "visuals": [{"kind": "table", "source": 0, "title": {"en": "Paired 89-task sweep", "zh": "89 项任务的配对评测"}, "caption": {"en": "Author’s Table 4. API cost is in US dollars.", "zh": "见作者表 4。API 成本单位为美元。"}, "row_heading": {"en": "Measure", "zh": "指标"}, "columns": [{"en": "Reported result", "zh": "报告结果"}], "rows": [{"label": {"en": "Tasks passed", "zh": "通过任务数"}, "values": ["Pi 76/89 · git-harness 79/89"]}, {"label": {"en": "Mean API cost per task", "zh": "平均单题 API 成本"}, "values": ["Pi $0.282 · git-harness $0.238"]}, {"label": {"en": "Median API cost per task", "zh": "单题 API 成本中位数"}, "values": ["Pi $0.141 · git-harness $0.150"]}]}]}]}]</script>
+<script id="guide-data" type="application/json">[]</script>
+<script>
+  "use strict";
+
+  const editions = JSON.parse(document.getElementById("edition-data").textContent);
+  const guides = JSON.parse(document.getElementById("guide-data").textContent);
+  const topics = JSON.parse(document.getElementById("topic-data").textContent);
+  const labels = {
+    en: {
+      title: "Agentic Coding Research Digest", edition: "Browse", language: "Language",
+      revised: "Updated", readerBackfill: "Reader backfill", discoveryBackfill: "Archive backfill",
+      coverage: "Search window", items: "Research items",
+      briefing: "Today’s briefing", keywords: "Keywords", allTopics: "All topics",
+      dailyEditions: "Daily editions", readingGuides: "Reading guides", readingOrder: "Reading order", methodDetails: "Evaluation setup",
+      showing: (shown, total) => `Showing ${shown} of ${total} entries`,
+      paper: "Paper", github: "GitHub project", blog: "Blog post",
+      problem: "Problem", method: "Method", outcome: "Results & evidence",
+      caveat: "Evidence limits", sources: "Sources", figureSource: "Figure source", license: "License",
+      openOriginal: "Open original visual ↗", watchDemo: "Watch the authors’ demo ↗",
+      enlargeFigure: "Enlarge figure", closeFigure: "Close",
+      rank: (position, score) => `Rank ${position} · ${score}/100`,
+      rating: "Editorial score breakdown",
+      evidence: "Evidence (50%)", contribution: "Technical contribution (30%)", relevance: "Software engineering relevance (20%)",
+      empty: "No new items met the evidence threshold for this edition."
+    },
+    zh: {
+      title: "Agentic Coding 研究日报", edition: "浏览", language: "语言",
+      revised: "更新", readerBackfill: "读者补录", discoveryBackfill: "检索补录",
+      coverage: "检索窗口", items: "研究条目",
+      briefing: "今日导读", keywords: "关键词", allTopics: "全部主题",
+      dailyEditions: "每日简报", readingGuides: "专题阅读", readingOrder: "阅读顺序", methodDetails: "评测设置",
+      showing: (shown, total) => `显示 ${shown} 条，共 ${total} 条`,
+      paper: "论文", github: "GitHub 项目", blog: "博客文章",
+      problem: "研究问题", method: "研究方法", outcome: "结果与证据",
+      caveat: "证据的局限", sources: "来源", figureSource: "图表来源", license: "许可",
+      openOriginal: "查看原版图示 ↗", watchDemo: "观看作者演示 ↗",
+      enlargeFigure: "放大图示", closeFigure: "关闭",
+      rank: (position, score) => `第 ${position} 名 · ${score}/100`,
+      rating: "编辑评分明细",
+      evidence: "证据质量（50%）", contribution: "技术贡献（30%）", relevance: "软件工程相关性（20%）",
+      empty: "本期没有达到证据要求的新条目。"
+    }
+  };
+  const select = document.getElementById("edition");
+  const language = document.getElementById("language");
+  const items = document.getElementById("items");
+  const topicButtons = document.getElementById("topic-buttons");
+  const figureViewer = document.getElementById("figure-viewer");
+  const figureViewerContent = document.getElementById("figure-viewer-content");
+  let lang = "en";
+  let activeTopic = "";
+  try { if (localStorage.getItem("digest-language") === "zh") lang = "zh"; } catch {}
+  const t = value => value[lang];
+
+  function element(tag, content, className) {
+    const node = document.createElement(tag);
+    if (content !== undefined) node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function link(source, label = t(source.label)) {
+    const anchor = element("a", label);
+    anchor.href = source.url;
+    return anchor;
+  }
+
+  function resultsMatrix(visual) {
+    const region = element("div", undefined, "matrix");
+    region.tabIndex = 0;
+    region.setAttribute("role", "region");
+    region.setAttribute("aria-label", t(visual.title));
+    const table = element("table");
+    const heading = table.createTHead().insertRow();
+    for (const label of [visual.row_heading, ...visual.columns]) {
+      const cell = element("th", t(label));
+      cell.scope = "col";
+      heading.append(cell);
+    }
+    const body = table.createTBody();
+    for (const row of visual.rows) {
+      const line = body.insertRow();
+      const label = element("th", t(row.label));
+      label.scope = "row";
+      line.append(label);
+      for (const value of row.values) {
+        const cell = element("td", visual.kind === "table" ? value : value + visual.unit);
+        if (visual.kind === "matrix") cell.style.setProperty("--heat", 0.04 + 0.32 * value / visual.max);
+        line.append(cell);
+      }
+    }
+    region.append(table);
+    return region;
+  }
+
+  function isEmbeddedImage(visual) {
+    return visual.kind === "image" || visual.kind === "illustration";
+  }
+
+  function figureGraphic(visual) {
+    if (isEmbeddedImage(visual)) {
+      const image = element("img");
+      image.alt = t(visual.alt);
+      image.src = visual.image_data;
+      image.loading = "lazy";
+      return image;
+    }
+    if (visual.kind === "bars") {
+      const chart = element("div");
+      const bars = element("ul", undefined, "bars");
+      for (const row of visual.rows) {
+        const bar = element("li", undefined, "bar");
+        const label = element("div", undefined, "reading");
+        label.append(element("span", t(row.label)), element("strong", row.value + visual.unit));
+        const track = element("span", undefined, "track");
+        track.setAttribute("aria-hidden", "true");
+        const fill = element("span");
+        fill.style.width = (100 * row.value / visual.max) + "%";
+        track.append(fill);
+        bar.append(label, track);
+        bars.append(bar);
+      }
+      const scale = element("div", undefined, "scale");
+      scale.setAttribute("aria-hidden", "true");
+      scale.append(element("span", "0"), element("span", visual.max + visual.unit));
+      chart.append(bars, scale);
+      return chart;
+    }
+    if (visual.kind === "flow") {
+      const flow = element("ol", undefined, "flow");
+      for (const step of visual.steps) flow.append(element("li", t(step)));
+      return flow;
+    }
+    if (visual.kind === "panels") {
+      const panels = element("ul", undefined, "panels");
+      for (const panel of visual.panels) {
+        const cell = element("li");
+        cell.append(element("strong", t(panel.label)), element("span", t(panel.detail)));
+        panels.append(cell);
+      }
+      return panels;
+    }
+    return resultsMatrix(visual);
+  }
+
+  function figure(visual, sources, ui) {
+    const box = element("figure");
+    box.append(element("h3", t(visual.title)));
+    if (visual.kind === "hosted_image" || visual.kind === "demo") {
+      const demo = visual.kind === "demo";
+      const preview = link({url: demo ? sources[visual.source].url : visual.preview_url}, "");
+      preview.className = "figure-preview";
+      const image = element("img");
+      image.loading = "lazy";
+      image.alt = t(visual.alt);
+      image.addEventListener("error", () => image.remove(), {once: true});
+      image.src = visual.preview_url;
+      preview.append(image, element("span", demo ? ui.watchDemo : ui.openOriginal));
+      const caption = element("figcaption", t(visual.caption) + " · ");
+      caption.append(link(sources[visual.source], t(visual.credit)));
+      box.append(preview, caption);
+      return box;
+    }
+    if (visual.kind === "reference") {
+      const caption = element("figcaption", t(visual.caption), "figure-reference");
+      const original = link(sources[visual.source], ui.openOriginal);
+      original.setAttribute("aria-label", ui.openOriginal + " " + t(visual.title));
+      caption.append(document.createElement("br"), original);
+      box.append(caption);
+      return box;
+    }
+    const graphic = figureGraphic(visual);
+    if (visual.kind === "table") {
+      box.append(graphic);
+    } else {
+      const isImage = isEmbeddedImage(visual);
+      const preview = element("button", undefined, isImage ? "figure-preview" : "figure-action");
+      preview.type = "button";
+      preview.setAttribute("aria-haspopup", "dialog");
+      preview.setAttribute("aria-label", ui.enlargeFigure + " · " + t(visual.title));
+      if (isImage) preview.append(graphic, element("span", ui.enlargeFigure));
+      else {
+        box.append(graphic);
+        preview.textContent = ui.enlargeFigure;
+      }
+      preview.addEventListener("click", () => {
+        const enlarged = graphic.cloneNode(true);
+        if (isImage) enlarged.loading = "eager";
+        document.getElementById("figure-viewer-title").textContent = t(visual.title);
+        document.getElementById("figure-viewer-close").textContent = ui.closeFigure;
+        figureViewerContent.replaceChildren(enlarged);
+        figureViewer.showModal();
+        figureViewerContent.scrollLeft = 0;
+        figureViewer.scrollTop = 0;
+      });
+      box.append(preview);
+    }
+    const caption = element("figcaption", t(visual.caption) + " · ");
+    caption.append(link(sources[visual.source], visual.kind === "illustration" ? ui.openOriginal : ui.figureSource));
+    if (isEmbeddedImage(visual)) {
+      const credit = element("span", t(visual.credit), "figure-credit");
+      if (visual.license) credit.append(" · ", link({url: visual.license}, ui.license));
+      caption.append(credit);
+    }
+    box.append(caption);
+    return box;
+  }
+
+  function ratingDetails(rating, ui) {
+    const details = element("details", undefined, "rating");
+    details.append(element("summary", ui.rating));
+    const scores = element("ul");
+    for (const key of ["evidence", "contribution", "relevance"]) {
+      scores.append(element("li", `${ui[key]} · ${rating[key]}/5`));
+    }
+    details.append(scores, element("p", t(rating.rationale)));
+    return details;
+  }
+
+  function filterItems(topic) {
+    activeTopic = topic;
+    const cards = [...items.children].filter(node => node.tagName === "ARTICLE");
+    let shown = 0;
+    for (const card of cards) {
+      card.hidden = Boolean(topic) && !card.dataset.topics.split(" ").includes(topic);
+      if (!card.hidden) shown++;
+    }
+    for (const button of topicButtons.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.topic === topic));
+    }
+    document.getElementById("topic-count").textContent = labels[lang].showing(shown, cards.length);
+  }
+
+  function renderNavigation(collection, briefingTitle, ui) {
+    const highlights = collection.briefing ?? [];
+    document.getElementById("briefing").hidden = !highlights.length;
+    document.getElementById("briefing-title").textContent = briefingTitle;
+    const points = document.getElementById("briefing-points");
+    points.replaceChildren();
+    for (const highlight of highlights) {
+      const point = element("div");
+      const links = element("div", undefined, "briefing-links");
+      for (const reference of highlight.links) {
+        const targetId = "research-" + reference.id;
+        const anchor = link({url: "#" + encodeURIComponent(targetId), label: reference.label});
+        anchor.addEventListener("click", () => {
+          if (document.getElementById(targetId)?.hidden) filterItems("");
+        });
+        links.append(anchor);
+      }
+      point.append(element("h3", t(highlight.title)), element("p", t(highlight.summary)), links);
+      points.append(point);
+    }
+
+    const usedTopics = new Set(collection.items.flatMap(item => item.topics ?? []));
+    document.getElementById("topic-section").hidden = !usedTopics.size;
+    document.getElementById("topic-title").textContent = ui.keywords;
+    topicButtons.replaceChildren();
+    if (!usedTopics.has(activeTopic)) activeTopic = "";
+    if (!usedTopics.size) return;
+    for (const tag of ["", ...Object.keys(topics).filter(tag => usedTopics.has(tag))]) {
+      const button = element("button", tag ? t(topics[tag]) : ui.allTopics);
+      button.type = "button";
+      button.dataset.topic = tag;
+      button.addEventListener("click", () => filterItems(tag));
+      topicButtons.append(button);
+    }
+  }
+
+  function definitionList(entries) {
+    const list = element("dl", undefined, "details");
+    for (const [label, detail] of entries) {
+      const pair = element("div");
+      pair.append(element("dt", label), element("dd", detail));
+      list.append(pair);
+    }
+    return list;
+  }
+
+  function render() {
+    const ui = labels[lang];
+    const guide = guides.find(entry => `guide-${entry.id}` === select.value);
+    const collection = guide || editions.find(day => day.date === select.value) || editions[0];
+    const heading = guide ? t(guide.title) : ui.title;
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+    document.title = guide ? `${heading} | ${ui.title}` : `${ui.title} | ${collection.date}`;
+    document.getElementById("heading").textContent = heading;
+    document.getElementById("edition-label").textContent = ui.edition;
+    document.getElementById("intro").textContent = t(collection.intro);
+    document.getElementById("window").hidden = Boolean(guide);
+    document.getElementById("window").textContent = guide ? "" : `${ui.coverage} · ${collection.window_start} – ${collection.date}`;
+    dailyOptions.label = ui.dailyEditions;
+    guideOptions.label = ui.readingGuides;
+    for (const [index, entry] of guides.entries()) guideOptions.children[index].textContent = t(entry.title);
+    language.setAttribute("aria-label", ui.language);
+    items.setAttribute("aria-label", ui.items);
+    for (const button of language.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+    }
+    items.replaceChildren();
+    if (!collection.items.length) items.append(element("p", ui.empty));
+    for (const [index, item] of collection.items.entries()) {
+      const article = element("article");
+      article.id = "research-" + item.id;
+      article.tabIndex = -1;
+      article.dataset.topics = (item.topics ?? []).join(" ");
+      const meta = element("div", undefined, "meta");
+      const date = element("time", item.published);
+      date.dateTime = item.published;
+      meta.append(element("span", ui[item.type], "type"), date, element("span", item.byline));
+      if (item.update) {
+        const revision = element("time", ui.revised + " " + item.update.date);
+        revision.dateTime = item.update.date;
+        meta.append(revision);
+      }
+      if (item.backfill) {
+        const label = item.backfill === "reader" ? ui.readerBackfill : ui.discoveryBackfill;
+        meta.append(element("span", label, "type"));
+      }
+      if (!guide) meta.append(element("span", ui.rank(index + 1, item.rating.total), "rank"));
+      article.append(meta, element("h2", t(item.title)), element("p", t(item.summary), "summary"));
+      if (item.update) article.append(element("p", t(item.update.summary)));
+      if (item.method_details?.length) {
+        const notes = element("div", undefined, "method-notes");
+        const details = item.method_details.map(entry => [t(entry.label), t(entry.detail)]);
+        notes.append(element("h3", ui.methodDetails), definitionList(details));
+        article.append(notes);
+      }
+      if (item.visuals.length) {
+        const figures = element("div", undefined, "figures");
+        figures.append(...item.visuals.map(visual => figure(visual, item.sources, ui)));
+        article.append(figures);
+      }
+      const sources = element("footer", undefined, "sources");
+      sources.append(element("strong", ui.sources), ...item.sources.map(source => link(source)));
+      const fields = ["problem", "method", "outcome", "caveat"].map(key => [ui[key], t(item[key])]);
+      article.append(definitionList(fields));
+      if (!guide) article.append(ratingDetails(item.rating, ui));
+      article.append(sources);
+      items.append(article);
+    }
+    renderNavigation(collection, guide ? ui.readingOrder : ui.briefing, ui);
+    filterItems(activeTopic);
+  }
+
+  const dailyOptions = element("optgroup");
+  for (const edition of editions) {
+    const option = element("option", edition.date);
+    option.value = edition.date;
+    dailyOptions.append(option);
+  }
+  select.append(dailyOptions);
+  const guideOptions = element("optgroup");
+  for (const guide of guides) {
+    const option = element("option");
+    option.value = `guide-${guide.id}`;
+    guideOptions.append(option);
+  }
+  if (guides.length) select.append(guideOptions);
+  const params = new URLSearchParams(location.search);
+  const requestedDate = params.get("edition");
+  if (editions.some(edition => edition.date === requestedDate)) select.value = requestedDate;
+  const requestedGuide = params.get("guide");
+  if (guides.some(guide => guide.id === requestedGuide)) select.value = `guide-${requestedGuide}`;
+  select.addEventListener("change", () => {
+    activeTopic = "";
+    render();
+  });
+  for (const button of language.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      lang = button.dataset.lang;
+      try { localStorage.setItem("digest-language", lang); } catch {}
+      render();
+    });
+  }
+  render();
+</script>
+</body>
+</html>

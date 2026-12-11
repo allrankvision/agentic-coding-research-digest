@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-11",
+  "mode": "recorded",
+  "note": {
+    "en": "Opening scan based on targeted searches and accessible primary sources.",
+    "zh": "创刊号基于定向搜索及可访问的一手来源。"
+  },
+  "coverage": [
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-11-21",
+      "urls": [
+        "https://arxiv.org/abs/2612.13254",
+        "https://arxiv.org/abs/2612.05657",
+        "https://arxiv.org/abs/2611.40368",
+        "https://arxiv.org/abs/2612.01824",
+        "https://arxiv.org/abs/2612.01019"
+      ],
+      "note": {
+        "en": "Targeted searches with original-source checks. The category archives were sampled.",
+        "zh": "定向搜索并核对一手来源，分类档案只做了抽样。"
+      }
+    },
+    {
+      "id": "github",
+      "status": "partial",
+      "window_start": "2026-11-21",
+      "urls": [
+        "https://github.com/HJSang/git-harness",
+        "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+      ],
+      "note": {
+        "en": "Checked a linked research repository and a tagged CLI release.",
+        "zh": "检查了论文链接的项目仓库及一个 CLI 标签发布。"
+      }
+    },
+    {
+      "id": "engineering",
+      "status": "partial",
+      "window_start": "2026-11-21",
+      "urls": [
+        "https://metr.org/blog/2026-02-24-uplift-update/"
+      ],
+      "note": {
+        "en": "Checked an original productivity study outside the opening window for guide context.",
+        "zh": "核查了窗外一项生产力研究的一手方法，供后续专题参考。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "spec2repo-v2",
+      "work_id": "arxiv:2612.13254",
+      "version": "v2",
+      "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13254",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Versioned evaluation and explicit comparisons. Applicability depends on the tested tasks and settings.",
+        "zh": "评测版本与对照明确，适用范围取决于任务和设置。"
+      }
+    },
+    {
+      "id": "harnesstax-v1",
+      "work_id": "arxiv:2612.05657",
+      "version": "v1",
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05657",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Versioned evaluation and explicit comparisons. Applicability depends on the tested tasks and settings.",
+        "zh": "评测版本与对照明确，适用范围取决于任务和设置。"
+      }
+    },
+    {
+      "id": "git-harness-v2",
+      "work_id": "arxiv:2611.40368",
+      "version": "v2",
+      "title": "Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40368",
+      "channels": [
+        "arxiv",
+        "github"
+      ],
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Inspectable primary evidence with limits on generalization or replication.",
+        "zh": "一手证据可核对，泛化或重复验证仍有局限。"
+      }
+    },
+    {
+      "id": "releasesynth-v1",
+      "work_id": "arxiv:2612.01824",
+      "version": "v1",
+      "title": "ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01824",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "long-horizon",
+        "training",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Inspectable primary evidence with limits on generalization or replication.",
+        "zh": "一手证据可核对，泛化或重复验证仍有局限。"
+      }
+    },
+    {
+      "id": "finecr-v1",
+      "work_id": "arxiv:2612.01019",
+      "version": "v1",
+      "title": "FineCR: A Fine-Grained Benchmark for Evaluating LLMs on Raising Code Review and its Resolution",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01019",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "review",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Inspectable primary evidence with limits on generalization or replication.",
+        "zh": "一手证据可核对，泛化或重复验证仍有局限。"
+      }
+    },
+    {
+      "id": "metr-productivity-redesign",
+      "work_id": "metr:productivity-redesign",
+      "title": "We are Changing our Developer Productivity Experiment Design",
+      "published": "2026-02-24",
+      "primary_url": "https://metr.org/blog/2026-02-24-uplift-update/",
+      "channels": [
+        "engineering"
+      ],
+      "topics": [],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "Outside the opening window; useful in a future guide.",
+        "zh": "早于创刊号窗口，适合作为后续专题背景。"
+      }
+    },
+    {
+      "id": "codex-cli-0.175.0",
+      "work_id": "github:openai/codex",
+      "version": "rust-v0.175.0",
+      "title": "0.175.0",
+      "published": "2026-12-09",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+      "channels": [
+        "github"
+      ],
+      "topics": [
+        "harnesses"
+      ],
+      "decision": "insufficient_evidence",
+      "reason": {
+        "en": "The versioned notes document features and linked changes. The checked sources provide no outcome evaluation for the results card.",
+        "zh": "版本说明记录了功能与对应变更。查阅的来源未提供可用于结果卡的评测。"
+      }
+    }
+  ]
+}

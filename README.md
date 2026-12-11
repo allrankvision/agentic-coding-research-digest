@@ -1,0 +1,19 @@
+# Agentic Coding Research Digest
+
+A bilingual research digest on software-engineering agents, their runtimes, and the evidence behind reported results.
+
+Open or download `index.html` and double-click it in a browser. The edition picker, English and Simplified Chinese views, filters, and evidence tables work offline. External sources need an internet connection. For a dated edition, append `?edition=YYYY-MM-DD`.
+
+The first edition, December 11, 2026, covers five works from a 21-day opening scan. See [the published data](editions/2026-12-11.json) and [the discovery log](discovery/2026-12-11.json). Coverage was targeted; each published result was checked at its primary source.
+
+Build and validate the reader with Python 3.9 or later.
+
+```sh
+python3 render_digest.py
+python3 render_digest.py --check
+python3 -m unittest discover -s tests
+```
+
+[WORKFLOW.md](WORKFLOW.md) defines the daily research, evidence, and publishing process. Send a title, alias, or primary link in the digest chat to nominate a work for [the watchlist](WATCHLIST.md).
+
+Reader and validation code adapted from [Robotics Research Digest](https://github.com/allrankvision/robotics-research-digest/tree/d18bbde).
