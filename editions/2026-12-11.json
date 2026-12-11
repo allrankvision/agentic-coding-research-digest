@@ -2,8 +2,8 @@
   "date": "2026-12-11",
   "window_start": "2026-11-21",
   "intro": {
-    "en": "The inaugural edition selects five works from a 21-day opening scan. This issue covers specification delivery, harness costs, release-derived training and code review.",
-    "zh": "创刊号在首轮 21 天检索窗口选出五项工作，涵盖规格交付、框架成本、版本派生训练数据和代码评审。"
+    "en": "Five works from the 21-day opening scan. Start with the authors’ figures, then open the methods and exact results below each card.",
+    "zh": "创刊号从首轮 21 天检索窗口选出五项工作。先看作者原图，再展开卡片下方的评测设置和精确结果。"
   },
   "briefing": [
     {
@@ -138,6 +138,20 @@
             "zh": "发表与修订日期"
           },
           "url": "https://arxiv.org/abs/2612.13254"
+        },
+        {
+          "label": {
+            "en": "Figure 3 in the paper",
+            "zh": "原文图 3"
+          },
+          "url": "https://arxiv.org/html/2612.13254v2#S3.F3"
+        },
+        {
+          "label": {
+            "en": "Figure 5 in the paper",
+            "zh": "原文图 5"
+          },
+          "url": "https://arxiv.org/html/2612.13254v2#S4.F5"
         }
       ],
       "rating": {
@@ -150,6 +164,50 @@
         }
       },
       "visuals": [
+        {
+          "title": {
+            "en": "Figure 3 · From repository to benchmark task",
+            "zh": "图 3 · 从开源仓库到基准任务"
+          },
+          "caption": {
+            "en": "Follow the five stages from project sampling to Harbor packaging. In stage 4, the reference implementation must pass, the interface-only stub must fail, and each test must trace back to a requirement.",
+            "zh": "沿五个阶段看一个开源仓库如何变成 Harbor 任务。第 4 步用三个检查保证质量：参考实现要通过，空壳实现要失败，测试要能追溯到规格要求。"
+          },
+          "alt": {
+            "en": "Five linked panels show project sampling, specification, two test-construction tracks, quality checks and offline task packaging.",
+            "zh": "五个相连的面板展示项目采样、规格撰写、两路测试构建、质量控制及离线任务打包。"
+          },
+          "source": 2,
+          "credit": {
+            "en": "Chuan Xiao et al. · v2",
+            "zh": "Chuan Xiao et al. · 论文 v2"
+          },
+          "kind": "image",
+          "asset": "spec2repo-v2-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "title": {
+            "en": "Figure 5 · From passing tests to delivering a full task",
+            "zh": "图 5 · 从测试通过到完整交付"
+          },
+          "caption": {
+            "en": "Read each group of bars from left to right. They measure individual tests, specified capabilities and complete repositories, using a different denominator for each.",
+            "zh": "从左到右看每组柱子，依次是单测、规格功能和完整仓库的完成率，三个指标使用不同分母。"
+          },
+          "alt": {
+            "en": "Grouped bars compare test pass rate, functional completion rate and full task resolution across models and harnesses.",
+            "zh": "分组柱状图比较不同模型与运行框架的单测通过率、功能完成率和完整任务解决率。"
+          },
+          "source": 3,
+          "credit": {
+            "en": "Chuan Xiao et al. · v2",
+            "zh": "Chuan Xiao et al. · 论文 v2"
+          },
+          "kind": "image",
+          "asset": "spec2repo-v2-figure-5.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
         {
           "kind": "table",
           "source": 0,
@@ -275,6 +333,20 @@
             "zh": "发表与修订日期"
           },
           "url": "https://arxiv.org/abs/2612.05657"
+        },
+        {
+          "label": {
+            "en": "Figure 1 in the paper",
+            "zh": "原文图 1"
+          },
+          "url": "https://arxiv.org/html/2612.05657v1#S1.F1"
+        },
+        {
+          "label": {
+            "en": "Figure 3 in the paper",
+            "zh": "原文图 3"
+          },
+          "url": "https://arxiv.org/html/2612.05657v1#S2.F3"
         }
       ],
       "rating": {
@@ -287,6 +359,50 @@
         }
       },
       "visuals": [
+        {
+          "title": {
+            "en": "Figure 1 · Same model, different runtime costs",
+            "zh": "图 1 · 同一模型，不同运行成本"
+          },
+          "caption": {
+            "en": "Compare the success-rate panel with the stacked cost bars. The model and task set are fixed, and the cost bars let you see which parts of each run add expense.",
+            "zh": "对照左侧成功率与右侧堆叠成本。模型和任务集相同，成本分解显示费用来自一次运行中的哪些部分。"
+          },
+          "alt": {
+            "en": "Three panels compare success rate, main-agent turns and mean cost per run for Claude Fable 5 under Claude Code, Codex and Pi.",
+            "zh": "三组图比较 Claude Fable 5 在 Claude Code、Codex 和 Pi 中的成功率、主智能体轮数和单次平均成本。"
+          },
+          "source": 2,
+          "credit": {
+            "en": "Melissa Z. Pan et al. · v1",
+            "zh": "Melissa Z. Pan et al. · 论文 v1"
+          },
+          "kind": "image",
+          "asset": "harnesstax-v1-figure-1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "title": {
+            "en": "Figure 3 · What a coding-agent harness does",
+            "zh": "图 3 · 编码智能体框架包含什么"
+          },
+          "caption": {
+            "en": "Start with the loop at the centre. The surrounding components show which engineering choices can affect the calls and context even when the model is fixed.",
+            "zh": "先看中心的模型调用与工具执行循环。外围组件说明了固定模型后，哪些工程选择仍会影响调用和上下文。"
+          },
+          "alt": {
+            "en": "A central tool-use and model loop surrounded by seven groups of harness components.",
+            "zh": "七类运行框架组件环绕中心的模型和工具调用循环。"
+          },
+          "source": 3,
+          "credit": {
+            "en": "Melissa Z. Pan et al. · v1",
+            "zh": "Melissa Z. Pan et al. · 论文 v1"
+          },
+          "kind": "image",
+          "asset": "harnesstax-v1-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
         {
           "kind": "table",
           "source": 0,
@@ -416,6 +532,13 @@
             "zh": "开源仓库"
           },
           "url": "https://github.com/HJSang/git-harness"
+        },
+        {
+          "label": {
+            "en": "Figure 1 in the paper",
+            "zh": "原文图 1"
+          },
+          "url": "https://arxiv.org/html/2611.40368v2#S2.F1"
         }
       ],
       "rating": {
@@ -428,6 +551,27 @@
         }
       },
       "visuals": [
+        {
+          "title": {
+            "en": "Figure 1 · Six layers of git-harness",
+            "zh": "图 1 · git-harness 的六层架构"
+          },
+          "caption": {
+            "en": "Read from the Git-backed storage layers upward. The stack shows how the runtime and its optional components share session history and snapshots.",
+            "zh": "从底部的 Git 存储往上看。分层展示了运行时与可选组件如何共用会话历史和工作区快照。"
+          },
+          "alt": {
+            "en": "A six-layer architecture diagram shows Git plumbing, session history, agent runtime and higher-level components.",
+            "zh": "六层架构图展示 Git 基础操作、会话历史、智能体运行时与上层组件。"
+          },
+          "source": 3,
+          "credit": {
+            "en": "Hejian Sang · v2",
+            "zh": "Hejian Sang · 论文 v2"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2611.40368v2/fig_architecture.svg"
+        },
         {
           "kind": "table",
           "source": 0,
@@ -553,6 +697,20 @@
             "zh": "发表与修订日期"
           },
           "url": "https://arxiv.org/abs/2612.01824"
+        },
+        {
+          "label": {
+            "en": "Figure 1 in the paper",
+            "zh": "原文图 1"
+          },
+          "url": "https://arxiv.org/html/2612.01824v1#S2.F1"
+        },
+        {
+          "label": {
+            "en": "Author repository figure",
+            "zh": "作者仓库原图"
+          },
+          "url": "https://github.com/DonaldLamNL/ReleaseSynth/blob/main/Overview.png"
         }
       ],
       "rating": {
@@ -565,6 +723,28 @@
         }
       },
       "visuals": [
+        {
+          "title": {
+            "en": "Figure 1 · How release history becomes training data",
+            "zh": "图 1 · 版本历史如何变成训练数据"
+          },
+          "caption": {
+            "en": "Follow a release change through feature matching, executable task construction and selection of teacher rollouts. The verification step explains why a release diff alone is insufficient.",
+            "zh": "沿图看一项变更如何经过功能匹配、可执行任务构建和教师轨迹筛选。验证环节说明了为什么仅有版本差异还不够。"
+          },
+          "alt": {
+            "en": "Four-stage diagram covering release mining, file-to-feature matching, task verification and trajectory distillation.",
+            "zh": "四阶段图展示版本挖掘、文件与功能匹配、任务验证和轨迹蒸馏。"
+          },
+          "source": 3,
+          "credit": {
+            "en": "Man Ho Lam et al. · v1",
+            "zh": "Man Ho Lam et al. · 论文 v1"
+          },
+          "kind": "image",
+          "asset": "releasesynth-overview.png",
+          "license": "https://github.com/DonaldLamNL/ReleaseSynth/blob/main/LICENSE"
+        },
         {
           "kind": "table",
           "source": 0,
@@ -689,6 +869,13 @@
             "zh": "发表与修订日期"
           },
           "url": "https://arxiv.org/abs/2612.01019"
+        },
+        {
+          "label": {
+            "en": "Figure 1 in the paper",
+            "zh": "原文图 1"
+          },
+          "url": "https://arxiv.org/html/2612.01019v1#S3.F1"
         }
       ],
       "rating": {
@@ -701,6 +888,27 @@
         }
       },
       "visuals": [
+        {
+          "title": {
+            "en": "Figure 1 · From review comments to verified examples",
+            "zh": "图 1 · 从评审意见到可核对的评测样例"
+          },
+          "caption": {
+            "en": "Follow the source PR through review rounds, comment selection and classification, then see how a comment is matched to its resolution commit.",
+            "zh": "沿原始 PR 看如何切分评审轮次、筛选并分类意见，最后将每条意见与实际修订提交对应。"
+          },
+          "alt": {
+            "en": "Pipeline diagram for collecting pull requests, extracting review rounds, selecting and labelling comments and linking resolution commits.",
+            "zh": "流程图展示 PR 收集、评审轮次划分、意见筛选与分类，以及关联修订提交。"
+          },
+          "source": 2,
+          "credit": {
+            "en": "Taufiqul Islam Khan et al. · v1",
+            "zh": "Taufiqul Islam Khan et al. · 论文 v1"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.01019v1/construction_overview.svg"
+        },
         {
           "kind": "table",
           "source": 0,

@@ -62,20 +62,27 @@
   dd { margin:0; }
   dt { font-size:.86rem; font-weight:750; color:var(--accent); }
   .method-notes { margin:0 0 22px; padding:16px; border:1px solid var(--line); border-radius:9px; }
+  .method-notes summary,.result-details summary { cursor:pointer; color:var(--accent); font-weight:650; }
+  .method-notes .details { margin-top:14px; }
   .method-notes .details > :last-child { grid-column:1 / -1; }
   .figures { display:grid; gap:12px; margin:22px 0; }
+  .result-details { margin:20px 0; }
+  .result-details figure { margin-top:10px; }
   figure { min-width:0; margin:0; border:1px solid var(--line); background:var(--panel); border-radius:9px; padding:17px; }
   h3 { font-size:1rem; margin:0 0 12px; }
   figcaption { font-size:.82rem; color:var(--muted); margin-top:13px; }
-  .figure-preview { display:grid; justify-items:center; gap:8px; width:100%; padding:10px; color:var(--accent); }
-  .figure-preview img { display:block; max-width:100%; height:auto; max-height:clamp(140px, 24vw, 230px); object-fit:contain; }
+  .figure-preview { display:grid; justify-items:center; gap:8px; width:100%; padding:8px; color:var(--accent); background:var(--white); border-radius:7px; }
+  .figure-preview img { display:block; width:100%; height:auto; max-height:560px; object-fit:contain; }
+  .figure-unavailable { font-size:.85rem; color:var(--muted); margin:0 0 12px; }
   .figure-preview span { font-size:.85rem; font-weight:650; }
   .figure-action { color:var(--accent); font-size:.85rem; font-weight:650; margin-top:10px; }
   .figure-viewer { width:min(95vw,1520px); max-width:none; max-height:92vh; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--white); color:var(--ink); }
   .figure-viewer::backdrop { background:#14223abf; }
-  .figure-viewer-bar { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--white); }
+  .figure-viewer-bar { position:sticky; top:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--white); }
+  .figure-viewer-controls { display:flex; gap:8px; }
   .figure-viewer-scroll { overflow:auto; padding:12px; }
-  .figure-viewer-scroll img { display:block; width:100%; min-width:900px; height:auto; }
+  .figure-viewer-scroll img { display:block; width:100%; height:auto; }
+  .figure-viewer-scroll.zoomed img { width:200%; min-width:900px; max-width:none; }
   .figure-viewer-scroll :is(.reading,.flow li,.panels li) { font-size:1.05rem; }
   .figure-viewer-scroll .track { height:12px; }
   .figure-credit { display:block; margin-top:5px; }
@@ -139,7 +146,10 @@
 <dialog id="figure-viewer" class="figure-viewer" aria-labelledby="figure-viewer-title">
   <div class="figure-viewer-bar">
     <strong id="figure-viewer-title"></strong>
-    <form method="dialog"><button id="figure-viewer-close" autofocus>Close</button></form>
+    <form method="dialog" class="figure-viewer-controls">
+      <button id="figure-viewer-zoom" type="button" aria-pressed="false">Zoom in</button>
+      <button id="figure-viewer-close" autofocus>Close</button>
+    </form>
   </div>
   <div id="figure-viewer-content" class="figure-viewer-scroll" tabindex="0" role="region" aria-labelledby="figure-viewer-title"></div>
 </dialog>
@@ -165,7 +175,8 @@
       problem: "Problem", method: "Method", outcome: "Results & evidence",
       caveat: "Evidence limits", sources: "Sources", figureSource: "Figure source", license: "License",
       openOriginal: "Open original visual ↗", watchDemo: "Watch the authors’ demo ↗",
-      enlargeFigure: "Enlarge figure", closeFigure: "Close",
+      enlargeFigure: "Enlarge figure", closeFigure: "Close", zoomFigure: "Zoom in", fitFigure: "Fit width",
+      resultDetails: "Detailed results", unavailableFigure: "This preview connects to the original source and is currently unavailable.",
       rank: (position, score) => `Rank ${position} · ${score}/100`,
       rating: "Editorial score breakdown",
       evidence: "Evidence (50%)", contribution: "Technical contribution (30%)", relevance: "Software engineering relevance (20%)",
@@ -182,7 +193,8 @@
       problem: "研究问题", method: "研究方法", outcome: "结果与证据",
       caveat: "证据的局限", sources: "来源", figureSource: "图表来源", license: "许可",
       openOriginal: "查看原版图示 ↗", watchDemo: "观看作者演示 ↗",
-      enlargeFigure: "放大图示", closeFigure: "关闭",
+      enlargeFigure: "放大图示", closeFigure: "关闭", zoomFigure: "放大细节", fitFigure: "适应宽度",
+      resultDetails: "详细结果", unavailableFigure: "这张预览由原文托管，目前无法加载。",
       rank: (position, score) => `第 ${position} 名 · ${score}/100`,
       rating: "编辑评分明细",
       evidence: "证据质量（50%）", contribution: "技术贡献（30%）", relevance: "软件工程相关性（20%）",
@@ -195,6 +207,7 @@
   const topicButtons = document.getElementById("topic-buttons");
   const figureViewer = document.getElementById("figure-viewer");
   const figureViewerContent = document.getElementById("figure-viewer-content");
+  const figureViewerZoom = document.getElementById("figure-viewer-zoom");
   let lang = "en";
   let activeTopic = "";
   try { if (localStorage.getItem("digest-language") === "zh") lang = "zh"; } catch {}
@@ -301,12 +314,18 @@
       const image = element("img");
       image.loading = "lazy";
       image.alt = t(visual.alt);
-      image.addEventListener("error", () => image.remove(), {once: true});
+      const unavailable = element("p", ui.unavailableFigure, "figure-unavailable");
+      unavailable.hidden = true;
+      image.referrerPolicy = "no-referrer";
+      image.addEventListener("error", () => {
+        image.remove();
+        unavailable.hidden = false;
+      }, {once: true});
       image.src = visual.preview_url;
       preview.append(image, element("span", demo ? ui.watchDemo : ui.openOriginal));
       const caption = element("figcaption", t(visual.caption) + " · ");
       caption.append(link(sources[visual.source], t(visual.credit)));
-      box.append(preview, caption);
+      box.append(unavailable, preview, caption);
       return box;
     }
     if (visual.kind === "reference") {
@@ -336,6 +355,10 @@
         if (isImage) enlarged.loading = "eager";
         document.getElementById("figure-viewer-title").textContent = t(visual.title);
         document.getElementById("figure-viewer-close").textContent = ui.closeFigure;
+        figureViewerContent.classList.remove("zoomed");
+        figureViewerZoom.hidden = !isImage;
+        figureViewerZoom.textContent = ui.zoomFigure;
+        figureViewerZoom.setAttribute("aria-pressed", "false");
         figureViewerContent.replaceChildren(enlarged);
         figureViewer.showModal();
         figureViewerContent.scrollLeft = 0;
@@ -467,22 +490,26 @@
       }
       if (!guide) meta.append(element("span", ui.rank(index + 1, item.rating.total), "rank"));
       article.append(meta, element("h2", t(item.title)), element("p", t(item.summary), "summary"));
-      if (item.update) article.append(element("p", t(item.update.summary)));
-      if (item.method_details?.length) {
-        const notes = element("div", undefined, "method-notes");
-        const details = item.method_details.map(entry => [t(entry.label), t(entry.detail)]);
-        notes.append(element("h3", ui.methodDetails), definitionList(details));
-        article.append(notes);
-      }
-      if (item.visuals.length) {
+      const originals = item.visuals.filter(visual => visual.kind !== "table");
+      if (originals.length) {
         const figures = element("div", undefined, "figures");
-        figures.append(...item.visuals.map(visual => figure(visual, item.sources, ui)));
+        figures.append(...originals.map(visual => figure(visual, item.sources, ui)));
         article.append(figures);
       }
+      if (item.visual_gap) article.append(element("p", t(item.visual_gap), "figure-unavailable"));
+      if (item.update) article.append(element("p", t(item.update.summary)));
       const sources = element("footer", undefined, "sources");
       sources.append(element("strong", ui.sources), ...item.sources.map(source => link(source)));
       const fields = ["problem", "method", "outcome", "caveat"].map(key => [ui[key], t(item[key])]);
       article.append(definitionList(fields));
+      const results = element("details", undefined, "result-details");
+      results.append(element("summary", ui.resultDetails));
+      const setup = element("div", undefined, "method-notes");
+      setup.append(element("h3", ui.methodDetails),
+        definitionList(item.method_details.map(entry => [t(entry.label), t(entry.detail)])));
+      results.append(setup, ...item.visuals.filter(visual => visual.kind === "table")
+        .map(visual => figure(visual, item.sources, ui)));
+      article.append(results);
       if (!guide) article.append(ratingDetails(item.rating, ui));
       article.append(sources);
       items.append(article);
@@ -492,6 +519,11 @@
   }
 
   const dailyOptions = element("optgroup");
+  figureViewerZoom.addEventListener("click", () => {
+    const zoomed = figureViewerContent.classList.toggle("zoomed");
+    figureViewerZoom.setAttribute("aria-pressed", String(zoomed));
+    figureViewerZoom.textContent = zoomed ? labels[lang].fitFigure : labels[lang].zoomFigure;
+  });
   for (const edition of editions) {
     const option = element("option", edition.date);
     option.value = edition.date;
