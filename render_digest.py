@@ -215,8 +215,12 @@ def validate_collection(collection, topics, window=None):
         for visual in visuals:
             validate_visual(visual, len(item["sources"]))
         media_count = sum(v["kind"] in ORIGINAL_MEDIA for v in visuals)
-        if not visuals or media_count > 4 or visuals[0]["kind"] not in ORIGINAL_MEDIA | {"table"}:
-            raise ValueError(f"{item['id']} needs lead evidence from an original visual or sourced table")
+        if media_count > 4 or (media_count and visuals[0]["kind"] not in ORIGINAL_MEDIA):
+            raise ValueError(f"{item['id']} must lead with its original figure or demo")
+        if not media_count:
+            if "visual_gap" not in item:
+                raise ValueError(f"{item['id']} needs original media or a documented visual gap")
+            bilingual(item["visual_gap"])
         if not any(v["kind"] == "table" for v in visuals):
             raise ValueError(f"{item['id']} requires a sourced results table")
         if any(v["kind"] not in ORIGINAL_MEDIA | {"table", "reference"} for v in visuals):

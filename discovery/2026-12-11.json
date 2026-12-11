@@ -67,7 +67,11 @@
       "reason": {
         "en": "Versioned evaluation and explicit comparisons. Applicability depends on the tested tasks and settings.",
         "zh": "评测版本与对照明确，适用范围取决于任务和设置。"
-      }
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.13254v2#S3.F3",
+        "https://arxiv.org/html/2612.13254v2#S4.F5"
+      ]
     },
     {
       "id": "harnesstax-v1",
@@ -88,7 +92,11 @@
       "reason": {
         "en": "Versioned evaluation and explicit comparisons. Applicability depends on the tested tasks and settings.",
         "zh": "评测版本与对照明确，适用范围取决于任务和设置。"
-      }
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.05657v1#S1.F1",
+        "https://arxiv.org/html/2612.05657v1#S2.F3"
+      ]
     },
     {
       "id": "git-harness-v2",
@@ -109,7 +117,10 @@
       "reason": {
         "en": "Inspectable primary evidence with limits on generalization or replication.",
         "zh": "一手证据可核对，泛化或重复验证仍有局限。"
-      }
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2611.40368v2#S2.F1"
+      ]
     },
     {
       "id": "releasesynth-v1",
@@ -130,7 +141,10 @@
       "reason": {
         "en": "Inspectable primary evidence with limits on generalization or replication.",
         "zh": "一手证据可核对，泛化或重复验证仍有局限。"
-      }
+      },
+      "visual_sources": [
+        "https://github.com/DonaldLamNL/ReleaseSynth/blob/main/Overview.png"
+      ]
     },
     {
       "id": "finecr-v1",
@@ -150,7 +164,10 @@
       "reason": {
         "en": "Inspectable primary evidence with limits on generalization or replication.",
         "zh": "一手证据可核对，泛化或重复验证仍有局限。"
-      }
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.01019v1#S3.F1"
+      ]
     },
     {
       "id": "metr-productivity-redesign",

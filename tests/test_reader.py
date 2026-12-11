@@ -21,6 +21,7 @@ class ReaderTests(unittest.TestCase):
         self.root = Path(directory.name)
         for name in ("render_digest.py", "digest.html.template", "topics.json"):
             shutil.copyfile(ROOT / name, self.root / name)
+        shutil.copytree(ROOT / "figures", self.root / "figures")
         for folder in ("editions", "discovery"):
             (self.root / folder).mkdir()
             name = f"{folder}/{INITIAL_DAY}.json"
@@ -74,6 +75,21 @@ class ReaderTests(unittest.TestCase):
         self.assertNotEqual(failed.returncode, 0)
         self.assertIn("Duplicate publication", failed.stderr)
         self.assertEqual(self.output.read_bytes(), good_html)
+
+    def test_requires_primary_visual_before_results_table(self):
+        edition = self.load("editions")
+        feature = edition["items"][0]
+        self.assertEqual(feature["visuals"][0]["asset"], "spec2repo-v2-figure-3.svg")
+        visuals = feature["visuals"]
+        feature["visuals"] = [visuals[-1], *visuals[:-1]]
+        self.write("editions", edition)
+        self.assertIn("must lead with its original figure", self.build(check=False).stderr)
+        feature["visuals"] = [visuals[-1]]
+        self.write("editions", edition)
+        self.assertIn("documented visual gap", self.build(check=False).stderr)
+        feature["visual_gap"] = BILINGUAL
+        self.write("editions", edition)
+        self.build()
 
     def test_versioned_followup_requires_update(self):
         item = self.load("editions")["items"][0]
