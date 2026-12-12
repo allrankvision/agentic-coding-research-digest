@@ -22,5 +22,9 @@
   "review": {
     "en": "Code review",
     "zh": "代码评审"
+  },
+  "code-quality": {
+    "en": "Code quality",
+    "zh": "代码质量"
   }
 }

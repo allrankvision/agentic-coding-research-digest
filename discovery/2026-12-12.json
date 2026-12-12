@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-12",
+  "mode": "recorded",
+  "coverage": [
+    {
+      "id": "arxiv-cs.SE",
+      "status": "partial",
+      "window_start": "2026-12-10",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent"
+      ],
+      "note": {
+        "en": "Recent listings opened and targeted candidates checked. The full category was not exhaustively screened.",
+        "zh": "打开近期列表并定向核对候选，尚未穷尽筛查全分类。"
+      }
+    },
+    {
+      "id": "arxiv-cs.AI",
+      "status": "partial",
+      "window_start": "2026-12-10",
+      "urls": [
+        "https://arxiv.org/list/cs.AI/recent"
+      ],
+      "note": {
+        "en": "Recent listings opened and targeted candidates checked. The full category was not exhaustively screened.",
+        "zh": "打开近期列表并定向核对候选，尚未穷尽筛查全分类。"
+      }
+    },
+    {
+      "id": "arxiv-cs.CL",
+      "status": "partial",
+      "window_start": "2026-12-10",
+      "urls": [
+        "https://arxiv.org/list/cs.CL/recent"
+      ],
+      "note": {
+        "en": "Recent listings opened and targeted candidates checked. The full category was not exhaustively screened.",
+        "zh": "打开近期列表并定向核对候选，尚未穷尽筛查全分类。"
+      }
+    },
+    {
+      "id": "rolling",
+      "status": "partial",
+      "window_start": "2026-11-22",
+      "urls": [
+        "https://arxiv.org/html/2611.23817v1"
+      ],
+      "queries": [
+        "site:arxiv.org \"coding agents\" after:2026-11-21 before:2026-12-13"
+      ],
+      "note": {
+        "en": "Date-bounded search and Metrics-in-the-Loop inspected; monthly archive pagination remains open.",
+        "zh": "完成日期限定搜索并查看 Metrics-in-the-Loop，月度列表分页仍待补查。"
+      }
+    },
+    {
+      "id": "github",
+      "status": "partial",
+      "window_start": "2026-12-10",
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+      ],
+      "note": {
+        "en": "Official release checked; quantitative evaluation and representative media not verified.",
+        "zh": "查看官方发布，量化评估与代表性原图待核实。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "search-engine-bench-v1",
+      "work_id": "arxiv:2612.16984",
+      "version": "v1",
+      "published": "2026-12-10",
+      "title": "Can Coding Agents Build Search Engines?",
+      "primary_url": "https://arxiv.org/html/2612.16984v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Held-out queries and explicit budgets support a useful engineering evaluation, with limited repeats.",
+        "zh": "留出查询和明确预算支持工程评测，重复运行数量有限。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.16984v1#S0.F1"
+      ]
+    },
+    {
+      "id": "agent-refactoring-v1",
+      "work_id": "arxiv:2612.17282",
+      "version": "v1",
+      "published": "2026-12-10",
+      "title": "How AI Agents Refactor, and How We Perceive It",
+      "primary_url": "https://arxiv.org/html/2612.17282v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Explicit cohort counts support the comparison, with observational limits.",
+        "zh": "样本数量明确，比较受观察研究条件限制。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.17282v1#S3.F2"
+      ]
+    },
+    {
+      "id": "unagi-v1",
+      "work_id": "arxiv:2612.16094",
+      "title": "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.16094v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "topics": [
+        "benchmarks"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Quantitative study and original-media verification remain open.",
+        "zh": "本次尚未完成结果、署名或原图核对，保留待核实。"
+      }
+    },
+    {
+      "id": "metrics-in-loop-v1",
+      "work_id": "arxiv:2611.23817",
+      "title": "Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code",
+      "published": "2026-11-18",
+      "primary_url": "https://arxiv.org/html/2611.23817v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "code-quality"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Inspected during rolling search; numerical table and affiliations need further checks.",
+        "zh": "本次尚未完成结果、署名或原图核对，保留待核实。"
+      }
+    },
+    {
+      "id": "codex-0177",
+      "work_id": "github:openai/codex:rust-v0.177.0",
+      "title": "Codex 0.177.0",
+      "published": "2026-12-11",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+      "channels": [
+        "github"
+      ],
+      "topics": [
+        "harnesses"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Release lacks verified quantitative evaluation and representative visual in this scan.",
+        "zh": "本次尚未完成结果、署名或原图核对，保留待核实。"
+      }
+    }
+  ],
+  "note": {
+    "en": "Targeted daily scan and partial rolling review. WATCHLIST.md has no nominations. Proceedings, full monthly archives and other vendor releases remain unchecked.",
+    "zh": "本次完成定向每日检索与部分滚动回查。WATCHLIST.md 没有读者提名。会议论文、完整月度列表及其余厂商发布尚未覆盖。"
+  }
+}

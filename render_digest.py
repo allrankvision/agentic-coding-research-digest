@@ -207,6 +207,16 @@ def validate_collection(collection, topics, window=None):
         for source in item["sources"]:
             https_url(source["url"])
             bilingual(source["label"])
+        if "affiliations" in item:
+            affiliations = item["affiliations"]
+            source = affiliations["source"]
+            if type(source) is not int or not 0 <= source < len(item["sources"]):
+                raise ValueError("Author affiliations need a valid source index")
+            organizations = affiliations["organizations"]
+            if not isinstance(organizations, list):
+                raise ValueError("Author organizations must be a list")
+            for organization in organizations:
+                bilingual(organization)
         visuals = item.get("visuals", [])
         if "visuals" not in item and item.get("visual") is not None:
             visuals = [item["visual"]]
@@ -322,6 +332,7 @@ def main(expected_latest=None, check=False):
         guides.append(guide)
     editions_by_date = {edition["date"]: edition for edition in editions}
     recorded_dates = set()
+    candidates = []
     for path in sorted((ROOT / "discovery").glob("*.json")):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
@@ -329,6 +340,7 @@ def main(expected_latest=None, check=False):
         except (ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"discovery/{path.name}: {error}") from error
         recorded_dates.add(path.stem)
+        candidates.extend({**c, "issue": record["date"]} for c in record["candidates"] if c["decision"] != "selected")
     for edition in editions:
         if edition["date"] not in recorded_dates:
             raise SystemExit(f"Missing discovery record for edition {edition['date']}")
@@ -340,7 +352,7 @@ def main(expected_latest=None, check=False):
         ))
     template = (ROOT / "digest.html.template").read_text(encoding="utf-8")
     html = template
-    for placeholder, data in (("{{TOPICS}}", topics), ("{{EDITIONS}}", editions), ("{{GUIDES}}", guides)):
+    for placeholder, data in (("{{TOPICS}}", topics), ("{{EDITIONS}}", editions), ("{{GUIDES}}", guides), ("{{CANDIDATES}}", candidates), ("{{ARCHIVE}}", [])):
         if template.count(placeholder) != 1:
             raise SystemExit(f"Template must contain one {placeholder} placeholder")
         payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")

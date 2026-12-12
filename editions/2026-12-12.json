@@ -1,0 +1,398 @@
+{
+  "date": "2026-12-12",
+  "window_start": "2026-12-10",
+  "intro": {
+    "en": "Two newly checked studies examine complete search-system development and refactoring in pull requests. Original publication dates are preserved.",
+    "zh": "本期核实两项未收录研究，分别关注完整搜索系统开发和拉取请求中的重构行为。保留原始发布日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Engineering beyond code generation",
+        "zh": "从生成代码到工程交付"
+      },
+      "summary": {
+        "en": "Compare controlled held-out evaluation with observed repository activity.",
+        "zh": "对照受控留出评测与真实仓库的观察结果。"
+      },
+      "links": [
+        {
+          "id": "search-engine-bench-v1",
+          "label": {
+            "en": "Search engineering",
+            "zh": "搜索工程"
+          }
+        },
+        {
+          "id": "agent-refactoring-v1",
+          "label": {
+            "en": "Refactoring practices",
+            "zh": "重构实践"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "search-engine-bench-v1",
+      "work_id": "arxiv:2612.16984",
+      "version": "v1",
+      "published": "2026-12-10",
+      "type": "paper",
+      "title": {
+        "en": "Can Coding Agents Build Search Engines?",
+        "zh": "Can Coding Agents Build Search Engines?"
+      },
+      "byline": "Jianlyu Chen et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "summary": {
+        "en": "Search-Engine Bench evaluates complete retrieval-system engineering.",
+        "zh": "Search-Engine Bench 评测完整检索系统的开发。"
+      },
+      "problem": {
+        "en": "Can agents meet quality and resource constraints together?",
+        "zh": "智能体能否同时满足质量和资源约束？"
+      },
+      "method": {
+        "en": "47 tasks separate public development data from private held-out evaluation.",
+        "zh": "47 项任务将公开开发数据与私有留出评测分开。"
+      },
+      "outcome": {
+        "en": "541 of 658 trials score above zero; 15 earn full credit.",
+        "zh": "658 次试验中 541 次得分大于零，15 次取得满分。"
+      },
+      "caveat": {
+        "en": "Scores aggregate task-specific metrics. One run per task and configuration limits certainty.",
+        "zh": "总分汇总不同任务的指标；每任务、每配置单次运行限制了统计确定性。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation",
+            "zh": "评测"
+          },
+          "detail": {
+            "en": "14 configurations × 47 tasks, with development budgets of 1–6 hours.",
+            "zh": "14 种配置各跑 47 项任务，开发时限为 1–6 小时。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16984v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16984v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16984v1#S4.T2",
+          "label": {
+            "en": "Table 2",
+            "zh": "表 2"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Science and Technology of China",
+            "zh": "University of Science and Technology of China"
+          },
+          {
+            "en": "Beijing Academy of Artificial Intelligence",
+            "zh": "Beijing Academy of Artificial Intelligence"
+          },
+          {
+            "en": "Stanford University",
+            "zh": "Stanford University"
+          },
+          {
+            "en": "Institute of Automation, Chinese Academy of Sciences",
+            "zh": "Institute of Automation, Chinese Academy of Sciences"
+          },
+          {
+            "en": "Renmin University of China",
+            "zh": "Renmin University of China"
+          },
+          {
+            "en": "Hong Kong University of Science and Technology",
+            "zh": "Hong Kong University of Science and Technology"
+          },
+          {
+            "en": "State Key Laboratory of Cognitive Intelligence",
+            "zh": "State Key Laboratory of Cognitive Intelligence"
+          },
+          {
+            "en": "Hong Kong Polytechnic University",
+            "zh": "Hong Kong Polytechnic University"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Held-out queries and explicit budgets support a useful engineering evaluation, with limited repeats.",
+          "zh": "留出查询和明确预算支持工程评测，重复运行数量有限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "asset": "search-engine-bench-v1-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "title": {
+            "en": "Figure 1 · Overall scores",
+            "zh": "图 1 · 总分"
+          },
+          "caption": {
+            "en": "Compare the configurations within the same 47-task evaluation.",
+            "zh": "在同一组 47 项任务内比较各配置。"
+          },
+          "alt": {
+            "en": "Scores for 14 evaluated agent configurations.",
+            "zh": "14 种智能体配置的得分。"
+          },
+          "credit": {
+            "en": "Chen et al., v1, Figure 1",
+            "zh": "Chen 等，v1 图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文结果"
+          },
+          "caption": {
+            "en": "Values retain the source units.",
+            "zh": "数值保留原文单位。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Count",
+              "zh": "数量"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Trials with positive scores",
+                "zh": "得分大于零的试验"
+              },
+              "values": [
+                "541 / 658"
+              ]
+            },
+            {
+              "label": {
+                "en": "Trials earning full credit",
+                "zh": "满分试验"
+              },
+              "values": [
+                "15 / 658"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-refactoring-v1",
+      "work_id": "arxiv:2612.17282",
+      "version": "v1",
+      "published": "2026-12-10",
+      "type": "paper",
+      "title": {
+        "en": "How AI Agents Refactor, and How We Perceive It",
+        "zh": "How AI Agents Refactor, and How We Perceive It"
+      },
+      "byline": "Eman Abdullah AlOmar et al.",
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "summary": {
+        "en": "An observational study compares refactoring in human and agent pull requests.",
+        "zh": "观察研究比较人类与智能体拉取请求中的重构行为。"
+      },
+      "problem": {
+        "en": "How do their refactoring operations differ?",
+        "zh": "两组采用的重构操作有何差异？"
+      },
+      "method": {
+        "en": "The authors mine AIDev and detect operations with RefactoringMiner.",
+        "zh": "作者挖掘 AIDev 数据，用 RefactoringMiner 检测重构。"
+      },
+      "outcome": {
+        "en": "Python PRs have median counts of 3 for agents and 5 for humans.",
+        "zh": "Python PR 的重构数中位数分别为智能体 3 次、人类 5 次。"
+      },
+      "caveat": {
+        "en": "Counts include only PRs with detected refactoring and establish no causal quality effect.",
+        "zh": "计数仅包含检出重构的 PR，无法据此确定代码质量的因果变化。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Population",
+            "zh": "样本"
+          },
+          "detail": {
+            "en": "Table 9: 2,891 agent and 391 human Python PRs.",
+            "zh": "表 9 包含 2,891 个智能体和 391 个人类 Python PR。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.17282v1",
+          "label": {
+            "en": "Paper and author block",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17282v1#S4.T9",
+          "label": {
+            "en": "Table 9",
+            "zh": "表 9"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17282v1#S3.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Stevens Institute of Technology",
+            "zh": "史蒂文斯理工学院"
+          },
+          {
+            "en": "University of Hawai‘i at Manoa",
+            "zh": "夏威夷大学马诺阿分校"
+          },
+          {
+            "en": "University of Michigan-Flint",
+            "zh": "密歇根大学弗林特分校"
+          },
+          {
+            "en": "Rochester Institute of Technology",
+            "zh": "罗切斯特理工学院"
+          },
+          {
+            "en": "ETS Montreal, University of Quebec",
+            "zh": "魁北克大学蒙特利尔高等技术学院"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "Explicit cohort counts support the comparison, with observational limits.",
+          "zh": "样本数量明确，比较受观察研究条件限制。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "asset": "refactoring-v1-figure-2.png",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "title": {
+            "en": "Figure 2 · Study design",
+            "zh": "图 2 · 研究设计"
+          },
+          "caption": {
+            "en": "Follow the data and detection stages before reading Table 9.",
+            "zh": "沿数据处理和检测流程阅读，再核对表 9。"
+          },
+          "alt": {
+            "en": "The authors’ experiment design diagram.",
+            "zh": "作者的实验设计原图。"
+          },
+          "credit": {
+            "en": "AlOmar et al., v1, Figure 2",
+            "zh": "AlOmar 等，v1 图 2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文结果"
+          },
+          "caption": {
+            "en": "Values retain the source units.",
+            "zh": "数值保留原文单位。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Agent",
+              "zh": "智能体"
+            },
+            {
+              "en": "Human",
+              "zh": "人类"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Python median operations per PR",
+                "zh": "Python 每 PR 重构数中位数"
+              },
+              "values": [
+                "3.00",
+                "5.00"
+              ]
+            },
+            {
+              "label": {
+                "en": "Python mean operations per PR",
+                "zh": "Python 每 PR 重构数均值"
+              },
+              "values": [
+                "9.29",
+                "41.83"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
