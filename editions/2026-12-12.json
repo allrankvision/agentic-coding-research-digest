@@ -1,0 +1,1000 @@
+{
+  "date": "2026-12-12",
+  "window_start": "2026-12-10",
+  "intro": {
+    "en": "Five papers on running and evaluating coding agents. Start with the measurement of parallel work in UNAGI, then compare what different research protocols verify.",
+    "zh": "本期五篇研究关注编码智能体的运行与评测。先看 UNAGI 如何度量并行工作，再比较不同研究实际验证了什么。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "A workload optimum depends on what you count",
+        "zh": "最合适的并行量取决于怎么计分"
+      },
+      "summary": {
+        "en": "UNAGI reports different session counts for total points, points per available task and perceived sustainability.",
+        "zh": "UNAGI 的总分、每项可用任务得分与自报可持续负荷分别指向不同的会话数量。"
+      },
+      "links": [
+        {
+          "id": "unagi-v1",
+          "label": {
+            "en": "UNAGI",
+            "zh": "UNAGI"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Passing tests and satisfying engineering requirements",
+        "zh": "测试通过与工程要求是否满足"
+      },
+      "summary": {
+        "en": "GoodCodeBench checks the content of review-driven changes, the process study checks agent traces, and nano-vLLM inspects the contracts linking components.",
+        "zh": "GoodCodeBench 检查补丁是否落实评审意见，流程研究检查智能体轨迹，nano-vLLM 核验连接组件的契约。"
+      },
+      "links": [
+        {
+          "id": "goodcodebench-v4",
+          "label": {
+            "en": "GoodCodeBench",
+            "zh": "GoodCodeBench"
+          }
+        },
+        {
+          "id": "process-adherence-v1",
+          "label": {
+            "en": "AdhereBench",
+            "zh": "AdhereBench"
+          }
+        },
+        {
+          "id": "verified-nano-vllm-v1",
+          "label": {
+            "en": "nano-vLLM",
+            "zh": "nano-vLLM"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "unagi-v1",
+      "work_id": "arxiv:2612.16094",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding",
+        "zh": "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding"
+      },
+      "published": "2026-12-10",
+      "byline": "Alexandra Savelieva et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "summary": {
+        "en": "In a 24-person study, the median count maximizing total points was five sessions, versus one for points per available task. The median perceived sustainable limit was three among numeric replies.",
+        "zh": "24 人实验中，总分最高时的并行会话数中位数为 5，按每项可用任务计分时为 1。给出数值的受试者自报可持续会话数中位数为 3。"
+      },
+      "problem": {
+        "en": "How should teams measure developer output and perceived workload when several coding agent sessions run concurrently?",
+        "zh": "多个编码智能体会话并行时，怎样衡量开发者产出和主观负荷？"
+      },
+      "method": {
+        "en": "Give participants time-boxed task bundles in parallel workspaces and score progress using test-verified milestones. Pair the logs with post-block ratings.",
+        "zh": "让受试者在限定时间内处理并行工作区任务，以通过测试的里程碑计分，并配对分析各轮问卷与日志。"
+      },
+      "outcome": {
+        "en": "Sixteen of 19 numeric respondents earned their highest total points above their stated sustainable limit. More available tasks also raised the maximum attainable score.",
+        "zh": "19 位给出数值的受试者中，16 位在超过自报可持续会话数时取得最高总分。任务更多的轮次本身也有更高的总分上限。"
+      },
+      "caveat": {
+        "en": "Short benchmark blocks, unequal score ceilings and the fixed warm-up limit the conclusions about sustained work or a universally optimal count.",
+        "zh": "实验轮次较短、分数上限不同，且热身顺序固定，难以据此推断长期负荷或普适的最优会话数。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "24 participants and 12-minute blocks. Tested loads were 1, 3, 4, 5 and 10 sessions. Figure 3 uses 19 exact numeric sustainability responses.",
+            "zh": "24 位受试者，每轮 12 分钟，测试并行 1、3、4、5 和 10 个会话。图 3 的可持续会话指标有 19 份明确数值回答。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Microsoft",
+            "zh": "微软"
+          },
+          {
+            "en": "Indiana University Bloomington",
+            "zh": "印第安纳大学布卢明顿分校"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Original numbered figure",
+            "zh": "原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.16094v1#S6.F3"
+        },
+        {
+          "label": {
+            "en": "Versioned paper and evaluation",
+            "zh": "版本化论文及评测"
+          },
+          "url": "https://arxiv.org/html/2612.16094v1"
+        },
+        {
+          "label": {
+            "en": "Publication and revision history",
+            "zh": "发表与修订记录"
+          },
+          "url": "https://arxiv.org/abs/2612.16094"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.16094v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "title": {
+            "en": "Figure 3 · Different objectives give different session counts",
+            "zh": "图 3 · 不同目标对应不同的并行会话数"
+          },
+          "caption": {
+            "en": "Compare total points with points per available task and self-reported sustainability. Numeric questionnaire replies and benchmark scores have different denominators.",
+            "zh": "对照总分、每项可用任务得分以及自报的可持续会话数。问卷数值回答和评测得分的样本分母不同。"
+          },
+          "alt": {
+            "en": "Distributions of session counts for two score objectives and two self-reported thresholds.",
+            "zh": "两种计分目标和两项自报阈值对应的会话数分布。"
+          },
+          "credit": {
+            "en": "Alexandra Savelieva et al. · v1",
+            "zh": "Alexandra Savelieva et al. · 论文 v1"
+          },
+          "kind": "image",
+          "asset": "unagi-v1-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "Metrics come from the versioned paper. Denominators and comparisons are specified per measure.",
+            "zh": "数据来自对应版本论文，各指标的分母和对照按行标示。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Median count maximizing total points",
+                "zh": "总分最高时会话数中位数"
+              },
+              "values": [
+                "5 (n=24)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Median count maximizing points per available task",
+                "zh": "每项可用任务得分最高时会话数中位数"
+              },
+              "values": [
+                "1 (n=24)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Median perceived sustainable count",
+                "zh": "自报可持续会话数中位数"
+              },
+              "values": [
+                "3 (n=19)"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The repeated human study separates output and workload metrics. Task bundles and score ceilings vary by condition.",
+          "zh": "重复测量区分了产出和负荷，但任务组合与计分上限随条件变化。"
+        }
+      }
+    },
+    {
+      "id": "goodcodebench-v4",
+      "work_id": "arxiv:2612.07307",
+      "version": "v4",
+      "type": "paper",
+      "title": {
+        "en": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+        "zh": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews"
+      },
+      "published": "2026-12-04",
+      "byline": "Peiyang Liu et al.",
+      "topics": [
+        "benchmarks",
+        "review"
+      ],
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-10",
+        "summary": {
+          "en": "This card uses the v4 results and the current GoodCodeBench title.",
+          "zh": "本卡采用 v4 的结果和 GoodCodeBench 标题。"
+        }
+      },
+      "summary": {
+        "en": "Across 1,300 runs, 90.2% kept builds and tests green, while 43.8% earned unanimous maintainability approval from three judges.",
+        "zh": "在 1,300 次运行中，90.2% 通过构建和原有测试，43.8% 获得三个评审模型一致认可。"
+      },
+      "problem": {
+        "en": "Can coding agents address maintainability feedback on codebases where tests already pass?",
+        "zh": "原有测试已经通过时，编码智能体能否解决维护者提出的可维护性问题？"
+      },
+      "method": {
+        "en": "Turn real PR reviews into executable tasks. Apply build and test checks to patches, then three model-family judges review whether the patch resolves the requested change. The benchmark also records static code metrics.",
+        "zh": "将真实 PR 评审转成可执行任务，先验证补丁构建和测试，再由三个不同模型家族的评审器判断是否解决了意见，并记录静态代码指标。"
+      },
+      "outcome": {
+        "en": "Of test-passing patches, 51.4% failed maintainability review. Partial migrations and untested paths were among the failure modes.",
+        "zh": "在通过构建与测试的补丁中，51.4% 未通过可维护性评审，常见问题包括迁移不完整及未覆盖路径。"
+      },
+      "caveat": {
+        "en": "Unanimous model-judge approval is a benchmark criterion. Results depend on judge prompts and the selected PR review tasks.",
+        "zh": "一致认可来自该基准的模型判分规则，结果受裁判提示与所选 PR 评审任务影响。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "100 tasks, 91 repositories and 13 languages. Authors ran 13 models with mini-swe-agent at their highest supported reasoning effort.",
+            "zh": "100 项任务、91 个仓库、13 种语言。作者使用 mini-swe-agent 运行 13 个模型，推理强度为各模型所支持的最高档。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "National Engineering Research Center for Software Engineering, Peking University",
+            "zh": "北京大学软件工程国家工程研究中心"
+          },
+          {
+            "en": "School of Software and Microelectronics, Peking University",
+            "zh": "北京大学软件与微电子学院"
+          },
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Original numbered figure",
+            "zh": "原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.07307v4#S1.F1"
+        },
+        {
+          "label": {
+            "en": "Versioned paper and evaluation",
+            "zh": "版本化论文及评测"
+          },
+          "url": "https://arxiv.org/html/2612.07307v4"
+        },
+        {
+          "label": {
+            "en": "Publication and revision history",
+            "zh": "发表与修订记录"
+          },
+          "url": "https://arxiv.org/abs/2612.07307"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.07307v4#page=1"
+        },
+        {
+          "label": {
+            "en": "Authors’ project repository",
+            "zh": "作者项目仓库"
+          },
+          "url": "https://github.com/PeiYangLiu/GoodCodeBench"
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · Green builds and maintainability approval",
+            "zh": "图 1 · 构建通过与可维护性评审"
+          },
+          "caption": {
+            "en": "The chart ranks 13 configurations by unanimous review resolution. Compare that result with the aggregate build-and-test pass rate below.",
+            "zh": "图中按一致通过维护性评审的比例排列 13 套配置。对照下方表格中的总体构建和测试通过率。"
+          },
+          "alt": {
+            "en": "Bar chart of maintainability resolution rates across 13 models in mini-swe-agent.",
+            "zh": "13 个模型在 mini-swe-agent 中的可维护性解决率柱状图。"
+          },
+          "credit": {
+            "en": "Peiyang Liu et al. · v4",
+            "zh": "Peiyang Liu et al. · 论文 v4"
+          },
+          "kind": "image",
+          "asset": "goodcodebench-v4-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "Metrics come from the versioned paper. Denominators and comparisons are specified per measure.",
+            "zh": "数据来自对应版本论文，各指标的分母和对照按行标示。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "All runs passing build and existing tests",
+                "zh": "通过构建和现有测试的全部运行"
+              },
+              "values": [
+                "90.2%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Passing patches failing maintainability review",
+                "zh": "测试通过但未通过可维护性评审的补丁"
+              },
+              "values": [
+                "51.4%"
+              ]
+            },
+            {
+              "label": {
+                "en": "All runs with unanimous review approval",
+                "zh": "获评审一致认可的全部运行"
+              },
+              "values": [
+                "43.8%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Real PR reviews with executable tests and separate judging. Model judgments still need human corroboration in new settings.",
+          "zh": "来自真实 PR 评审并带可执行测试，另有独立判分；换场景仍需人工核查模型判断。"
+        }
+      }
+    },
+    {
+      "id": "process-adherence-v1",
+      "work_id": "arxiv:2612.12229",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Coding Agents (Don’t) Adhere to Process Requirements",
+        "zh": "Coding Agents (Don’t) Adhere to Process Requirements"
+      },
+      "published": "2026-12-08",
+      "byline": "Zipeng Ling et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "review"
+      ],
+      "backfill": "discovery",
+      "summary": {
+        "en": "Across four models on 100 SWE-bench Pro tasks, average adherence to evaluated process requirements ranged from 38.4% to 52.5%.",
+        "zh": "在 100 项 SWE-bench Pro 任务上，四个受测模型对流程要求的平均遵守率为 38.4%–52.5%。"
+      },
+      "problem": {
+        "en": "How reliably do coding agents follow instructions about how work should be done?",
+        "zh": "编码智能体在多大程度上遵守关于工作过程的指令？"
+      },
+      "method": {
+        "en": "Extract 771 rules from 51 sources, then compare traces produced with original, deleted or changed instructions.",
+        "zh": "从 51 个来源提取 771 条规则，比较原规则、删除规则或改写规则后产生的运行轨迹。"
+      },
+      "outcome": {
+        "en": "Even after removal, evaluated behavior still followed the original requirement in 28.2%–42.4% across models. Passing a task’s tests gives a separate outcome signal.",
+        "zh": "即使移除指令，四个模型仍有 28.2%–42.4% 的平均比例做出符合原规则的行为。任务测试通过反映的是另一种结果。"
+      },
+      "caveat": {
+        "en": "The reported ranges are averages across the tested models and depend on the rule extraction and trace-grading setup.",
+        "zh": "区间表示受测模型各自平均结果的范围，受规则提取方式与轨迹判分设置影响。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Four models in mini-SWE-agent, 100 SWE-bench Pro tasks. Compare the original rule with prompt mutations.",
+            "zh": "使用 mini-SWE-agent 运行四个模型，覆盖 100 项 SWE-bench Pro 任务。在原规则与修改后规则之间比较。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Alberta",
+            "zh": "阿尔伯塔大学"
+          },
+          {
+            "en": "Alberta Machine Intelligence Institute (Amii)",
+            "zh": "阿尔伯塔机器智能研究所（Amii）"
+          },
+          {
+            "en": "Microsoft",
+            "zh": "微软"
+          },
+          {
+            "en": "GitHub",
+            "zh": "GitHub"
+          },
+          {
+            "en": "Stony Brook University",
+            "zh": "石溪大学"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Original numbered figure",
+            "zh": "原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.12229v1#S3.F1"
+        },
+        {
+          "label": {
+            "en": "Versioned paper and evaluation",
+            "zh": "版本化论文及评测"
+          },
+          "url": "https://arxiv.org/html/2612.12229v1"
+        },
+        {
+          "label": {
+            "en": "Publication and revision history",
+            "zh": "发表与修订记录"
+          },
+          "url": "https://arxiv.org/abs/2612.12229"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.12229v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · How AdhereBench turns written rules into checks",
+            "zh": "图 1 · AdhereBench 如何把书面规则转成检查"
+          },
+          "caption": {
+            "en": "Follow the extraction, review and human checking stages before the variants are evaluated. The evaluation inspects the agent’s observed process.",
+            "zh": "先看规则提取、集体判定和抽样人工核查，再看变体评测如何检查智能体实际执行的过程。"
+          },
+          "alt": {
+            "en": "Workflow diagram for extracting, validating, mutating and evaluating coding-agent process rules.",
+            "zh": "编码智能体过程规则提取、核验、改写和评测的流程图。"
+          },
+          "credit": {
+            "en": "Zipeng Ling et al. · v1",
+            "zh": "Zipeng Ling et al. · 论文 v1"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.12229v1/Pipeline.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "Metrics come from the versioned paper. Denominators and comparisons are specified per measure.",
+            "zh": "数据来自对应版本论文，各指标的分母和对照按行标示。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Mean adherence by model, original rules",
+                "zh": "原规则下各模型平均遵守率"
+              },
+              "values": [
+                "38.4%–52.5%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mean adherence by model, original rule removed",
+                "zh": "移除原规则后各模型平均符合率"
+              },
+              "values": [
+                "28.2%–42.4%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched rule variants and trace evidence expose a failure mode. Transfer to other harnesses and requirements remains open.",
+          "zh": "配对指令变体和轨迹证据揭示了流程问题，仍需验证其他框架和规则。"
+        }
+      }
+    },
+    {
+      "id": "puq-code-v1",
+      "work_id": "arxiv:2612.11850",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Where the Tokens Go: Decision Models and Harness Optimizations in a Production Coding Agent",
+        "zh": "Where the Tokens Go: Decision Models and Harness Optimizations in a Production Coding Agent"
+      },
+      "published": "2026-12-07",
+      "byline": "Hakan Torun and Ali Yılmaz",
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "backfill": "discovery",
+      "summary": {
+        "en": "In the authors’ matched twelve-turn scenario, harness changes lowered mean session cost by 51% on Claude Opus 5.5 and 28% on Sonnet 5.5.",
+        "zh": "作者在十二轮配对场景中，仅调整框架后，Claude Opus 5.5 和 Sonnet 5.5 的平均会话成本分别下降 51% 和 28%。"
+      },
+      "problem": {
+        "en": "Which parts of the runtime affect end-to-end API cost in multi-turn coding work?",
+        "zh": "在多轮编码任务中，运行框架的哪些设计会影响端到端 API 成本？"
+      },
+      "method": {
+        "en": "Stage changes to tool-output summaries, cache stability and call counts while holding the model, reasoning effort, task prompts and tests fixed.",
+        "zh": "分阶段改进工具输出摘要、缓存稳定性和调用次数，同时固定模型、推理强度、任务提示和测试。"
+      },
+      "outcome": {
+        "en": "Every turn passed its tests in the reported cumulative harness comparison. The final build cost less for both tested models.",
+        "zh": "在报告的累积优化对照中，各阶段所有轮次均通过测试，两个模型在最终构建中的成本均有下降。"
+      },
+      "caveat": {
+        "en": "The highlighted comparison had two Opus baseline sessions and three runs in each final cell. The result is specific to the measured scenario and prices.",
+        "zh": "重点对照包含两次 Opus 基线会话，各模型最终配置各跑三次。结果适用于所测场景和计价。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "The paper covers 504 multi-turn sessions overall. Figure 3 and Table 5 report a separately scoped 12-turn scenario at high effort.",
+            "zh": "全篇覆盖 504 个多轮会话。图 3 和表 5 是单独的 12 轮高推理强度场景。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "XON",
+            "zh": "XON"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Original numbered figure",
+            "zh": "原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.11850v1#S6.F3"
+        },
+        {
+          "label": {
+            "en": "Versioned paper and evaluation",
+            "zh": "版本化论文及评测"
+          },
+          "url": "https://arxiv.org/html/2612.11850v1"
+        },
+        {
+          "label": {
+            "en": "Publication and revision history",
+            "zh": "发表与修订记录"
+          },
+          "url": "https://arxiv.org/abs/2612.11850"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.11850v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "title": {
+            "en": "Figure 3 · Cost along the harness optimization sequence",
+            "zh": "图 3 · 运行框架逐步优化后的会话成本"
+          },
+          "caption": {
+            "en": "Follow each model’s line through the cumulative changes. The comparison holds model, effort, task prompts and tests fixed.",
+            "zh": "沿两条模型曲线看累积优化阶段。模型、推理强度、任务提示和测试均保持一致。"
+          },
+          "alt": {
+            "en": "Cost of twelve-turn puq code sessions at successive harness settings for Opus and Sonnet.",
+            "zh": "Opus 和 Sonnet 在不同框架阶段完成十二轮 puq code 会话的成本。"
+          },
+          "credit": {
+            "en": "Hakan Torun and Ali Yılmaz · v1",
+            "zh": "Hakan Torun and Ali Yılmaz · 论文 v1"
+          },
+          "kind": "image",
+          "asset": "puq-code-v1-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "Metrics come from the versioned paper. Denominators and comparisons are specified per measure.",
+            "zh": "数据来自对应版本论文，各指标的分母和对照按行标示。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Opus 5.5, baseline to final",
+                "zh": "Claude Opus 5.5，基线至最终"
+              },
+              "values": [
+                "$6.70 → $3.28 (−51%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Sonnet 5.5, baseline to final",
+                "zh": "Claude Sonnet 5.5，基线至最终"
+              },
+              "values": [
+                "$2.22 → $1.59 (−28%)"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Controlled design isolates runtime changes in the pictured comparison. Results for individual stages are based on small samples.",
+          "zh": "图中对照隔离了运行框架变化，单个阶段的采样规模较小。"
+        }
+      }
+    },
+    {
+      "id": "verified-nano-vllm-v1",
+      "work_id": "arxiv:2612.16993",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM",
+        "zh": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM"
+      },
+      "published": "2026-12-11",
+      "byline": "Jun Yang et al.",
+      "topics": [
+        "long-horizon",
+        "review"
+      ],
+      "summary": {
+        "en": "A human-designed and audited workflow used an agent to draft Verus contracts and integrate MoE support into nano-vLLM. The paper reports up to 1.43× speedup over its baseline variant.",
+        "zh": "在人类设计和审计的工作流中，智能体起草 Verus 契约并集成 nano-vLLM 的 MoE 支持。相对该案例的基线变体，论文报告最高 1.43 倍加速。"
+      },
+      "problem": {
+        "en": "Can human-authored architecture and checked contracts make an agent-assisted integration easier to verify?",
+        "zh": "人类设计的架构和经过检查的契约，能否让智能体辅助集成更容易验证？"
+      },
+      "method": {
+        "en": "Humans implement and audit component specifications, agents draft contracts and integrate components, and Verus checks composition properties in the formal model.",
+        "zh": "人类实现组件并审计规格，智能体起草契约并集成组件，Verus 在形式模型中检查组合性质。"
+      },
+      "outcome": {
+        "en": "The authors report nine verified component contracts, plus matched GSM8K accuracy against vLLM and a faster verified composition variant within nano-vLLM.",
+        "zh": "作者报告核验了九项组件契约。集成实现的 GSM8K 准确率与 vLLM 一致，nano-vLLM 内的认证等价变体更快。"
+      },
+      "caveat": {
+        "en": "This is one brownfield integration case. The checked properties are those encoded in the Verus model, and speedups compare variants of the study’s own implementation.",
+        "zh": "这是一个现有代码库集成案例。核验限定在 Verus 模型所表达的性质，性能提升是研究实现内不同变体之间的对比。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Qwen3-30B-A3B MoE inference in nano-vLLM, using Verus contracts, human audit and an agent-composed integration.",
+            "zh": "在 nano-vLLM 上集成 Qwen3-30B-A3B MoE 推理，使用 Verus 契约、人类审计和智能体组装流程。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Chicago",
+            "zh": "芝加哥大学"
+          },
+          {
+            "en": "IBM",
+            "zh": "IBM"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Original numbered figure",
+            "zh": "原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.16993v1#S2.F1"
+        },
+        {
+          "label": {
+            "en": "Versioned paper and evaluation",
+            "zh": "版本化论文及评测"
+          },
+          "url": "https://arxiv.org/html/2612.16993v1"
+        },
+        {
+          "label": {
+            "en": "Publication and revision history",
+            "zh": "发表与修订记录"
+          },
+          "url": "https://arxiv.org/abs/2612.16993"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.16993v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · Contracts at the seams of a MoE decoder",
+            "zh": "图 1 · MoE 解码器各组件之间的验证契约"
+          },
+          "caption": {
+            "en": "Read the attention and expert paths separately, then follow the component boundaries where checked preconditions and postconditions connect them.",
+            "zh": "先分别看注意力和专家路径，再沿组件边界看经检查的前置和后置条件如何把组件连接起来。"
+          },
+          "alt": {
+            "en": "Architecture diagram for composing tensor-parallel attention and expert-parallel MoE components in nano-vLLM.",
+            "zh": "nano-vLLM 中张量并行注意力与专家并行 MoE 组件的组合架构图。"
+          },
+          "credit": {
+            "en": "Jun Yang et al. · v1",
+            "zh": "Jun Yang et al. · 论文 v1"
+          },
+          "kind": "image",
+          "asset": "nano-vllm-v1-figure-1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "Metrics come from the versioned paper. Denominators and comparisons are specified per measure.",
+            "zh": "数据来自对应版本论文，各指标的分母和对照按行标示。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Human-implemented components with verified contracts",
+                "zh": "具备已核验契约的人工实现组件"
+              },
+              "values": [
+                "9"
+              ]
+            },
+            {
+              "label": {
+                "en": "Peak end-to-end speedup over the baseline variant",
+                "zh": "相对基线变体最高端到端加速"
+              },
+              "values": [
+                "1.43×"
+              ]
+            },
+            {
+              "label": {
+                "en": "Fused Triton variant speedup",
+                "zh": "融合 Triton 内核变体加速"
+              },
+              "values": [
+                "1.24×"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The case combines machine-checked contracts with a real integration and measured outcomes. Evidence spans one system.",
+          "zh": "案例结合机器核验契约、实际集成与性能数据，证据范围限于单一系统。"
+        }
+      }
+    }
+  ]
+}

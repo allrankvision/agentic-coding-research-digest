@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-12",
+  "mode": "recorded",
+  "note": {
+    "en": "December 10–12 overlap scan and November 22–December 12 backfill. Dates follow Asia/Shanghai. No reader nominations were pending. Four original figures can be embedded; AdhereBench is author-hosted.",
+    "zh": "12 月 10–12 日重叠检索，并回扫 11 月 22 日至 12 月 12 日。日期用北京时间。无待处理读者提名。四张原图内嵌，AdhereBench 图由论文网站托管。"
+  },
+  "coverage": [
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-11-22",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/abs/2612.16094",
+        "https://arxiv.org/abs/2612.07307",
+        "https://arxiv.org/abs/2612.12229",
+        "https://arxiv.org/abs/2612.11850",
+        "https://arxiv.org/abs/2612.16993",
+        "https://arxiv.org/abs/2612.13330",
+        "https://arxiv.org/abs/2612.10221",
+        "https://arxiv.org/abs/2612.13254",
+        "https://arxiv.org/abs/2612.02273",
+        "https://arxiv.org/abs/2608.06301"
+      ],
+      "note": {
+        "en": "Sampled the recent category listings and searched the 21-day window by topic. Checked the exact version and full text for selected preprints. Category coverage was not exhaustive.",
+        "zh": "抽查分类近期列表，按主题回扫 21 天。入选预印本已核对具体版本及正文，分类覆盖未穷尽。"
+      }
+    },
+    {
+      "id": "github",
+      "status": "partial",
+      "window_start": "2026-12-10",
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
+        "https://github.com/anthropics/claude-code/releases",
+        "https://github.com/PeiYangLiu/GoodCodeBench"
+      ],
+      "note": {
+        "en": "Sampled two agent release feeds and verified a linked benchmark repository.",
+        "zh": "抽查两条智能体发版渠道，并核实论文链接的基准仓库。"
+      }
+    },
+    {
+      "id": "engineering",
+      "status": "partial",
+      "window_start": "2026-11-22",
+      "urls": [
+        "https://arxiv.org/html/2612.11850v1",
+        "https://arxiv.org/html/2612.16094v1"
+      ],
+      "note": {
+        "en": "Reviewed two original industry studies. Engineering blogs and proceedings were not systematically inventoried.",
+        "zh": "核查两份一手工程研究，对技术博客和会议未作系统遍历。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "unagi-v1",
+      "work_id": "arxiv:2612.16094",
+      "title": "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16094",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The repeated human study separates output and workload metrics. Task bundles and score ceilings vary by condition.",
+        "zh": "重复测量区分了产出和负荷，但任务组合与计分上限随条件变化。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.16094v1#S6.F3"
+      ]
+    },
+    {
+      "id": "goodcodebench-v4",
+      "work_id": "arxiv:2612.07307",
+      "title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07307",
+      "channels": [
+        "arxiv",
+        "github"
+      ],
+      "topics": [
+        "benchmarks",
+        "review"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Real PR reviews with executable tests and separate judging. Model judgments still need human corroboration in new settings.",
+        "zh": "来自真实 PR 评审并带可执行测试，另有独立判分；换场景仍需人工核查模型判断。"
+      },
+      "version": "v4",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.07307v4#S1.F1"
+      ]
+    },
+    {
+      "id": "process-adherence-v1",
+      "work_id": "arxiv:2612.12229",
+      "title": "Coding Agents (Don’t) Adhere to Process Requirements",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12229",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "review"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched rule variants and trace evidence expose a failure mode. Transfer to other harnesses and requirements remains open.",
+        "zh": "配对指令变体和轨迹证据揭示了流程问题，仍需验证其他框架和规则。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.12229v1#S3.F1"
+      ]
+    },
+    {
+      "id": "puq-code-v1",
+      "work_id": "arxiv:2612.11850",
+      "title": "Where the Tokens Go: Decision Models and Harness Optimizations in a Production Coding Agent",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.11850",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Controlled design isolates runtime changes in the pictured comparison. Results for individual stages are based on small samples.",
+        "zh": "图中对照隔离了运行框架变化，单个阶段的采样规模较小。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.11850v1#S6.F3"
+      ]
+    },
+    {
+      "id": "verified-nano-vllm-v1",
+      "work_id": "arxiv:2612.16993",
+      "title": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.16993",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "long-horizon",
+        "review"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The case combines machine-checked contracts with a real integration and measured outcomes. Evidence spans one system.",
+        "zh": "案例结合机器核验契约、实际集成与性能数据，证据范围限于单一系统。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.16993v1#S2.F1"
+      ]
+    },
+    {
+      "id": "spec2repo-v2",
+      "work_id": "arxiv:2612.13254",
+      "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13254",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "v2 was covered on December 11.",
+        "zh": "v2 已收录于 12 月 11 日。"
+      }
+    },
+    {
+      "id": "vis-pipelines-v1",
+      "work_id": "arxiv:2612.13330",
+      "title": "Execution-Verified Multiagent Pipelines for Natural Language Visualization Code Generation",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13330",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "Verified execution is well measured, but chart legality was similar. Held for a visualization-focused issue.",
+        "zh": "执行验证有量化结果，但图表合法性相近，留待可视化专题。"
+      }
+    },
+    {
+      "id": "codex-0.176.0",
+      "work_id": "github:openai/codex",
+      "title": "OpenAI Codex CLI 0.176.0",
+      "published": "2026-12-11",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
+      "channels": [
+        "github"
+      ],
+      "topics": [
+        "harnesses"
+      ],
+      "decision": "insufficient_evidence",
+      "reason": {
+        "en": "The tagged notes list changes. The sampled sources did not establish a measured outcome for this issue.",
+        "zh": "标签版本说明列出了变更，抽查来源未提供符合本期要求的结果测量。"
+      }
+    },
+    {
+      "id": "swarm-visibility-v1",
+      "work_id": "arxiv:2612.10221",
+      "title": "Full Visibility Makes Agent Swarms Converge Prematurely",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10221",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "harnesses"
+      ],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "Single optimization-task setup for the featured controlled comparison; reserve for coverage of agent coordination.",
+        "zh": "主对照聚焦单项优化任务，留待智能体协同专题。"
+      }
+    }
+  ]
+}
