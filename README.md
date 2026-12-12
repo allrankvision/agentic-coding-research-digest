@@ -1,5 +1,7 @@
 # Agentic Coding Research Digest
 
+[打开在线双语阅读器](https://allrankvision.github.io/agentic-coding-research-digest/)
+
 A bilingual research digest on software-engineering agents, their runtimes, and the evidence behind reported results.
 
 Open or download `index.html` and double-click it in a browser. Research cards open with the authors’ figures. Click an embedded figure to inspect it at a larger size, or expand **Detailed results** for the evaluation setup and exact values. The edition picker, language switch, filters, embedded figures, and evidence tables work offline. Hosted previews and external sources need an internet connection. For a dated edition, append `?edition=YYYY-MM-DD`.
