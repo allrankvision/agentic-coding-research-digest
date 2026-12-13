@@ -1,0 +1,429 @@
+{
+  "date": "2026-12-13",
+  "window_start": "2026-12-11",
+  "intro": {
+    "en": "Two newly verified backfills examine process adherence and training a compact coding agent. Both retain their original publication dates.",
+    "zh": "本期补录两项已核实研究，关注流程遵守与小型编程智能体训练，均保留原始发布日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What the agent learns, and how it works",
+        "zh": "智能体学到了什么，又怎样执行"
+      },
+      "summary": {
+        "en": "Read the adherence measurement alongside the training loop. Their metrics answer different engineering questions.",
+        "zh": "将流程遵守测量与训练循环对照阅读，两类指标回答不同的工程问题。"
+      },
+      "links": [
+        {
+          "id": "adherebench-v1",
+          "label": {
+            "en": "Process adherence",
+            "zh": "流程遵守"
+          }
+        },
+        {
+          "id": "openfrognano-v1",
+          "label": {
+            "en": "Policy-driven training",
+            "zh": "策略驱动训练"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "adherebench-v1",
+      "work_id": "arxiv:2612.12229",
+      "version": "v1",
+      "published": "2026-12-08",
+      "backfill": "discovery",
+      "type": "paper",
+      "title": {
+        "en": "Coding Agents (Don't) Adhere to Process Requirements",
+        "zh": "Coding Agents (Don't) Adhere to Process Requirements"
+      },
+      "byline": "Zipeng Ling et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Alberta",
+            "zh": "阿尔伯塔大学"
+          },
+          {
+            "en": "Microsoft",
+            "zh": "微软"
+          },
+          {
+            "en": "GitHub",
+            "zh": "GitHub"
+          },
+          {
+            "en": "Stony Brook University",
+            "zh": "石溪大学"
+          },
+          {
+            "en": "Alberta Machine Intelligence Institute (Amii)",
+            "zh": "阿尔伯塔机器智能研究所（Amii）"
+          }
+        ]
+      },
+      "summary": {
+        "en": "AdhereBench measures how coding agents follow development-process instructions.",
+        "zh": "AdhereBench 评测编程智能体遵守开发流程指令的情况。"
+      },
+      "problem": {
+        "en": "A patch can pass tests while the agent omits required development steps. The study asks how behavior changes when process instructions are removed or reversed.",
+        "zh": "补丁通过测试时，智能体仍可能遗漏规定的开发步骤。研究检验删除或反转流程指令后，行为如何变化。"
+      },
+      "method": {
+        "en": "Four models run mini-SWE-agent on the same 100 SWE-bench Pro tasks under original and mutated instructions. A judge scores 14 mandatory rules individually, keeping the task set fixed.",
+        "zh": "四个模型在同一组 100 项 SWE-bench Pro 任务上运行 mini-SWE-agent，分别使用原始及变异指令。评判器逐条评价 14 条强制规则，任务集合保持一致。"
+      },
+      "outcome": {
+        "en": "Under original instructions, the authors report average adherence of 38.4–52.5% across models. For the deletion experiment’s selected rules, GPT-5.6-Luna falls from 72.2% to 34.0%, a 38.2-point decrease. This measures instruction-sensitive behavior under that comparison.",
+        "zh": "作者报告，原始指令下各模型的平均遵守率为 38.4%–52.5%。在删除实验选定的规则上，GPT-5.6-Luna 从 72.2% 降至 34.0%，下降 38.2 个百分点。该比较衡量的是对应规则下行为对指令的敏感程度。"
+      },
+      "caveat": {
+        "en": "Rule extraction and trajectory scoring rely on model judgments, with limited manual checks. Editorially, independent annotation and replication across harnesses would help establish how broadly these adherence estimates apply.",
+        "zh": "规则提取和轨迹评分依赖模型评判，人工复核有限。编辑判断是，需要独立标注并跨框架复现，才能确定这些遵守率估计适用于多大范围。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Measurement",
+            "zh": "评测口径"
+          },
+          "detail": {
+            "en": "Four models, one harness, 100 sampled tasks. Table 4 deletion scores cover the mutated-rule subset.",
+            "zh": "四个模型、一个框架、100 项抽样任务。表 4 的删除得分针对被变异的规则子集。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.12229v1",
+          "label": {
+            "en": "Paper and author block",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12229v1#S5.T4",
+          "label": {
+            "en": "Table 4 · Local adherence",
+            "zh": "表 4 · 局部遵守率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12229v1#S5.F4",
+          "label": {
+            "en": "Figure 4 · Adherence by task outcome",
+            "zh": "图 4 · 按任务结果分组的遵守率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12229v1#S5.SS3",
+          "label": {
+            "en": "Experimental setup",
+            "zh": "实验设置"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Controlled instruction mutations support the comparison, with judge and harness limits.",
+          "zh": "受控指令变异支持比较，结论受评判器及框架范围限制。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.12229v1/ad_by_outcome.svg",
+          "title": {
+            "en": "Figure 4 · Task outcome and rule adherence",
+            "zh": "图 4 · 任务结果与规则遵守"
+          },
+          "caption": {
+            "en": "Compare Passed and Failed within each model and mutation setting.",
+            "zh": "在同一模型、同一变异设置内比较 Passed 与 Failed。"
+          },
+          "alt": {
+            "en": "Adherence grouped by test outcome, model and instruction setting.",
+            "zh": "按测试结果、模型及指令设置分组的遵守率原图。"
+          },
+          "credit": {
+            "en": "Ling et al., v1, Figure 4",
+            "zh": "Ling 等，v1 图 4"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文结果"
+          },
+          "caption": {
+            "en": "Each comparison uses its own stated denominator and setting.",
+            "zh": "各项比较按对应分母与设置阅读。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "GPT-5.6-Luna local adherence (%)",
+              "zh": "GPT-5.6-Luna 局部遵守率（%）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Original rules before deletion",
+                "zh": "删除前原始规则"
+              },
+              "values": [
+                "72.2"
+              ]
+            },
+            {
+              "label": {
+                "en": "Deletion",
+                "zh": "删除规则"
+              },
+              "values": [
+                "34.0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openfrognano-v1",
+      "work_id": "arxiv:2612.14924",
+      "version": "v1",
+      "published": "2026-12-09",
+      "backfill": "discovery",
+      "type": "paper",
+      "title": {
+        "en": "OpenFrogNano: Training 4B Coding Agents via Loop RL",
+        "zh": "OpenFrogNano: Training 4B Coding Agents via Loop RL"
+      },
+      "byline": "Shuhuai Zhang, Jeremy Song and Miles Mi",
+      "topics": [
+        "training",
+        "benchmarks",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tiiny AI",
+            "zh": "Tiiny AI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "OpenFrogNano couples task synthesis to the evolving coding policy.",
+        "zh": "OpenFrogNano 将任务合成与持续训练的编程策略相结合。"
+      },
+      "problem": {
+        "en": "As a coding policy improves, a fixed task pool can provide less useful training feedback. The study tests a task–training loop for a 4B agent.",
+        "zh": "编程策略进步后，固定任务池可能难以持续提供有效训练反馈。研究测试适用于 4B 智能体的任务与训练循环。"
+      },
+      "method": {
+        "en": "TaskPilot calibrates synthesized Python tasks against the current policy, then three RL rounds update the model. Evaluation compares initialization and trained checkpoints in the same isolated Hermes-based harness.",
+        "zh": "TaskPilot 用当前策略校准合成 Python 任务的难度，再通过三轮强化学习更新模型。评测在同一个隔离的 Hermes 框架中比较初始与训练后的权重。"
+      },
+      "outcome": {
+        "en": "On Pro V2, the authors report 51.61% avg@3 versus 31.93% at initialization, up 19.68 percentage points over 642 tasks and three attempts each. Verified reaches 61.33% versus 40.73% over 500 tasks. Gains therefore appear on both evaluated benchmarks.",
+        "zh": "在 Pro V2 的 642 项任务、每项三次尝试中，作者报告 avg@3 从初始 31.93% 升至 51.61%，提高 19.68 个百分点。在 500 项 Verified 任务上，结果从 40.73% 升至 61.33%。收益出现在这两个评测基准上。"
+      },
+      "caveat": {
+        "en": "Training tasks are Python-only and harness choice changes measured scores. Editorially, multilingual synthesis and repeated cross-harness evaluation would test the breadth of the gains.",
+        "zh": "训练任务仅包含 Python，框架选择也会改变测得的分数。编辑判断是，多语言任务合成和重复的跨框架评估有助于检验收益的适用范围。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Pro V2 evaluation",
+            "zh": "Pro V2 评测"
+          },
+          "detail": {
+            "en": "642 tasks × 3 attempts, 1,926 rollouts per model, 128K context, 150 turns. avg@3 averages attempts.",
+            "zh": "642 项任务各尝试三次，每模型 1,926 条轨迹，128K 上下文、150 轮。avg@3 为尝试得分均值。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14924v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14924v1#S4.T2",
+          "label": {
+            "en": "Table 2 · Pro V2",
+            "zh": "表 2 · Pro V2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14924v1#S4.T3",
+          "label": {
+            "en": "Table 3 · Verified",
+            "zh": "表 3 · Verified"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14924v1#S4.F4",
+          "label": {
+            "en": "Figure 4 · Benchmark progression",
+            "zh": "图 4 · 基准成绩进展"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14924v1#S7",
+          "label": {
+            "en": "Limitations and future work",
+            "zh": "局限与未来工作"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Same-harness baselines and three attempts support gains, with language and benchmark limits.",
+          "zh": "同框架基线与三次尝试支持收益，仍受语言及基准覆盖限制。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 3,
+          "asset": "openfrognano-v1-figure-4.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 4 · Scores across RL rounds",
+            "zh": "图 4 · 各轮强化学习成绩"
+          },
+          "caption": {
+            "en": "Follow initialization through the three rounds. Check the harness labels on comparison models.",
+            "zh": "沿初始权重到三轮训练的变化阅读，比较模型时核对框架标注。"
+          },
+          "alt": {
+            "en": "Benchmark scores and Verified progression across training rounds.",
+            "zh": "各训练轮次的基准成绩与 Verified 进展原图。"
+          },
+          "credit": {
+            "en": "Zhang, Song and Mi, v1, Figure 4",
+            "zh": "Zhang、Song、Mi，v1 图 4"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文结果"
+          },
+          "caption": {
+            "en": "Each comparison uses its own stated denominator and setting.",
+            "zh": "各项比较按对应分母与设置阅读。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "avg@3 (%)",
+              "zh": "avg@3（%）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Pro V2 · Initialization",
+                "zh": "Pro V2 · 初始权重"
+              },
+              "values": [
+                "31.93"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pro V2 · OpenFrogNano",
+                "zh": "Pro V2 · OpenFrogNano"
+              },
+              "values": [
+                "51.61"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文结果"
+          },
+          "caption": {
+            "en": "Each comparison uses its own stated denominator and setting.",
+            "zh": "各项比较按对应分母与设置阅读。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "avg@3 (%)",
+              "zh": "avg@3（%）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Verified · Initialization",
+                "zh": "Verified · 初始权重"
+              },
+              "values": [
+                "40.73"
+              ]
+            },
+            {
+              "label": {
+                "en": "Verified · OpenFrogNano",
+                "zh": "Verified · OpenFrogNano"
+              },
+              "values": [
+                "61.33"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
