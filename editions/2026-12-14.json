@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-14",
+  "window_start": "2026-12-12",
+  "intro": {
+    "en": "Two verified backfills examine trustworthy system optimization and the session cost of coding-agent harnesses. Original publication dates are retained.",
+    "zh": "本期核实补录两项研究，关注可信的系统优化与编程智能体框架的会话成本，保留原始发布日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Measure the complete operation",
+        "zh": "衡量完整操作"
+      },
+      "summary": {
+        "en": "StackEvolve checks complete training steps, while puq code measures complete sessions. Both expose effects missed by narrow measurements.",
+        "zh": "StackEvolve 检查完整训练步，puq code 测量完整会话，两者都揭示了局部测量容易遗漏的影响。"
+      },
+      "links": [
+        {
+          "id": "stackevolve-v1",
+          "label": {
+            "en": "Verified optimization",
+            "zh": "验证优化"
+          }
+        },
+        {
+          "id": "where-tokens-go-v1",
+          "label": {
+            "en": "Session costs",
+            "zh": "会话成本"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "stackevolve-v1",
+      "work_id": "arxiv:2612.16914",
+      "version": "v1",
+      "published": "2026-12-10",
+      "backfill": "discovery",
+      "type": "paper",
+      "title": {
+        "en": "StackEvolve: Autonomous Optimization of AI Systems with Coding Agents",
+        "zh": "StackEvolve: Autonomous Optimization of AI Systems with Coding Agents"
+      },
+      "byline": "Haoyu Zheng et al.",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Meituan LongCat Team",
+            "zh": "美团 LongCat 团队"
+          },
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "Allen Institute for AI",
+            "zh": "艾伦人工智能研究所"
+          }
+        ]
+      },
+      "summary": {
+        "en": "StackEvolve tests coding-agent optimizations through a fixed verification process.",
+        "zh": "StackEvolve 用固定验证流程检查编程智能体提出的系统优化。"
+      },
+      "problem": {
+        "en": "Shared infrastructure drift can hide speedups or make invalid optimizations appear faster. The study asks how coding agents can improve distributed AI software while preserving numerical and service requirements.",
+        "zh": "共享基础设施的波动可能掩盖加速效果，也可能让无效优化显得更快。研究检验编程智能体怎样在保持数值与服务要求的同时改进分布式 AI 软件。"
+      },
+      "method": {
+        "en": "Isolated agents propose patches, while four gates check code, interleaved same-node AB/BA timings, fidelity and whole-step behavior. Paired baseline and release runs hold hardware and input streams fixed.",
+        "zh": "隔离运行的智能体提出补丁，四道关卡检查代码、同节点交错 AB/BA 计时、保真度及完整训练步行为。成对比较基线与发布版本时，硬件和输入流保持一致。"
+      },
+      "outcome": {
+        "en": "On eight-GPU verl coding-agent RL, the authors report 2.32× whole-step geometric-mean speedup across two balanced blocks, or 2.18× after token normalization. Separately, their 471-proposal audit retains 36 merges, showing the selectivity of the verification process.",
+        "zh": "在八卡 verl 编程智能体强化学习中，作者报告两个平衡测试块的完整训练步几何平均加速为 2.32 倍，按 token 归一化后为 2.18 倍。另外，471 个提案的审计最终保留 36 次合并，反映了验证流程的筛选强度。"
+      },
+      "caveat": {
+        "en": "The paired whole-step result uses only two blocks, and deployments cover three eight-GPU stacks. Editorially, more repetitions and multi-node replication are needed to establish performance stability and wider applicability.",
+        "zh": "成对完整训练步结果仅包含两个测试块，部署覆盖三个八卡软件栈。编辑判断是，还需更多重复测试和多节点复现，以确定性能稳定性及更广适用范围。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Target workload",
+            "zh": "目标负载"
+          },
+          "detail": {
+            "en": "Qwen3.5-35B-A3B, 262k-context coding-agent RL on verl, eight-GPU node. Release includes contract-ratified speculative decoding and selective expert FP8.",
+            "zh": "Qwen3.5-35B-A3B，verl 上的 262k 上下文编程智能体强化学习，八卡节点。发布版本包含经过契约批准的投机解码与部分专家 FP8。"
+          }
+        },
+        {
+          "label": {
+            "en": "Paired evaluation",
+            "zh": "成对评测"
+          },
+          "detail": {
+            "en": "Same-window AB and BA blocks compare the baseline and release stack. Geometric-mean speedups differ from ratios of pooled mean times.",
+            "zh": "同一时间窗口的 AB、BA 测试块比较基线与发布版本。几何平均加速比与汇总平均耗时之比口径不同。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16914v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16914v1#S4.F5",
+          "label": {
+            "en": "Figure 5 · Paired performance",
+            "zh": "图 5 · 成对性能"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16914v1#S3.T2",
+          "label": {
+            "en": "Table 2 · Proposal audit",
+            "zh": "表 2 · 提案审计"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16914v1#S8.SS2",
+          "label": {
+            "en": "Future work",
+            "zh": "未来工作"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired comparisons and explicit acceptance checks support the result, with few whole-step blocks.",
+          "zh": "成对比较和明确验收支持结果，完整训练步测试块数量有限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16914v1/fig2_verl_speedup_breakdown.svg",
+          "title": {
+            "en": "Figure 5 · Drift and paired evaluations",
+            "zh": "图 5 · 波动与成对评测"
+          },
+          "caption": {
+            "en": "Read panel (b) for controlled same-node results. Panel (a) tracks a changing campaign.",
+            "zh": "受控同节点结果看面板 (b)，面板 (a) 展示条件变化的优化过程。"
+          },
+          "alt": {
+            "en": "Campaign performance and controlled paired speedups.",
+            "zh": "优化过程性能及受控成对加速比原图。"
+          },
+          "credit": {
+            "en": "Zheng et al., v1, Figure 5",
+            "zh": "Zheng 等，v1 图 5"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Controlled paired speedups",
+            "zh": "受控成对加速比"
+          },
+          "caption": {
+            "en": "Values and comparison settings follow the cited version.",
+            "zh": "数值和比较设置遵循所引版本。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "Speedup over baseline",
+              "zh": "发布版本相对基线加速"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Whole step · geometric mean",
+                "zh": "完整训练步 · 几何平均"
+              },
+              "values": [
+                "2.32×"
+              ]
+            },
+            {
+              "label": {
+                "en": "Whole step · token-normalized",
+                "zh": "完整训练步 · token 归一化"
+              },
+              "values": [
+                "2.18×"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Audited proposal cohort",
+            "zh": "提案审计样本"
+          },
+          "caption": {
+            "en": "Values and comparison settings follow the cited version.",
+            "zh": "数值和比较设置遵循所引版本。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "Count",
+              "zh": "数量"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Proposals",
+                "zh": "提案"
+              },
+              "values": [
+                "471"
+              ]
+            },
+            {
+              "label": {
+                "en": "Surviving merges",
+                "zh": "最终保留合并"
+              },
+              "values": [
+                "36"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where-tokens-go-v1",
+      "work_id": "arxiv:2612.11850",
+      "version": "v1",
+      "published": "2026-12-07",
+      "backfill": "discovery",
+      "type": "paper",
+      "title": {
+        "en": "Where the Tokens Go: Decision Models and Harness Optimizations in a Production Coding Agent",
+        "zh": "Where the Tokens Go: Decision Models and Harness Optimizations in a Production Coding Agent"
+      },
+      "byline": "Hakan Torun and Ali Yılmaz",
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "XON",
+            "zh": "XON"
+          }
+        ]
+      },
+      "summary": {
+        "en": "A production-agent study follows how harness changes affect whole-session token cost.",
+        "zh": "生产智能体研究跟踪运行框架变化怎样影响整段会话的 token 成本。"
+      },
+      "problem": {
+        "en": "Repeated context and tool output accumulate across a coding session, making single-call savings misleading. The authors examine which harness changes reduce the cost of completing the same tested work.",
+        "zh": "重复上下文与工具输出会在编程会话中累积，使单次调用的节省难以代表整体。作者研究哪些框架改动能降低完成同一组测试任务的成本。"
+      },
+      "method": {
+        "en": "Cumulative puq code builds add output digests, stable cache prefixes and fewer tool calls. Twelve-turn comparisons fix model, high effort, prompts and tests, pricing recorded usage with one table.",
+        "zh": "puq code 的连续构建逐步加入输出摘要、稳定缓存前缀和减少工具调用等优化。十二轮会话比较固定模型、高推理强度、提示词及测试，并用同一价目表计算记录用量的成本。"
+      },
+      "outcome": {
+        "en": "Table 5 reports Opus 5.5 cost falling from $6.70 to $3.28 per session, about 51%, and Sonnet 5.5 from $2.22 to $1.59, about 28%. These are whole-session savings under the reported settings, supporting evaluation beyond individual calls.",
+        "zh": "表 5 报告，Opus 5.5 每会话成本从 6.70 美元降至 3.28 美元，约下降 51%。Sonnet 5.5 从 2.22 美元降至 1.59 美元，约下降 28%。这是所报告设置下的整段会话节省，支持把评估范围延伸到单次调用之外。"
+      },
+      "caveat": {
+        "en": "Cells contain only two or three sessions, and costs use list prices. Passing the same tests leaves broader quality unmeasured. Editorially, larger repeated workloads and additional quality checks would test generalization.",
+        "zh": "每组仅包含两到三次会话，成本按公开标价计算。通过同一组测试仍未衡量更广的质量。编辑判断是，应以更多重复任务及额外质量检查检验结论的泛化。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Table 5 sample",
+            "zh": "表 5 样本"
+          },
+          "detail": {
+            "en": "Baseline Opus n=2, Sonnet n=3. Final state n=3 each. Cumulative changes share the reported session protocol. Models are Opus 5.5 and Sonnet 5.5.",
+            "zh": "基线 Opus 为 2 次会话，Sonnet 为 3 次；最终状态各为 3 次。累积改动遵循所报告的会话方案。模型分别为 Opus 5.5 与 Sonnet 5.5。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.11850v1",
+          "label": {
+            "en": "Paper and author block",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11850v1#S6.F3",
+          "label": {
+            "en": "Figure 3 · Cost progression",
+            "zh": "图 3 · 成本变化"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11850v1#S7.T5",
+          "label": {
+            "en": "Table 5 · Cumulative builds",
+            "zh": "表 5 · 累积构建"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11850v1#S11",
+          "label": {
+            "en": "Threats to validity",
+            "zh": "有效性限制"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Fixed-setting session comparisons expose practical cost effects, with small samples and limited quality measures.",
+          "zh": "固定设置会话对照揭示实际成本影响，但样本小且质量指标有限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "asset": "where-tokens-go-v1-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 3 · Cost across harness states",
+            "zh": "图 3 · 各框架状态的成本"
+          },
+          "caption": {
+            "en": "Follow each model across cumulative changes. Whiskers span the cheapest and most expensive measured session.",
+            "zh": "沿累积改动追踪同一模型，须线覆盖实测最便宜与最昂贵的会话。"
+          },
+          "alt": {
+            "en": "Twelve-turn session cost by harness build and model.",
+            "zh": "按框架构建与模型分组的十二轮会话成本原图。"
+          },
+          "credit": {
+            "en": "Torun and Yılmaz, v1, Figure 3",
+            "zh": "Torun、Yılmaz，v1 图 3"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Twelve-turn session cost",
+            "zh": "十二轮会话成本"
+          },
+          "caption": {
+            "en": "Values and comparison settings follow the cited version.",
+            "zh": "数值和比较设置遵循所引版本。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "Opus (USD)",
+              "zh": "Opus（美元）"
+            },
+            {
+              "en": "Sonnet (USD)",
+              "zh": "Sonnet（美元）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Baseline",
+                "zh": "基线"
+              },
+              "values": [
+                "6.70",
+                "2.22"
+              ]
+            },
+            {
+              "label": {
+                "en": "Final cumulative state",
+                "zh": "最终累积状态"
+              },
+              "values": [
+                "3.28",
+                "1.59"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
