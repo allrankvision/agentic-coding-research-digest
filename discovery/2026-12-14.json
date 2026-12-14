@@ -93,6 +93,51 @@
         "en": "Official-domain searches yielded no new selected research. No exhaustive release or engineering-index review completed.",
         "zh": "官方域名搜索未带来新的入选研究，尚未完成全部发布及工程索引复查。"
       }
+    },
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/abs/2612.16914",
+        "https://arxiv.org/abs/2612.16085",
+        "https://arxiv.org/abs/2612.06816",
+        "https://arxiv.org/abs/2611.23817",
+        "https://arxiv.org/abs/2612.13330"
+      ],
+      "note": {
+        "en": "Sampled recent cs.SE, cs.AI and cs.CL and searched repository benchmarks, development feedback and budget-limited evaluation. Monthly archive pages were not fully enumerated.",
+        "zh": "抽查 cs.SE、cs.AI、cs.CL 近期列表，并搜索仓库级基准、开发反馈和限预算评测。未逐页遍历月度档案。"
+      }
+    },
+    {
+      "id": "github",
+      "status": "partial",
+      "window_start": "2026-12-12",
+      "urls": [
+        "https://github.com/openai/codex/releases",
+        "https://github.com/anthropics/claude-code/releases"
+      ],
+      "note": {
+        "en": "Sampled the two official release feeds. No version entry was selected without a verified outcome.",
+        "zh": "抽查两份官方发布列表，未单独选入缺少可核实结果的发版条目。"
+      }
+    },
+    {
+      "id": "engineering",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://olamlabs.ai/research/factorio-bench",
+        "https://arxiv.org/html/2612.16914v1"
+      ],
+      "note": {
+        "en": "Reviewed StackEvolve and the FactorioBench research page. Proceedings and other lab blogs were not scanned exhaustively.",
+        "zh": "核对 StackEvolve 和 FactorioBench 研究页。会议论文及其他实验室博客仅定向查找。"
+      }
     }
   ],
   "candidates": [
@@ -436,10 +481,74 @@
         "en": "Title observed in recent listings. Publication date, quantitative results and media need primary-source verification.",
         "zh": "近期列表出现该标题，发布日期、量化结果和原图需继续核对一手来源。"
       }
+    },
+    {
+      "id": "specmut-v1",
+      "work_id": "arxiv:2612.16085",
+      "version": "v1",
+      "title": "Rethinking Mutation Testing When the Natural Language Specification Is the Program",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16085",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "review"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A repeatable mutation protocol and explicit denominators support the result. The generator limits the interpretation of surviving mutants.",
+        "zh": "可重复的变异流程和明确的分母支持结果，生成器能力限制了对未检出变异的解释。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.16085v1#S3.F2"
+      ]
+    },
+    {
+      "id": "curve-step-limits-v1",
+      "work_id": "arxiv:2612.06816",
+      "version": "v1",
+      "title": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06816",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The preregistered real-cap comparison isolates the scoring rule. External-code exposure and the small model set limit generalization.",
+        "zh": "预注册的真实限步对照隔离了判分口径，外部代码接触和模型覆盖限制了外推。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.06816v1#S0.F1"
+      ]
+    },
+    {
+      "id": "factorio-bench",
+      "work_id": "olamlabs:factorio-bench",
+      "title": "FactorioBench: Systems Thinking, Spatial Reasoning, and Technical Creativity Benchmark",
+      "published": null,
+      "primary_url": "https://olamlabs.ai/research/factorio-bench",
+      "channels": [
+        "engineering"
+      ],
+      "topics": [
+        "benchmarks"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The study measures GUI-driven factory-game tasks rather than repository-level coding work.",
+        "zh": "研究评测的是通过图形界面操作工厂游戏的任务，范围不属于仓库级编码。"
+      }
     }
   ],
   "note": {
-    "en": "No new reader nominations. Two backfills were verified. Date-bounded search was unreliable and monthly archives were opened as an alternative. Full pagination, abstracts and proceedings remain coverage gaps.",
-    "zh": "没有新的读者提名，核实两项补录。日期限定搜索结果不可靠，已打开月度归档作为备用入口。完整分页、摘要筛查和会议来源仍有覆盖缺口。"
+    "en": "No new reader nominations. Two backfills were verified. Date-bounded search was unreliable and monthly archives were opened as an alternative. Full pagination, abstracts and proceedings remain coverage gaps. Beijing-date overlap December 12–14 and topical 21-day backfill from November 24. No pending reader nominations. Checked canonical IDs against main and open daily drafts.",
+    "zh": "没有新的读者提名，核实两项补录。日期限定搜索结果不可靠，已打开月度归档作为备用入口。完整分页、摘要筛查和会议来源仍有覆盖缺口。 按北京时间重叠检索 12 月 12–14 日，并定向回扫自 11 月 24 日起的 21 天。无待读者提名。已与主分支和待合并日报按作品 ID 查重。"
   }
 }
