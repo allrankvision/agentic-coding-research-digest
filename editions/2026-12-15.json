@@ -1,0 +1,586 @@
+{
+  "date": "2026-12-15",
+  "window_start": "2026-12-13",
+  "intro": {
+    "en": "Three verified backfills examine coding-harness efficiency, router transfer and long-horizon ML engineering. Each opens with a figure from the covered paper.",
+    "zh": "本期补录三项已核实研究，涵盖编程框架效率、路由迁移和长程机器学习工程。每篇卡片从所报道版本的作者原图读起。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Where agent performance changes",
+        "zh": "智能体表现在哪些条件下变化"
+      },
+      "summary": {
+        "en": "The same model can spend different amounts of compute in different harnesses. Changing a router’s model pool changes its rank, and chaining research tasks adds artifact handoffs.",
+        "zh": "同一模型在不同框架中消耗不同。更换路由器的模型池会改变其排名，串联研究任务还需要顺利交接产物。"
+      },
+      "links": [
+        {
+          "id": "minimax-code-v1",
+          "label": {
+            "en": "Harness token use",
+            "zh": "框架 token 用量"
+          }
+        },
+        {
+          "id": "routematrix-v1",
+          "label": {
+            "en": "Router transfer",
+            "zh": "路由迁移"
+          }
+        },
+        {
+          "id": "mini-frontier-lab-v1",
+          "label": {
+            "en": "Chained research tasks",
+            "zh": "串联研究任务"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "minimax-code-v1",
+      "work_id": "arxiv:2612.13801",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "MiniMax Code: Harness Engineering for Agent Efficiency",
+        "zh": "MiniMax Code: Harness Engineering for Agent Efficiency"
+      },
+      "published": "2026-12-09",
+      "byline": "MiniMax Code (Bowen Mao et al.)",
+      "topics": [
+        "harnesses",
+        "cost",
+        "benchmarks"
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "MiniMax",
+            "zh": "MiniMax（稀宇科技）"
+          }
+        ]
+      },
+      "summary": {
+        "en": "At a similar benchmark score to Claude Code, the authors measured 57% lower token use per task with their own harness on the same M4 checkpoint.",
+        "zh": "在同一 M4 检查点上，作者自研框架与 Claude Code 得分相近，每任务 token 用量低 57%。"
+      },
+      "problem": {
+        "en": "How much does the surrounding harness affect agent efficiency when model weights are held fixed?",
+        "zh": "固定模型权重后，运行框架对智能体效率有多大影响？"
+      },
+      "method": {
+        "en": "The authors run one M4 checkpoint in eight coding harnesses, plotting benchmark score against tokens per assigned task.",
+        "zh": "作者让同一个 M4 检查点在八个编程框架中运行，比较评测得分和每项分配任务的 token 用量。"
+      },
+      "outcome": {
+        "en": "The authors report that MiniMax Code lies on the observed frontier and uses 57% fewer tokens per assigned task than Claude Code at a similar score.",
+        "zh": "作者报告 MiniMax Code 位于本次实测前沿，在得分接近时，每项分配任务比 Claude Code 少用 57% 的 token。"
+      },
+      "caveat": {
+        "en": "The comparison uses one checkpoint and one run. It leaves run-to-run variability and portability to other models open.",
+        "zh": "对比使用单一检查点和单次运行，仍需验证跨次波动及对其他模型的适用性。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Controlled comparison",
+            "zh": "受控对比"
+          },
+          "detail": {
+            "en": "Same M4 checkpoint across eight harnesses, 230 assigned tasks, one run per harness in Figure 26.",
+            "zh": "图 26 使用同一 M4 检查点比较八种框架，覆盖 230 项分配任务，每种框架运行一次。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.13801v1#S6.F26",
+          "label": {
+            "en": "Original figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13801v1#S6.SS5",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.13801v1#page=1",
+          "label": {
+            "en": "Version 1 byline and affiliations",
+            "zh": "第一版作者署名与机构"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/minimax-code",
+          "label": {
+            "en": "Project repository",
+            "zh": "项目仓库"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 0,
+          "asset": "minimax-code-v1-figure-26.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 26 · Score versus token use across harnesses",
+            "zh": "图 26 · 各运行框架的得分与 token 用量"
+          },
+          "caption": {
+            "en": "Look for points near the upper left. The dashed frontier connects observed non-dominated configurations.",
+            "zh": "关注左上方的数据点。虚线连接本次评测中观察到的帕累托前沿配置。"
+          },
+          "credit": {
+            "en": "MiniMax Code, v1, Figure 26",
+            "zh": "MiniMax Code，v1，图 26"
+          },
+          "alt": {
+            "en": "Scatterplot of benchmark score and candidate tokens per assigned task for eight harnesses running the same M4 checkpoint.",
+            "zh": "散点图对比同一 M4 检查点在八种框架下的评测得分和每项分配任务的候选 token 用量。"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported evaluation",
+            "zh": "作者报告的评测"
+          },
+          "caption": {
+            "en": "These figures describe a single run. Token use is averaged over all assigned tasks.",
+            "zh": "数值来自单次运行，token 用量按全部分配任务取平均。"
+          },
+          "row_heading": {
+            "en": "Metric or scope",
+            "zh": "指标或范围"
+          },
+          "columns": [
+            {
+              "en": "Value",
+              "zh": "数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Assigned tasks",
+                "zh": "分配任务"
+              },
+              "values": [
+                "230"
+              ]
+            },
+            {
+              "label": {
+                "en": "Compared harnesses",
+                "zh": "对比框架"
+              },
+              "values": [
+                "8"
+              ]
+            },
+            {
+              "label": {
+                "en": "Tokens per task versus Claude Code at similar score",
+                "zh": "相近得分下每任务 token 用量相对 Claude Code 的变化"
+              },
+              "values": [
+                "−57%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The common checkpoint isolates the harness comparison, with a single-run estimate from the authors.",
+          "zh": "相同检查点让框架对比更直接，结果来自作者的单次运行。"
+        }
+      }
+    },
+    {
+      "id": "routematrix-v1",
+      "work_id": "arxiv:2612.09311",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "RouteMatrix: Do Routers Adapt to Different Model Pools in Agentic Coding?",
+        "zh": "RouteMatrix: Do Routers Adapt to Different Model Pools in Agentic Coding?"
+      },
+      "published": "2026-12-06",
+      "byline": "Jiarui Yan et al.",
+      "topics": [
+        "benchmarks",
+        "cost",
+        "harnesses"
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Language Technologies Institute, Carnegie Mellon University",
+            "zh": "卡内基梅隆大学语言技术研究所"
+          }
+        ]
+      },
+      "summary": {
+        "en": "A router that ranks well for one model pool can rank poorly for another.",
+        "zh": "在某个模型池中排名靠前的路由器，换到另一个池后可能表现较差。"
+      },
+      "problem": {
+        "en": "Can a coding-agent router selected for one pool of candidate models transfer to another pool?",
+        "zh": "为一个候选模型池选出的编程智能体路由器，能否迁移到另一个模型池？"
+      },
+      "method": {
+        "en": "RouteMatrix compares 28 routers across 19 pools on SWE-bench Verified and Terminal-Bench 2, with router or baseline selection on training tasks.",
+        "zh": "RouteMatrix 在 SWE-bench Verified 与 Terminal-Bench 2 上比较 19 个模型池中的 28 个路由器，使用训练任务选择路由器或基线。"
+      },
+      "outcome": {
+        "en": "Router rankings varied more across model pools than task pools. In the frontier and local pools illustrated in Figure 1, the routers often solved fewer tasks at comparable or higher cost than the best single model.",
+        "zh": "路由器排名随模型池的变化大于随任务池的变化。在图 1 展示的前沿模型池和本地模型池中，路由器常以相当或更高的成本解决更少的任务。"
+      },
+      "caveat": {
+        "en": "The observed trade-offs depend on the evaluated models, prices, routing methods, and benchmark tasks.",
+        "zh": "这些成本与成功率的权衡取决于所评测的模型、价格、路由方法和基准任务。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Comparators",
+            "zh": "对照组"
+          },
+          "detail": {
+            "en": "Compare each router to single models available in its own pool. The same cost axis scale cannot be assumed across pools.",
+            "zh": "将每个路由器与同一池中可用的单模型对照。不同模型池使用的成本轴尺度可能不同。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09311v1#S1.F1",
+          "label": {
+            "en": "Original figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09311v1#S4",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.09311v1#page=1",
+          "label": {
+            "en": "Version 1 byline and affiliations",
+            "zh": "第一版作者署名与机构"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 0,
+          "asset": "routematrix-v1-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · Router cost and success depend on the pool",
+            "zh": "图 1 · 路由成本与成功率随模型池变化"
+          },
+          "caption": {
+            "en": "Compare routing points with the best single model within each panel. The axes differ by pool.",
+            "zh": "分别在每个面板内对照路由点与最佳单模型。各模型池采用各自的坐标轴。"
+          },
+          "credit": {
+            "en": "Jiarui Yan et al., v1, Figure 1",
+            "zh": "Jiarui Yan 等，v1，图 1"
+          },
+          "alt": {
+            "en": "Three panels plot tasks solved against cost for routers and individual models in different pools.",
+            "zh": "三个面板展示不同模型池中路由器及单个模型的解题数与成本。"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported evaluation",
+            "zh": "作者报告的评测"
+          },
+          "caption": {
+            "en": "The counts describe the benchmark design. Figure 1 shows three illustrative pools.",
+            "zh": "表中数值是基准设计规模。图 1 展示三个示例模型池。"
+          },
+          "row_heading": {
+            "en": "Metric or scope",
+            "zh": "指标或范围"
+          },
+          "columns": [
+            {
+              "en": "Value",
+              "zh": "数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Routing methods",
+                "zh": "路由方法"
+              },
+              "values": [
+                "28"
+              ]
+            },
+            {
+              "label": {
+                "en": "Model pools",
+                "zh": "模型池"
+              },
+              "values": [
+                "19"
+              ]
+            },
+            {
+              "label": {
+                "en": "Task benchmarks",
+                "zh": "任务基准"
+              },
+              "values": [
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Cross-pool comparisons directly test robustness within two benchmarks and the chosen cost conditions.",
+          "zh": "跨模型池对比直接检验了指定成本条件和两个基准内的稳健性。"
+        }
+      }
+    },
+    {
+      "id": "mini-frontier-lab-v1",
+      "work_id": "arxiv:2612.17333",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+        "zh": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?"
+      },
+      "published": "2026-12-11",
+      "byline": "Jiacheng Zhu et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "harnesses"
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Meta FAIR",
+            "zh": "Meta 基础人工智能研究院（FAIR）"
+          },
+          {
+            "en": "Meta TBD",
+            "zh": "Meta TBD"
+          },
+          {
+            "en": "Stanford University",
+            "zh": "斯坦福大学"
+          },
+          {
+            "en": "University of California, Berkeley",
+            "zh": "加州大学伯克利分校"
+          },
+          {
+            "en": "Princeton University",
+            "zh": "普林斯顿大学"
+          },
+          {
+            "en": "University of Washington",
+            "zh": "华盛顿大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Coding-enabled agents made partial progress on ML research tasks. The highest reported per-task pass@1 at the Frontier threshold was 3.4%.",
+        "zh": "具备编程能力的智能体在机器学习研究任务中取得了部分进展，最高的单任务 Frontier 门槛 pass@1 为 3.4%。"
+      },
+      "problem": {
+        "en": "Can agents implement and run open-ended ML experiments and hand off working artifacts across training stages?",
+        "zh": "智能体能否实施并运行开放式机器学习实验，并在训练阶段间交接可用产物？"
+      },
+      "method": {
+        "en": "The benchmark supplies 29 open-ended tasks sized for an eight-GPU node, with a five-task full loop that passes each stage’s output to the next.",
+        "zh": "基准提供 29 项面向八卡节点的开放式任务，其中完整流程串起五项任务，上一阶段的输出成为下一阶段的输入。"
+      },
+      "outcome": {
+        "en": "Among the evaluated configurations, the authors report a best per-task Frontier-bar pass@1 of 3.4%. The figure places the isolated tasks in the context of a full training pipeline.",
+        "zh": "在所评测的配置中，作者报告的最高单任务 Frontier 门槛 pass@1 为 3.4%。原图展示了单项任务与完整训练流水线的关系。"
+      },
+      "caveat": {
+        "en": "This measures a specific benchmark at single-node scale. End-to-end handoff and partial progress have separate evaluation criteria.",
+        "zh": "这是单节点规模下的特定基准，端到端交接和部分进展使用各自的评测标准。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Execution conditions",
+            "zh": "执行条件"
+          },
+          "detail": {
+            "en": "An eight-GPU node, staged artifact handoffs for linked tasks, and task-level acceptance thresholds defined by the benchmark.",
+            "zh": "使用八卡节点，串联任务按阶段传递产物，单项任务按基准定义的门槛验收。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.17333v1#S1.F1",
+          "label": {
+            "en": "Original figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.17333v1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.17333v1#page=1",
+          "label": {
+            "en": "Version 1 byline and affiliations",
+            "zh": "第一版作者署名与机构"
+          }
+        },
+        {
+          "url": "https://github.com/facebookresearch/mini-frontier-lab",
+          "label": {
+            "en": "Project repository",
+            "zh": "项目仓库"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 0,
+          "asset": "mini-frontier-lab-v1-figure-1.svg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "title": {
+            "en": "Figure 1 · Research tasks and chained deliverables",
+            "zh": "图 1 · 研究任务与交付物的衔接"
+          },
+          "caption": {
+            "en": "Follow the lower sequence to see where each stage inherits the previous stage’s artifacts. The upper panels map the task collection.",
+            "zh": "沿下方流程看各阶段怎样接收上一阶段的产物，上方则展示任务集的构成。"
+          },
+          "credit": {
+            "en": "Jiacheng Zhu et al., v1, Figure 1",
+            "zh": "Jiacheng Zhu 等，v1，图 1"
+          },
+          "alt": {
+            "en": "A task taxonomy above workflows that pass deliverables from a build task through later model-training stages.",
+            "zh": "上方为任务分类，下方为贯穿构建和后续模型训练各阶段的交付物传递流程。"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported evaluation",
+            "zh": "作者报告的评测"
+          },
+          "caption": {
+            "en": "The Frontier bar is the authors’ highest acceptance threshold. The pass@1 figure describes individual tasks.",
+            "zh": "Frontier bar 是作者设定的最高验收门槛。pass@1 数值针对单项任务。"
+          },
+          "row_heading": {
+            "en": "Metric or scope",
+            "zh": "指标或范围"
+          },
+          "columns": [
+            {
+              "en": "Value",
+              "zh": "数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Open-ended tasks",
+                "zh": "开放式任务"
+              },
+              "values": [
+                "29"
+              ]
+            },
+            {
+              "label": {
+                "en": "Tasks chained in the full loop",
+                "zh": "完整流程串联的任务"
+              },
+              "values": [
+                "5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Evaluated frontier models",
+                "zh": "参与评测的前沿模型"
+              },
+              "values": [
+                "8"
+              ]
+            },
+            {
+              "label": {
+                "en": "Best per-task Frontier bar pass@1",
+                "zh": "最高单任务 Frontier 门槛 pass@1"
+              },
+              "values": [
+                "3.4%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 4,
+        "rationale": {
+          "en": "Executable tasks and explicit acceptance criteria support reproducibility within the benchmark setup.",
+          "zh": "可执行任务和明确验收标准支持在基准配置内复现。"
+        }
+      }
+    }
+  ]
+}
