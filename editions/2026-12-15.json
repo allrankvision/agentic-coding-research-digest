@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-15",
+  "window_start": "2026-12-13",
+  "intro": {
+    "en": "Three studies examine app behavior, maintainability review and clarification. GoodCodeBench uses the December 14 v5 update; the clarification study is a backfill.",
+    "zh": "本期三项研究分别关注应用行为、可维护性评审与需求澄清。GoodCodeBench 采用 12 月 14 日 v5 更新，澄清研究为补录。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Beyond an executable patch",
+        "zh": "从可执行补丁走向完整交付"
+      },
+      "summary": {
+        "en": "Read app-level behavior alongside structural review, then examine how clarification changes the intended program.",
+        "zh": "将应用级行为与结构评审对照阅读，再看澄清怎样改变程序所实现的意图。"
+      },
+      "links": [
+        {
+          "id": "swe-openharmony-v1",
+          "label": {
+            "en": "App workflows",
+            "zh": "应用流程"
+          }
+        },
+        {
+          "id": "goodcodebench-v5",
+          "label": {
+            "en": "Maintainability",
+            "zh": "可维护性"
+          }
+        },
+        {
+          "id": "single-turn-clarification-v1",
+          "label": {
+            "en": "Clarification",
+            "zh": "需求澄清"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "swe-openharmony-v1",
+      "work_id": "arxiv:2612.20489",
+      "version": "v1",
+      "published": "2026-12-13",
+      "type": "paper",
+      "title": {
+        "en": "SWE-OpenHarmony: Benchmarking AI Coding Agents for Implementing OpenHarmony Apps",
+        "zh": "SWE-OpenHarmony: Benchmarking AI Coding Agents for Implementing OpenHarmony Apps"
+      },
+      "byline": "Zhihao Lin et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Beihang University",
+            "zh": "北京航空航天大学"
+          },
+          {
+            "en": "Huawei Hong Kong Research Center",
+            "zh": "华为香港研究中心"
+          },
+          {
+            "en": "Huawei Technologies Ltd.",
+            "zh": "华为技术有限公司"
+          }
+        ]
+      },
+      "summary": {
+        "en": "SWE-OpenHarmony measures whether coding agents implement complete mobile-app behavior.",
+        "zh": "SWE-OpenHarmony 衡量编程智能体能否实现完整的移动应用行为。"
+      },
+      "problem": {
+        "en": "Emerging platforms lack the development histories needed to mine executable app tasks. The study constructs linked specifications, scaffolds and device tests to assess behavior beyond compilation.",
+        "zh": "新兴平台缺少可用于提取可执行应用任务的开发历史。研究构建相互关联的规格、脚手架和设备测试，以衡量编译之外的行为实现。"
+      },
+      "method": {
+        "en": "HomeTrans transfers Android source and runtime evidence into OpenHarmony task packages, admitting tests only when gold passes and the base fails behaviorally. Four models and two harnesses each attempt the same 70 specifications once.",
+        "zh": "HomeTrans 将 Android 源码与运行证据转成 OpenHarmony 任务包，要求测试在标准实现上通过、在基础界面上因行为缺失而失败后才接收任务。四个模型分别搭配两个框架，对同一组 70 项规格各尝试一次。"
+      },
+      "outcome": {
+        "en": "The authors report 510/521 edited projects compiling, but only 50/560 runs fully satisfying their specification. GPT-5.6-Sol/OpenCode resolves 11/70 specifications versus 7/70 with Pi, illustrating pairing-specific results within this matrix.",
+        "zh": "作者报告，521 个有编辑的项目中 510 个能编译，但 560 次运行中仅 50 次完全满足规格。GPT-5.6-Sol 搭配 OpenCode 完成 11/70 项规格，搭配 Pi 为 7/70，展示了该评测矩阵内与组合有关的差异。"
+      },
+      "caveat": {
+        "en": "Seven applications share scaffolds, and each pairing runs only once per task. Account-dependent and hardware workflows are excluded. Editorially, repeated runs and broader app coverage would test ranking stability and generalization.",
+        "zh": "七个应用内的任务共享脚手架，每个组合在每项任务上只运行一次。任务排除了依赖账号和硬件的流程。编辑判断是，还需重复运行并扩大应用覆盖，以检验排名稳定性与泛化。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Environment and scoring",
+            "zh": "环境与评分"
+          },
+          "detail": {
+            "en": "OpenCode 1.17.20, Pi 0.80.6, medium effort, OpenHarmony tools 6.1.1 and API 21 emulator. Full requires all mapped functional points to pass.",
+            "zh": "OpenCode 1.17.20、Pi 0.80.6，中等推理强度，OpenHarmony 工具 6.1.1 与 API 21 模拟器。Full 要求全部映射功能点通过。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.20489v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20489v1#S4.T3",
+          "label": {
+            "en": "Table 3 · Agent evaluation",
+            "zh": "表 3 · 智能体评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20489v1#S3.F3",
+          "label": {
+            "en": "Figure 3 · Executable behavior",
+            "zh": "图 3 · 可执行行为"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20489v1#S5.SS2",
+          "label": {
+            "en": "Limitations",
+            "zh": "局限"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Gold/base admission and device-level checks support behavioral evaluation, with limited applications and repeats.",
+          "zh": "标准/基础实现对照与设备检查支持行为评测，应用及重复运行覆盖有限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.20489v1/figure3_task_quality.png",
+          "title": {
+            "en": "Figure 3 · From observed behavior to tests",
+            "zh": "图 3 · 从观察行为到测试"
+          },
+          "caption": {
+            "en": "Trace each Android outcome through its specification clause to the Hypium check.",
+            "zh": "沿每项 Android 行为结果追踪对应的规格条款和 Hypium 检查。"
+          },
+          "alt": {
+            "en": "Feeder task linking source behavior, specifications and tests.",
+            "zh": "Feeder 任务连接源平台行为、规格与测试的原图。"
+          },
+          "credit": {
+            "en": "Lin et al., v1, Figure 3",
+            "zh": "Lin 等，v1 图 3"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "GPT-5.6-Sol configurations",
+            "zh": "GPT-5.6-Sol 配置"
+          },
+          "caption": {
+            "en": "Read each result within its stated evaluation population.",
+            "zh": "各结果按对应评测样本阅读。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "Full specifications",
+              "zh": "完整规格"
+            },
+            {
+              "en": "Functional points passed",
+              "zh": "通过功能点"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "OpenCode",
+                "zh": "OpenCode"
+              },
+              "values": [
+                "11 / 70",
+                "113 / 301"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pi",
+                "zh": "Pi"
+              },
+              "values": [
+                "7 / 70",
+                "97 / 301"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goodcodebench-v5",
+      "work_id": "arxiv:2612.07307",
+      "version": "v5",
+      "published": "2026-12-04",
+      "type": "paper",
+      "title": {
+        "en": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+        "zh": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews"
+      },
+      "byline": "Peiyang Liu et al.",
+      "topics": [
+        "benchmarks",
+        "review",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Peking University, National Engineering Research Center for Software Engineering",
+            "zh": "北京大学软件工程国家工程研究中心"
+          },
+          {
+            "en": "Peking University, School of Software and Microelectronics",
+            "zh": "北京大学软件与微电子学院"
+          },
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          }
+        ]
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-14",
+        "summary": {
+          "en": "The covered v5 expands the evaluated set to 17 models and 1,700 runs. This is the digest’s first coverage of the work.",
+          "zh": "本次覆盖的 v5 扩展到 17 个模型、1,700 次运行。本日报首次收录该研究。"
+        }
+      },
+      "summary": {
+        "en": "GoodCodeBench tests maintainability changes requested in real code reviews.",
+        "zh": "GoodCodeBench 测试真实代码评审提出的可维护性改动。"
+      },
+      "problem": {
+        "en": "Existing tests may stay green while a structural change leaves callers or edge paths incomplete. The benchmark asks whether agents fulfill repository-level review intent while preserving behavior.",
+        "zh": "结构改动遗漏调用方或边缘路径时，原有测试仍可能通过。基准检验智能体能否在保持行为的同时落实仓库级评审意图。"
+      },
+      "method": {
+        "en": "Agents edit 100 pre-review snapshots offline through mini-swe-agent, with later fixes hidden. Passing builds and tests then enter a three-family judge panel using grader-only reference evidence, alongside static metrics.",
+        "zh": "智能体通过 mini-swe-agent 离线修改 100 个评审前快照，后续修复被隐藏。通过编译和测试后，再由三个模型家族组成的评判组参考仅对评判器开放的证据审查，并记录静态指标。"
+      },
+      "outcome": {
+        "en": "In v5, 1,554/1,700 runs pass build and test checks, but only 832/1,700 receive unanimous approval. The authors report 722/1,554 test-passing patches failing review (46.5%), exposing additional failures under the structural rubric.",
+        "zh": "v5 中，1,700 次运行有 1,554 次通过编译与测试检查，832 次得到一致认可。作者报告，测试通过的补丁中仍有 722/1,554 未通过评审（46.5%），显示结构评审标准发现了额外失败。"
+      },
+      "caveat": {
+        "en": "Unanimous model judgment lacks comprehensive human gold labels, and reference patches may contain unrelated changes. Editorially, maintainer-labeled calibration and stronger regression tests would help establish agreement with practical acceptance decisions.",
+        "zh": "模型一致判定缺少全面的人类标准标注，参考补丁也可能包含无关改动。编辑判断是，维护者标注校准与更强的回归测试，有助于确定其与实际验收决定的一致程度。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Covered evaluation",
+            "zh": "本次覆盖评测"
+          },
+          "detail": {
+            "en": "v5, 17 models × 100 tasks, 91 repositories and 13 languages. Highest native reasoning effort, up to 200 steps.",
+            "zh": "v5，17 个模型各跑 100 项任务，涉及 91 个仓库和 13 种语言。采用原生最高推理强度，最多 200 步。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.07307v5",
+          "label": {
+            "en": "v5 paper and author block",
+            "zh": "v5 论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07307v5#S4.T2",
+          "label": {
+            "en": "Table 2 · v5 results",
+            "zh": "表 2 · v5 结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07307v5#S0.F1",
+          "label": {
+            "en": "Figure 1 · Resolution rates",
+            "zh": "图 1 · 解决率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.07307",
+          "label": {
+            "en": "Submission and revision history",
+            "zh": "提交与修订历史"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Executable preservation checks and multiple judges expose a measurable review gap, with human calibration still limited.",
+          "zh": "可执行行为保持检查与多评判器揭示可量化的评审差距，人类校准仍有限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "asset": "goodcodebench-v5-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · v5 resolution rates",
+            "zh": "图 1 · v5 解决率"
+          },
+          "caption": {
+            "en": "Compare models under the same 100-task suite. Resolved requires unanimous judge approval after build/test checks.",
+            "zh": "在同一组 100 项任务中比较模型，Resolved 要求通过编译/测试检查后获得评判组一致认可。"
+          },
+          "alt": {
+            "en": "Resolution rates of 17 models on GoodCodeBench v5.",
+            "zh": "GoodCodeBench v5 中 17 个模型解决率原图。"
+          },
+          "credit": {
+            "en": "Liu et al., v5, Figure 1",
+            "zh": "Liu 等，v5 图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "v5 evaluation totals",
+            "zh": "v5 评测汇总"
+          },
+          "caption": {
+            "en": "Read each result within its stated evaluation population.",
+            "zh": "各结果按对应评测样本阅读。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "Runs",
+              "zh": "运行次数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Build/test gate passed",
+                "zh": "通过编译/测试关卡"
+              },
+              "values": [
+                "1,554 / 1,700"
+              ]
+            },
+            {
+              "label": {
+                "en": "Unanimously resolved",
+                "zh": "一致判定解决"
+              },
+              "values": [
+                "832 / 1,700"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-turn-clarification-v1",
+      "work_id": "arxiv:2612.17115",
+      "version": "v1",
+      "published": "2026-12-10",
+      "type": "paper",
+      "title": {
+        "en": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
+        "zh": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation"
+      },
+      "byline": "Md Zahidul Haque, Saima Afrin and Antonio Mastropaolo",
+      "topics": [
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "William & Mary",
+            "zh": "威廉与玛丽学院"
+          }
+        ]
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "A clarification system reads back its draft behavior so a simulated user can correct assumptions.",
+        "zh": "澄清系统复述草稿行为，让模拟用户纠正其中的假设。"
+      },
+      "problem": {
+        "en": "Several generated drafts can share the same mistaken interpretation of an incomplete request. The study asks whether describing a draft’s behavior helps a single clarification uncover that assumption.",
+        "zh": "多个生成草稿可能对不完整请求作出相同的错误解释。研究检验描述草稿行为能否通过一次澄清暴露这个假设。"
+      },
+      "method": {
+        "en": "InfoGain executes drafts on shared probes, describes the leading behavior and uses the reply to revise code. Paired versions run the same tasks, but the read-back version also changes coding instructions.",
+        "zh": "InfoGain 在共同探测输入上执行草稿，描述领先草稿的行为，再用回复修订代码。成对版本运行相同任务，但复述版本同时改变了编码指令。"
+      },
+      "outcome": {
+        "en": "On 350 HumanEval-style validation variants, the authors report an 11.25-point TDS gain, with a problem-bootstrap interval of 6.62–15.73 points. The final system scores 75.43% TDS on hidden tests, showing remaining delivery failures even after clarification.",
+        "zh": "在 350 个 HumanEval 风格验证变体上，作者报告 TDS 提高 11.25 个百分点，按原始问题重采样的区间为 6.62–15.73 个百分点。最终系统在隐藏测试上取得 75.43% TDS，显示澄清后仍存在交付失败。"
+      },
+      "caveat": {
+        "en": "One Python code model and simulated users limit generalization. Combined prompt changes prevent attributing the entire gain to read-back. Editorially, isolated ablations and human-user trials would clarify its contribution.",
+        "zh": "单个 Python 代码模型与模拟用户限制了泛化，同时改变提示词也使全部收益难以归因于复述机制。编辑判断是，应以单因素消融和真实用户试验进一步明确其贡献。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Paired comparison",
+            "zh": "成对比较"
+          },
+          "detail": {
+            "en": "GPT-4.1-mini, generation temperature 0.7. TDS discounts successful programs by questions asked. The reported interval resamples source problems.",
+            "zh": "GPT-4.1-mini，生成温度 0.7。TDS 按提问数量折减成功程序的得分，所报区间按原始问题重采样。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.17115v1",
+          "label": {
+            "en": "Paper and author block",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17115v1#S4.T2",
+          "label": {
+            "en": "Table II · Paired comparisons",
+            "zh": "表 II · 成对比较"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17115v1#S3.F1",
+          "label": {
+            "en": "Figure 1 · Clarification pipeline",
+            "zh": "图 1 · 澄清流程"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17115v1#S5",
+          "label": {
+            "en": "Threats to validity",
+            "zh": "有效性限制"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired comparisons and hidden tests support the report, with combined interventions and limited repeats.",
+          "zh": "成对比较与隐藏测试支持报告，干预混合且重复运行有限。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.17115v1/pipeline_example.svg",
+          "title": {
+            "en": "Figure 1 · Read-back and correction",
+            "zh": "图 1 · 复述与纠正"
+          },
+          "caption": {
+            "en": "Trace the amber assumption to the green correction in the recorded exchange.",
+            "zh": "在记录的交互中，沿琥珀色假设追踪到绿色纠正。"
+          },
+          "alt": {
+            "en": "Clarification pipeline with a recorded assumption-correction example.",
+            "zh": "包含假设纠正实例的澄清流程原图。"
+          },
+          "credit": {
+            "en": "Haque, Afrin and Mastropaolo, v1, Figure 1",
+            "zh": "Haque、Afrin、Mastropaolo，v1 图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Read-back version versus initial system",
+            "zh": "复述版本与初始系统对比"
+          },
+          "caption": {
+            "en": "Read each result within its stated evaluation population.",
+            "zh": "各结果按对应评测样本阅读。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "TDS difference (points)",
+              "zh": "TDS 差值（百分点）"
+            },
+            {
+              "en": "95% CI",
+              "zh": "95% 区间"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "HumanEval validation · 350 variants",
+                "zh": "HumanEval 验证 · 350 个变体"
+              },
+              "values": [
+                "+11.25",
+                "[6.62, 15.73]"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
