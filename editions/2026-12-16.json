@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-16",
+  "window_start": "2026-12-14",
+  "intro": {
+    "en": "Two studies examine what coding agents retain in context and what they cost shared systems. Both were first submitted on December 14.",
+    "zh": "本期两项研究分别检查编程智能体保留了哪些上下文证据，以及给共享系统带来哪些成本，均于 12 月 14 日首次提交。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Measure the evidence and the system",
+        "zh": "同时测量证据与系统"
+      },
+      "summary": {
+        "en": "Compare compression by the evidence it preserves, then inspect tool-call costs beyond model tokens.",
+        "zh": "先按保留的证据比较压缩方式，再检查模型 token 之外的工具调用成本。"
+      },
+      "links": [
+        {
+          "id": "context-compression-v1",
+          "label": {
+            "en": "Evidence retention",
+            "zh": "证据保留"
+          }
+        },
+        {
+          "id": "agenttax-v1",
+          "label": {
+            "en": "Shared-system costs",
+            "zh": "共享系统成本"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "context-compression-v1",
+      "work_id": "arxiv:2612.22551",
+      "version": "v1",
+      "published": "2026-12-14",
+      "type": "paper",
+      "title": {
+        "en": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+        "zh": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark"
+      },
+      "byline": "Anton Sokolov",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "harnesses",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tyche Institute",
+            "zh": "Tyche 研究所"
+          },
+          {
+            "en": "Tallinn University of Technology, Department of Software Science (present address)",
+            "zh": "塔林理工大学软件科学系（现地址）"
+          }
+        ]
+      },
+      "summary": {
+        "en": "An evidence-retention benchmark tests which facts survive context compression.",
+        "zh": "证据保留基准检验上下文压缩后哪些事实仍然可见。"
+      },
+      "problem": {
+        "en": "Long coding-agent records contain logs, code and scattered decisions, so removing the same number of tokens can erase very different evidence. Task scores alone obscure this loss. The study asks how evidence location changes which compressor preserves facts needed for an answer.",
+        "zh": "长程编程智能体记录包含日志、代码和分散的决策，同样的删词量可能抹去完全不同的证据。仅看任务分数会掩盖这种损失。研究检验证据位置如何改变各类压缩器保留回答所需事实的能力。"
+      },
+      "method": {
+        "en": "The author compares full context with seven compression conditions across nine short cases and eight public SWE-bench Verified trajectories. Methods target roughly 35% retained material, with the trace analysis lifting the 1,200-token cap to separate proportional compression from extreme truncation. Across two batches and 1,630 runs, lexical evidence retention is scored separately from one-turn answers and checked with blinded model judges and a human review sample.",
+        "zh": "作者在九个短案例和八条公开 SWE-bench Verified 轨迹上，对比完整上下文与七种压缩条件。各方法大致保留 35% 材料，轨迹主分析放开 1,200 token 上限，以区分按比例压缩与极端截断。两批共 1,630 次运行分别衡量字面证据保留和单轮回答，并以盲评模型及人工复核样本检查评分。"
+      },
+      "outcome": {
+        "en": "On marked logs, threads and code, the keyword filter retains 100% of gold phrases versus 0% for edge truncation, at mean short-case removal rates of 68% and 67%. On the eight long traces, edge truncation retains 87.5%, compared with 25.0% for the separate compress-only LLM-summary draw. The author reports that dispersed prose remains difficult, with every tested method retaining at most about two thirds of its evidence.",
+        "zh": "在有标记的日志、讨论串和代码上，关键词过滤保留 100% 标准证据短语，首尾截断为 0%，两者在短案例上的平均删除率分别为 68% 和 67%。八条长轨迹中，首尾截断保留 87.5%，单独压缩测量的 LLM 摘要样本为 25.0%。作者报告，分散在散文中的事实仍然困难，所有受测方法最多保留约三分之二的证据。"
+      },
+      "caveat": {
+        "en": "The main experiment tests input compression followed by one-turn answering, so it does not establish long-horizon coding success. Keywords are authored or derived from gold evidence, and verbatim scoring can miss paraphrases. Human reviewers saw model verdicts, with one repeated rating departing from protocol. Editorially, unseen tasks, independent human scoring and closed-loop coding trials are needed before choosing a production compactor.",
+        "zh": "主实验是输入压缩后的单轮回答，不能据此确定长程编程成功率。关键词由作者编写或从标准证据派生，逐字评分也可能漏计改写。人工复核者看得到模型判定，且一次重复评分偏离了协议。编辑判断是，选择生产压缩器前仍需未见任务、独立人工评分及闭环编程试验。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Budget and measurement",
+            "zh": "预算与测量"
+          },
+          "detail": {
+            "en": "Short-case compression removes 62–73% on average across conditions. Table 3 retention is a mean of per-case gold-phrase fractions. Summary trace retention is a separate compress-only draw, while answer runs use frozen per-cell draws. A separate native-compaction arm is reported in Section 4.7.",
+            "zh": "各压缩条件在短案例上平均删除 62–73%。表 3 保留率是各案例标准短语保留比例的平均。摘要轨迹保留率来自单独的压缩样本，回答运行使用逐单元冻结样本。第 4.7 节另报原生压缩实验。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.22551v1",
+          "label": {
+            "en": "Paper, author block and protocol",
+            "zh": "论文、署名与协议"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22551v1#S4.T3",
+          "label": {
+            "en": "Table 3 · Retention and answer quality",
+            "zh": "表 3 · 保留率与回答质量"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22551v1#S4.F2",
+          "label": {
+            "en": "Figure 2 · Savings and evidence",
+            "zh": "图 2 · 删除量与证据"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22551v1#S6",
+          "label": {
+            "en": "Threats to validity",
+            "zh": "有效性限制"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.22551",
+          "label": {
+            "en": "Submission date and version",
+            "zh": "提交日期与版本"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched budgets, public traces and multiple scoring checks support the comparison. Gold-derived keywords, small case groups and review protocol limits constrain generalization.",
+          "zh": "预算匹配、公开轨迹与多种评分检查支持比较，标准证据派生关键词、较小案例组及复核协议限制约束了泛化。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "asset": "context-compression-v1-figure2.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 2 · Similar savings, different evidence",
+            "zh": "图 2 · 相近删除量，不同证据保留"
+          },
+          "caption": {
+            "en": "Read the upper removal rates against the lower workload-specific retention grid. The original figure distinguishes short marked cases from long coding-agent records.",
+            "zh": "将上方删除率与下方按工作负载分组的保留矩阵对照阅读。原图区分有标记的短案例与长编程智能体记录。"
+          },
+          "alt": {
+            "en": "Author figure comparing compression savings and evidence retention across methods and workloads.",
+            "zh": "作者原图对比各方法及工作负载的压缩删除率与证据保留率。"
+          },
+          "credit": {
+            "en": "Anton Sokolov, v1, Figure 2 · CC BY 4.0",
+            "zh": "Anton Sokolov，v1 图 2 · CC BY 4.0"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Table 3 · Selected evidence-retention contrasts",
+            "zh": "表 3 · 证据保留对比节选"
+          },
+          "caption": {
+            "en": "Means of per-case retention fractions. Short-case removal rates do not describe trace budgets.",
+            "zh": "各案例保留比例的平均值。短案例删除率不代表轨迹预算。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Short material removed",
+              "zh": "短案例删除率"
+            },
+            {
+              "en": "Marked evidence kept",
+              "zh": "标记类保留率"
+            },
+            {
+              "en": "Trace evidence kept",
+              "zh": "轨迹保留率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Full context",
+                "zh": "完整上下文"
+              },
+              "values": [
+                "0%",
+                "100.0%",
+                "100.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Edge truncation",
+                "zh": "首尾截断"
+              },
+              "values": [
+                "67%",
+                "0.0%",
+                "87.5%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Keyword filter",
+                "zh": "关键词过滤"
+              },
+              "values": [
+                "68%",
+                "100.0%",
+                "81.9%"
+              ]
+            },
+            {
+              "label": {
+                "en": "LLM summary · compress-only draw",
+                "zh": "LLM 摘要 · 单独压缩样本"
+              },
+              "values": [
+                "67%",
+                "100.0%",
+                "25.0%"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agenttax-v1",
+      "work_id": "arxiv:2612.22614",
+      "version": "v1",
+      "published": "2026-12-14",
+      "type": "paper",
+      "title": {
+        "en": "AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload",
+        "zh": "AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload"
+      },
+      "byline": "Bintang Dwi Marthen et al.",
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Harvard University",
+            "zh": "哈佛大学"
+          },
+          {
+            "en": "Harvard FAS Research Computing",
+            "zh": "哈佛大学文理学院科研计算中心"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Production traces expose the shared-system costs of coding agents.",
+        "zh": "生产轨迹揭示编程智能体给共享系统带来的成本。"
+      },
+      "problem": {
+        "en": "Coding agents execute commands and submit jobs at a pace that shared systems designed for human users rarely face. Repeated scheduler queries, file scans and idle sessions can burden other users even when individual tasks succeed. The authors ask where this extra system load appears and which execution mechanisms produce it.",
+        "zh": "编程智能体执行命令与提交作业的速度，使面向人类用户设计的共享系统承受以往少见的负载。即使单项任务成功，反复调度查询、文件扫描和空闲会话也可能影响其他用户。作者研究额外负载出现在哪里，以及哪些执行机制导致了这些负载。"
+      },
+      "method": {
+        "en": "The study joins eBPF traces from all eight Harvard FAS-RC login nodes with Slurm accounting over October 21–November 15, 2026. Process ancestry attributes commands and jobs to agents, humans or IDEs across 1,649 users and 2.05 million agent tool calls. Comparisons normalize activity per active user-day and examine session memory, polling, storage scans and requested versus used job resources.",
+        "zh": "研究将 2026 年 10 月 21 日至 11 月 15 日哈佛 FAS-RC 全部八个登录节点的 eBPF 轨迹与 Slurm 记账连接。通过进程祖先关系，将 1,649 名用户和 205 万次智能体工具调用中的命令、作业归属到智能体、人类或 IDE。比较按活跃用户日归一化，并检查会话内存、轮询、存储扫描及作业申请资源与实际使用量。"
+      },
+      "outcome": {
+        "en": "The authors report scheduler queries at 18 times and file scans at 41 times the human rate per active user-day. Median peak DRAM use reaches only 13.7% of the requested allocation for agent jobs versus 33.3% for human jobs. Agent-submitted jobs consume 41% of GPU-hours, showing why harness behavior matters at shared-system scale without identifying that entire share as waste.",
+        "zh": "作者报告，按活跃用户日计算，智能体调度查询是人类的 18 倍，文件扫描是 41 倍。智能体作业峰值 DRAM 使用量占申请量的中位数仅为 13.7%，人类作业为 33.3%。智能体提交的作业消耗 41% GPU 小时，说明框架行为在共享系统尺度上的意义，但这一整体占比不能全部计为浪费。"
+      },
+      "caveat": {
+        "en": "This is an observational measurement of one cluster over 26 days, with different users and workloads in each group. Harness versions and models change during and after the window, limiting a fixed product ranking. The scheduler-agent negotiation is a proposal, and repeated-failure prevention estimates assume approved fixes are followed. Editorially, multi-site measurements and controlled deployments are needed to establish transferable savings and effects on fairness.",
+        "zh": "这是单个集群 26 天的观察性测量，各组用户与工作负载不同。框架版本和模型在测量期间及之后持续变化，限制了固定产品排名的适用性。调度智能体协商仍是设计提议，防止重复失败的估计以获批修复被遵循为前提。编辑判断是，仍需多站点测量与受控部署，才能确定可迁移的节省及公平性影响。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Scope and interpretation",
+            "zh": "范围与解释"
+          },
+          "detail": {
+            "en": "The 26-day window covers 604 million process exits and 6.57 million Slurm jobs. Resource-utilization figures compare job requests with actual use. The study does not isolate model, user skill and task difficulty as randomized factors.",
+            "zh": "26 天窗口覆盖 6.04 亿次进程退出和 657 万个 Slurm 作业。资源利用率比较作业申请量与实际使用量，研究没有将模型、用户技能和任务难度作为随机化因素隔离。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.22614v1",
+          "label": {
+            "en": "Paper and Harvard affiliations",
+            "zh": "论文与哈佛机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22614v1#S4",
+          "label": {
+            "en": "Section 4 · Measured system costs",
+            "zh": "第 4 节 · 系统成本测量"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22614v1#S1.F1",
+          "label": {
+            "en": "Figure 1 · Shared cluster components",
+            "zh": "图 1 · 共享集群组件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22614v1#S6",
+          "label": {
+            "en": "Discussion and generalization",
+            "zh": "讨论与泛化"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.22614",
+          "label": {
+            "en": "Submission date and version",
+            "zh": "提交日期与版本"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Broad process coverage and accounting provide detailed production evidence. Single-site observational comparisons and an untested scheduler proposal limit causal and deployment claims.",
+          "zh": "广泛的进程覆盖与记账提供细致生产证据，单站点观察比较及未经部署测试的调度提议限制了因果和部署结论。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.22614v1/map_agent.svg",
+          "title": {
+            "en": "Figure 1 · Where tool calls load a cluster",
+            "zh": "图 1 · 工具调用如何加载集群"
+          },
+          "caption": {
+            "en": "Follow the agent from login-node tool calls to scheduler requests and compute jobs. This is the author-hosted architecture figure.",
+            "zh": "沿登录节点工具调用追踪到调度请求与计算作业。此图直接引用作者托管的架构原图。"
+          },
+          "alt": {
+            "en": "Author diagram connecting agent tool calls with login nodes, scheduling, storage and compute nodes.",
+            "zh": "作者原图连接智能体工具调用、登录节点、调度、存储与计算节点。"
+          },
+          "credit": {
+            "en": "Marthen et al., v1, Figure 1",
+            "zh": "Marthen 等，v1 图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Measured agent and human activity",
+            "zh": "智能体与人类活动测量"
+          },
+          "caption": {
+            "en": "Activity rates are relative to the human rate of 1×. Production comparisons are observational.",
+            "zh": "活动次数以人类的 1× 为基准。生产环境比较为观察性测量。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Agents",
+              "zh": "智能体"
+            },
+            {
+              "en": "Humans",
+              "zh": "人类"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Scheduler queries per active user-day",
+                "zh": "每活跃用户日调度查询"
+              },
+              "values": [
+                "18×",
+                "1×"
+              ]
+            },
+            {
+              "label": {
+                "en": "File scans per active user-day",
+                "zh": "每活跃用户日文件扫描"
+              },
+              "values": [
+                "41×",
+                "1×"
+              ]
+            },
+            {
+              "label": {
+                "en": "Median peak DRAM / request",
+                "zh": "峰值 DRAM / 申请量中位数"
+              },
+              "values": [
+                "13.7%",
+                "33.3%"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
