@@ -1,0 +1,748 @@
+{
+  "date": "2026-12-17",
+  "window_start": "2026-12-15",
+  "intro": {
+    "en": "New studies examine telemetry tools for incident diagnosis, review comment filtering, open-ended desktop testing, and runtime policies inside agent harnesses.",
+    "zh": "本期研究涉及故障诊断中的遥测工具、评审评论过滤、开放式桌面软件测试，以及智能体框架中的运行策略。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What changes when the harness changes?",
+        "zh": "改动框架会带来什么变化？"
+      },
+      "summary": {
+        "en": "Tool design changes diagnostic accuracy. Filtering rules trade off comment volume against feedback that developers act on. GUI testing measures whether agents can design the tests themselves.",
+        "zh": "工具设计会影响诊断准确率。评论过滤需要在减少数量和保留被开发者采纳的反馈之间取舍。GUI 评测考察智能体能否自行设计测试。"
+      },
+      "links": [
+        {
+          "id": "harness-matters-rca-v1",
+          "label": {
+            "en": "Telemetry access",
+            "zh": "遥测访问"
+          }
+        },
+        {
+          "id": "review-actionability-v1",
+          "label": {
+            "en": "Review comment filtering",
+            "zh": "评审评论过滤"
+          }
+        },
+        {
+          "id": "swe-sweep-gui-v1",
+          "label": {
+            "en": "Desktop testing",
+            "zh": "桌面软件测试"
+          }
+        },
+        {
+          "id": "anchoropt-v1",
+          "label": {
+            "en": "Runtime policies",
+            "zh": "运行策略"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "harness-matters-rca-v1",
+      "work_id": "arxiv:2612.24182",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis",
+        "zh": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis"
+      },
+      "byline": "Erik Johannes Husom et al.",
+      "published": "2026-12-15",
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "SINTEF",
+            "zh": "挪威 SINTEF 研究机构"
+          },
+          {
+            "en": "Østfold University of Applied Sciences",
+            "zh": "东福尔应用科学大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Read-only analytical tools significantly outperformed a raw-data Python sandbox for 11 of 17 local models. Three of four 2026 OpenAI models reached 84–86% service accuracy using the sandbox.",
+        "zh": "在 17 个本地模型中，11 个使用只读分析工具的表现显著优于原始数据 Python 沙箱。四个 2026 年 OpenAI 模型中，有三个使用沙箱达到 84%–86% 的故障服务识别准确率。"
+      },
+      "problem": {
+        "en": "How should a diagnostic agent divide telemetry analysis between the model and the harness?",
+        "zh": "根因分析智能体应如何在模型和运行框架之间分配遥测分析工作？"
+      },
+      "method": {
+        "en": "The authors hold the agent loop constant across 47 RCAEval cases from three microservice systems, varying no telemetry, raw-data Python execution and read-only BARO-derived rankings.",
+        "zh": "作者在三个微服务系统的 47 个 RCAEval 案例中固定智能体循环，对比无遥测、用 Python 读取原始数据和只读 BARO 排名三种模式。"
+      },
+      "outcome": {
+        "en": "The best local-model service accuracy with analysis tools was 66%, compared with 40% for the non-model BARO reference. The best raw-data results came from some hosted models.",
+        "zh": "使用分析工具的本地模型最高达到 66% 的服务识别准确率，无语言模型的 BARO 基线为 40%。原始数据模式的最高成绩由部分托管模型取得。"
+      },
+      "caveat": {
+        "en": "Cases come from three systems with injected faults. Local models ran once per case and condition and hosted models ran three times, so the study is strongest for within-model comparisons.",
+        "zh": "案例来自三个系统的注入故障。本地模型每案例、每条件运行一次，托管模型运行三次，因此同一模型内部的对照最具参考价值。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Comparison",
+            "zh": "对照设置"
+          },
+          "detail": {
+            "en": "30 models in total. Service accuracy measures whether the agent identifies the component containing the injected fault. The analysis tools expose ranked evidence and the separate BARO rule serves as a baseline.",
+            "zh": "共 30 个模型。服务识别准确率衡量能否定位注入故障的组件。分析工具提供证据排名，独立运行的 BARO 规则提供基线。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.24182v1#S4.F3",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24182v1#S4.T2",
+          "label": {
+            "en": "Paper results table",
+            "zh": "论文结果表"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.24182v1#page=1",
+          "label": {
+            "en": "Author and affiliations",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "harness-matters-rca-v1-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "source": 0,
+          "title": {
+            "en": "Figure 3 · Service diagnosis by harness mode",
+            "zh": "图 3 · 不同框架模式下的故障服务定位"
+          },
+          "caption": {
+            "en": "Within each row, compare raw-code access with the read-only analysis tools. The BARO line shows the non-model reference.",
+            "zh": "在同一行内比较编写代码读取原始数据与使用只读分析工具的结果。BARO 参考线表示无语言模型的基线。"
+          },
+          "alt": {
+            "en": "Two panels compare service diagnosis accuracy for local and hosted models under three telemetry-access modes.",
+            "zh": "两个面板对比本地与托管模型在三种遥测访问方式下的故障服务识别准确率。"
+          },
+          "credit": {
+            "en": "Erik Johannes Husom et al., v1, Figure 3",
+            "zh": "Erik Johannes Husom 等，v1，图 3"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Reported service-level accuracy, with paired comparisons within each model.",
+            "zh": "服务级别的识别准确率，显著性比较在同一模型内成对进行。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "RCAEval cases",
+                "zh": "RCAEval 案例"
+              },
+              "values": [
+                "47"
+              ]
+            },
+            {
+              "label": {
+                "en": "Local models significantly better with analysis tools than code",
+                "zh": "分析工具显著优于代码执行的本地模型"
+              },
+              "values": [
+                "11 / 17"
+              ]
+            },
+            {
+              "label": {
+                "en": "Best local service accuracy with analysis tools",
+                "zh": "本地模型使用分析工具的最高服务识别准确率"
+              },
+              "values": [
+                "66%"
+              ]
+            },
+            {
+              "label": {
+                "en": "BARO rule",
+                "zh": "BARO 规则"
+              },
+              "values": [
+                "40%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Controlled harness conditions separate telemetry access effects, within the three benchmark systems.",
+          "zh": "在三个基准系统内，受控的框架条件有助于区分遥测访问方式的影响。"
+        }
+      }
+    },
+    {
+      "id": "review-actionability-v1",
+      "work_id": "arxiv:2612.24188",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "From Open Source to Industry: An Experience Report on Actionability Prediction for Agentic Code Reviews",
+        "zh": "From Open Source to Industry: An Experience Report on Actionability Prediction for Agentic Code Reviews"
+      },
+      "byline": "Xiaoping Yu et al.",
+      "published": "2026-12-15",
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "The University of Melbourne",
+            "zh": "墨尔本大学"
+          },
+          {
+            "en": "Atlassian",
+            "zh": "Atlassian"
+          }
+        ]
+      },
+      "summary": {
+        "en": "On random open-source test splits, a Qwen comment-only filter retained 95.15% of actioned feedback while filtering 22.25% of non-actioned feedback.",
+        "zh": "在开源数据的随机测试划分上，仅根据评论文本的 Qwen 过滤器保留了 95.15% 的已采纳反馈，并过滤了 22.25% 的未采纳反馈。"
+      },
+      "problem": {
+        "en": "Can a review system reduce low-value comment volume while retaining feedback developers use?",
+        "zh": "评审系统能否减少低价值评论，同时保留开发者实际采纳的反馈？"
+      },
+      "method": {
+        "en": "The authors analyze 10,000 open-source and 12,000 Atlassian comments. They infer whether a comment was actioned by linking it semantically to later changes, train predictors, and choose high-retention thresholds on validation data.",
+        "zh": "作者分析 10,000 条开源评论和 12,000 条 Atlassian 评论，用评论与后续更改之间的语义对应推断是否采纳，再训练预测模型，并在验证集上选择高保留率阈值。"
+      },
+      "outcome": {
+        "en": "The Qwen comment-only gateway averaged 95.15% retention and 22.25% filtering across random open-source splits. In the time-wise evaluation it retained 95.97% and filtered 19.25%.",
+        "zh": "仅看评论文本的 Qwen 策略在开源随机划分中平均保留 95.15%、过滤 22.25%。按时间划分评估时，保留率为 95.97%，过滤率为 19.25%。"
+      },
+      "caveat": {
+        "en": "Actioned status is inferred and may miss useful feedback that produced no matching change. Open-source and internal thresholds have different trade-offs.",
+        "zh": "采纳状态来自推断，可能遗漏有价值但没有对应代码更改的评论。开源和内部数据上的阈值取舍不同。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Threshold and denominator",
+            "zh": "阈值与分母"
+          },
+          "detail": {
+            "en": "Thresholds target 95% recall for actioned comments on validation data. Reported retention divides by actioned comments; filtering divides by non-actioned comments.",
+            "zh": "阈值以验证集上已采纳评论的 95% 召回为目标。保留率以已采纳评论为分母，过滤率以未采纳评论为分母。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.24188v1#S4.F3",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24188v1#S4.T6",
+          "label": {
+            "en": "Paper results table",
+            "zh": "论文结果表"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.24188v1#page=1",
+          "label": {
+            "en": "Author and affiliations",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.24188v1/rq3_gateway_policy_tradeoff.svg",
+          "source": 0,
+          "title": {
+            "en": "Figure 3 · Review comment retention and filtering",
+            "zh": "图 3 · 评审评论的保留与过滤"
+          },
+          "caption": {
+            "en": "Find the high-retention region, then compare how much non-actioned feedback each policy filters.",
+            "zh": "先找到高保留率区域，再比较各策略能过滤多少未被采纳的反馈。"
+          },
+          "alt": {
+            "en": "Plots compare how threshold policies retain actioned comments and filter non-actioned comments across models and evaluation splits.",
+            "zh": "图中比较不同模型及评测划分下，阈值策略对已采纳评论的保留率和未采纳评论的过滤率。"
+          },
+          "credit": {
+            "en": "Xiaoping Yu et al., v1, Figure 3",
+            "zh": "Xiaoping Yu 等，v1，图 3"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table VI, Qwen comment-only model. The two rows use different denominators.",
+            "zh": "表 VI 的 Qwen 评论文本模型。两行的分母不同。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Random OSS test splits",
+              "zh": "开源随机测试划分"
+            },
+            {
+              "en": "Time-wise OSS test split",
+              "zh": "开源按时间测试划分"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Actioned comments retained",
+                "zh": "已采纳评论保留率"
+              },
+              "values": [
+                "95.15%",
+                "95.97%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Non-actioned comments filtered",
+                "zh": "未采纳评论过滤率"
+              },
+              "values": [
+                "22.25%",
+                "19.25%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The large labeled sample and temporal split expose the retention trade-off. The label infers human action from edits.",
+          "zh": "较大的标注样本和时间划分展示了保留率的取舍。标签通过代码更改推断人工采纳。"
+        }
+      }
+    },
+    {
+      "id": "swe-sweep-gui-v1",
+      "work_id": "arxiv:2612.23840",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
+        "zh": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents"
+      },
+      "byline": "Xiangyang Wang et al.",
+      "published": "2026-12-15",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "THU",
+            "zh": "清华大学（THU）"
+          },
+          {
+            "en": "UIUC",
+            "zh": "伊利诺伊大学厄巴纳–香槟分校（UIUC）"
+          },
+          {
+            "en": "NTU",
+            "zh": "NTU（论文署名缩写）"
+          },
+          {
+            "en": "HKUST",
+            "zh": "香港科技大学（HKUST）"
+          },
+          {
+            "en": "PKU",
+            "zh": "北京大学（PKU）"
+          },
+          {
+            "en": "Einsia.AI",
+            "zh": "Einsia.AI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "The top configuration found 13.06% of known functional defects across 110 desktop applications. Most of the 21 configurations found fewer than 5%.",
+        "zh": "在 110 款桌面应用中，最佳配置发现了 13.06% 的已知功能缺陷。21 种配置中，多数发现率低于 5%。"
+      },
+      "problem": {
+        "en": "Can agents invent effective tests with only a running desktop application and its manual?",
+        "zh": "仅凭可运行的桌面应用和说明文档，智能体能否设计有效测试？"
+      },
+      "method": {
+        "en": "The benchmark gives the agent a pinned Linux application, its manual, and up to six hours. It scores bug reports against 2,312 historical defects using a judge whose matching was compared with human annotators.",
+        "zh": "基准向智能体提供固定版本的 Linux 应用及手册，最长测试六小时。评审模型将报告与 2,312 个历史缺陷匹配，作者将匹配结果与人工标注比较。"
+      },
+      "outcome": {
+        "en": "GPT‑6.2 Astra with Codex CLI at maximum effort led the 21 configurations at 13.06%. In a separate 24-defect ablation, its discovery rose from 1/24 with open-ended testing to 22/24 when given the triggering scenario.",
+        "zh": "GPT‑6.2 Astra 配合 Codex CLI、采用最高推理强度时，以 13.06% 在 21 种配置中居首。在单独的 24 项缺陷消融实验中，给出触发场景后，它的发现数从开放式测试的 1/24 升至 22/24。"
+      },
+      "caveat": {
+        "en": "The main metric counts known reference defects. The hint experiment uses a small targeted subset, and the study leaves novel-defect discovery open.",
+        "zh": "主指标统计已知参考缺陷，提示实验使用小规模定向子集。发现新缺陷的能力仍待验证。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Inputs and judging",
+            "zh": "输入与评审"
+          },
+          "detail": {
+            "en": "110 Linux applications across four domains, 11 models, 21 configurations, and no source code in the testing task. The separate hint comparison uses a different denominator from the main evaluation.",
+            "zh": "覆盖四个领域的 110 款 Linux 应用、11 个模型及 21 种配置，测试任务不提供源代码。单独的提示对照与主评测采用不同分母。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.23840v1#S0.F1",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23840v1#S3.T2",
+          "label": {
+            "en": "Paper results table",
+            "zh": "论文结果表"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.23840v1#page=1",
+          "label": {
+            "en": "Author and affiliations",
+            "zh": "作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23840v1#S3.T3",
+          "label": {
+            "en": "Hint ablation (Table 3)",
+            "zh": "提示消融实验（表 3）"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.23840v1/fig_teaser.png",
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · Open-ended desktop testing setup",
+            "zh": "图 1 · 开放式桌面软件测试设置"
+          },
+          "caption": {
+            "en": "Start with the task inputs on the left, then compare configuration-level discovery rates on the right.",
+            "zh": "先看左侧的任务输入，再对照右侧各配置发现参考缺陷的比例。"
+          },
+          "alt": {
+            "en": "Overview of an isolated desktop-testing task, the application and defect counts by domain, and discovery rates for model and harness configurations.",
+            "zh": "概览展示隔离环境中的桌面测试任务、各领域应用与缺陷数量，以及不同模型和框架配置的发现率。"
+          },
+          "credit": {
+            "en": "Xiangyang Wang et al., v1, Figure 1",
+            "zh": "Xiangyang Wang 等，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table 2 percentages use the 2,312 historical reference defects.",
+            "zh": "表 2 的百分比以 2,312 项历史参考缺陷为分母。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT‑6.2 Astra, Codex CLI, max",
+                "zh": "GPT‑6.2 Astra，Codex CLI，最高推理强度"
+              },
+              "values": [
+                "13.06%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT‑6.2 Sol, Codex CLI, max",
+                "zh": "GPT‑6.2 Sol，Codex CLI，最高推理强度"
+              },
+              "values": [
+                "10.94%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Opus 5.5, Claude Code, max",
+                "zh": "Claude Opus 5.5，Claude Code，最高推理强度"
+              },
+              "values": [
+                "7.61%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The broad functional-testing suite and human check on judge agreement support the benchmark; findings center on known defects.",
+          "zh": "较广的功能测试覆盖和评审一致性的人工检查支持该基准。结果主要反映已知缺陷的发现情况。"
+        }
+      }
+    },
+    {
+      "id": "anchoropt-v1",
+      "work_id": "arxiv:2612.25069",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+        "zh": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses"
+      },
+      "byline": "Wei Sun et al.",
+      "published": "2026-12-16",
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "IBM Research",
+            "zh": "IBM 研究院"
+          },
+          {
+            "en": "Massachusetts Institute of Technology",
+            "zh": "麻省理工学院"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Adding local runtime controllers raised Gemma 4 12B’s strict BFCL Agent Memory test success from 19.0% to 30.0% over five matched runs.",
+        "zh": "在五组成对运行中，加入局部运行控制器使 Gemma 4 12B 在 BFCL Agent Memory 测试集的严格任务成功率从 19.0% 升至 30.0%。"
+      },
+      "problem": {
+        "en": "Can an agent improve by changing individual runtime decisions around a fixed model loop?",
+        "zh": "固定模型循环后，调整其中的个别运行决策能否改善智能体表现？"
+      },
+      "method": {
+        "en": "AnchorOpt traces remaining failures back to decisions such as tool invocation and memory updates. It tests local policies within a fixed loop and evaluates each accepted policy against the current harness.",
+        "zh": "AnchorOpt 将尚未解决的失败追溯至工具调用、记忆更新等决策，在固定循环中测试局部策略，并以当前框架为基线评估各项改动。"
+      },
+      "outcome": {
+        "en": "On BFCL Agent Memory, the Gemma test mean rose 11 points. On Granite 4.2-30B the corresponding single-run result rose from 25.0% to 34.5%. The search retained the base harness for Qwen3.6-35B.",
+        "zh": "在 BFCL Agent Memory 上，Gemma 测试均值提升 11 个百分点；Granite 4.2-30B 的单次结果从 25.0% 升至 34.5%。对 Qwen3.6-35B，搜索保留了原框架。"
+      },
+      "caveat": {
+        "en": "The tasks measure tool and memory behavior. Repository delivery remains to be evaluated. Most settings report single-run results.",
+        "zh": "这些任务衡量工具及记忆行为，仓库级交付仍待评估。多数配置只报告单次运行结果。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Metric and repetitions",
+            "zh": "指标与重复次数"
+          },
+          "detail": {
+            "en": "BFCL v4 Agent Memory, strict task success. The Gemma test baseline and AnchorOpt result are averages of five matched runs. Other table comparisons are single-run results.",
+            "zh": "使用 BFCL v4 Agent Memory 的严格任务成功率。Gemma 测试基线和 AnchorOpt 结果是五组成对运行的均值。表中其他对比来自单次运行。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.25069v1#S1.F1",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25069v1#S4.T2",
+          "label": {
+            "en": "Paper results table",
+            "zh": "论文结果表"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.25069v1#page=1",
+          "label": {
+            "en": "Author and affiliations",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.25069v1/anchoropt_agent_loop.png",
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · Local policies in a fixed agent loop",
+            "zh": "图 1 · 固定智能体循环中的局部策略"
+          },
+          "caption": {
+            "en": "Compare the baseline on the left with the controlled runtime on the right. Each marked boundary limits the signals and actions available there.",
+            "zh": "对照左侧基线和右侧加入控制的运行流程。各标记边界限制该处可读取的信号和可执行的操作。"
+          },
+          "alt": {
+            "en": "Side-by-side diagrams of a baseline agent loop and a design with local controllers at runtime boundaries.",
+            "zh": "并列流程图对比基线智能体循环与在运行边界加入局部控制器的设计。"
+          },
+          "credit": {
+            "en": "Wei Sun et al., v1, Figure 1",
+            "zh": "Wei Sun 等，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table 2, held-out splits. Gemma values average five runs and Granite values are from one run.",
+            "zh": "表 2 的留出测试集。Gemma 为五次运行均值，Granite 为单次结果。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Base harness",
+              "zh": "原框架"
+            },
+            {
+              "en": "AnchorOpt",
+              "zh": "AnchorOpt"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Gemma 4 12B, test",
+                "zh": "Gemma 4 12B，测试集"
+              },
+              "values": [
+                "19.0%",
+                "30.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Granite 4.2-30B, test",
+                "zh": "Granite 4.2-30B，测试集"
+              },
+              "values": [
+                "25.0%",
+                "34.5%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The controlled comparisons show where runtime policies can help, with broader relevance still to test on coding tasks.",
+          "zh": "受控对比展示了运行策略可带来改进的条件，还需在编程任务中检验更广的适用性。"
+        }
+      }
+    }
+  ]
+}

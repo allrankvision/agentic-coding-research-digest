@@ -93,6 +93,25 @@
         "en": "Official-domain searches yielded no new selected research. No exhaustive release or engineering-index review completed.",
         "zh": "官方域名搜索未带来新的入选研究，尚未完成全部发布及工程索引复查。"
       }
+    },
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/abs/2612.16914",
+        "https://arxiv.org/abs/2612.16085",
+        "https://arxiv.org/abs/2612.06816",
+        "https://arxiv.org/abs/2611.23817",
+        "https://arxiv.org/abs/2612.13330"
+      ],
+      "note": {
+        "en": "Sampled recent cs.SE, cs.AI and cs.CL and searched repository benchmarks, development feedback and budget-limited evaluation. Monthly archive pages were not fully enumerated.",
+        "zh": "抽查 cs.SE、cs.AI、cs.CL 近期列表，并搜索仓库级基准、开发反馈和限预算评测。未逐页遍历月度档案。"
+      }
     }
   ],
   "candidates": [
@@ -436,6 +455,52 @@
         "en": "Title observed in recent listings. Publication date, quantitative results and media need primary-source verification.",
         "zh": "近期列表出现该标题，发布日期、量化结果和原图需继续核对一手来源。"
       }
+    },
+    {
+      "id": "specmut-v1",
+      "work_id": "arxiv:2612.16085",
+      "version": "v1",
+      "title": "Rethinking Mutation Testing When the Natural Language Specification Is the Program",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16085",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "review"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A repeatable mutation protocol and explicit denominators support the result. The generator limits the interpretation of surviving mutants.",
+        "zh": "可重复的变异流程和明确的分母支持结果，生成器能力限制了对未检出变异的解释。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.16085v1#S3.F2"
+      ]
+    },
+    {
+      "id": "curve-step-limits-v1",
+      "work_id": "arxiv:2612.06816",
+      "version": "v1",
+      "title": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06816",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The preregistered real-cap comparison isolates the scoring rule. External-code exposure and the small model set limit generalization.",
+        "zh": "预注册的真实限步对照隔离了判分口径，外部代码接触和模型覆盖限制了外推。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.06816v1#S0.F1"
+      ]
     }
   ],
   "note": {

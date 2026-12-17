@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-17",
+  "mode": "recorded",
+  "coverage": [
+    {
+      "id": "arxiv-cs.SE",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.SE/2026-11",
+        "https://arxiv.org/list/cs.SE/2026-12"
+      ],
+      "queries": [
+        "arXiv cs.SE recent software engineering coding agent harness"
+      ],
+      "note": {
+        "en": "Screened December 15–16 listings and sampled November and December archives. The remaining pages and abstracts were not all screened.",
+        "zh": "筛查 12 月 15–16 日近期列表并抽查 11 月与 12 月归档。仍有归档页面和摘要待筛查。"
+      }
+    },
+    {
+      "id": "arxiv-cs.AI",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://arxiv.org/list/cs.AI/recent"
+      ],
+      "queries": [
+        "arXiv cs.AI recent software engineering coding agent harness"
+      ],
+      "note": {
+        "en": "Screened recent agent runtime and harness titles. AnchorOpt was verified against its versioned tables and figure.",
+        "zh": "筛查近期智能体运行与框架相关标题，并用 AnchorOpt 版本化原图和表格核实结论。"
+      }
+    },
+    {
+      "id": "arxiv-cs.CL",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://arxiv.org/list/cs.CL/recent"
+      ],
+      "queries": [
+        "arXiv cs.CL recent software engineering coding agent harness"
+      ],
+      "note": {
+        "en": "Sampled the December 15–16 language listings. No standalone candidate from this channel was selected.",
+        "zh": "抽查 12 月 15–16 日语言类列表，本渠道未选入独立条目。"
+      }
+    },
+    {
+      "id": "official-releases",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "urls": [
+        "https://github.com/openai/codex/releases",
+        "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+        "https://github.com/anthropics/claude-code/releases"
+      ],
+      "queries": [],
+      "note": {
+        "en": "Sampled Codex and Claude Code release feeds, including the Codex 0.178.0 tag. No standalone release item was selected.",
+        "zh": "抽查 Codex 和 Claude Code 发布记录，包括 Codex 0.178.0 标签。本期未单独收录版本条目。"
+      }
+    },
+    {
+      "id": "engineering",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://github.com/Einsia/SWE-sweep-GUI"
+      ],
+      "queries": [
+        "December 16 2026 agentic coding engineering benchmark OpenAI Anthropic GitHub"
+      ],
+      "note": {
+        "en": "Checked a model launch with coding results and the GUI benchmark’s author project. Broader lab and engineering coverage remains partial.",
+        "zh": "检查带编程结果的模型发布和 GUI 基准作者项目，更广的研究机构与工程来源仍为抽查。"
+      }
+    },
+    {
+      "id": "proceedings",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://aclanthology.org/2026.emnlp-main.2172/",
+        "https://aclanthology.org/2026.findings-emnlp.2236/",
+        "https://aclanthology.org/2026.findings-acl.1142/"
+      ],
+      "queries": [
+        "ACL Anthology agentic coding software engineering repository benchmark December 2026"
+      ],
+      "note": {
+        "en": "Targeted ACL Anthology searches returned older material. No complete conference or workshop scan.",
+        "zh": "ACL Anthology 定向检索返回较早发表的材料。会议及研讨会论文集尚未完整筛查。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "harness-matters-rca-v1",
+      "work_id": "arxiv:2612.24182",
+      "version": "v1",
+      "published": "2026-12-15",
+      "title": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis",
+      "primary_url": "https://arxiv.org/abs/2612.24182v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Controlled harness conditions separate telemetry access effects, within the three benchmark systems.",
+        "zh": "在三个基准系统内，受控的框架条件有助于区分遥测访问方式的影响。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.24182v1#S4.F3"
+      ]
+    },
+    {
+      "id": "review-actionability-v1",
+      "work_id": "arxiv:2612.24188",
+      "version": "v1",
+      "published": "2026-12-15",
+      "title": "From Open Source to Industry: An Experience Report on Actionability Prediction for Agentic Code Reviews",
+      "primary_url": "https://arxiv.org/abs/2612.24188v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The large labeled sample and temporal split expose the retention trade-off. The label infers human action from edits.",
+        "zh": "较大的标注样本和时间划分展示了保留率的取舍。标签通过代码更改推断人工采纳。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.24188v1#S4.F3"
+      ]
+    },
+    {
+      "id": "swe-sweep-gui-v1",
+      "work_id": "arxiv:2612.23840",
+      "version": "v1",
+      "published": "2026-12-15",
+      "title": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
+      "primary_url": "https://arxiv.org/abs/2612.23840v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The broad functional-testing suite and human check on judge agreement support the benchmark; findings center on known defects.",
+        "zh": "较广的功能测试覆盖和评审一致性的人工检查支持该基准。结果主要反映已知缺陷的发现情况。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.23840v1#S0.F1"
+      ]
+    },
+    {
+      "id": "anchoropt-v1",
+      "work_id": "arxiv:2612.25069",
+      "version": "v1",
+      "published": "2026-12-16",
+      "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+      "primary_url": "https://arxiv.org/abs/2612.25069v1",
+      "channels": [
+        "arxiv-cs.AI"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The controlled comparisons show where runtime policies can help, with broader relevance still to test on coding tasks.",
+        "zh": "受控对比展示了运行策略可带来改进的条件，还需在编程任务中检验更广的适用性。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.25069v1#S1.F1"
+      ]
+    },
+    {
+      "id": "same-issues-different-fixes-v1",
+      "work_id": "arxiv:2612.23351",
+      "published": "2026-12-15",
+      "title": "Same Issues, Different Fixes: Code Quality in LLM-Generated and Human-Written Patches",
+      "primary_url": "https://arxiv.org/abs/2612.23351v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "topics": [
+        "code-quality",
+        "review"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Paired code-quality results were identified. The full multi-panel comparison figure still needs a faithful offline extraction.",
+        "zh": "已定位成对的代码质量评测。多面板对照原图的完整离线提取仍待核实。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.23351v1#S2.F1"
+      ]
+    },
+    {
+      "id": "gpt-6-3-astra-launch",
+      "work_id": "post:openai:gpt-6-3-astra",
+      "published": null,
+      "title": "Introducing GPT-6.3 Astra",
+      "primary_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "channels": [
+        "engineering"
+      ],
+      "topics": [
+        "benchmarks",
+        "cost"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The announcement includes coding scores and cost tables. A supported full-resolution author image for the coding result remains to be verified.",
+        "zh": "发布页包含编程得分和成本表，与该结果对应的完整作者图像仍待核实。"
+      },
+      "visual_sources": []
+    }
+  ],
+  "note": {
+    "en": "No reader nominations. The scan verified four reports, with full archive paging, proceedings and wider official release and lab coverage still partial.",
+    "zh": "无读者提名。本次核实四项研究，历史归档分页、会议论文集及更广泛的官方发布与研究机构来源仍未完整筛查。"
+  }
+}
