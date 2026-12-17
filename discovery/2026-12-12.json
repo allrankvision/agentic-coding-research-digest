@@ -64,6 +64,44 @@
         "en": "Official release checked; quantitative evaluation and representative media not verified.",
         "zh": "查看官方发布，量化评估与代表性原图待核实。"
       }
+    },
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-11-22",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/abs/2612.16094",
+        "https://arxiv.org/abs/2612.07307",
+        "https://arxiv.org/abs/2612.12229",
+        "https://arxiv.org/abs/2612.11850",
+        "https://arxiv.org/abs/2612.16993",
+        "https://arxiv.org/abs/2612.13330",
+        "https://arxiv.org/abs/2612.10221",
+        "https://arxiv.org/abs/2612.13254",
+        "https://arxiv.org/abs/2612.02273",
+        "https://arxiv.org/abs/2608.06301"
+      ],
+      "note": {
+        "en": "Sampled the recent category listings and searched the 21-day window by topic. Checked the exact version and full text for selected preprints. Category coverage was not exhaustive.",
+        "zh": "抽查分类近期列表，按主题回扫 21 天。入选预印本已核对具体版本及正文，分类覆盖未穷尽。"
+      }
+    },
+    {
+      "id": "github-verified-1",
+      "status": "partial",
+      "window_start": "2026-12-10",
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
+        "https://github.com/anthropics/claude-code/releases",
+        "https://github.com/PeiYangLiu/GoodCodeBench"
+      ],
+      "note": {
+        "en": "Sampled two agent release feeds and verified a linked benchmark repository.",
+        "zh": "抽查两条智能体发版渠道，并核实论文链接的基准仓库。"
+      }
     }
   ],
   "candidates": [
@@ -88,6 +126,23 @@
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.16984v1#S0.F1"
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Held-out queries and explicit budgets support a useful engineering evaluation, with limited repeats.",
+          "zh": "留出查询和明确预算支持工程评测，重复运行数量有限。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "stanford"
       ]
     },
     {
@@ -111,7 +166,22 @@
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.17282v1#S3.F2"
-      ]
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "Explicit cohort counts support the comparison, with observational limits.",
+          "zh": "样本数量明确，比较受观察研究条件限制。"
+        },
+        "total": 78
+      },
+      "lab_matches": []
     },
     {
       "id": "unagi-v1",
@@ -120,6 +190,7 @@
       "published": "2026-12-09",
       "primary_url": "https://arxiv.org/html/2612.16094v1",
       "channels": [
+        "arxiv",
         "arxiv-cs.SE"
       ],
       "topics": [
@@ -166,10 +237,89 @@
         "en": "Release lacks verified quantitative evaluation and representative visual in this scan.",
         "zh": "本次尚未完成结果、署名或原图核对，保留待核实。"
       }
+    },
+    {
+      "id": "goodcodebench-v4",
+      "work_id": "arxiv:2612.07307",
+      "title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07307",
+      "channels": [
+        "arxiv",
+        "github-verified-1"
+      ],
+      "topics": [
+        "benchmarks",
+        "review"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "The December 15 v5 card includes the expanded evaluation and supersedes this v4 draft.",
+        "zh": "12 月 15 日已刊登扩展评测的 v5，保留该版，早期 v4 草稿仅作记录。"
+      },
+      "version": "v4",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.07307v4#S1.F1"
+      ]
+    },
+    {
+      "id": "verified-nano-vllm-v1",
+      "work_id": "arxiv:2612.16993",
+      "title": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.16993",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "long-horizon",
+        "review"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The case combines machine-checked contracts with a real integration and measured outcomes. Evidence spans one system.",
+        "zh": "案例结合机器核验契约、实际集成与性能数据，证据范围限于单一系统。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.16993v1#S2.F1"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The case combines machine-checked contracts with a real integration and measured outcomes. Evidence spans one system.",
+          "zh": "案例结合机器核验契约、实际集成与性能数据，证据范围限于单一系统。"
+        },
+        "total": 74
+      },
+      "lab_matches": []
     }
   ],
   "note": {
     "en": "Targeted daily scan and partial rolling review. WATCHLIST.md has no nominations. Proceedings, full monthly archives and other vendor releases remain unchecked.",
     "zh": "本次完成定向每日检索与部分滚动回查。WATCHLIST.md 没有读者提名。会议论文、完整月度列表及其余厂商发布尚未覆盖。"
+  },
+  "review": {
+    "shortlists": {
+      "main": [
+        "search-engine-bench-v1",
+        "agent-refactoring-v1"
+      ],
+      "draft-7": [
+        "search-engine-bench-v1",
+        "agent-refactoring-v1",
+        "verified-nano-vllm-v1"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": [
+      "arxiv:2612.07307",
+      "arxiv:2612.16094"
+    ]
   }
 }

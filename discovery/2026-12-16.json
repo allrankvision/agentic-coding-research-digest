@@ -168,6 +168,64 @@
         "en": "Opened the official ICSE research-track page. Its entries were not exhaustively reconciled with paper dates and the digest archive. Other proceedings remain a coverage gap.",
         "zh": "打开 ICSE 官方研究轨页面，尚未穷尽核对条目发表日期与日报归档，其他会议论文集仍为覆盖缺口。"
       }
+    },
+    {
+      "id": "arxiv-cs.SE-additional",
+      "status": "partial",
+      "window_start": "2026-12-14",
+      "window_end": "2026-12-16",
+      "rolling_window_start": "2026-11-26",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.SE/2026-11",
+        "https://arxiv.org/list/cs.SE/2026-12"
+      ],
+      "queries": [
+        "arXiv cs.SE recent coding agent software engineering benchmark"
+      ],
+      "note": {
+        "en": "Screened recent titles from the December 14–15 listings and checked selected papers in full. Archive pagination remains incomplete.",
+        "zh": "筛查 12 月 14–15 日近期列表中的标题并核实入选论文原文。尚未遍历完整归档。"
+      }
+    },
+    {
+      "id": "labs",
+      "status": "partial",
+      "window_start": "2026-12-14",
+      "window_end": "2026-12-16",
+      "rolling_window_start": "2026-11-26",
+      "urls": [
+        "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+        "https://www.anthropic.com/research/social-science-rct#more-and-better-research",
+        "https://www.anthropic.com/research/economic-index-december-2026-report"
+      ],
+      "queries": [
+        "Anthropic Economic Index December 15 2026 Claude Code artifact types",
+        "Can coding agents accelerate social science"
+      ],
+      "note": {
+        "en": "Inspected product usage evidence and a randomized trial from the lab, and verified the original previews. No broader vendor-wide scan.",
+        "zh": "核实研究机构发布的产品使用数据及随机试验，验证两张作者原图的在线预览。尚未广泛筛查其他厂商。"
+      }
+    },
+    {
+      "id": "proceedings-additional",
+      "status": "partial",
+      "window_start": "2026-12-14",
+      "window_end": "2026-12-16",
+      "rolling_window_start": "2026-11-26",
+      "urls": [
+        "https://aclanthology.org/2026.findings-aacl.234/",
+        "https://aclanthology.org/2026.emnlp-main.2172/",
+        "https://aclanthology.org/2026.findings-emnlp.1695/"
+      ],
+      "queries": [
+        "ACL Anthology 2026 coding agents software engineering repository EMNLP AACL"
+      ],
+      "note": {
+        "en": "Sampled targeted Anthology hits and a paper reporting ICSE acceptance. Sampled Anthology entries were older than the rolling window or lacked a verified in-window date. No complete venue review.",
+        "zh": "抽查 ACL Anthology 检索结果和一篇注明 ICSE 录用的论文。抽查的 Anthology 条目超出滚动窗口，或尚未核实窗口内的发布日期。尚未完整筛查各会议。"
+      }
     }
   ],
   "candidates": [
@@ -190,12 +248,27 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified dated v1, full methods, quantitative comparisons, affiliations and a representative original figure. No earlier edition contains this canonical work.",
-        "zh": "已核对 v1 日期、完整方法、量化比较、机构及代表性原图，既有期次未覆盖此规范作品 ID。"
+        "en": "Matched budgets, public traces and multiple scoring checks support the comparison. Gold-derived keywords, small case groups and review protocol limits constrain generalization.",
+        "zh": "预算匹配、公开轨迹与多种评分检查支持比较，标准证据派生关键词、较小案例组及复核协议限制约束了泛化。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.22551v1#S4.F2"
-      ]
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched budgets, public traces and multiple scoring checks support the comparison. Gold-derived keywords, small case groups and review protocol limits constrain generalization.",
+          "zh": "预算匹配、公开轨迹与多种评分检查支持比较，标准证据派生关键词、较小案例组及复核协议限制约束了泛化。"
+        },
+        "total": 74
+      },
+      "lab_matches": []
     },
     {
       "id": "agenttax-v1",
@@ -213,12 +286,27 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified dated v1, full methods, quantitative comparisons, affiliations and a representative original figure. No earlier edition contains this canonical work.",
-        "zh": "已核对 v1 日期、完整方法、量化比较、机构及代表性原图，既有期次未覆盖此规范作品 ID。"
+        "en": "Broad process coverage and accounting provide detailed production evidence. Single-site observational comparisons and an untested scheduler proposal limit causal and deployment claims.",
+        "zh": "广泛的进程覆盖与记账提供细致生产证据，单站点观察比较及未经部署测试的调度提议限制了因果和部署结论。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.22614v1#S1.F1"
-      ]
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Broad process coverage and accounting provide detailed production evidence. Single-site observational comparisons and an untested scheduler proposal limit causal and deployment claims.",
+          "zh": "广泛的进程覆盖与记账提供细致生产证据，单站点观察比较及未经部署测试的调度提议限制了因果和部署结论。"
+        },
+        "total": 84
+      },
+      "lab_matches": []
     },
     {
       "id": "unagi-v1",
@@ -675,10 +763,211 @@
         "en": "Official release index found. Publication timestamp, quantitative evaluation and representative research media remain unverified.",
         "zh": "官方发布索引已发现，精确发布时间、量化评测及代表性研究原图仍待核实。"
       }
+    },
+    {
+      "id": "anthropic-economic-index-december-2026",
+      "work_id": "post:anthropic-economic-index-december-2026",
+      "version": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "Anthropic Economic Index data release: December 2026",
+      "primary_url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+      "channels": [
+        "labs"
+      ],
+      "topics": [
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The vendor publishes its data series and classification changes. The findings are descriptive and product-specific.",
+        "zh": "厂商公开时间序列及分类变更。结果是特定产品的描述性统计。"
+      },
+      "visual_sources": [
+        "https://www.anthropic.com/research/economic-index-data-release-december-2026#how-has-claude-usage-changed-over-time"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "The vendor publishes its data series and classification changes. The findings are descriptive and product-specific.",
+          "zh": "厂商公开时间序列及分类变更。结果是特定产品的描述性统计。"
+        },
+        "total": 64
+      },
+      "lab_matches": [
+        "anthropic"
+      ]
+    },
+    {
+      "id": "coding-agents-social-sciences-2026-03",
+      "work_id": "paper:anthropic-institute:2026-03",
+      "version": "2026-03",
+      "published": "2026-12-07",
+      "title": "Coding agents in the social sciences",
+      "primary_url": "https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf#page=1",
+      "channels": [
+        "labs"
+      ],
+      "topics": [
+        "long-horizon",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Random assignment strengthens comparisons. Follow-up duration and self-reported output constrain the interpretation.",
+        "zh": "随机分配强化了比较。跟踪时长和自报产出限制了结论的适用范围。"
+      },
+      "visual_sources": [
+        "https://www.anthropic.com/research/social-science-rct#more-and-better-research"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Random assignment strengthens comparisons. Follow-up duration and self-reported output constrain the interpretation.",
+          "zh": "随机分配强化了比较。跟踪时长和自报产出限制了结论的适用范围。"
+        },
+        "total": 80
+      },
+      "lab_matches": [
+        "anthropic",
+        "mit"
+      ]
+    },
+    {
+      "id": "dragstrip-v1",
+      "work_id": "arxiv:2612.21036",
+      "version": "v1",
+      "published": "2026-12-14",
+      "title": "Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation",
+      "primary_url": "https://arxiv.org/abs/2612.21036v1",
+      "channels": [
+        "arxiv-cs.SE-additional"
+      ],
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "cost"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Archive reconciliation retained the published card on 2026-12-17.",
+        "zh": "归档核对后保留 2026-12-17 已发布的卡片。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.21036v1#S1.F1"
+      ]
+    },
+    {
+      "id": "auditing-winner-v1",
+      "work_id": "arxiv:2612.22849",
+      "version": "v1",
+      "published": "2026-12-15",
+      "title": "Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories",
+      "primary_url": "https://arxiv.org/abs/2612.22849v1",
+      "channels": [
+        "arxiv-cs.SE-additional"
+      ],
+      "topics": [
+        "benchmarks",
+        "review",
+        "code-quality"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The author checks incremental performance against an explicit baseline and executed tests, with limited samples per benchmark.",
+        "zh": "作者使用明确基线和实际运行的测试检查增量表现，各基准的样本量有限。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.22849v1#S2.F1"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The author checks incremental performance against an explicit baseline and executed tests, with limited samples per benchmark.",
+          "zh": "作者使用明确基线和实际运行的测试检查增量表现，各基准的样本量有限。"
+        },
+        "total": 80
+      },
+      "lab_matches": []
+    },
+    {
+      "id": "swe-sessionsift-v1",
+      "work_id": "arxiv:2612.20146",
+      "version": "v1",
+      "published": "2026-12-13",
+      "title": "SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks",
+      "primary_url": "https://arxiv.org/abs/2612.20146v1",
+      "channels": [
+        "arxiv-cs.SE-additional",
+        "proceedings-additional"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "review"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Real sessions and same-information comparisons connect benchmark design to developer work, within a single internal organization.",
+        "zh": "真实会话和相同信息对照使评测贴近开发工作，内部样本局限于一家机构。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.20146v1#S3.F2"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Real sessions and same-information comparisons connect benchmark design to developer work, within a single internal organization.",
+          "zh": "真实会话和相同信息对照使评测贴近开发工作，内部样本局限于一家机构。"
+        },
+        "total": 90
+      },
+      "lab_matches": [
+        "microsoft"
+      ]
     }
   ],
   "note": {
     "en": "Two new canonical works selected. Latest earlier successful edition is December 15, with a December 14–16 overlap and an independent November 26–December 16 rolling check. WATCHLIST and this conversation contain no reader nominations. Pending work remains searchable and date/version de-duplication preserves earlier editions. Coverage is partial, especially exhaustive abstracts, November AI pagination and proceedings.",
     "zh": "入选两项新的规范作品。此前最新成功期次为 12 月 15 日，执行 12 月 14–16 日重叠检索及独立的 11 月 26 日–12 月 16 日滚动回查。WATCHLIST 与本会话无读者提名。待核实候选保持可搜索，按日期和版本去重并保留既有期次。覆盖为部分，尤其是穷尽摘要、11 月 AI 分页及会议论文集。"
+  },
+  "review": {
+    "shortlists": {
+      "main": [
+        "context-compression-v1",
+        "agenttax-v1"
+      ],
+      "draft-7": [
+        "context-compression-v1",
+        "agenttax-v1",
+        "anthropic-economic-index-december-2026",
+        "coding-agents-social-sciences-2026-03",
+        "auditing-winner-v1",
+        "swe-sessionsift-v1"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": [
+      "arxiv:2612.21036"
+    ]
   }
 }

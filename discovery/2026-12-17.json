@@ -11,9 +11,14 @@
       "urls": [
         "https://arxiv.org/list/cs.SE/new?show=2000",
         "https://arxiv.org/list/cs.SE/2026-11?show=2000&skip=0",
-        "https://arxiv.org/list/cs.SE/2026-12?show=2000&skip=0"
+        "https://arxiv.org/list/cs.SE/2026-12?show=2000&skip=0",
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.SE/2026-11",
+        "https://arxiv.org/list/cs.SE/2026-12"
       ],
-      "queries": [],
+      "queries": [
+        "arXiv cs.SE recent software engineering coding agent harness"
+      ],
       "screened_listing_entries": 48,
       "title_keyword_matches": 28,
       "listing_pages": [
@@ -29,8 +34,8 @@
         }
       ],
       "note": {
-        "en": "Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective.",
-        "zh": "筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。"
+        "en": "Main. Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective. Additional scan. Screened December 15–16 listings and sampled November and December archives. The remaining pages and abstracts were not all screened.",
+        "zh": "主分支。筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。 补查。筛查 12 月 15–16 日近期列表并抽查 11 月与 12 月归档。仍有归档页面和摘要待筛查。"
       }
     },
     {
@@ -46,9 +51,12 @@
         "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=4000",
         "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=6000",
         "https://arxiv.org/list/cs.AI/2026-12?show=2000&skip=0",
-        "https://arxiv.org/list/cs.AI/2026-12?show=2000&skip=2000"
+        "https://arxiv.org/list/cs.AI/2026-12?show=2000&skip=2000",
+        "https://arxiv.org/list/cs.AI/recent"
       ],
-      "queries": [],
+      "queries": [
+        "arXiv cs.AI recent software engineering coding agent harness"
+      ],
       "screened_listing_entries": 453,
       "title_keyword_matches": 135,
       "listing_pages": [
@@ -84,8 +92,8 @@
         }
       ],
       "note": {
-        "en": "Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective.",
-        "zh": "筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。"
+        "en": "Main. Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective. Additional scan. Screened recent agent runtime and harness titles. AnchorOpt was verified against its versioned tables and figure.",
+        "zh": "主分支。筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。 补查。筛查近期智能体运行与框架相关标题，并用 AnchorOpt 版本化原图和表格核实结论。"
       }
     },
     {
@@ -98,9 +106,12 @@
         "https://arxiv.org/list/cs.CL/new?show=2000",
         "https://arxiv.org/list/cs.CL/2026-11?show=2000&skip=0",
         "https://arxiv.org/list/cs.CL/2026-11?show=2000&skip=2000",
-        "https://arxiv.org/list/cs.CL/2026-12?show=2000&skip=0"
+        "https://arxiv.org/list/cs.CL/2026-12?show=2000&skip=0",
+        "https://arxiv.org/list/cs.CL/recent"
       ],
-      "queries": [],
+      "queries": [
+        "arXiv cs.CL recent software engineering coding agent harness"
+      ],
       "screened_listing_entries": 197,
       "title_keyword_matches": 48,
       "listing_pages": [
@@ -121,8 +132,8 @@
         }
       ],
       "note": {
-        "en": "Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective.",
-        "zh": "筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。"
+        "en": "Main. Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective. Additional scan. Sampled the December 15–16 language listings. No standalone candidate from this channel was selected.",
+        "zh": "主分支。筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。 补查。抽查 12 月 15–16 日语言类列表，本渠道未选入独立条目。"
       }
     },
     {
@@ -157,14 +168,16 @@
         "https://github.com/openai/codex/releases",
         "https://www.anthropic.com/engineering",
         "https://www.anthropic.com/research/economic-index-december-2026-report",
-        "https://www.anthropic.com/research/social-science-rct"
+        "https://www.anthropic.com/research/social-science-rct",
+        "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+        "https://github.com/anthropics/claude-code/releases"
       ],
       "queries": [
         "agentic coding December 2026 engineering research site:openai.com OR site:anthropic.com OR site:github.blog after:2026-12-14 before:2026-12-18"
       ],
       "note": {
-        "en": "OpenAI Codex release notes and Anthropic engineering were checked. No additional release-level entry passed the research evidence and media checks. The social-science experiment and the broad Economic Index concern a wider scope than this issue’s studies.",
-        "zh": "核对 OpenAI Codex 发布说明与 Anthropic 工程索引。本轮没有新增产品发布达到研究证据及原图要求。社会科学实验和综合性经济指数超出本期研究的主要范围。"
+        "en": "Main. OpenAI Codex release notes and Anthropic engineering were checked. No additional release-level entry passed the research evidence and media checks. The social-science experiment and the broad Economic Index concern a wider scope than this issue’s studies. Additional scan. Sampled Codex and Claude Code release feeds, including the Codex 0.178.0 tag. No standalone release item was selected.",
+        "zh": "主分支。核对 OpenAI Codex 发布说明与 Anthropic 工程索引。本轮没有新增产品发布达到研究证据及原图要求。社会科学实验和综合性经济指数超出本期研究的主要范围。 补查。抽查 Codex 和 Claude Code 发布记录，包括 Codex 0.178.0 标签。本期未单独收录版本条目。"
       }
     },
     {
@@ -175,14 +188,61 @@
       "urls": [
         "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
         "https://conf.researchr.org/home/icse-2027/hugs-2027",
-        "https://arxiv.org/abs/2612.24188"
+        "https://arxiv.org/abs/2612.24188",
+        "https://aclanthology.org/2026.emnlp-main.2172/",
+        "https://aclanthology.org/2026.findings-emnlp.2236/",
+        "https://aclanthology.org/2026.findings-acl.1142/"
       ],
       "queries": [
-        "site:conf.researchr.org ICSE 2027 software engineering coding agents accepted papers 2026"
+        "site:conf.researchr.org ICSE 2027 software engineering coding agents accepted papers 2026",
+        "ACL Anthology agentic coding software engineering repository benchmark December 2026"
       ],
       "note": {
-        "en": "Checked selected ICSE research and workshop pages. The actionability preprint records SEIP acceptance. Full conference and publisher proceedings coverage remains incomplete.",
-        "zh": "核对选定的 ICSE 研究轨与工作坊页面。评审评论采纳研究的预印本记录了 SEIP 接收信息。会议及出版方论文集尚未完整覆盖。"
+        "en": "Main. Checked selected ICSE research and workshop pages. The actionability preprint records SEIP acceptance. Full conference and publisher proceedings coverage remains incomplete. Additional scan. Targeted ACL Anthology searches returned older material. No complete conference or workshop scan.",
+        "zh": "主分支。核对选定的 ICSE 研究轨与工作坊页面。评审评论采纳研究的预印本记录了 SEIP 接收信息。会议及出版方论文集尚未完整覆盖。 补查。ACL Anthology 定向检索返回较早发表的材料。会议及研讨会论文集尚未完整筛查。"
+      }
+    },
+    {
+      "id": "engineering",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://github.com/Einsia/SWE-sweep-GUI"
+      ],
+      "queries": [
+        "December 16 2026 agentic coding engineering benchmark OpenAI Anthropic GitHub"
+      ],
+      "note": {
+        "en": "Checked a model launch with coding results and the GUI benchmark’s author project. Broader lab and engineering coverage remains partial.",
+        "zh": "检查带编程结果的模型发布和 GUI 基准作者项目，更广的研究机构与工程来源仍为抽查。"
+      }
+    },
+    {
+      "id": "lab-watch",
+      "status": "partial",
+      "urls": [
+        "https://crfm.stanford.edu/",
+        "https://sky.cs.berkeley.edu/",
+        "https://www.csail.mit.edu/",
+        "https://www.cs.cmu.edu/",
+        "https://www.cs.tsinghua.edu.cn/",
+        "https://www.microsoft.com/en-us/research/",
+        "https://deepmind.google/research/",
+        "https://princeton-nlp.github.io/",
+        "https://www.cs.washington.edu/research/nlp/",
+        "https://www.anthropic.com/engineering",
+        "https://openai.com/research/",
+        "https://cursor.com/blog",
+        "https://github.blog/ai-and-ml/",
+        "https://www.swebench.com/",
+        "https://huggingface.co/blog"
+      ],
+      "note": {
+        "en": "13/15 official pages yielded links. This retrospective scores the two existing lists only. Review new links in the next scan.",
+        "zh": "15 个机构入口中有 13 个提取到相关链接。本次只复评已有两份清单，新链接留待日更核查。"
       }
     }
   ],
@@ -195,8 +255,8 @@
       "title": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
       "primary_url": "https://arxiv.org/pdf/2612.23840v1#page=1",
       "channels": [
-        "arxiv-cs.SE",
         "arxiv-cs.AI",
+        "arxiv-cs.SE",
         "rolling"
       ],
       "topics": [
@@ -205,11 +265,28 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
-        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+        "en": "Pinned software and verified reference bugs support the benchmark, with limited evidence for discoveries outside the reference set.",
+        "zh": "固定软件版本和经核对的参考缺陷支持评测，但参考集之外的发现证据有限。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.23840v1#S0.F1"
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Pinned software and verified reference bugs support the benchmark, with limited evidence for discoveries outside the reference set.",
+          "zh": "固定软件版本和经核对的参考缺陷支持评测，但参考集之外的发现证据有限。"
+        },
+        "total": 90
+      },
+      "lab_matches": [
+        "tsinghua"
       ]
     },
     {
@@ -230,12 +307,27 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
-        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+        "en": "Temporal and industrial assessments are valuable, with semantic action labels and a single external organization limiting inference.",
+        "zh": "时间切分与工业验证提供了证据，语义采纳标签和单一外部机构限制推断范围。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.24188v1#S4.F3"
-      ]
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Temporal and industrial assessments are valuable, with semantic action labels and a single external organization limiting inference.",
+          "zh": "时间切分与工业验证提供了证据，语义采纳标签和单一外部机构限制推断范围。"
+        },
+        "total": 84
+      },
+      "lab_matches": []
     },
     {
       "id": "same-issues-patches-v1",
@@ -255,12 +347,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
-        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+        "en": "Issue-matched comparisons reduce task confounding. Measurements cover successful Python production patches and static properties.",
+        "zh": "同议题配对减少任务混杂，测量范围为成功的 Python 生产代码补丁及其静态属性。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.23351v1#S3.F2"
-      ]
+      ],
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Issue-matched comparisons reduce task confounding. Measurements cover successful Python production patches and static properties.",
+          "zh": "同议题配对减少任务混杂，测量范围为成功的 Python 生产代码补丁及其静态属性。"
+        },
+        "total": 84
+      },
+      "lab_matches": []
     },
     {
       "id": "dragstrip-v1",
@@ -280,12 +386,27 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
-        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+        "en": "Paired runtime grading distinguishes successful ports, with workload, reference and hardware dependence.",
+        "zh": "配对运行计时能区分成功的移植，结果依赖负载、参考实现及硬件。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.21036v1#S5.F5"
-      ]
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired runtime grading distinguishes successful ports, with workload, reference and hardware dependence.",
+          "zh": "配对运行计时能区分成功的移植，结果依赖负载、参考实现及硬件。"
+        },
+        "total": 84
+      },
+      "lab_matches": []
     },
     {
       "id": "unagi-v1",
@@ -304,11 +425,28 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
-        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+        "en": "Executable milestones and workload surveys measure different outcomes, with a descriptive study design.",
+        "zh": "可执行里程碑与负载调查衡量不同结果，研究设计以描述性比较为主。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.16094v1#S6.F2"
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Executable milestones and workload surveys measure different outcomes, with a descriptive study design.",
+          "zh": "可执行里程碑与负载调查衡量不同结果，研究设计以描述性比较为主。"
+        },
+        "total": 74
+      },
+      "lab_matches": [
+        "microsoft"
       ]
     },
     {
@@ -329,12 +467,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
-        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+        "en": "Paired feedback arms identify changes in a structural proxy. Inlining and test analyses qualify its interpretation.",
+        "zh": "配对反馈组识别出结构代理指标的变化，内联与测试分析限定了其解释。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2611.23817v1#S3.F2"
-      ]
+      ],
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired feedback arms identify changes in a structural proxy. Inlining and test analyses qualify its interpretation.",
+          "zh": "配对反馈组识别出结构代理指标的变化，内联与测试分析限定了其解释。"
+        },
+        "total": 84
+      },
+      "lab_matches": []
     },
     {
       "id": "jet-v2",
@@ -355,12 +507,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
-        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+        "en": "Comparable baselines quantify tool use. Judge-dependent supervision and single training runs limit inference.",
+        "zh": "可比基线量化工具调用，依赖模型评判的监督和单次训练限制推断。"
       },
       "visual_sources": [
         "https://arxiv.org/html/2611.22539v2#S3.F3"
-      ]
+      ],
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Comparable baselines quantify tool use. Judge-dependent supervision and single training runs limit inference.",
+          "zh": "可比基线量化工具调用，依赖模型评判的监督和单次训练限制推断。"
+        },
+        "total": 70
+      },
+      "lab_matches": []
     },
     {
       "id": "tasks-to-projects-v1",
@@ -380,12 +546,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
-        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+        "en": "The survey defines useful protocol axes. Its quantitative examples depend on the underlying benchmarks and selection rules.",
+        "zh": "综述定义了评测协议的比较维度，量化示例依赖底层基准及其样本选择规则。"
       },
       "visual_sources": [
         "https://longhorizonswe.github.io/#plates"
-      ]
+      ],
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The survey defines useful protocol axes. Its quantitative examples depend on the underlying benchmarks and selection rules.",
+          "zh": "综述定义了评测协议的比较维度，量化示例依赖底层基准及其样本选择规则。"
+        },
+        "total": 70
+      },
+      "lab_matches": []
     },
     {
       "id": "codex-0177",
@@ -842,10 +1022,207 @@
         "en": "This canonical work appears in the 2026-12-16 edition. No substantive later result was established for republication.",
         "zh": "规范作品已刊于 2026-12-16，本轮未核实可另刊的后续实质结果。"
       }
+    },
+    {
+      "id": "harness-matters-rca-v1",
+      "work_id": "arxiv:2612.24182",
+      "version": "v1",
+      "published": "2026-12-15",
+      "title": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis",
+      "primary_url": "https://arxiv.org/abs/2612.24182v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Controlled harness conditions separate telemetry access effects, within the three benchmark systems.",
+        "zh": "在三个基准系统内，受控的框架条件有助于区分遥测访问方式的影响。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.24182v1#S4.F3"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Controlled harness conditions separate telemetry access effects, within the three benchmark systems.",
+          "zh": "在三个基准系统内，受控的框架条件有助于区分遥测访问方式的影响。"
+        },
+        "total": 80
+      },
+      "lab_matches": []
+    },
+    {
+      "id": "anchoropt-v1",
+      "work_id": "arxiv:2612.25069",
+      "version": "v1",
+      "published": "2026-12-16",
+      "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+      "primary_url": "https://arxiv.org/abs/2612.25069v1",
+      "channels": [
+        "arxiv-cs.AI"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Five paired runs support the Gemma memory result. The harness is relevant to coding agents, but the task does not measure repository changes.",
+        "zh": "五组成对运行支持 Gemma 的记忆测试结果。该框架适用于编程智能体，但实验未测量仓库改动。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.25069v1#S1.F1"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 3,
+        "rationale": {
+          "en": "Five paired runs support the Gemma memory result. The harness is relevant to coding agents, but the task does not measure repository changes.",
+          "zh": "五组成对运行支持 Gemma 的记忆测试结果。该框架适用于编程智能体，但实验未测量仓库改动。"
+        },
+        "total": 66
+      },
+      "lab_matches": [
+        "mit"
+      ]
+    },
+    {
+      "id": "gpt-6-3-astra-launch",
+      "work_id": "post:openai:gpt-6-3-astra",
+      "published": null,
+      "title": "Introducing GPT-6.3 Astra",
+      "primary_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "channels": [
+        "engineering"
+      ],
+      "topics": [
+        "benchmarks",
+        "cost"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The announcement includes coding scores and cost tables. A supported full-resolution author image for the coding result remains to be verified.",
+        "zh": "发布页包含编程得分和成本表，与该结果对应的完整作者图像仍待核实。"
+      },
+      "visual_sources": []
     }
   ],
   "note": {
-    "en": "The latest earlier issue is December 16. The overlap is December 15 through 17, with independent rolling coverage from November 27 through December 17. The arXiv announcement still showed December 16 at the run start. No reader nominations were found. Accepted items and older verified backfills are reconciled by canonical work and version.",
-    "zh": "此前最新一期为 12 月 16 日。每日重叠窗口为 12 月 15—17 日，独立滚动窗口为 11 月 27 日—12 月 17 日。运行开始时 arXiv 公告仍显示 12 月 16 日。未发现读者提名，已按规范作品及版本核对入选条目与较早补录。"
+    "en": "Main. The latest earlier issue is December 16. The overlap is December 15 through 17, with independent rolling coverage from November 27 through December 17. The arXiv announcement still showed December 16 at the run start. No reader nominations were found. Accepted items and older verified backfills are reconciled by canonical work and version. Additional scan. No reader nominations. The scan verified four reports, with full archive paging, proceedings and wider official release and lab coverage still partial.",
+    "zh": "主分支。此前最新一期为 12 月 16 日。每日重叠窗口为 12 月 15—17 日，独立滚动窗口为 11 月 27 日—12 月 17 日。运行开始时 arXiv 公告仍显示 12 月 16 日。未发现读者提名，已按规范作品及版本核对入选条目与较早补录。 补查。无读者提名。本次核实四项研究，历史归档分页、会议论文集及更广泛的官方发布与研究机构来源仍未完整筛查。"
+  },
+  "review": {
+    "shortlists": {
+      "main": [
+        "unagi-v1",
+        "dragstrip-v1",
+        "review-actionability-v1",
+        "swe-sweep-gui-v1",
+        "same-issues-patches-v1",
+        "metrics-in-loop-v1",
+        "jet-v2",
+        "tasks-to-projects-v1"
+      ],
+      "draft-7": [
+        "unagi-v1",
+        "dragstrip-v1",
+        "harness-matters-rca-v1",
+        "review-actionability-v1",
+        "swe-sweep-gui-v1",
+        "anchoropt-v1"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": [],
+    "labs": {
+      "stanford": {
+        "url": "https://crfm.stanford.edu/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "berkeley": {
+        "url": "https://sky.cs.berkeley.edu/",
+        "status": "retrieved",
+        "links_found": 5
+      },
+      "mit": {
+        "url": "https://www.csail.mit.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "cmu": {
+        "url": "https://www.cs.cmu.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "tsinghua": {
+        "url": "https://www.cs.tsinghua.edu.cn/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "microsoft": {
+        "url": "https://www.microsoft.com/en-us/research/",
+        "status": "retrieved",
+        "links_found": 6
+      },
+      "deepmind": {
+        "url": "https://deepmind.google/research/",
+        "status": "retrieved",
+        "links_found": 6
+      },
+      "princeton": {
+        "url": "https://princeton-nlp.github.io/",
+        "status": "retrieved",
+        "links_found": 9
+      },
+      "uw": {
+        "url": "https://www.cs.washington.edu/research/nlp/",
+        "status": "retrieved",
+        "links_found": 6
+      },
+      "anthropic": {
+        "url": "https://www.anthropic.com/engineering",
+        "status": "retrieved",
+        "links_found": 12
+      },
+      "openai": {
+        "url": "https://openai.com/research/",
+        "status": "retrieved",
+        "links_found": 3
+      },
+      "cursor": {
+        "url": "https://cursor.com/blog",
+        "status": "retrieved",
+        "links_found": 16
+      },
+      "github": {
+        "url": "https://github.blog/ai-and-ml/",
+        "status": "retrieved",
+        "links_found": 131
+      },
+      "swebench": {
+        "url": "https://www.swebench.com/",
+        "status": "retrieved",
+        "links_found": 18
+      },
+      "huggingface": {
+        "url": "https://huggingface.co/blog",
+        "status": "retrieved",
+        "links_found": 9
+      }
+    }
   }
 }

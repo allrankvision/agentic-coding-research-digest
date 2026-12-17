@@ -2,8 +2,8 @@
   "date": "2026-12-16",
   "window_start": "2026-12-14",
   "intro": {
-    "en": "Two studies examine what coding agents retain in context and what they cost shared systems. Both were first submitted on December 14.",
-    "zh": "本期两项研究分别检查编程智能体保留了哪些上下文证据，以及给共享系统带来哪些成本，均于 12 月 14 日首次提交。"
+    "en": "Compare real developer sessions with patch tests, then read the research trial and usage survey separately. Starting a project and publishing it are different outcomes.",
+    "zh": "将真实开发会话与补丁测试对照，再分别阅读随机试验和使用调查。启动项目和发表成果是两个不同的指标。"
   },
   "briefing": [
     {
@@ -31,9 +31,728 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "How much work reaches completion?",
+        "zh": "多少工作真正完成了？"
+      },
+      "summary": {
+        "en": "Developer sessions expose incomplete information. The randomized trial tracks project starts and submissions, while the usage survey describes the mix of sessions.",
+        "zh": "开发会话揭示了信息不完整的影响。随机试验追踪项目启动与投稿，使用调查则描述会话构成。"
+      },
+      "links": [
+        {
+          "id": "anthropic-economic-index-december-2026",
+          "label": {
+            "en": "Usage trends",
+            "zh": "使用趋势"
+          }
+        },
+        {
+          "id": "coding-agents-social-sciences-2026-03",
+          "label": {
+            "en": "Research output",
+            "zh": "研究产出"
+          }
+        },
+        {
+          "id": "auditing-winner-v1",
+          "label": {
+            "en": "Patch audit",
+            "zh": "补丁审计"
+          }
+        },
+        {
+          "id": "swe-sessionsift-v1",
+          "label": {
+            "en": "SWE-SessionSift",
+            "zh": "SWE-SessionSift"
+          }
+        }
+      ]
     }
   ],
   "items": [
+    {
+      "id": "swe-sessionsift-v1",
+      "work_id": "arxiv:2612.20146",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks",
+        "zh": "SWE-SessionSift: Sifting Real Developer Session into Software Agent Tasks"
+      },
+      "published": "2026-12-13",
+      "byline": "Haomin Qi et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "review"
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Across four coding agents, the study found that revealing requirements over several turns lowered internal-product task completion by 11.9 percentage points versus giving the same information upfront.",
+        "zh": "研究评估四款编程智能体。相比一次告知相同信息，分多轮揭示需求使内部产品任务完成率下降 11.9 个百分点。"
+      },
+      "problem": {
+        "en": "How do agents handle exploratory analysis and requirements that emerge as developers work?",
+        "zh": "智能体如何应对探索性分析，以及开发过程中逐步出现的需求？"
+      },
+      "method": {
+        "en": "SiftBench converts real conversations into execution-ready tasks. A scripted user reveals requirements at the recorded turn. Acceptance uses tests for modifications and evidence-backed claims for analytical answers.",
+        "zh": "SiftBench 将真实对话转换为可执行任务。脚本化用户按记录轮次揭示需求，修改任务用测试验收，分析回答则核查证据能否支撑主张。"
+      },
+      "outcome": {
+        "en": "The authors construct 6,713 cases from 12,660 sessions. Internal analytical tasks ran 17 percentage points below the open-source ones in completion, and staged disclosure reduced internal-product completion by 11.9 points.",
+        "zh": "作者从 12,660 次会话构建 6,713 个用例。内部产品分析任务完成率较开源任务低 17 个百分点，分阶段给出信息使内部产品任务完成率下降 11.9 个百分点。"
+      },
+      "caveat": {
+        "en": "The internal sample comes from one organization, and scripted disclosure follows recorded turns. Natural live interactions may unfold differently.",
+        "zh": "内部样本来自一家机构，需求按记录轮次由脚本给出。实际交互的进展可能不同。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Data and comparison",
+            "zh": "数据与对照"
+          },
+          "detail": {
+            "en": "The inputs are 2,184 internal sessions and 10,476 open-source sessions. Four CLI coding agents are evaluated, including a same-information comparison between single-turn and multi-turn views.",
+            "zh": "输入包括 2,184 次内部产品会话和 10,476 次开源会话。评估四款 CLI 编程智能体，并对同一信息的单轮和多轮呈现方式进行比较。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.20146v1#S3.F2",
+          "label": {
+            "en": "Author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20146v1#S4",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.20146v1#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "image",
+          "asset": "swe-sessionsift-v1-figure-2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 2 · From developer sessions to executable cases",
+            "zh": "图 2 · 从开发者会话到可执行用例"
+          },
+          "caption": {
+            "en": "Follow the requirement ledger from intent recovery to acceptance checks and execution. It preserves when a requirement first appeared.",
+            "zh": "沿需求记录追踪意图恢复、验收检查及用例执行。记录保留了每项需求首次出现的时点。"
+          },
+          "alt": {
+            "en": "Three-stage pipeline showing intent recovery, executable case construction, and agent evaluation with task-specific acceptance checks.",
+            "zh": "三阶段流程图展示意图恢复、构建可执行用例，以及通过任务专属验收检查来评估智能体。"
+          },
+          "credit": {
+            "en": "Haomin Qi et al., v1, Figure 2",
+            "zh": "Haomin Qi 等，v1，图 2"
+          }
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "The last two rows describe distinct comparisons. pp means percentage points.",
+            "zh": "末两行采用不同的对照口径。pp 表示百分点。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Sessions / executable cases",
+                "zh": "会话数／可执行用例数"
+              },
+              "values": [
+                "12,660 / 6,713"
+              ]
+            },
+            {
+              "label": {
+                "en": "Analytical completion, internal versus open source",
+                "zh": "分析任务完成率，内部产品相对开源"
+              },
+              "values": [
+                "−17 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "Internal completion, multi-turn versus upfront",
+                "zh": "内部任务完成率，多轮相对一次给出信息"
+              },
+              "values": [
+                "−11.9 pp"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Real sessions and same-information comparisons connect benchmark design to developer work, within a single internal organization.",
+          "zh": "真实会话和相同信息对照使评测贴近开发工作，内部样本局限于一家机构。"
+        }
+      }
+    },
+    {
+      "id": "agenttax-v1",
+      "work_id": "arxiv:2612.22614",
+      "version": "v1",
+      "published": "2026-12-14",
+      "type": "paper",
+      "title": {
+        "en": "AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload",
+        "zh": "AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload"
+      },
+      "byline": "Bintang Dwi Marthen et al.",
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Harvard University",
+            "zh": "哈佛大学"
+          },
+          {
+            "en": "Harvard FAS Research Computing",
+            "zh": "哈佛大学文理学院科研计算中心"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Production traces expose the shared-system costs of coding agents.",
+        "zh": "生产轨迹揭示编程智能体给共享系统带来的成本。"
+      },
+      "problem": {
+        "en": "Coding agents execute commands and submit jobs at a pace that shared systems designed for human users rarely face. Repeated scheduler queries, file scans and idle sessions can burden other users even when individual tasks succeed. The authors ask where this extra system load appears and which execution mechanisms produce it.",
+        "zh": "编程智能体执行命令与提交作业的速度，使面向人类用户设计的共享系统承受以往少见的负载。即使单项任务成功，反复调度查询、文件扫描和空闲会话也可能影响其他用户。作者研究额外负载出现在哪里，以及哪些执行机制导致了这些负载。"
+      },
+      "method": {
+        "en": "The study joins eBPF traces from all eight Harvard FAS-RC login nodes with Slurm accounting over October 21–November 15, 2026. Process ancestry attributes commands and jobs to agents, humans or IDEs across 1,649 users and 2.05 million agent tool calls. Comparisons normalize activity per active user-day and examine session memory, polling, storage scans and requested versus used job resources.",
+        "zh": "研究将 2026 年 10 月 21 日至 11 月 15 日哈佛 FAS-RC 全部八个登录节点的 eBPF 轨迹与 Slurm 记账连接。通过进程祖先关系，将 1,649 名用户和 205 万次智能体工具调用中的命令、作业归属到智能体、人类或 IDE。比较按活跃用户日归一化，并检查会话内存、轮询、存储扫描及作业申请资源与实际使用量。"
+      },
+      "outcome": {
+        "en": "The authors report scheduler queries at 18 times and file scans at 41 times the human rate per active user-day. Median peak DRAM use reaches only 13.7% of the requested allocation for agent jobs versus 33.3% for human jobs. Agent-submitted jobs consume 41% of GPU-hours, showing why harness behavior matters at shared-system scale without identifying that entire share as waste.",
+        "zh": "作者报告，按活跃用户日计算，智能体调度查询是人类的 18 倍，文件扫描是 41 倍。智能体作业峰值 DRAM 使用量占申请量的中位数仅为 13.7%，人类作业为 33.3%。智能体提交的作业消耗 41% GPU 小时，说明框架行为在共享系统尺度上的意义，但这一整体占比不能全部计为浪费。"
+      },
+      "caveat": {
+        "en": "This is an observational measurement of one cluster over 26 days, with different users and workloads in each group. Harness versions and models change during and after the window, limiting a fixed product ranking. The scheduler-agent negotiation is a proposal, and repeated-failure prevention estimates assume approved fixes are followed. Editorially, multi-site measurements and controlled deployments are needed to establish transferable savings and effects on fairness.",
+        "zh": "这是单个集群 26 天的观察性测量，各组用户与工作负载不同。框架版本和模型在测量期间及之后持续变化，限制了固定产品排名的适用性。调度智能体协商仍是设计提议，防止重复失败的估计以获批修复被遵循为前提。编辑判断是，仍需多站点测量与受控部署，才能确定可迁移的节省及公平性影响。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Scope and interpretation",
+            "zh": "范围与解释"
+          },
+          "detail": {
+            "en": "The 26-day window covers 604 million process exits and 6.57 million Slurm jobs. Resource-utilization figures compare job requests with actual use. The study does not isolate model, user skill and task difficulty as randomized factors.",
+            "zh": "26 天窗口覆盖 6.04 亿次进程退出和 657 万个 Slurm 作业。资源利用率比较作业申请量与实际使用量，研究没有将模型、用户技能和任务难度作为随机化因素隔离。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.22614v1",
+          "label": {
+            "en": "Paper and Harvard affiliations",
+            "zh": "论文与哈佛机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22614v1#S4",
+          "label": {
+            "en": "Section 4 · Measured system costs",
+            "zh": "第 4 节 · 系统成本测量"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22614v1#S1.F1",
+          "label": {
+            "en": "Figure 1 · Shared cluster components",
+            "zh": "图 1 · 共享集群组件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22614v1#S6",
+          "label": {
+            "en": "Discussion and generalization",
+            "zh": "讨论与泛化"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.22614",
+          "label": {
+            "en": "Submission date and version",
+            "zh": "提交日期与版本"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Broad process coverage and accounting provide detailed production evidence. Single-site observational comparisons and an untested scheduler proposal limit causal and deployment claims.",
+          "zh": "广泛的进程覆盖与记账提供细致生产证据，单站点观察比较及未经部署测试的调度提议限制了因果和部署结论。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.22614v1/map_agent.svg",
+          "title": {
+            "en": "Figure 1 · Where tool calls load a cluster",
+            "zh": "图 1 · 工具调用如何加载集群"
+          },
+          "caption": {
+            "en": "Follow the agent from login-node tool calls to scheduler requests and compute jobs. This is the author-hosted architecture figure.",
+            "zh": "沿登录节点工具调用追踪到调度请求与计算作业。此图直接引用作者托管的架构原图。"
+          },
+          "alt": {
+            "en": "Author diagram connecting agent tool calls with login nodes, scheduling, storage and compute nodes.",
+            "zh": "作者原图连接智能体工具调用、登录节点、调度、存储与计算节点。"
+          },
+          "credit": {
+            "en": "Marthen et al., v1, Figure 1",
+            "zh": "Marthen 等，v1 图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Measured agent and human activity",
+            "zh": "智能体与人类活动测量"
+          },
+          "caption": {
+            "en": "Activity rates are relative to the human rate of 1×. Production comparisons are observational.",
+            "zh": "活动次数以人类的 1× 为基准。生产环境比较为观察性测量。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Agents",
+              "zh": "智能体"
+            },
+            {
+              "en": "Humans",
+              "zh": "人类"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Scheduler queries per active user-day",
+                "zh": "每活跃用户日调度查询"
+              },
+              "values": [
+                "18×",
+                "1×"
+              ]
+            },
+            {
+              "label": {
+                "en": "File scans per active user-day",
+                "zh": "每活跃用户日文件扫描"
+              },
+              "values": [
+                "41×",
+                "1×"
+              ]
+            },
+            {
+              "label": {
+                "en": "Median peak DRAM / request",
+                "zh": "峰值 DRAM / 申请量中位数"
+              },
+              "values": [
+                "13.7%",
+                "33.3%"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditing-winner-v1",
+      "work_id": "arxiv:2612.22849",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories",
+        "zh": "Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories"
+      },
+      "published": "2026-12-15",
+      "byline": "Joseph Morante",
+      "topics": [
+        "benchmarks",
+        "review",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Algoverse AI Research",
+            "zh": "Algoverse AI Research"
+          }
+        ]
+      },
+      "summary": {
+        "en": "The study did not detect improved failure ranking from adding disagreement among four critics to the score that originally selected the patch.",
+        "zh": "在选择补丁时使用的评分基础上加入四个评审模型的分歧，研究未检测到故障排序能力提升。"
+      },
+      "problem": {
+        "en": "Does critic disagreement improve detection of failing patches beyond the selector’s own score?",
+        "zh": "与选择模型自身的评分相比，评审模型分歧能否进一步识别失败补丁？"
+      },
+      "method": {
+        "en": "The author compares the selected patches on SWE-bench Verified and Multilingual using official tests. The audit scores come from a separate panel, and the evaluation holds out repositories.",
+        "zh": "作者用官方测试分别核验 SWE-bench Verified 和 Multilingual 的选中补丁。审计评分由独立评审组给出，评估按仓库留出。"
+      },
+      "outcome": {
+        "en": "The AUROC change from adding disagreement was −0.076 on Verified and −0.022 on Multilingual. Both reported intervals span zero.",
+        "zh": "加入分歧后，Verified 的 AUROC 变化为 −0.076，Multilingual 为 −0.022。两个报告的区间均跨零。"
+      },
+      "caveat": {
+        "en": "The committed sets contain 34 and 77 evaluated trajectories. The reported upper bounds still allow an improvement worth testing.",
+        "zh": "两组分别只有 34 和 77 条纳入评估的选中轨迹。区间上界仍允许有值得继续检验的提升。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Comparison",
+            "zh": "比较方式"
+          },
+          "detail": {
+            "en": "Four reward-model critics, separate from the selector. The outcome is the official harness verdict, and AUROC is estimated via leave-one-repository-out scoring.",
+            "zh": "四个奖励模型评审与选择模型分开。以官方测试框架判定为结果，按留一仓库方式估计 AUROC。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.22849v1#S2.F1",
+          "label": {
+            "en": "Author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.22849v1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.22849v1#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "image",
+          "asset": "auditing-winner-v1-figure-1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · How the selected patch is audited",
+            "zh": "图 1 · 如何审计选中的补丁"
+          },
+          "caption": {
+            "en": "Follow the selected patch to the separate critic panel and to the real test harness. The selector’s own score is the baseline.",
+            "zh": "沿选中的补丁分别追踪到独立的评审模型组和实际测试框架。选择模型自身的评分是对照基线。"
+          },
+          "alt": {
+            "en": "Diagram showing candidate attempts, selection, a separate panel of critics and a test-suite verdict.",
+            "zh": "流程图展示多个候选尝试、选出补丁、独立评审模型组和测试套件判定。"
+          },
+          "credit": {
+            "en": "Joseph Morante, arXiv v1, Figure 1",
+            "zh": "Joseph Morante，arXiv v1，图 1"
+          }
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "The published intervals for both differences span zero.",
+            "zh": "作者报告的两组差值区间均跨零。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Verified",
+              "zh": "Verified"
+            },
+            {
+              "en": "Multilingual",
+              "zh": "Multilingual"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Evaluated selected trajectories",
+                "zh": "纳入评估的选中轨迹"
+              },
+              "values": [
+                "34",
+                "77"
+              ]
+            },
+            {
+              "label": {
+                "en": "AUROC change from adding disagreement",
+                "zh": "加入分歧的 AUROC 变化"
+              },
+              "values": [
+                "−0.076",
+                "−0.022"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The author checks incremental performance against an explicit baseline and executed tests, with limited samples per benchmark.",
+          "zh": "作者使用明确基线和实际运行的测试检查增量表现，各基准的样本量有限。"
+        }
+      }
+    },
+    {
+      "id": "coding-agents-social-sciences-2026-03",
+      "work_id": "paper:anthropic-institute:2026-03",
+      "version": "2026-03",
+      "type": "paper",
+      "title": {
+        "en": "Coding agents in the social sciences",
+        "zh": "Coding agents in the social sciences"
+      },
+      "published": "2026-12-07",
+      "byline": "Thomas Lyttelton, Maxim Massenkoff, Nathan Wilmers",
+      "topics": [
+        "long-horizon",
+        "harnesses"
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "University of Kentucky",
+            "zh": "肯塔基大学"
+          },
+          {
+            "en": "Anthropic",
+            "zh": "Anthropic"
+          },
+          {
+            "en": "MIT Sloan School of Management",
+            "zh": "麻省理工学院斯隆管理学院"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Researchers offered Claude Code started 14% more empirical projects after six months. The estimated change in papers submitted or posted was +4%, with an interval spanning zero.",
+        "zh": "获得 Claude Code 使用机会的研究者六个月后多启动 14% 的实证项目。投稿或公开论文数量估计增加 4%，区间跨零。"
+      },
+      "problem": {
+        "en": "Does offering a coding agent to researchers change what they actually ship?",
+        "zh": "向研究者提供编程智能体，是否会改变实际交付的研究成果？"
+      },
+      "method": {
+        "en": "The study randomly offered two months of Claude Max to 400 initially non-adopting researchers and surveyed treated and control participants for six months.",
+        "zh": "研究向 400 名此前未定期使用编程智能体的研究者随机提供两个月 Claude Max，随后对试验组和对照组开展六个月的调查。"
+      },
+      "outcome": {
+        "en": "The treated group reported more starts. The investigators did not detect a statistically significant increase in submissions or public postings over six months.",
+        "zh": "试验组报告的新开项目更多。研究者在六个月内未检测到投稿或公开发布数量的显著增加。"
+      },
+      "caveat": {
+        "en": "Production counts are self-reported and the study follows a specific population of social scientists over six months.",
+        "zh": "产出数量来自自报。研究对象是特定社科人群，跟踪期为六个月。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Design and scope",
+            "zh": "设计与范围"
+          },
+          "detail": {
+            "en": "The paper reports randomized access for nonusers. The authors separately followed early adopters observationally. Figure 5 reports preregistered models adjusted for baseline and participant characteristics.",
+            "zh": "论文对未使用者随机分配访问权限，并另行观察早期采用者。图 5 的模型经过预注册，按基线及受试者特征调整。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/research/social-science-rct#more-and-better-research",
+          "label": {
+            "en": "Author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/research/social-science-rct#more-and-better-research",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "hosted_image",
+          "preview_url": "https://assets.claude.com/64b27b2087a485a0ef54655ff12224c0a5d83c5e.png?w=2560&q=70&fm=webp&fit=max",
+          "title": {
+            "en": "Figure 5 · Research output at six months",
+            "zh": "图 5 · 六个月时的研究产出"
+          },
+          "caption": {
+            "en": "Panel A compares the randomized treatment with the control. Panel B describes people who had adopted coding agents before the trial.",
+            "zh": "面板 A 对比随机分配的试验组与对照组。面板 B 描述试验前已采用编程智能体的人群。"
+          },
+          "alt": {
+            "en": "Two dot plots show six-month differences in project starts and papers out, with 95 percent confidence intervals.",
+            "zh": "两幅点图展示六个月时新开项目与投稿或公开论文数量的差异，并标出 95% 置信区间。"
+          },
+          "credit": {
+            "en": "Lyttelton, Massenkoff and Wilmers, author companion article, Figure 5",
+            "zh": "Lyttelton、Massenkoff 和 Wilmers，作者配套文章，图 5"
+          }
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Panel A estimates. The interval for papers submitted or posted spans zero.",
+            "zh": "采用面板 A 的估计。论文投稿或公开数量的区间跨零。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Treatment versus control",
+              "zh": "试验组相对对照组"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Empirical projects started",
+                "zh": "新开的实证项目"
+              },
+              "values": [
+                "+14%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Papers submitted, resubmitted or posted",
+                "zh": "投稿、重投或公开的论文"
+              },
+              "values": [
+                "+4%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Random assignment strengthens comparisons. Follow-up duration and self-reported output constrain the interpretation.",
+          "zh": "随机分配强化了比较。跟踪时长和自报产出限制了结论的适用范围。"
+        }
+      }
+    },
     {
       "id": "context-compression-v1",
       "work_id": "arxiv:2612.22551",
@@ -244,192 +963,170 @@
       ]
     },
     {
-      "id": "agenttax-v1",
-      "work_id": "arxiv:2612.22614",
-      "version": "v1",
-      "published": "2026-12-14",
-      "type": "paper",
+      "id": "anthropic-economic-index-december-2026",
+      "work_id": "post:anthropic-economic-index-december-2026",
+      "version": "2026-12-15",
+      "type": "blog",
       "title": {
-        "en": "AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload",
-        "zh": "AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload"
+        "en": "Anthropic Economic Index data release: December 2026",
+        "zh": "Anthropic Economic Index data release: December 2026"
       },
-      "byline": "Bintang Dwi Marthen et al.",
+      "published": "2026-12-15",
+      "byline": "Anthropic Economics",
       "topics": [
-        "harnesses",
-        "cost"
+        "harnesses"
       ],
       "affiliations": {
-        "source": 0,
+        "source": 2,
         "organizations": [
           {
-            "en": "Harvard University",
-            "zh": "哈佛大学"
-          },
-          {
-            "en": "Harvard FAS Research Computing",
-            "zh": "哈佛大学文理学院科研计算中心"
+            "en": "Anthropic Economics",
+            "zh": "Anthropic 经济学研究团队"
           }
         ]
       },
       "summary": {
-        "en": "Production traces expose the shared-system costs of coding agents.",
-        "zh": "生产轨迹揭示编程智能体给共享系统带来的成本。"
+        "en": "The share of Claude Code sessions classified as software fixes, builds or configuration fell from 56% in May to 45% in October 2026.",
+        "zh": "Claude Code 会话中被归类为软件修复、构建或配置的比例，从 2026 年 5 月的 56% 降至 10 月的 45%。"
       },
       "problem": {
-        "en": "Coding agents execute commands and submit jobs at a pace that shared systems designed for human users rarely face. Repeated scheduler queries, file scans and idle sessions can burden other users even when individual tasks succeed. The authors ask where this extra system load appears and which execution mechanisms produce it.",
-        "zh": "编程智能体执行命令与提交作业的速度，使面向人类用户设计的共享系统承受以往少见的负载。即使单项任务成功，反复调度查询、文件扫描和空闲会话也可能影响其他用户。作者研究额外负载出现在哪里，以及哪些执行机制导致了这些负载。"
+        "en": "What do people produce with a coding-agent interface, and does the mix shift over time?",
+        "zh": "用户通过编程智能体界面产出什么，产物构成是否随时间变化？"
       },
       "method": {
-        "en": "The study joins eBPF traces from all eight Harvard FAS-RC login nodes with Slurm accounting over October 21–November 15, 2026. Process ancestry attributes commands and jobs to agents, humans or IDEs across 1,649 users and 2.05 million agent tool calls. Comparisons normalize activity per active user-day and examine session memory, polling, storage scans and requested versus used job resources.",
-        "zh": "研究将 2026 年 10 月 21 日至 11 月 15 日哈佛 FAS-RC 全部八个登录节点的 eBPF 轨迹与 Slurm 记账连接。通过进程祖先关系，将 1,649 名用户和 205 万次智能体工具调用中的命令、作业归属到智能体、人类或 IDE。比较按活跃用户日归一化，并检查会话内存、轮询、存储扫描及作业申请资源与实际使用量。"
+        "en": "Anthropic samples sessions each hour by product, aggregates by month and applies one classifier across the series.",
+        "zh": "Anthropic 按产品逐小时抽样，按月汇总，并用同一分类器处理整段时间序列。"
       },
       "outcome": {
-        "en": "The authors report scheduler queries at 18 times and file scans at 41 times the human rate per active user-day. Median peak DRAM use reaches only 13.7% of the requested allocation for agent jobs versus 33.3% for human jobs. Agent-submitted jobs consume 41% of GPU-hours, showing why harness behavior matters at shared-system scale without identifying that entire share as waste.",
-        "zh": "作者报告，按活跃用户日计算，智能体调度查询是人类的 18 倍，文件扫描是 41 倍。智能体作业峰值 DRAM 使用量占申请量的中位数仅为 13.7%，人类作业为 33.3%。智能体提交的作业消耗 41% GPU 小时，说明框架行为在共享系统尺度上的意义，但这一整体占比不能全部计为浪费。"
+        "en": "Within sampled Claude Code sessions, the software category fell 11 percentage points while documents, reports and analysis rose from 19% to 23%.",
+        "zh": "在抽样的 Claude Code 会话中，软件类别下降 11 个百分点，文档、报告与分析从 19% 升至 23%。"
       },
       "caveat": {
-        "en": "This is an observational measurement of one cluster over 26 days, with different users and workloads in each group. Harness versions and models change during and after the window, limiting a fixed product ranking. The scheduler-agent negotiation is a proposal, and repeated-failure prevention estimates assume approved fixes are followed. Editorially, multi-site measurements and controlled deployments are needed to establish transferable savings and effects on fairness.",
-        "zh": "这是单个集群 26 天的观察性测量，各组用户与工作负载不同。框架版本和模型在测量期间及之后持续变化，限制了固定产品排名的适用性。调度智能体协商仍是设计提议，防止重复失败的估计以获批修复被遵循为前提。编辑判断是，仍需多站点测量与受控部署，才能确定可迁移的节省及公平性影响。"
+        "en": "These are shares within Anthropic’s observed traffic. Session volumes, developer productivity and changes in the user mix require separate evidence.",
+        "zh": "这些是 Anthropic 所观测流量中的占比。会话总量、开发者生产率及用户构成变化需要另行验证。"
       },
       "method_details": [
         {
           "label": {
-            "en": "Scope and interpretation",
-            "zh": "范围与解释"
+            "en": "Measurement",
+            "zh": "衡量口径"
           },
           "detail": {
-            "en": "The 26-day window covers 604 million process exits and 6.57 million Slurm jobs. Resource-utilization figures compare job requests with actual use. The study does not isolate model, user skill and task difficulty as randomized factors.",
-            "zh": "26 天窗口覆盖 6.04 亿次进程退出和 657 万个 Slurm 作业。资源利用率比较作业申请量与实际使用量，研究没有将模型、用户技能和任务难度作为随机化因素隔离。"
+            "en": "The December release uses Claude Sonnet 4.6 as its classifier, sees more transcript context and establishes a fresh series beginning in April 2026 for Claude Code.",
+            "zh": "12 月发布版使用 Claude Sonnet 4.6 分类，纳入更多对话上下文。Claude Code 新序列从 2026 年 4 月开始。"
           }
         }
       ],
       "sources": [
         {
-          "url": "https://arxiv.org/html/2612.22614v1",
+          "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026#how-has-claude-usage-changed-over-time",
           "label": {
-            "en": "Paper and Harvard affiliations",
-            "zh": "论文与哈佛机构署名"
+            "en": "Author figure",
+            "zh": "作者原图"
           }
         },
         {
-          "url": "https://arxiv.org/html/2612.22614v1#S4",
+          "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026#how-has-claude-usage-changed-over-time",
           "label": {
-            "en": "Section 4 · Measured system costs",
-            "zh": "第 4 节 · 系统成本测量"
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
           }
         },
         {
-          "url": "https://arxiv.org/html/2612.22614v1#S1.F1",
+          "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
           "label": {
-            "en": "Figure 1 · Shared cluster components",
-            "zh": "图 1 · 共享集群组件"
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
           }
         },
         {
-          "url": "https://arxiv.org/html/2612.22614v1#S6",
+          "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026#a-note-on-comparing-new-and-past-reports",
           "label": {
-            "en": "Discussion and generalization",
-            "zh": "讨论与泛化"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.22614",
-          "label": {
-            "en": "Submission date and version",
-            "zh": "提交日期与版本"
+            "en": "Sampling and classification",
+            "zh": "抽样与分类方法"
           }
         }
       ],
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "Broad process coverage and accounting provide detailed production evidence. Single-site observational comparisons and an untested scheduler proposal limit causal and deployment claims.",
-          "zh": "广泛的进程覆盖与记账提供细致生产证据，单站点观察比较及未经部署测试的调度提议限制了因果和部署结论。"
-        }
-      },
       "visuals": [
         {
+          "source": 0,
           "kind": "hosted_image",
-          "source": 2,
-          "preview_url": "https://arxiv.org/html/2612.22614v1/map_agent.svg",
+          "preview_url": "https://assets.claude.com/4810b9a903b56efb0b5bcd692a1d8e8439649e66.png?w=2560&q=70&fm=webp&fit=max",
           "title": {
-            "en": "Figure 1 · Where tool calls load a cluster",
-            "zh": "图 1 · 工具调用如何加载集群"
+            "en": "Figure 4 · What Claude sessions produce",
+            "zh": "图 4 · Claude 会话产物"
           },
           "caption": {
-            "en": "Follow the agent from login-node tool calls to scheduler requests and compute jobs. This is the author-hosted architecture figure.",
-            "zh": "沿登录节点工具调用追踪到调度请求与计算作业。此图直接引用作者托管的架构原图。"
+            "en": "Read the Claude Code panel first. Compare each pair of May and October bars within the same artifact category.",
+            "zh": "先看 Claude Code 面板，逐类比较 5 月和 10 月的两根柱。"
           },
           "alt": {
-            "en": "Author diagram connecting agent tool calls with login nodes, scheduling, storage and compute nodes.",
-            "zh": "作者原图连接智能体工具调用、登录节点、调度、存储与计算节点。"
+            "en": "Bar charts compare the main session artifact in May and October for Claude Code, Chat and Cowork, and the first-party API.",
+            "zh": "柱状图比较 Claude Code、Chat 与 Cowork、第一方 API 在 5 月和 10 月的主要会话产物。"
           },
           "credit": {
-            "en": "Marthen et al., v1, Figure 1",
-            "zh": "Marthen 等，v1 图 1"
+            "en": "Anthropic Economics, December 2026 data release, Figure 4",
+            "zh": "Anthropic 经济学研究团队，2026 年 12 月数据发布，图 4"
           }
         },
         {
-          "kind": "table",
           "source": 1,
+          "kind": "table",
           "title": {
-            "en": "Measured agent and human activity",
-            "zh": "智能体与人类活动测量"
+            "en": "Reported results",
+            "zh": "作者报告的结果"
           },
           "caption": {
-            "en": "Activity rates are relative to the human rate of 1×. Production comparisons are observational.",
-            "zh": "活动次数以人类的 1× 为基准。生产环境比较为观察性测量。"
+            "en": "Both columns are shares of sampled Claude Code sessions.",
+            "zh": "两列均为抽样 Claude Code 会话中的占比。"
           },
           "row_heading": {
-            "en": "Condition",
-            "zh": "条件"
+            "en": "Measurement",
+            "zh": "指标"
           },
           "columns": [
             {
-              "en": "Agents",
-              "zh": "智能体"
+              "en": "May 2026",
+              "zh": "2026 年 5 月"
             },
             {
-              "en": "Humans",
-              "zh": "人类"
+              "en": "October 2026",
+              "zh": "2026 年 10 月"
             }
           ],
           "rows": [
             {
               "label": {
-                "en": "Scheduler queries per active user-day",
-                "zh": "每活跃用户日调度查询"
+                "en": "Software fixes, builds and configuration",
+                "zh": "软件修复、构建与配置"
               },
               "values": [
-                "18×",
-                "1×"
+                "56%",
+                "45%"
               ]
             },
             {
               "label": {
-                "en": "File scans per active user-day",
-                "zh": "每活跃用户日文件扫描"
+                "en": "Documents, reports and analysis",
+                "zh": "文档、报告与分析"
               },
               "values": [
-                "41×",
-                "1×"
-              ]
-            },
-            {
-              "label": {
-                "en": "Median peak DRAM / request",
-                "zh": "峰值 DRAM / 申请量中位数"
-              },
-              "values": [
-                "13.7%",
-                "33.3%"
+                "19%",
+                "23%"
               ]
             }
           ]
         }
-      ]
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "The vendor publishes its data series and classification changes. The findings are descriptive and product-specific.",
+          "zh": "厂商公开时间序列及分类变更。结果是特定产品的描述性统计。"
+        }
+      }
     }
   ]
 }

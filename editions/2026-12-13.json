@@ -2,8 +2,8 @@
   "date": "2026-12-13",
   "window_start": "2026-12-11",
   "intro": {
-    "en": "Two newly verified backfills examine process adherence and training a compact coding agent. Both retain their original publication dates.",
-    "zh": "本期补录两项已核实研究，关注流程遵守与小型编程智能体训练，均保留原始发布日期。"
+    "en": "Compare training tasks and shared code histories. Delegating work also changes who pays for tool calls, so check measured cost alongside success.",
+    "zh": "对比训练任务和共享代码历史。任务委派会改变工具调用的分配，还要一起看实际成本和成功率。"
   },
   "briefing": [
     {
@@ -31,186 +31,223 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "What does an agent learn from its peers?",
+        "zh": "智能体如何向同伴学习？"
+      },
+      "summary": {
+        "en": "ProgramGen filters training trajectories. Swarm experiments restrict access to peer code. Compare the effect of each intervention with the measured cost of delegation.",
+        "zh": "ProgramGen 筛选训练轨迹，群体实验限制同伴代码的可见范围。将两种干预的效果与委派成本对照阅读。"
+      },
+      "links": [
+        {
+          "id": "code-mode-cost-v1",
+          "label": {
+            "en": "Code mode",
+            "zh": "Code mode"
+          }
+        },
+        {
+          "id": "programgen-v1",
+          "label": {
+            "en": "ProgramGen",
+            "zh": "ProgramGen"
+          }
+        },
+        {
+          "id": "swarm-visibility-v1",
+          "label": {
+            "en": "Swarm visibility",
+            "zh": "群体可见范围"
+          }
+        },
+        {
+          "id": "training-free-delegation-v1",
+          "label": {
+            "en": "Delegation",
+            "zh": "任务委派"
+          }
+        }
+      ]
     }
   ],
   "items": [
     {
-      "id": "adherebench-v1",
-      "work_id": "arxiv:2612.12229",
+      "id": "code-mode-cost-v1",
+      "work_id": "arxiv:2612.15434",
       "version": "v1",
-      "published": "2026-12-08",
-      "backfill": "discovery",
       "type": "paper",
       "title": {
-        "en": "Coding Agents (Don't) Adhere to Process Requirements",
-        "zh": "Coding Agents (Don't) Adhere to Process Requirements"
+        "en": "Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode",
+        "zh": "Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode"
       },
-      "byline": "Zipeng Ling et al.",
+      "published": "2026-12-10",
+      "byline": "Max Reischl and Alexander Feurer",
       "topics": [
-        "benchmarks",
-        "harnesses"
+        "cost",
+        "benchmarks"
       ],
-      "affiliations": {
-        "source": 0,
-        "organizations": [
-          {
-            "en": "University of Alberta",
-            "zh": "阿尔伯塔大学"
-          },
-          {
-            "en": "Microsoft",
-            "zh": "微软"
-          },
-          {
-            "en": "GitHub",
-            "zh": "GitHub"
-          },
-          {
-            "en": "Stony Brook University",
-            "zh": "石溪大学"
-          },
-          {
-            "en": "Alberta Machine Intelligence Institute (Amii)",
-            "zh": "阿尔伯塔机器智能研究所（Amii）"
-          }
-        ]
-      },
+      "backfill": "discovery",
       "summary": {
-        "en": "AdhereBench measures how coding agents follow development-process instructions.",
-        "zh": "AdhereBench 评测编程智能体遵守开发流程指令的情况。"
+        "en": "A metered comparison found code mode cheaper on the second suite for DeepSeek and GPT-6 Luna. Neither saving appeared on the first suite.",
+        "zh": "实测成本表明，第二个任务集上 DeepSeek 和 GPT-6 Luna 使用代码模式更省钱。两个节省效应都未在第一个任务集出现。"
       },
       "problem": {
-        "en": "A patch can pass tests while the agent omits required development steps. The study asks how behavior changes when process instructions are removed or reversed.",
-        "zh": "补丁通过测试时，智能体仍可能遗漏规定的开发步骤。研究检验删除或反转流程指令后，行为如何变化。"
+        "en": "How sensitive are coding-agent cost comparisons to billing, cache setup and task mix?",
+        "zh": "编码智能体的成本对照对计费、缓存设置和任务组合有多敏感？"
       },
       "method": {
-        "en": "Four models run mini-SWE-agent on the same 100 SWE-bench Pro tasks under original and mutated instructions. A judge scores 14 mandatory rules individually, keeping the task set fixed.",
-        "zh": "四个模型在同一组 100 项 SWE-bench Pro 任务上运行 mini-SWE-agent，分别使用原始及变异指令。评判器逐条评价 14 条强制规则，任务集合保持一致。"
+        "en": "Compare programmatic and native tool calls with gateway metering, provider-specific cache accounting, and a counterbalanced rerun.",
+        "zh": "用网关记录实际调用费用和各厂商缓存用量，对照程序化工具调用与原生工具调用，并通过对调执行顺序复跑。"
       },
       "outcome": {
-        "en": "Under original instructions, the authors report average adherence of 38.4–52.5% across models. For the deletion experiment’s selected rules, GPT-5.6-Luna falls from 72.2% to 34.0%, a 38.2-point decrease. This measures instruction-sensitive behavior under that comparison.",
-        "zh": "作者报告，原始指令下各模型的平均遵守率为 38.4%–52.5%。在删除实验选定的规则上，GPT-5.6-Luna 从 72.2% 降至 34.0%，下降 38.2 个百分点。该比较衡量的是对应规则下行为对指令的敏感程度。"
+        "en": "The second-suite raw cost reductions were 21.8% for DeepSeek and 16.6% for GPT-6 Luna. A counterbalanced rerun reproduced both directions.",
+        "zh": "第二个任务集的原始单任务成本估计中，DeepSeek 下降 21.8%，GPT-6 Luna 下降 16.6%。对调执行顺序后，复跑方向一致。"
       },
       "caveat": {
-        "en": "Rule extraction and trajectory scoring rely on model judgments, with limited manual checks. Editorially, independent annotation and replication across harnesses would help establish how broadly these adherence estimates apply.",
-        "zh": "规则提取和轨迹评分依赖模型评判，人工复核有限。编辑判断是，需要独立标注并跨框架复现，才能确定这些遵守率估计适用于多大范围。"
+        "en": "Task suite and billing assumptions matter. The paper’s prespecified cross-suite replication criterion did not hold.",
+        "zh": "成本高度依赖任务集与计费假设。论文预先设定的跨任务集复现条件未达到。"
       },
       "method_details": [
         {
           "label": {
-            "en": "Measurement",
-            "zh": "评测口径"
+            "en": "Configuration",
+            "zh": "配置与评测口径"
           },
           "detail": {
-            "en": "Four models, one harness, 100 sampled tasks. Table 4 deletion scores cover the mutated-rule subset.",
-            "zh": "四个模型、一个框架、100 项抽样任务。表 4 的删除得分针对被变异的规则子集。"
+            "en": "Six models from five providers, plus comparisons with other harnesses. The plotted order-adjusted comparison uses 31 and 40 tasks for the first and second suites.",
+            "zh": "六个模型、五家提供商，并对照其他运行框架。图中经顺序校正的效果分别使用第一套 31 题、第二套 40 题。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
           }
         }
       ],
+      "affiliations": {
+        "organizations": [],
+        "source": 3
+      },
       "sources": [
         {
-          "url": "https://arxiv.org/html/2612.12229v1",
           "label": {
-            "en": "Paper and author block",
-            "zh": "论文与署名"
-          }
+            "en": "Numbered author figure",
+            "zh": "作者原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.15434v1#S8.F2"
         },
         {
-          "url": "https://arxiv.org/html/2612.12229v1#S5.T4",
           "label": {
-            "en": "Table 4 · Local adherence",
-            "zh": "表 4 · 局部遵守率"
-          }
+            "en": "Versioned methods and results",
+            "zh": "版本化方法和结果"
+          },
+          "url": "https://arxiv.org/html/2612.15434v1#S8"
         },
         {
-          "url": "https://arxiv.org/html/2612.12229v1#S5.F4",
           "label": {
-            "en": "Figure 4 · Adherence by task outcome",
-            "zh": "图 4 · 按任务结果分组的遵守率"
-          }
+            "en": "Paper version history",
+            "zh": "论文版本记录"
+          },
+          "url": "https://arxiv.org/abs/2612.15434"
         },
         {
-          "url": "https://arxiv.org/html/2612.12229v1#S5.SS3",
           "label": {
-            "en": "Experimental setup",
-            "zh": "实验设置"
-          }
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.15434v1#page=1"
+        },
+        {
+          "label": {
+            "en": "Authors’ public artifact",
+            "zh": "作者公开制品"
+          },
+          "url": "https://github.com/Max6617/agent-cost-pitfalls"
         }
       ],
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "Controlled instruction mutations support the comparison, with judge and harness limits.",
-          "zh": "受控指令变异支持比较，结论受评判器及框架范围限制。"
-        }
-      },
       "visuals": [
         {
-          "kind": "hosted_image",
-          "source": 2,
-          "preview_url": "https://arxiv.org/html/2612.12229v1/ad_by_outcome.svg",
           "title": {
-            "en": "Figure 4 · Task outcome and rule adherence",
-            "zh": "图 4 · 任务结果与规则遵守"
+            "en": "Figure 2 · Cost rankings change with the task suite",
+            "zh": "图 2 · 更换任务集会改变成本比较结果"
           },
           "caption": {
-            "en": "Compare Passed and Failed within each model and mutation setting.",
-            "zh": "在同一模型、同一变异设置内比较 Passed 与 Failed。"
+            "en": "Compare each provider across the two task suites. The chart adjusts for execution order on the log scale, while the table below reports the paper’s raw per-task estimates.",
+            "zh": "对照同一提供商在两个任务集中的结果。原图是经执行顺序校正后的对数尺度估计，下方表格保留论文的原始单任务估计。"
           },
           "alt": {
-            "en": "Adherence grouped by test outcome, model and instruction setting.",
-            "zh": "按测试结果、模型及指令设置分组的遵守率原图。"
+            "en": "Paired cost contrasts with 95% intervals for four providers on the two task suites.",
+            "zh": "四家提供商在两个任务集上的成本对比及 95% 区间。"
           },
           "credit": {
-            "en": "Ling et al., v1, Figure 4",
-            "zh": "Ling 等，v1 图 4"
-          }
+            "en": "Max Reischl and Alexander Feurer · arXiv v1",
+            "zh": "Max Reischl and Alexander Feurer · 论文 v1"
+          },
+          "source": 0,
+          "kind": "image",
+          "asset": "code-mode-v1-figure-2.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
         },
         {
           "kind": "table",
           "source": 1,
           "title": {
             "en": "Reported results",
-            "zh": "原文结果"
+            "zh": "报告结果"
           },
           "caption": {
-            "en": "Each comparison uses its own stated denominator and setting.",
-            "zh": "各项比较按对应分母与设置阅读。"
+            "en": "The rows retain the study’s original comparison and unit.",
+            "zh": "各行保留论文中的比较口径与单位。"
           },
           "row_heading": {
-            "en": "Setting",
-            "zh": "设置"
+            "en": "Measure",
+            "zh": "指标"
           },
           "columns": [
             {
-              "en": "GPT-5.6-Luna local adherence (%)",
-              "zh": "GPT-5.6-Luna 局部遵守率（%）"
+              "en": "Reported value",
+              "zh": "报告数值"
             }
           ],
           "rows": [
             {
               "label": {
-                "en": "Original rules before deletion",
-                "zh": "删除前原始规则"
+                "en": "DeepSeek V4.1 Flash, code mode vs native on suite 2",
+                "zh": "DeepSeek V4.1 Flash，第二套任务代码模式相对原生调用"
               },
               "values": [
-                "72.2"
+                "−21.8% (95% CI −37.46% to −9.38%)"
               ]
             },
             {
               "label": {
-                "en": "Deletion",
-                "zh": "删除规则"
+                "en": "GPT-6 Luna, code mode vs native on suite 2",
+                "zh": "GPT-6 Luna，第二套任务代码模式相对原生调用"
               },
               "values": [
-                "34.0"
+                "−16.6% (95% CI −24.35% to −8.55%)"
               ]
             }
           ]
         }
-      ]
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Gateway metering and counterbalanced reruns make the comparison inspectable. The effect varies across suites.",
+          "zh": "网关计量和顺序对调复跑使对照可核查，结果随任务集变化。"
+        }
+      }
     },
     {
       "id": "openfrognano-v1",
@@ -424,6 +461,753 @@
           ]
         }
       ]
+    },
+    {
+      "id": "adherebench-v1",
+      "work_id": "arxiv:2612.12229",
+      "version": "v1",
+      "published": "2026-12-08",
+      "backfill": "discovery",
+      "type": "paper",
+      "title": {
+        "en": "Coding Agents (Don't) Adhere to Process Requirements",
+        "zh": "Coding Agents (Don't) Adhere to Process Requirements"
+      },
+      "byline": "Zipeng Ling et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Alberta",
+            "zh": "阿尔伯塔大学"
+          },
+          {
+            "en": "Microsoft",
+            "zh": "微软"
+          },
+          {
+            "en": "GitHub",
+            "zh": "GitHub"
+          },
+          {
+            "en": "Stony Brook University",
+            "zh": "石溪大学"
+          },
+          {
+            "en": "Alberta Machine Intelligence Institute (Amii)",
+            "zh": "阿尔伯塔机器智能研究所（Amii）"
+          }
+        ]
+      },
+      "summary": {
+        "en": "AdhereBench measures how coding agents follow development-process instructions.",
+        "zh": "AdhereBench 评测编程智能体遵守开发流程指令的情况。"
+      },
+      "problem": {
+        "en": "A patch can pass tests while the agent omits required development steps. The study asks how behavior changes when process instructions are removed or reversed.",
+        "zh": "补丁通过测试时，智能体仍可能遗漏规定的开发步骤。研究检验删除或反转流程指令后，行为如何变化。"
+      },
+      "method": {
+        "en": "Four models run mini-SWE-agent on the same 100 SWE-bench Pro tasks under original and mutated instructions. A judge scores 14 mandatory rules individually, keeping the task set fixed.",
+        "zh": "四个模型在同一组 100 项 SWE-bench Pro 任务上运行 mini-SWE-agent，分别使用原始及变异指令。评判器逐条评价 14 条强制规则，任务集合保持一致。"
+      },
+      "outcome": {
+        "en": "Under original instructions, the authors report average adherence of 38.4–52.5% across models. For the deletion experiment’s selected rules, GPT-5.6-Luna falls from 72.2% to 34.0%, a 38.2-point decrease. This measures instruction-sensitive behavior under that comparison.",
+        "zh": "作者报告，原始指令下各模型的平均遵守率为 38.4%–52.5%。在删除实验选定的规则上，GPT-5.6-Luna 从 72.2% 降至 34.0%，下降 38.2 个百分点。该比较衡量的是对应规则下行为对指令的敏感程度。"
+      },
+      "caveat": {
+        "en": "Rule extraction and trajectory scoring rely on model judgments, with limited manual checks. Editorially, independent annotation and replication across harnesses would help establish how broadly these adherence estimates apply.",
+        "zh": "规则提取和轨迹评分依赖模型评判，人工复核有限。编辑判断是，需要独立标注并跨框架复现，才能确定这些遵守率估计适用于多大范围。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Measurement",
+            "zh": "评测口径"
+          },
+          "detail": {
+            "en": "Four models, one harness, 100 sampled tasks. Table 4 deletion scores cover the mutated-rule subset.",
+            "zh": "四个模型、一个框架、100 项抽样任务。表 4 的删除得分针对被变异的规则子集。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.12229v1",
+          "label": {
+            "en": "Paper and author block",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12229v1#S5.T4",
+          "label": {
+            "en": "Table 4 · Local adherence",
+            "zh": "表 4 · 局部遵守率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12229v1#S5.F4",
+          "label": {
+            "en": "Figure 4 · Adherence by task outcome",
+            "zh": "图 4 · 按任务结果分组的遵守率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12229v1#S5.SS3",
+          "label": {
+            "en": "Experimental setup",
+            "zh": "实验设置"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Controlled instruction mutations support the comparison, with judge and harness limits.",
+          "zh": "受控指令变异支持比较，结论受评判器及框架范围限制。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.12229v1/ad_by_outcome.svg",
+          "title": {
+            "en": "Figure 4 · Task outcome and rule adherence",
+            "zh": "图 4 · 任务结果与规则遵守"
+          },
+          "caption": {
+            "en": "Compare Passed and Failed within each model and mutation setting.",
+            "zh": "在同一模型、同一变异设置内比较 Passed 与 Failed。"
+          },
+          "alt": {
+            "en": "Adherence grouped by test outcome, model and instruction setting.",
+            "zh": "按测试结果、模型及指令设置分组的遵守率原图。"
+          },
+          "credit": {
+            "en": "Ling et al., v1, Figure 4",
+            "zh": "Ling 等，v1 图 4"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文结果"
+          },
+          "caption": {
+            "en": "Each comparison uses its own stated denominator and setting.",
+            "zh": "各项比较按对应分母与设置阅读。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "设置"
+          },
+          "columns": [
+            {
+              "en": "GPT-5.6-Luna local adherence (%)",
+              "zh": "GPT-5.6-Luna 局部遵守率（%）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Original rules before deletion",
+                "zh": "删除前原始规则"
+              },
+              "values": [
+                "72.2"
+              ]
+            },
+            {
+              "label": {
+                "en": "Deletion",
+                "zh": "删除规则"
+              },
+              "values": [
+                "34.0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "programgen-v1",
+      "work_id": "arxiv:2612.03336",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents",
+        "zh": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents"
+      },
+      "published": "2026-12-02",
+      "byline": "Conghao Xiong et al.",
+      "topics": [
+        "training",
+        "long-horizon",
+        "benchmarks"
+      ],
+      "backfill": "discovery",
+      "summary": {
+        "en": "Training Qwen3.8-27B on 2,585 trajectories raised reported mean pass rates from 39.3% to 46.6% on NL2Repo and from 48.0% to 61.0% on ProgramBench.",
+        "zh": "使用 2,585 条轨迹训练 Qwen3.8-27B 后，NL2Repo 平均通过率由 39.3% 升至 46.6%，ProgramBench 由 48.0% 升至 61.0%。"
+      },
+      "problem": {
+        "en": "How can training tasks retain real-project complexity and still have executable grading?",
+        "zh": "如何保留真实项目的复杂度，同时让训练任务可以执行判分？"
+      },
+      "method": {
+        "en": "Build environments from repositories, generate implementation tasks in two modes, and validate their test harnesses before retaining trajectories.",
+        "zh": "从仓库构建环境，生成两类实现任务，并先验证测试框架再保留轨迹。"
+      },
+      "outcome": {
+        "en": "The tested checkpoint also gained on several software-engineering benchmarks, including DeepSWE.",
+        "zh": "受测检查点在 DeepSWE 等软件工程基准上也有所提升。"
+      },
+      "caveat": {
+        "en": "The before-and-after comparison covers one student-model family and a particular environment and trajectory recipe.",
+        "zh": "前后对照覆盖一个学生模型系列及特定环境和轨迹构造方法。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Qwen3.8-27B base vs ProgramGen fine-tuning, using 2,585 training trajectories.",
+            "zh": "比较 Qwen3.8-27B 基础模型和 ProgramGen 微调版本，训练使用 2,585 条轨迹。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "The Chinese University of Hong Kong",
+            "zh": "香港中文大学"
+          },
+          {
+            "en": "Huawei Technologies Ltd.",
+            "zh": "华为技术有限公司"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "Lee Kong Chian School of Medicine, Nanyang Technological University",
+            "zh": "南洋理工大学李光前医学院"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Numbered author figure",
+            "zh": "作者原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.03336v1#S3.F3"
+        },
+        {
+          "label": {
+            "en": "Versioned methods and results",
+            "zh": "版本化方法和结果"
+          },
+          "url": "https://arxiv.org/html/2612.03336v1"
+        },
+        {
+          "label": {
+            "en": "Paper version history",
+            "zh": "论文版本记录"
+          },
+          "url": "https://arxiv.org/abs/2612.03336"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.03336v1#page=1"
+        },
+        {
+          "label": {
+            "en": "Authors’ public artifact",
+            "zh": "作者公开制品"
+          },
+          "url": "https://github.com/LegoX/ProgramGen"
+        }
+      ],
+      "visuals": [
+        {
+          "title": {
+            "en": "Figure 3 · Two ways to turn a repository into a task",
+            "zh": "图 3 · 从代码库构造任务的两种方式"
+          },
+          "caption": {
+            "en": "Compare what the agent receives and what the grader runs in the forward and reverse modes.",
+            "zh": "对照正向和逆向模式，先看智能体能看到什么，再看评测器用哪些测试判分。"
+          },
+          "alt": {
+            "en": "Diagram comparing forward specification-based tasks with reverse behavior-based tasks.",
+            "zh": "比较基于规格的正向任务与基于参考行为的逆向任务的示意图。"
+          },
+          "credit": {
+            "en": "Conghao Xiong et al. · arXiv v1",
+            "zh": "Conghao Xiong et al. · 论文 v1"
+          },
+          "source": 0,
+          "kind": "image",
+          "asset": "programgen-v1-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "The rows retain the study’s original comparison and unit.",
+            "zh": "各行保留论文中的比较口径与单位。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "NL2Repo mean pass rate",
+                "zh": "NL2Repo 平均通过率"
+              },
+              "values": [
+                "39.3% → 46.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "ProgramBench mean pass rate",
+                "zh": "ProgramBench 平均通过率"
+              },
+              "values": [
+                "48.0% → 61.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "DeepSWE score",
+                "zh": "DeepSWE 分数"
+              },
+              "values": [
+                "41.6% → 60.2%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Public artifacts and multiple executable evaluations support the result, while the student-model scope remains narrow.",
+          "zh": "提供公开制品和多项可执行评测，学生模型覆盖范围仍有限。"
+        }
+      }
+    },
+    {
+      "id": "training-free-delegation-v1",
+      "work_id": "arxiv:2612.02273",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Does Training-Free Delegation Improve Cost Efficiency in Multi-Agent Software Engineering Systems? An Empirical Study",
+        "zh": "Does Training-Free Delegation Improve Cost Efficiency in Multi-Agent Software Engineering Systems? An Empirical Study"
+      },
+      "published": "2026-12-02",
+      "byline": "Mootez Saad et al.",
+      "topics": [
+        "harnesses",
+        "review",
+        "cost"
+      ],
+      "backfill": "discovery",
+      "summary": {
+        "en": "Read-only delegation lowered median execution cost in this controlled comparison. The reported reductions were larger on code review than on issue resolution.",
+        "zh": "在这组受控对照中，只读委派降低了执行成本中位数。报告中的代码评审降幅大于问题修复。"
+      },
+      "problem": {
+        "en": "Can a coding agent lower cost by using cheaper read-only delegates without training a router?",
+        "zh": "不训练路由器，编码智能体能否借助更便宜的只读子智能体降低成本？"
+      },
+      "method": {
+        "en": "Compare delegation on and off with the same orchestrator and environment on two benchmarks.",
+        "zh": "在两项基准中固定编排模型和环境，对比启用与禁用委派。"
+      },
+      "outcome": {
+        "en": "Authors found no statistically significant aggregate performance change in the four measured conditions.",
+        "zh": "作者在四种条件中均未检测到统计显著的总体表现变化。"
+      },
+      "caveat": {
+        "en": "The scope is two orchestrators and two benchmarks. A nonsignificant contrast leaves performance equivalence unresolved.",
+        "zh": "评测范围为两个编排模型及两项基准。差异不显著仍不能判定表现等效。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Haiku 4.5 and Kimi 2.6 as orchestrators, with 100 sampled tasks each from SWE-Bench Pro and c-CRAB.",
+            "zh": "使用 Haiku 4.5 和 Kimi 2.6 编排，从 SWE-Bench Pro 和 c-CRAB 各抽取 100 项任务。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Faculty of Computer Science, Dalhousie University",
+            "zh": "达尔豪斯大学计算机科学学院"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Numbered author figure",
+            "zh": "作者原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.02273v1#S4.F4"
+        },
+        {
+          "label": {
+            "en": "Versioned methods and results",
+            "zh": "版本化方法和结果"
+          },
+          "url": "https://arxiv.org/html/2612.02273v1#S4"
+        },
+        {
+          "label": {
+            "en": "Paper version history",
+            "zh": "论文版本记录"
+          },
+          "url": "https://arxiv.org/abs/2612.02273"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.02273v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "title": {
+            "en": "Figure 4 · Cost with and without delegation",
+            "zh": "图 4 · 有无委派的配对开销"
+          },
+          "caption": {
+            "en": "Each marker compares the same task under the two configurations. Look for the difference between issue resolution and code review.",
+            "zh": "每个标记比较同一任务在两种配置下的开销。注意问题修复与代码评审面板的差异。"
+          },
+          "alt": {
+            "en": "Scatter plots of paired per-instance execution costs for two models and two benchmarks.",
+            "zh": "两个模型、两项基准中每项任务的配对执行成本散点图。"
+          },
+          "credit": {
+            "en": "Mootez Saad et al. · arXiv v1",
+            "zh": "Mootez Saad et al. · 论文 v1"
+          },
+          "source": 0,
+          "kind": "image",
+          "asset": "delegation-v1-figure-4.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "The rows retain the study’s original comparison and unit.",
+            "zh": "各行保留论文中的比较口径与单位。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Median cost reduction, issue resolution",
+                "zh": "问题修复执行成本中位数降幅"
+              },
+              "values": [
+                "13.0%–13.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Median cost reduction, code review",
+                "zh": "代码评审执行成本中位数降幅"
+              },
+              "values": [
+                "44.8%–82.6%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Matched configurations and two task families support the cost comparison. Accuracy conclusions remain limited by the samples.",
+          "zh": "配对配置和两类任务支持成本对照，任务表现结论受样本限制。"
+        }
+      }
+    },
+    {
+      "id": "swarm-visibility-v1",
+      "work_id": "arxiv:2612.10221",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Full Visibility Makes Agent Swarms Converge Prematurely",
+        "zh": "Full Visibility Makes Agent Swarms Converge Prematurely"
+      },
+      "published": "2026-12-07",
+      "byline": "Xiaoyang Cao et al.",
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "backfill": "discovery",
+      "summary": {
+        "en": "In a 32-agent coding optimization experiment, full sharing produced earlier convergence than a sparsely connected group.",
+        "zh": "在 32 个智能体参与的代码优化实验中，完全共享比稀疏连接更早收敛。"
+      },
+      "problem": {
+        "en": "Does letting coding agents see every peer attempt improve the group’s search?",
+        "zh": "让每个编码智能体都看到所有同伴尝试，会改善群体搜索吗？"
+      },
+      "method": {
+        "en": "Change which peers each agent can observe while measuring solution-lineage diversity and performance on a held-out grader.",
+        "zh": "改变每个智能体能观察到的同伴范围，测量代码谱系多样性和留出评测表现。"
+      },
+      "outcome": {
+        "en": "After fully visible runs stalled, sparse groups gained five to sixteen times as much on the held-out test set in these runs.",
+        "zh": "在完全共享组停滞后，稀疏组在这些运行的留出测试中获得的增量为前者的 5–16 倍。"
+      },
+      "caveat": {
+        "en": "The main configuration is a competition optimization task, with only three or four repeats per condition. The ratio describes improvement after the stall.",
+        "zh": "主对照是一项竞赛优化任务，每种条件仅重复三或四次。倍数描述停滞之后的增量。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "32 GLM-5.3-Flash agents on ALE-Bench AHC014, comparing full visibility and sparse peer networks.",
+            "zh": "32 个 GLM-5.3-Flash 智能体运行 ALE-Bench AHC014，对照完全可见与稀疏同伴网络。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Massachusetts Institute of Technology",
+            "zh": "麻省理工学院"
+          },
+          {
+            "en": "Baidu",
+            "zh": "百度"
+          },
+          {
+            "en": "Princeton University",
+            "zh": "普林斯顿大学"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Numbered author figure",
+            "zh": "作者原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.10221v1#Sx5.F2"
+        },
+        {
+          "label": {
+            "en": "Versioned methods and results",
+            "zh": "版本化方法和结果"
+          },
+          "url": "https://arxiv.org/html/2612.10221v1"
+        },
+        {
+          "label": {
+            "en": "Paper version history",
+            "zh": "论文版本记录"
+          },
+          "url": "https://arxiv.org/abs/2612.10221"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.10221v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "title": {
+            "en": "Figure 2 · Visibility and diversity during a run",
+            "zh": "图 2 · 共享可见范围如何影响解法多样性"
+          },
+          "caption": {
+            "en": "Compare how long the curves retain multiple independent program lineages. The small number of runs limits extrapolation.",
+            "zh": "比较不同曲线维持多个独立代码谱系的时间。实验次数较少，外推须谨慎。"
+          },
+          "alt": {
+            "en": "Effective program-lineage diversity against output tokens per agent for different visibility graphs.",
+            "zh": "不同可见范围设置下，有效代码谱系数随每个智能体输出 token 变化的曲线。"
+          },
+          "credit": {
+            "en": "Xiaoyang Cao et al. · arXiv v1",
+            "zh": "Xiaoyang Cao et al. · 论文 v1"
+          },
+          "source": 0,
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.10221v1/fig2_lineages_tok.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "The rows retain the study’s original comparison and unit.",
+            "zh": "各行保留论文中的比较口径与单位。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Agents per main run",
+                "zh": "主实验每轮智能体数"
+              },
+              "values": [
+                "32"
+              ]
+            },
+            {
+              "label": {
+                "en": "Repeats per condition",
+                "zh": "每种条件重复次数"
+              },
+              "values": [
+                "3–4"
+              ]
+            },
+            {
+              "label": {
+                "en": "Relative later held-out gain of sparse groups",
+                "zh": "稀疏组后段留出成绩增量之比"
+              },
+              "values": [
+                "5–16×"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The visibility-controlled runs suggest a coordination effect. The main task and replicate count limit generalization.",
+          "zh": "控制可见范围的对照显示协同差异，主任务和重复次数限制了泛化。"
+        }
+      }
     }
   ]
 }

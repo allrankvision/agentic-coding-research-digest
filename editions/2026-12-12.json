@@ -2,8 +2,8 @@
   "date": "2026-12-12",
   "window_start": "2026-12-10",
   "intro": {
-    "en": "Two newly checked studies examine complete search-system development and refactoring in pull requests. Original publication dates are preserved.",
-    "zh": "本期核实两项未收录研究，分别关注完整搜索系统开发和拉取请求中的重构行为。保留原始发布日期。"
+    "en": "Search and refactoring tests measure behavior. The nano-vLLM study checks contracts for nine components and measures the integrated system.",
+    "zh": "搜索与重构评测检查程序行为，nano-vLLM 研究则核验九项组件契约，并测试集成系统。"
   },
   "briefing": [
     {
@@ -28,6 +28,25 @@
           "label": {
             "en": "Refactoring practices",
             "zh": "重构实践"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Which software properties can we verify?",
+        "zh": "哪些工程性质可以验证？"
+      },
+      "summary": {
+        "en": "The proof covers nine component contracts. Compare that boundary with the accuracy and speed of the integrated runtime.",
+        "zh": "形式验证覆盖九项组件契约。阅读时对照集成系统的准确率和速度，区分两者的验证范围。"
+      },
+      "links": [
+        {
+          "id": "verified-nano-vllm-v1",
+          "label": {
+            "en": "nano-vLLM",
+            "zh": "nano-vLLM"
           }
         }
       ]
@@ -393,6 +412,191 @@
           ]
         }
       ]
+    },
+    {
+      "id": "verified-nano-vllm-v1",
+      "work_id": "arxiv:2612.16993",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM",
+        "zh": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM"
+      },
+      "published": "2026-12-11",
+      "byline": "Jun Yang et al.",
+      "topics": [
+        "long-horizon",
+        "review"
+      ],
+      "summary": {
+        "en": "A human-designed and audited workflow used an agent to draft Verus contracts and integrate MoE support into nano-vLLM. The paper reports up to 1.43× speedup over its baseline variant.",
+        "zh": "在人类设计和审计的工作流中，智能体起草 Verus 契约并集成 nano-vLLM 的 MoE 支持。相对该案例的基线变体，论文报告最高 1.43 倍加速。"
+      },
+      "problem": {
+        "en": "Can human-authored architecture and checked contracts make an agent-assisted integration easier to verify?",
+        "zh": "人类设计的架构和经过检查的契约，能否让智能体辅助集成更容易验证？"
+      },
+      "method": {
+        "en": "Humans implement and audit component specifications, agents draft contracts and integrate components, and Verus checks composition properties in the formal model.",
+        "zh": "人类实现组件并审计规格，智能体起草契约并集成组件，Verus 在形式模型中检查组合性质。"
+      },
+      "outcome": {
+        "en": "The authors report nine verified component contracts, plus matched GSM8K accuracy against vLLM and a faster verified composition variant within nano-vLLM.",
+        "zh": "作者报告核验了九项组件契约。集成实现的 GSM8K 准确率与 vLLM 一致，nano-vLLM 内的认证等价变体更快。"
+      },
+      "caveat": {
+        "en": "This is one brownfield integration case. The checked properties are those encoded in the Verus model, and speedups compare variants of the study’s own implementation.",
+        "zh": "这是一个现有代码库集成案例。核验限定在 Verus 模型所表达的性质，性能提升是研究实现内不同变体之间的对比。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Configuration and protocol",
+            "zh": "配置与评测口径"
+          },
+          "detail": {
+            "en": "Qwen3-30B-A3B MoE inference in nano-vLLM, using Verus contracts, human audit and an agent-composed integration.",
+            "zh": "在 nano-vLLM 上集成 Qwen3-30B-A3B MoE 推理，使用 Verus 契约、人类审计和智能体组装流程。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported evaluation",
+            "zh": "作者报告的评测"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Chicago",
+            "zh": "芝加哥大学"
+          },
+          {
+            "en": "IBM",
+            "zh": "IBM"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Original numbered figure",
+            "zh": "原文编号图"
+          },
+          "url": "https://arxiv.org/html/2612.16993v1#S2.F1"
+        },
+        {
+          "label": {
+            "en": "Versioned paper and evaluation",
+            "zh": "版本化论文及评测"
+          },
+          "url": "https://arxiv.org/html/2612.16993v1"
+        },
+        {
+          "label": {
+            "en": "Publication and revision history",
+            "zh": "发表与修订记录"
+          },
+          "url": "https://arxiv.org/abs/2612.16993"
+        },
+        {
+          "label": {
+            "en": "Published author byline",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.16993v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · Contracts at the seams of a MoE decoder",
+            "zh": "图 1 · MoE 解码器各组件之间的验证契约"
+          },
+          "caption": {
+            "en": "Read the attention and expert paths separately, then follow the component boundaries where checked preconditions and postconditions connect them.",
+            "zh": "先分别看注意力和专家路径，再沿组件边界看经检查的前置和后置条件如何把组件连接起来。"
+          },
+          "alt": {
+            "en": "Architecture diagram for composing tensor-parallel attention and expert-parallel MoE components in nano-vLLM.",
+            "zh": "nano-vLLM 中张量并行注意力与专家并行 MoE 组件的组合架构图。"
+          },
+          "credit": {
+            "en": "Jun Yang et al. · v1",
+            "zh": "Jun Yang et al. · 论文 v1"
+          },
+          "kind": "image",
+          "asset": "nano-vllm-v1-figure-1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "Metrics come from the versioned paper. Denominators and comparisons are specified per measure.",
+            "zh": "数据来自对应版本论文，各指标的分母和对照按行标示。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Human-implemented components with verified contracts",
+                "zh": "具备已核验契约的人工实现组件"
+              },
+              "values": [
+                "9"
+              ]
+            },
+            {
+              "label": {
+                "en": "Peak end-to-end speedup over the baseline variant",
+                "zh": "相对基线变体最高端到端加速"
+              },
+              "values": [
+                "1.43×"
+              ]
+            },
+            {
+              "label": {
+                "en": "Fused Triton variant speedup",
+                "zh": "融合 Triton 内核变体加速"
+              },
+              "values": [
+                "1.24×"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The case combines machine-checked contracts with a real integration and measured outcomes. Evidence spans one system.",
+          "zh": "案例结合机器核验契约、实际集成与性能数据，证据范围限于单一系统。"
+        }
+      }
     }
   ]
 }

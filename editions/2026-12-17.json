@@ -2,8 +2,8 @@
   "date": "2026-12-17",
   "window_start": "2026-12-15",
   "intro": {
-    "en": "Eight studies and reviews cover exploratory GUI tests, patch quality, review feedback, CUDA porting, parallel coding sessions, in-run measurements, repository questions and inherited project state. The edition includes verified backfills.",
-    "zh": "本期八项研究与综述涵盖 GUI 探索测试、补丁质量、评审反馈、CUDA 移植、并发编程会话、运行中测量、仓库问答与项目状态继承，包含已核实的补录。"
+    "en": "Ten studies examine testing, review, project history and runtime choices. The telemetry and memory experiments isolate tool behavior, leaving repository delivery to separate tests.",
+    "zh": "十项研究覆盖测试、评审、项目历史和运行策略。遥测与记忆实验分离了工具行为的影响，仓库交付能力还需要单独检验。"
   },
   "briefing": [
     {
@@ -82,6 +82,32 @@
           "label": {
             "en": "Tool-use efficiency",
             "zh": "工具效率"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where does the runtime help?",
+        "zh": "运行框架能帮上什么忙？"
+      },
+      "summary": {
+        "en": "A diagnostic harness changes how agents inspect telemetry. AnchorOpt changes memory and tool decisions. Neither test establishes that an agent can deliver a patch.",
+        "zh": "诊断框架改变了智能体读取遥测数据的方式，AnchorOpt 调整了记忆和工具决策。两项实验都没有直接测量补丁交付能力。"
+      },
+      "links": [
+        {
+          "id": "harness-matters-rca-v1",
+          "label": {
+            "en": "Telemetry access",
+            "zh": "遥测访问"
+          }
+        },
+        {
+          "id": "anchoropt-v1",
+          "label": {
+            "en": "Runtime policies",
+            "zh": "运行策略"
           }
         }
       ]
@@ -874,6 +900,372 @@
       "backfill": "discovery"
     },
     {
+      "id": "metrics-in-loop-v1",
+      "work_id": "arxiv:2611.23817",
+      "version": "v1",
+      "published": "2026-11-18",
+      "type": "paper",
+      "title": {
+        "en": "Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code",
+        "zh": "Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code"
+      },
+      "byline": "Nicolas Chapados, Jean-François Gagné and Nouha Dziri",
+      "topics": [
+        "code-quality",
+        "harnesses",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Nera Software",
+            "zh": "Nera Software"
+          },
+          {
+            "en": "Cohere Labs",
+            "zh": "Cohere Labs"
+          },
+          {
+            "en": "Mila – Quebec Artificial Intelligence Institute",
+            "zh": "Mila 魁北克人工智能研究所"
+          },
+          {
+            "en": "ELLIS Institute Tübingen",
+            "zh": "ELLIS 图宾根研究所"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Complexity feedback during coding changes the structure agents leave behind.",
+        "zh": "编程过程中的复杂度反馈会改变智能体留下的代码结构。"
+      },
+      "problem": {
+        "en": "Long coding runs build later features on earlier decisions, so complexity can accumulate despite passing tests. The study asks whether reporting complexity while an agent can still revise the code changes that trajectory.",
+        "zh": "长程编程在早期决策基础上继续添加功能，即使测试通过，复杂度也可能累积。研究检验在智能体还能改动代码时提供复杂度报告，是否会改变这种发展过程。"
+      },
+      "method": {
+        "en": "After a code-changing turn, the harness can report changed functions with cyclomatic complexity above six, uncovered changed lines, or both. The authors hold the feedback instructions and timing fixed against a reminder-only arm. Four models run the feedback arms on three long-horizon Python benchmarks.",
+        "zh": "每次修改代码后，框架可报告圈复杂度超过六的改动函数、未被测试覆盖的改动行，或同时提供两者。作者以仅提醒组为对照，保持指令和发送时机一致。四个模型在三个长程 Python 基准上运行各反馈条件。"
+      },
+      "outcome": {
+        "en": "On the 25 Commit0 libraries, the authors estimate that complexity feedback alone reduces DeepSeek’s E₁₀ by 0.123 versus reminder-only, with a 95% interval from −0.185 to −0.061. E₁₀ measures the share of weighted complexity in high-complexity functions. Combined feedback lowers this share across models on Commit0, while per-model held-out correctness intervals include zero.",
+        "zh": "在 Commit0 的 25 个库上，作者估计仅复杂度反馈使 DeepSeek 的 E₁₀ 比仅提醒组降低 0.123，95% 区间为 −0.185 至 −0.061。E₁₀ 衡量高复杂度函数所占的加权复杂度份额。在 Commit0 上，联合反馈降低各模型的这一份额，逐模型的留出测试正确率差值区间均包含零。"
+      },
+      "caveat": {
+        "en": "Extracting helpers can improve E₁₀ while retaining much of the same control flow. Some SlopCodeBench analyses also leave room for a small correctness cost. Editorially, longer follow-up edits and direct review of readability would test whether the metric gains carry over to maintenance.",
+        "zh": "抽取辅助函数能改善 E₁₀，同时保留原有的大部分控制流。SlopCodeBench 的部分分析也无法排除小幅正确率损失。编辑判断是，长期跟踪后续修改并直接评审可读性，有助于检验指标改善能否转化为维护收益。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Oh-My-Pi with SlapKit. Commit0 uses 25 libraries and a 2M processed-token cap. SlopCodeBench uses 35 problems and up to 1M tokens per checkpoint. SWE-EVO uses 35 transitions, with 29 in combined-feedback comparisons.",
+            "zh": "使用 Oh-My-Pi 与 SlapKit。Commit0 包含 25 个库，上限为 200 万处理 token。SlopCodeBench 包含 35 个问题，每检查点最多 100 万 token。SWE-EVO 有 35 次版本过渡，联合反馈比较纳入 29 次。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2611.23817v1#page=1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23817v1#S3.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23817v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23817v1#S4",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.23817",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Erosion over the coding run",
+            "zh": "图 2 · 编程过程中复杂度集中的变化"
+          },
+          "caption": {
+            "en": "Compare the combined-feedback difference over processed tokens on Commit0 and over checkpoints on SlopCodeBench.",
+            "zh": "比较联合反馈的差值在 Commit0 上如何随已处理 token 变化，以及在 SlopCodeBench 上如何随检查点变化。"
+          },
+          "alt": {
+            "en": "Author figure plots paired E₁₀ differences over tokens and checkpoints with pointwise intervals.",
+            "zh": "作者原图按 token 与检查点绘制 E₁₀ 配对差值，并给出逐点区间。"
+          },
+          "credit": {
+            "en": "Chapados et al., v1, Figure 2 · CC BY 4.0",
+            "zh": "Chapados 等，v1 图 2 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "metrics-in-loop-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Commit0 DeepSeek feedback contrasts",
+            "zh": "Commit0 上 DeepSeek 的反馈对比"
+          },
+          "caption": {
+            "en": "C adds complexity feedback. CT adds both reports. Both are paired against reminder-only R.",
+            "zh": "C 增加复杂度报告，CT 增加两种报告，两者均与仅提醒 R 配对。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "E₁₀ change",
+              "zh": "E₁₀ 变化"
+            },
+            {
+              "en": "95% interval",
+              "zh": "95% 区间"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Complexity feedback · C − R",
+                "zh": "复杂度反馈 · C − R"
+              },
+              "values": [
+                "−0.123",
+                "[−0.185, −0.061]"
+              ]
+            },
+            {
+              "label": {
+                "en": "Combined feedback · CT − R",
+                "zh": "联合反馈 · CT − R"
+              },
+              "values": [
+                "−0.070",
+                "[−0.110, −0.030]"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired feedback arms identify changes in a structural proxy. Inlining and test analyses qualify its interpretation.",
+          "zh": "配对反馈组识别出结构代理指标的变化，内联与测试分析限定了其解释。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "harness-matters-rca-v1",
+      "work_id": "arxiv:2612.24182",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis",
+        "zh": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis"
+      },
+      "byline": "Erik Johannes Husom et al.",
+      "published": "2026-12-15",
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "SINTEF",
+            "zh": "挪威 SINTEF 研究机构"
+          },
+          {
+            "en": "Østfold University of Applied Sciences",
+            "zh": "东福尔应用科学大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Read-only analytical tools significantly outperformed a raw-data Python sandbox for 11 of 17 local models. Three of four 2026 OpenAI models reached 84–86% service accuracy using the sandbox.",
+        "zh": "在 17 个本地模型中，11 个使用只读分析工具的表现显著优于原始数据 Python 沙箱。四个 2026 年 OpenAI 模型中，有三个使用沙箱达到 84%–86% 的故障服务识别准确率。"
+      },
+      "problem": {
+        "en": "How should a diagnostic agent divide telemetry analysis between the model and the harness?",
+        "zh": "根因分析智能体应如何在模型和运行框架之间分配遥测分析工作？"
+      },
+      "method": {
+        "en": "The authors hold the agent loop constant across 47 RCAEval cases from three microservice systems, varying no telemetry, raw-data Python execution and read-only BARO-derived rankings.",
+        "zh": "作者在三个微服务系统的 47 个 RCAEval 案例中固定智能体循环，对比无遥测、用 Python 读取原始数据和只读 BARO 排名三种模式。"
+      },
+      "outcome": {
+        "en": "The best local-model service accuracy with analysis tools was 66%, compared with 40% for the non-model BARO reference. The best raw-data results came from some hosted models.",
+        "zh": "使用分析工具的本地模型最高达到 66% 的服务识别准确率，无语言模型的 BARO 基线为 40%。原始数据模式的最高成绩由部分托管模型取得。"
+      },
+      "caveat": {
+        "en": "Cases come from three systems with injected faults. Local models ran once per case and condition and hosted models ran three times, so the study is strongest for within-model comparisons.",
+        "zh": "案例来自三个系统的注入故障。本地模型每案例、每条件运行一次，托管模型运行三次，因此同一模型内部的对照最具参考价值。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Comparison",
+            "zh": "对照设置"
+          },
+          "detail": {
+            "en": "30 models in total. Service accuracy measures whether the agent identifies the component containing the injected fault. The analysis tools expose ranked evidence and the separate BARO rule serves as a baseline.",
+            "zh": "共 30 个模型。服务识别准确率衡量能否定位注入故障的组件。分析工具提供证据排名，独立运行的 BARO 规则提供基线。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.24182v1#S4.F3",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24182v1#S4.T2",
+          "label": {
+            "en": "Paper results table",
+            "zh": "论文结果表"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.24182v1#page=1",
+          "label": {
+            "en": "Author and affiliations",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "harness-matters-rca-v1-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "source": 0,
+          "title": {
+            "en": "Figure 3 · Service diagnosis by harness mode",
+            "zh": "图 3 · 不同框架模式下的故障服务定位"
+          },
+          "caption": {
+            "en": "Within each row, compare raw-code access with the read-only analysis tools. The BARO line shows the non-model reference.",
+            "zh": "在同一行内比较编写代码读取原始数据与使用只读分析工具的结果。BARO 参考线表示无语言模型的基线。"
+          },
+          "alt": {
+            "en": "Two panels compare service diagnosis accuracy for local and hosted models under three telemetry-access modes.",
+            "zh": "两个面板对比本地与托管模型在三种遥测访问方式下的故障服务识别准确率。"
+          },
+          "credit": {
+            "en": "Erik Johannes Husom et al., v1, Figure 3",
+            "zh": "Erik Johannes Husom 等，v1，图 3"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Reported service-level accuracy, with paired comparisons within each model.",
+            "zh": "服务级别的识别准确率，显著性比较在同一模型内成对进行。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "RCAEval cases",
+                "zh": "RCAEval 案例"
+              },
+              "values": [
+                "47"
+              ]
+            },
+            {
+              "label": {
+                "en": "Local models significantly better with analysis tools than code",
+                "zh": "分析工具显著优于代码执行的本地模型"
+              },
+              "values": [
+                "11 / 17"
+              ]
+            },
+            {
+              "label": {
+                "en": "Best local service accuracy with analysis tools",
+                "zh": "本地模型使用分析工具的最高服务识别准确率"
+              },
+              "values": [
+                "66%"
+              ]
+            },
+            {
+              "label": {
+                "en": "BARO rule",
+                "zh": "BARO 规则"
+              },
+              "values": [
+                "40%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Controlled harness conditions separate telemetry access effects, within the three benchmark systems.",
+          "zh": "在三个基准系统内，受控的框架条件有助于区分遥测访问方式的影响。"
+        }
+      }
+    },
+    {
       "id": "unagi-v1",
       "work_id": "arxiv:2612.16094",
       "version": "v1",
@@ -1060,61 +1452,65 @@
       "backfill": "discovery"
     },
     {
-      "id": "metrics-in-loop-v1",
-      "work_id": "arxiv:2611.23817",
+      "id": "tasks-to-projects-v1",
+      "work_id": "arxiv:2612.21569",
       "version": "v1",
-      "published": "2026-11-18",
+      "published": "2026-12-14",
       "type": "paper",
       "title": {
-        "en": "Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code",
-        "zh": "Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code"
+        "en": "From Tasks to Projects: Long-Horizon Software Engineering Agents",
+        "zh": "From Tasks to Projects: Long-Horizon Software Engineering Agents"
       },
-      "byline": "Nicolas Chapados, Jean-François Gagné and Nouha Dziri",
+      "byline": "Yanlin Li et al.",
       "topics": [
-        "code-quality",
-        "harnesses",
-        "long-horizon"
+        "benchmarks",
+        "long-horizon",
+        "harnesses"
       ],
       "affiliations": {
         "source": 0,
         "organizations": [
           {
-            "en": "Nera Software",
-            "zh": "Nera Software"
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
           },
           {
-            "en": "Cohere Labs",
-            "zh": "Cohere Labs"
+            "en": "Hong Kong Baptist University",
+            "zh": "香港浸会大学"
           },
           {
-            "en": "Mila – Quebec Artificial Intelligence Institute",
-            "zh": "Mila 魁北克人工智能研究所"
+            "en": "The Chinese University of Hong Kong",
+            "zh": "香港中文大学"
           },
           {
-            "en": "ELLIS Institute Tübingen",
-            "zh": "ELLIS 图宾根研究所"
+            "en": "University of Waterloo",
+            "zh": "滑铁卢大学"
+          },
+          {
+            "en": "The Australian National University",
+            "zh": "澳大利亚国立大学"
           }
         ]
       },
       "summary": {
-        "en": "Complexity feedback during coding changes the structure agents leave behind.",
-        "zh": "编程过程中的复杂度反馈会改变智能体留下的代码结构。"
+        "en": "The survey organizes benchmarks around inherited state and rechecking prior behavior.",
+        "zh": "综述按继承状态与既有行为复检组织长程评测。"
       },
       "problem": {
-        "en": "Long coding runs build later features on earlier decisions, so complexity can accumulate despite passing tests. The study asks whether reporting complexity while an agent can still revise the code changes that trajectory.",
-        "zh": "长程编程在早期决策基础上继续添加功能，即使测试通过，复杂度也可能累积。研究检验在智能体还能改动代码时提供复杂度报告，是否会改变这种发展过程。"
+        "en": "Isolated issue benchmarks discard the patch after scoring. A project carries code, requirements and evidence forward, so an earlier mistake can change the next task. The survey asks which protocols capture that dependency.",
+        "zh": "独立问题基准在评分后丢弃补丁。项目则会延续代码、需求和证据，早期错误因此可能改变下一项任务。综述分析哪些评测协议可以反映这种依赖。"
       },
       "method": {
-        "en": "After a code-changing turn, the harness can report changed functions with cyclomatic complexity above six, uncovered changed lines, or both. The authors hold the feedback instructions and timing fixed against a reminder-only arm. Four models run the feedback arms on three long-horizon Python benchmarks.",
-        "zh": "每次修改代码后，框架可报告圈复杂度超过六的改动函数、未被测试覆盖的改动行，或同时提供两者。作者以仅提醒组为对照，保持指令和发送时机一致。四个模型在三个长程 Python 基准上运行各反馈条件。"
+        "en": "The authors classify evaluations by who produces the inherited project state and whether previously accepted behavior is rechecked. They use published matched comparisons, including ChainSWE’s reference-state and agent-state modes, to illustrate how these design choices change what is measured.",
+        "zh": "作者按继承状态的产生者与是否复检先前验收的行为给评测分类。综述使用已发表的配对比较，包括 ChainSWE 的参考状态与智能体状态模式，说明这类设计选择如何改变测量对象。"
       },
       "outcome": {
-        "en": "On the 25 Commit0 libraries, the authors estimate that complexity feedback alone reduces DeepSeek’s E₁₀ by 0.123 versus reminder-only, with a 95% interval from −0.185 to −0.061. E₁₀ measures the share of weighted complexity in high-complexity functions. Combined feedback lowers this share across models on Commit0, while per-model held-out correctness intervals include zero.",
-        "zh": "在 Commit0 的 25 个库上，作者估计仅复杂度反馈使 DeepSeek 的 E₁₀ 比仅提醒组降低 0.123，95% 区间为 −0.185 至 −0.061。E₁₀ 衡量高复杂度函数所占的加权复杂度份额。在 Commit0 上，联合反馈降低各模型的这一份额，逐模型的留出测试正确率差值区间均包含零。"
+        "en": "The survey reports that GPT-5.5 resolves 69.1% of issues from reference fixes and 49.0% when inheriting its own code in ChainSWE’s baseline context configuration. Keeping prior dialogue yields 47.4% in that configuration. These figures illustrate the gap between isolated issue success and continued work on accumulated code.",
+        "zh": "综述引用 ChainSWE 的基础上下文配置结果：GPT-5.5 从参考修复起步时解决 69.1% 的问题，继承自己的代码时为 49.0%，同时保留过往对话时为 47.4%。这些数字体现了孤立问题成功率与接续累积代码之间的差距。"
       },
       "caveat": {
-        "en": "Extracting helpers can improve E₁₀ while retaining much of the same control flow. Some SlopCodeBench analyses also leave room for a small correctness cost. Editorially, longer follow-up edits and direct review of readability would test whether the metric gains carry over to maintenance.",
-        "zh": "抽取辅助函数能改善 E₁₀，同时保留原有的大部分控制流。SlopCodeBench 的部分分析也无法排除小幅正确率损失。编辑判断是，长期跟踪后续修改并直接评审可读性，有助于检验指标改善能否转化为维护收益。"
+        "en": "The cited ChainSWE chains have overlapping repairs and continue after unresolved issues. Their aggregate gap therefore combines maintenance of earlier successful changes and work inherited after failures. Editorially, reporting these cases separately with recurring regression tests would clarify the source of losses.",
+        "zh": "引用的 ChainSWE 任务链要求修复相互重叠，并会在前序问题未解决时继续。因此总体差距混合了成功改动后的维护与继承失败状态后的开发。编辑判断是，分别报告这两类并重复运行回归测试，有助于定位损失来源。"
       },
       "method_details": [
         {
@@ -1123,45 +1519,52 @@
             "zh": "评测设置"
           },
           "detail": {
-            "en": "Oh-My-Pi with SlapKit. Commit0 uses 25 libraries and a 2M processed-token cap. SlopCodeBench uses 35 problems and up to 1M tokens per checkpoint. SWE-EVO uses 35 transitions, with 29 in combined-feedback comparisons.",
-            "zh": "使用 Oh-My-Pi 与 SlapKit。Commit0 包含 25 个库，上限为 200 万处理 token。SlopCodeBench 包含 35 个问题，每检查点最多 100 万 token。SWE-EVO 有 35 次版本过渡，联合反馈比较纳入 29 次。"
+            "en": "Published ChainSWE evidence quoted by the survey uses 304 issues in 100 chains from 54 repositories. Table figures below use GPT-5.5, SWE-Edit and the full-transcript configuration.",
+            "zh": "综述引用的 ChainSWE 结果包含来自 54 个仓库的 100 条任务链、304 个问题。下表使用 GPT-5.5、SWE-Edit 和完整对话记录配置。"
           }
         }
       ],
       "sources": [
         {
-          "url": "https://arxiv.org/pdf/2611.23817v1#page=1",
+          "url": "https://arxiv.org/pdf/2612.21569v1#page=1",
           "label": {
             "en": "Paper and author affiliations",
             "zh": "论文与作者机构"
           }
         },
         {
-          "url": "https://arxiv.org/html/2611.23817v1#S3.T1",
+          "url": "https://arxiv.org/pdf/2612.21569v1#page=19",
           "label": {
             "en": "Reported results and evaluation",
             "zh": "原文结果与评测"
           }
         },
         {
-          "url": "https://arxiv.org/html/2611.23817v1#S3.F2",
+          "url": "https://longhorizonswe.github.io/#plates",
           "label": {
             "en": "Original figure",
             "zh": "作者原图"
           }
         },
         {
-          "url": "https://arxiv.org/html/2611.23817v1#S4",
+          "url": "https://arxiv.org/pdf/2612.21569v1#page=18",
           "label": {
             "en": "Scope and limitations",
             "zh": "范围与局限"
           }
         },
         {
-          "url": "https://arxiv.org/abs/2611.23817",
+          "url": "https://arxiv.org/abs/2612.21569",
           "label": {
             "en": "Submission history and version",
             "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://longhorizonswe.github.io/#findings",
+          "label": {
+            "en": "Official project findings",
+            "zh": "作者项目结论"
           }
         }
       ],
@@ -1169,35 +1572,34 @@
         {
           "source": 2,
           "title": {
-            "en": "Figure 2 · Erosion over the coding run",
-            "zh": "图 2 · 编程过程中复杂度集中的变化"
+            "en": "Plate VII · Resolution by inherited state",
+            "zh": "图版 VII · 按继承状态比较解决率"
           },
           "caption": {
-            "en": "Compare the combined-feedback difference over processed tokens on Commit0 and over checkpoints on SlopCodeBench.",
-            "zh": "比较联合反馈的差值在 Commit0 上如何随已处理 token 变化，以及在 SlopCodeBench 上如何随检查点变化。"
+            "en": "Compare Oracle, Seq and Seq+Mem inside each context configuration.",
+            "zh": "在各个上下文配置内部对照 Oracle、Seq 和 Seq+Mem。"
           },
           "alt": {
-            "en": "Author figure plots paired E₁₀ differences over tokens and checkpoints with pointwise intervals.",
-            "zh": "作者原图按 token 与检查点绘制 E₁₀ 配对差值，并给出逐点区间。"
+            "en": "Author chart of ChainSWE resolution by inherited state and context strategy.",
+            "zh": "作者图版比较不同继承状态、上下文策略下的 ChainSWE 解决率。"
           },
           "credit": {
-            "en": "Chapados et al., v1, Figure 2 · CC BY 4.0",
-            "zh": "Chapados 等，v1 图 2 · CC BY 4.0"
+            "en": "Li et al., v1 Figure 7 / project Plate VII",
+            "zh": "Li 等，v1 图 7／项目图版 VII"
           },
-          "kind": "image",
-          "asset": "metrics-in-loop-v1-figure.svg",
-          "license": "https://creativecommons.org/licenses/by/4.0/"
+          "kind": "hosted_image",
+          "preview_url": "https://longhorizonswe.github.io/assets/figures/figure-7.png"
         },
         {
           "kind": "table",
           "source": 1,
           "title": {
-            "en": "Commit0 DeepSeek feedback contrasts",
-            "zh": "Commit0 上 DeepSeek 的反馈对比"
+            "en": "ChainSWE GPT-5.5 · full transcript",
+            "zh": "ChainSWE GPT-5.5 · 完整对话记录"
           },
           "caption": {
-            "en": "C adds complexity feedback. CT adds both reports. Both are paired against reminder-only R.",
-            "zh": "C 增加复杂度报告，CT 增加两种报告，两者均与仅提醒 R 配对。"
+            "en": "The survey reproduces the ChainSWE benchmark’s reported per-issue results.",
+            "zh": "综述引用 ChainSWE 报告的逐议题结果。"
           },
           "row_heading": {
             "en": "Condition",
@@ -1205,45 +1607,48 @@
           },
           "columns": [
             {
-              "en": "E₁₀ change",
-              "zh": "E₁₀ 变化"
-            },
-            {
-              "en": "95% interval",
-              "zh": "95% 区间"
+              "en": "Per-issue resolution",
+              "zh": "逐议题解决率"
             }
           ],
           "rows": [
             {
               "label": {
-                "en": "Complexity feedback · C − R",
-                "zh": "复杂度反馈 · C − R"
+                "en": "Oracle · earlier reference fixes",
+                "zh": "Oracle · 前序参考修复"
               },
               "values": [
-                "−0.123",
-                "[−0.185, −0.061]"
+                "69.1%"
               ]
             },
             {
               "label": {
-                "en": "Combined feedback · CT − R",
-                "zh": "联合反馈 · CT − R"
+                "en": "Seq · earlier agent patches",
+                "zh": "Seq · 前序智能体补丁"
               },
               "values": [
-                "−0.070",
-                "[−0.110, −0.030]"
+                "49.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Seq+Mem · patches plus dialogue",
+                "zh": "Seq+Mem · 补丁与对话"
+              },
+              "values": [
+                "47.4%"
               ]
             }
           ]
         }
       ],
       "rating": {
-        "evidence": 4,
+        "evidence": 3,
         "contribution": 4,
-        "relevance": 5,
+        "relevance": 4,
         "rationale": {
-          "en": "Paired feedback arms identify changes in a structural proxy. Inlining and test analyses qualify its interpretation.",
-          "zh": "配对反馈组识别出结构代理指标的变化，内联与测试分析限定了其解释。"
+          "en": "The survey defines useful protocol axes. Its quantitative examples depend on the underlying benchmarks and selection rules.",
+          "zh": "综述定义了评测协议的比较维度，量化示例依赖底层基准及其样本选择规则。"
         }
       },
       "backfill": "discovery"
@@ -1449,191 +1854,154 @@
       }
     },
     {
-      "id": "tasks-to-projects-v1",
-      "work_id": "arxiv:2612.21569",
+      "id": "anchoropt-v1",
+      "work_id": "arxiv:2612.25069",
       "version": "v1",
-      "published": "2026-12-14",
       "type": "paper",
       "title": {
-        "en": "From Tasks to Projects: Long-Horizon Software Engineering Agents",
-        "zh": "From Tasks to Projects: Long-Horizon Software Engineering Agents"
+        "en": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+        "zh": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses"
       },
-      "byline": "Yanlin Li et al.",
+      "byline": "Wei Sun et al.",
+      "published": "2026-12-16",
       "topics": [
-        "benchmarks",
-        "long-horizon",
-        "harnesses"
+        "harnesses",
+        "benchmarks"
       ],
       "affiliations": {
-        "source": 0,
+        "source": 2,
         "organizations": [
           {
-            "en": "National University of Singapore",
-            "zh": "新加坡国立大学"
+            "en": "IBM Research",
+            "zh": "IBM 研究院"
           },
           {
-            "en": "Hong Kong Baptist University",
-            "zh": "香港浸会大学"
-          },
-          {
-            "en": "The Chinese University of Hong Kong",
-            "zh": "香港中文大学"
-          },
-          {
-            "en": "University of Waterloo",
-            "zh": "滑铁卢大学"
-          },
-          {
-            "en": "The Australian National University",
-            "zh": "澳大利亚国立大学"
+            "en": "Massachusetts Institute of Technology",
+            "zh": "麻省理工学院"
           }
         ]
       },
       "summary": {
-        "en": "The survey organizes benchmarks around inherited state and rechecking prior behavior.",
-        "zh": "综述按继承状态与既有行为复检组织长程评测。"
+        "en": "Adding local runtime controllers raised Gemma 4 12B’s strict BFCL Agent Memory test success from 19.0% to 30.0% over five matched runs.",
+        "zh": "在五组成对运行中，加入局部运行控制器使 Gemma 4 12B 在 BFCL Agent Memory 测试集的严格任务成功率从 19.0% 升至 30.0%。"
       },
       "problem": {
-        "en": "Isolated issue benchmarks discard the patch after scoring. A project carries code, requirements and evidence forward, so an earlier mistake can change the next task. The survey asks which protocols capture that dependency.",
-        "zh": "独立问题基准在评分后丢弃补丁。项目则会延续代码、需求和证据，早期错误因此可能改变下一项任务。综述分析哪些评测协议可以反映这种依赖。"
+        "en": "Can an agent improve by changing individual runtime decisions around a fixed model loop?",
+        "zh": "固定模型循环后，调整其中的个别运行决策能否改善智能体表现？"
       },
       "method": {
-        "en": "The authors classify evaluations by who produces the inherited project state and whether previously accepted behavior is rechecked. They use published matched comparisons, including ChainSWE’s reference-state and agent-state modes, to illustrate how these design choices change what is measured.",
-        "zh": "作者按继承状态的产生者与是否复检先前验收的行为给评测分类。综述使用已发表的配对比较，包括 ChainSWE 的参考状态与智能体状态模式，说明这类设计选择如何改变测量对象。"
+        "en": "AnchorOpt traces remaining failures back to decisions such as tool invocation and memory updates. It tests local policies within a fixed loop and evaluates each accepted policy against the current harness.",
+        "zh": "AnchorOpt 将尚未解决的失败追溯至工具调用、记忆更新等决策，在固定循环中测试局部策略，并以当前框架为基线评估各项改动。"
       },
       "outcome": {
-        "en": "The survey reports that GPT-5.5 resolves 69.1% of issues from reference fixes and 49.0% when inheriting its own code in ChainSWE’s baseline context configuration. Keeping prior dialogue yields 47.4% in that configuration. These figures illustrate the gap between isolated issue success and continued work on accumulated code.",
-        "zh": "综述引用 ChainSWE 的基础上下文配置结果：GPT-5.5 从参考修复起步时解决 69.1% 的问题，继承自己的代码时为 49.0%，同时保留过往对话时为 47.4%。这些数字体现了孤立问题成功率与接续累积代码之间的差距。"
+        "en": "On BFCL Agent Memory, the Gemma test mean rose 11 points. On Granite 4.2-30B the corresponding single-run result rose from 25.0% to 34.5%. The search retained the base harness for Qwen3.6-35B.",
+        "zh": "在 BFCL Agent Memory 上，Gemma 测试均值提升 11 个百分点；Granite 4.2-30B 的单次结果从 25.0% 升至 34.5%。对 Qwen3.6-35B，搜索保留了原框架。"
       },
       "caveat": {
-        "en": "The cited ChainSWE chains have overlapping repairs and continue after unresolved issues. Their aggregate gap therefore combines maintenance of earlier successful changes and work inherited after failures. Editorially, reporting these cases separately with recurring regression tests would clarify the source of losses.",
-        "zh": "引用的 ChainSWE 任务链要求修复相互重叠，并会在前序问题未解决时继续。因此总体差距混合了成功改动后的维护与继承失败状态后的开发。编辑判断是，分别报告这两类并重复运行回归测试，有助于定位损失来源。"
+        "en": "The tasks measure tool and memory behavior. Repository delivery remains to be evaluated. Most settings report single-run results.",
+        "zh": "这些任务衡量工具及记忆行为，仓库级交付仍待评估。多数配置只报告单次运行结果。"
       },
       "method_details": [
         {
           "label": {
-            "en": "Evaluation setup",
-            "zh": "评测设置"
+            "en": "Metric and repetitions",
+            "zh": "指标与重复次数"
           },
           "detail": {
-            "en": "Published ChainSWE evidence quoted by the survey uses 304 issues in 100 chains from 54 repositories. Table figures below use GPT-5.5, SWE-Edit and the full-transcript configuration.",
-            "zh": "综述引用的 ChainSWE 结果包含来自 54 个仓库的 100 条任务链、304 个问题。下表使用 GPT-5.5、SWE-Edit 和完整对话记录配置。"
+            "en": "BFCL v4 Agent Memory, strict task success. The Gemma test baseline and AnchorOpt result are averages of five matched runs. Other table comparisons are single-run results.",
+            "zh": "使用 BFCL v4 Agent Memory 的严格任务成功率。Gemma 测试基线和 AnchorOpt 结果是五组成对运行的均值。表中其他对比来自单次运行。"
           }
         }
       ],
       "sources": [
         {
-          "url": "https://arxiv.org/pdf/2612.21569v1#page=1",
+          "url": "https://arxiv.org/html/2612.25069v1#S1.F1",
           "label": {
-            "en": "Paper and author affiliations",
-            "zh": "论文与作者机构"
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
           }
         },
         {
-          "url": "https://arxiv.org/pdf/2612.21569v1#page=19",
+          "url": "https://arxiv.org/html/2612.25069v1#S4.T2",
           "label": {
-            "en": "Reported results and evaluation",
-            "zh": "原文结果与评测"
+            "en": "Paper results table",
+            "zh": "论文结果表"
           }
         },
         {
-          "url": "https://longhorizonswe.github.io/#plates",
+          "url": "https://arxiv.org/pdf/2612.25069v1#page=1",
           "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/pdf/2612.21569v1#page=18",
-          "label": {
-            "en": "Scope and limitations",
-            "zh": "范围与局限"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.21569",
-          "label": {
-            "en": "Submission history and version",
-            "zh": "提交历史与版本"
-          }
-        },
-        {
-          "url": "https://longhorizonswe.github.io/#findings",
-          "label": {
-            "en": "Official project findings",
-            "zh": "作者项目结论"
+            "en": "Author and affiliations",
+            "zh": "作者与机构署名"
           }
         }
       ],
       "visuals": [
         {
-          "source": 2,
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.25069v1/anchoropt_agent_loop.png",
+          "source": 0,
           "title": {
-            "en": "Plate VII · Resolution by inherited state",
-            "zh": "图版 VII · 按继承状态比较解决率"
+            "en": "Figure 1 · Local policies in a fixed agent loop",
+            "zh": "图 1 · 固定智能体循环中的局部策略"
           },
           "caption": {
-            "en": "Compare Oracle, Seq and Seq+Mem inside each context configuration.",
-            "zh": "在各个上下文配置内部对照 Oracle、Seq 和 Seq+Mem。"
+            "en": "Compare the baseline on the left with the controlled runtime on the right. Each marked boundary limits the signals and actions available there.",
+            "zh": "对照左侧基线和右侧加入控制的运行流程。各标记边界限制该处可读取的信号和可执行的操作。"
           },
           "alt": {
-            "en": "Author chart of ChainSWE resolution by inherited state and context strategy.",
-            "zh": "作者图版比较不同继承状态、上下文策略下的 ChainSWE 解决率。"
+            "en": "Side-by-side diagrams of a baseline agent loop and a design with local controllers at runtime boundaries.",
+            "zh": "并列流程图对比基线智能体循环与在运行边界加入局部控制器的设计。"
           },
           "credit": {
-            "en": "Li et al., v1 Figure 7 / project Plate VII",
-            "zh": "Li 等，v1 图 7／项目图版 VII"
-          },
-          "kind": "hosted_image",
-          "preview_url": "https://longhorizonswe.github.io/assets/figures/figure-7.png"
+            "en": "Wei Sun et al., v1, Figure 1",
+            "zh": "Wei Sun 等，v1，图 1"
+          }
         },
         {
           "kind": "table",
           "source": 1,
           "title": {
-            "en": "ChainSWE GPT-5.5 · full transcript",
-            "zh": "ChainSWE GPT-5.5 · 完整对话记录"
+            "en": "Reported results",
+            "zh": "作者报告的结果"
           },
           "caption": {
-            "en": "The survey reproduces the ChainSWE benchmark’s reported per-issue results.",
-            "zh": "综述引用 ChainSWE 报告的逐议题结果。"
+            "en": "Table 2, held-out splits. Gemma values average five runs and Granite values are from one run.",
+            "zh": "表 2 的留出测试集。Gemma 为五次运行均值，Granite 为单次结果。"
           },
           "row_heading": {
-            "en": "Condition",
-            "zh": "条件"
+            "en": "Measure",
+            "zh": "指标"
           },
           "columns": [
             {
-              "en": "Per-issue resolution",
-              "zh": "逐议题解决率"
+              "en": "Base harness",
+              "zh": "原框架"
+            },
+            {
+              "en": "AnchorOpt",
+              "zh": "AnchorOpt"
             }
           ],
           "rows": [
             {
               "label": {
-                "en": "Oracle · earlier reference fixes",
-                "zh": "Oracle · 前序参考修复"
+                "en": "Gemma 4 12B, test",
+                "zh": "Gemma 4 12B，测试集"
               },
               "values": [
-                "69.1%"
+                "19.0%",
+                "30.0%"
               ]
             },
             {
               "label": {
-                "en": "Seq · earlier agent patches",
-                "zh": "Seq · 前序智能体补丁"
+                "en": "Granite 4.2-30B, test",
+                "zh": "Granite 4.2-30B，测试集"
               },
               "values": [
-                "49.0%"
-              ]
-            },
-            {
-              "label": {
-                "en": "Seq+Mem · patches plus dialogue",
-                "zh": "Seq+Mem · 补丁与对话"
-              },
-              "values": [
-                "47.4%"
+                "25.0%",
+                "34.5%"
               ]
             }
           ]
@@ -1642,13 +2010,12 @@
       "rating": {
         "evidence": 3,
         "contribution": 4,
-        "relevance": 5,
+        "relevance": 3,
         "rationale": {
-          "en": "The survey defines useful protocol axes. Its quantitative examples depend on the underlying benchmarks and selection rules.",
-          "zh": "综述定义了评测协议的比较维度，量化示例依赖底层基准及其样本选择规则。"
+          "en": "Five paired runs support the Gemma memory result. The harness is relevant to coding agents, but the task does not measure repository changes.",
+          "zh": "五组成对运行支持 Gemma 的记忆测试结果。该框架适用于编程智能体，但实验未测量仓库改动。"
         }
-      },
-      "backfill": "discovery"
+      }
     }
   ]
 }

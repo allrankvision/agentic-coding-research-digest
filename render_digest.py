@@ -9,9 +9,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
+from scripts.daily_review import WEIGHTS as RATING_WEIGHTS, canonical, validate_review, validate_history_rows
+
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "index.html"
-RATING_WEIGHTS = {"evidence": 10, "contribution": 6, "relevance": 4}
 
 
 def bilingual(value):
@@ -145,7 +146,7 @@ def work_version(item):
     version = item["version"]
     if not work_id.strip() or not version.strip():
         raise ValueError("Every item needs a stable work ID and an evidence version")
-    return work_id, version
+    return canonical(work_id), version.strip().casefold()
 
 
 def validate_history(editions):
@@ -291,7 +292,7 @@ def validate_discovery(record, day, topics, edition):
         if candidate["decision"] not in decisions:
             raise ValueError(f"Unknown selection decision for {key}")
         if candidate["decision"] == "selected":
-            selected[key] = (candidate["work_id"], candidate["version"], candidate["published"],
+            selected[key] = (*work_version(candidate), candidate["published"],
                              set(candidate["topics"]))
 
     published = {item["id"]: (*work_version(item), item["published"], set(item.get("topics", [])))
@@ -337,10 +338,16 @@ def main(expected_latest=None, check=False):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
             validate_discovery(record, date.fromisoformat(path.stem), topics, editions_by_date.get(path.stem))
+            validate_review(record, editions_by_date.get(path.stem), path.stem == editions[0]["date"])
         except (ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"discovery/{path.name}: {error}") from error
         recorded_dates.add(path.stem)
         candidates.extend({**c, "issue": record["date"]} for c in record["candidates"] if c["decision"] != "selected")
+    published = {work_version(card) for edition in editions for card in edition["items"]}
+    candidates = [c for c in candidates if c["decision"] not in {"pending_verification", "already_covered"}
+                  or not any(canonical(c["work_id"]) == key and
+                             (not c.get("version") or c["version"].strip().casefold() == version)
+                             for key, version in published)]
     for edition in editions:
         if edition["date"] not in recorded_dates:
             raise SystemExit(f"Missing discovery record for edition {edition['date']}")

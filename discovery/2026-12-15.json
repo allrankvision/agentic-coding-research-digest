@@ -94,6 +94,65 @@
         "en": "Official releases opened and official-domain research searched. No additional release passed quantitative and representative-media checks in this run.",
         "zh": "打开官方发布并搜索官方研究域名，本次未有额外发布完成量化及代表性原图核对。"
       }
+    },
+    {
+      "id": "arxiv-cs.SE-verified-1",
+      "status": "partial",
+      "window_start": "2026-12-13",
+      "window_end": "2026-12-15",
+      "rolling_window_start": "2026-11-25",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.SE/2026-11",
+        "https://arxiv.org/list/cs.SE/2026-12"
+      ],
+      "queries": [
+        "arXiv cs.SE coding agent benchmark software engineering December 2026"
+      ],
+      "note": {
+        "en": "Sampled the December 14 announcement and date-window search results. Full listing and abstract screening remain incomplete.",
+        "zh": "抽查 12 月 14 日公告及日期窗口内的搜索结果。完整列表和摘要筛查尚未完成。"
+      }
+    },
+    {
+      "id": "arxiv-cs.AI-verified-1",
+      "status": "partial",
+      "window_start": "2026-12-13",
+      "window_end": "2026-12-15",
+      "rolling_window_start": "2026-11-25",
+      "urls": [
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.AI/2026-11",
+        "https://arxiv.org/list/cs.AI/2026-12"
+      ],
+      "queries": [
+        "arXiv cs.AI coding agent benchmark software engineering December 2026"
+      ],
+      "note": {
+        "en": "Sampled recent listings and searched for coding-agent harnesses and evaluations.",
+        "zh": "抽查近期列表，检索编程智能体运行框架及评测。"
+      }
+    },
+    {
+      "id": "rolling-verified-1",
+      "status": "partial",
+      "window_start": "2026-12-13",
+      "window_end": "2026-12-15",
+      "rolling_window_start": "2026-11-25",
+      "urls": [
+        "https://arxiv.org/html/2612.13801v1#S6.F26",
+        "https://arxiv.org/html/2612.09311v1#S1.F1",
+        "https://arxiv.org/html/2612.17333v1#S1.F1"
+      ],
+      "queries": [
+        "coding agent harness efficiency MiniMax Code",
+        "RouteMatrix coding agent routers model pools",
+        "Mini-Frontier-Lab training language models"
+      ],
+      "note": {
+        "en": "Targeted 21-day backfill verified three primary research reports. Screening all archive entries remains incomplete.",
+        "zh": "有针对性地检索 21 天窗口，核实三项一手研究报告。月度归档条目尚未全部筛查。"
+      }
     }
   ],
   "candidates": [
@@ -118,7 +177,22 @@
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.20489v1#S3.F3"
-      ]
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Gold/base admission and device-level checks support behavioral evaluation, with limited applications and repeats.",
+          "zh": "标准/基础实现对照与设备检查支持行为评测，应用及重复运行覆盖有限。"
+        },
+        "total": 84
+      },
+      "lab_matches": []
     },
     {
       "id": "goodcodebench-v5",
@@ -128,9 +202,9 @@
       "title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
       "primary_url": "https://arxiv.org/html/2612.07307v5",
       "channels": [
-        "arxiv-cs.SE",
         "arxiv-cs.AI",
         "arxiv-cs.CL",
+        "arxiv-cs.SE",
         "rolling"
       ],
       "topics": [
@@ -145,6 +219,23 @@
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.07307v5#S0.F1"
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Executable preservation checks and multiple judges expose a measurable review gap, with human calibration still limited.",
+          "zh": "可执行行为保持检查与多评判器揭示可量化的评审差距，人类校准仍有限。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "microsoft"
       ]
     },
     {
@@ -168,7 +259,22 @@
       },
       "visual_sources": [
         "https://arxiv.org/html/2612.17115v1#S3.F1"
-      ]
+      ],
+      "origins": [
+        "main",
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired comparisons and hidden tests support the report, with combined interventions and limited repeats.",
+          "zh": "成对比较与隐藏测试支持报告，干预混合且重复运行有限。"
+        },
+        "total": 68
+      },
+      "lab_matches": []
     },
     {
       "id": "unagi-v1",
@@ -240,25 +346,6 @@
       "reason": {
         "en": "Carried forward. Outstanding evidence and media checks remain incomplete.",
         "zh": "延续候选，证据或原图核对仍未完成。"
-      }
-    },
-    {
-      "id": "mini-frontier-lab-v1",
-      "work_id": "arxiv:2612.17333",
-      "published": "2026-12-10",
-      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
-      "primary_url": "https://arxiv.org/abs/2612.17333",
-      "channels": [
-        "rolling"
-      ],
-      "topics": [
-        "training",
-        "benchmarks"
-      ],
-      "decision": "pending_verification",
-      "reason": {
-        "en": "Current HTML is partial. Full evaluation configuration and media interpretation need further verification.",
-        "zh": "当前 HTML 不完整，完整评测配置和原图解读需继续核实。"
       }
     },
     {
@@ -492,8 +579,8 @@
       "title": "α-Smith: Workflow-Level Fuzzing for Agent Frameworks",
       "primary_url": "https://arxiv.org/html/2612.20320v1",
       "channels": [
-        "arxiv-cs.SE",
-        "arxiv-cs.AI"
+        "arxiv-cs.AI",
+        "arxiv-cs.SE"
       ],
       "topics": [
         "benchmarks",
@@ -504,10 +591,154 @@
         "en": "HTML conversion exposes only early sections. Complete evaluation and representative media remain to be checked.",
         "zh": "HTML 转换仅呈现前部章节，完整评测与代表性原图仍待检查。"
       }
+    },
+    {
+      "id": "minimax-code-v1",
+      "work_id": "arxiv:2612.13801",
+      "version": "v1",
+      "published": "2026-12-09",
+      "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+      "primary_url": "https://arxiv.org/html/2612.13801v1",
+      "channels": [
+        "rolling-verified-1",
+        "arxiv-cs.AI-verified-1"
+      ],
+      "topics": [
+        "harnesses",
+        "cost",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The common checkpoint isolates the harness comparison, with a single-run estimate from the authors.",
+        "zh": "相同检查点让框架对比更直接，结果来自作者的单次运行。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.13801v1#S6.F26"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The common checkpoint isolates the harness comparison, with a single-run estimate from the authors.",
+          "zh": "相同检查点让框架对比更直接，结果来自作者的单次运行。"
+        },
+        "total": 74
+      },
+      "lab_matches": []
+    },
+    {
+      "id": "routematrix-v1",
+      "work_id": "arxiv:2612.09311",
+      "version": "v1",
+      "published": "2026-12-06",
+      "title": "RouteMatrix: Do Routers Adapt to Different Model Pools in Agentic Coding?",
+      "primary_url": "https://arxiv.org/html/2612.09311v1",
+      "channels": [
+        "rolling-verified-1",
+        "arxiv-cs.SE-verified-1"
+      ],
+      "topics": [
+        "benchmarks",
+        "cost",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Changing the model pool tests routing stability, but only within two benchmarks and their pricing assumptions.",
+        "zh": "更换模型池可以检验路由稳定性，结论受两个基准及其价格假设限制。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.09311v1#S1.F1"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Changing the model pool tests routing stability, but only within two benchmarks and their pricing assumptions.",
+          "zh": "更换模型池可以检验路由稳定性，结论受两个基准及其价格假设限制。"
+        },
+        "total": 80
+      },
+      "lab_matches": [
+        "cmu"
+      ]
+    },
+    {
+      "id": "mini-frontier-lab-v1",
+      "work_id": "arxiv:2612.17333",
+      "version": "v1",
+      "published": "2026-12-11",
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "primary_url": "https://arxiv.org/html/2612.17333v1",
+      "channels": [
+        "arxiv-cs.AI-verified-1",
+        "rolling",
+        "rolling-verified-1"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The 29 executable tasks include a connected five-stage pipeline. Results depend on the eight-GPU setup and acceptance thresholds.",
+        "zh": "29 项可执行任务包含相连的五个阶段，结果取决于八卡配置与验收阈值。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.17333v1#S1.F1"
+      ],
+      "origins": [
+        "draft-7"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The 29 executable tasks include a connected five-stage pipeline. Results depend on the eight-GPU setup and acceptance thresholds.",
+          "zh": "29 项可执行任务包含相连的五个阶段，结果取决于八卡配置与验收阈值。"
+        },
+        "total": 80
+      },
+      "lab_matches": [
+        "berkeley",
+        "princeton",
+        "stanford",
+        "uw"
+      ]
     }
   ],
   "note": {
     "en": "No reader nominations. Three works verified, including two older original publication dates and one v5 revision. Current listing-title screening completed, while abstract, overlap, proceedings and rolling coverage remain partial.",
     "zh": "没有读者提名。核实三项研究，其中两项原始发布日期较早，一项覆盖 v5 修订。已完成当前列表标题筛查，摘要、重叠窗口、会议及滚动覆盖仍为部分。"
+  },
+  "review": {
+    "shortlists": {
+      "main": [
+        "goodcodebench-v5",
+        "swe-openharmony-v1",
+        "single-turn-clarification-v1"
+      ],
+      "draft-7": [
+        "goodcodebench-v5",
+        "swe-openharmony-v1",
+        "single-turn-clarification-v1",
+        "minimax-code-v1",
+        "routematrix-v1",
+        "mini-frontier-lab-v1"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": []
   }
 }

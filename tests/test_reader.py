@@ -21,6 +21,7 @@ class ReaderTests(unittest.TestCase):
         self.root = Path(directory.name)
         for name in ("render_digest.py", "digest.html.template", "topics.json"):
             shutil.copyfile(ROOT / name, self.root / name)
+        shutil.copytree(ROOT / "scripts", self.root / "scripts")
         shutil.copytree(ROOT / "figures", self.root / "figures")
         for folder in ("editions", "discovery"):
             (self.root / folder).mkdir()
@@ -44,10 +45,15 @@ class ReaderTests(unittest.TestCase):
         selected = []
         if item:
             source = next(c for c in original["candidates"] if c["work_id"] == item["work_id"])
-            selected.append(dict(source, id=item["id"], version=item["version"]))
+            rating = dict(item["rating"])
+            rating["total"] = sum(rating[key] * weight for key, weight in
+                                  (("evidence", 10), ("contribution", 6), ("relevance", 4)))
+            selected.append(dict(source, id=item["id"], version=item["version"],
+                                 rating=rating, origins=["fixture"]))
         self.write("editions", {"date": NEW_DAY, "window_start": "2026-11-21",
                                 "intro": BILINGUAL, "items": [item] if item else []})
-        self.write("discovery", dict(original, date=NEW_DAY, candidates=selected))
+        self.write("discovery", dict(original, date=NEW_DAY, candidates=selected,
+                                     review={"shortlists": {"fixture": [r["id"] for r in selected]}}))
 
     def test_archive_and_same_day_rerun(self):
         original = (self.root / "editions" / f"{INITIAL_DAY}.json").read_bytes()

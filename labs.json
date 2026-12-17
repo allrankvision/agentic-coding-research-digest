@@ -1,0 +1,77 @@
+{
+  "stanford": [
+    "Stanford CRFM",
+    "https://crfm.stanford.edu/",
+    "Stanford University"
+  ],
+  "berkeley": [
+    "Berkeley Sky Computing Lab",
+    "https://sky.cs.berkeley.edu/",
+    "University of California, Berkeley",
+    "UC Berkeley"
+  ],
+  "mit": [
+    "MIT CSAIL",
+    "https://www.csail.mit.edu/",
+    "MIT",
+    "Massachusetts Institute of Technology"
+  ],
+  "cmu": [
+    "Carnegie Mellon School of Computer Science",
+    "https://www.cs.cmu.edu/",
+    "Carnegie Mellon University"
+  ],
+  "tsinghua": [
+    "清华大学计算机系",
+    "https://www.cs.tsinghua.edu.cn/",
+    "Tsinghua University",
+    "清华大学"
+  ],
+  "microsoft": [
+    "Microsoft Research",
+    "https://www.microsoft.com/en-us/research/",
+    "Microsoft"
+  ],
+  "deepmind": [
+    "Google DeepMind",
+    "https://deepmind.google/research/",
+    "DeepMind"
+  ],
+  "princeton": [
+    "Princeton NLP",
+    "https://princeton-nlp.github.io/",
+    "Princeton University"
+  ],
+  "uw": [
+    "UW NLP",
+    "https://www.cs.washington.edu/research/nlp/",
+    "University of Washington"
+  ],
+  "anthropic": [
+    "Anthropic Engineering",
+    "https://www.anthropic.com/engineering",
+    "Anthropic"
+  ],
+  "openai": [
+    "OpenAI",
+    "https://openai.com/research/"
+  ],
+  "cursor": [
+    "Cursor",
+    "https://cursor.com/blog",
+    "Anysphere"
+  ],
+  "github": [
+    "GitHub Research",
+    "https://github.blog/ai-and-ml/",
+    "GitHub"
+  ],
+  "swebench": [
+    "SWE-bench",
+    "https://www.swebench.com/"
+  ],
+  "huggingface": [
+    "Hugging Face",
+    "https://huggingface.co/blog"
+  ]
+}
