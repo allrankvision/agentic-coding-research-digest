@@ -90,6 +90,43 @@
         "en": "Checked the official Codex release. No quantitative result and representative media verified for selection.",
         "zh": "查看 Codex 官方发布，尚未核实可供入选的量化结果及代表性原图。"
       }
+    },
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-11-23",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/abs/2612.15434",
+        "https://arxiv.org/abs/2612.03336",
+        "https://arxiv.org/abs/2612.10221",
+        "https://arxiv.org/abs/2612.02273",
+        "https://arxiv.org/abs/2612.15607",
+        "https://arxiv.org/abs/2612.17228",
+        "https://arxiv.org/abs/2612.13330"
+      ],
+      "note": {
+        "en": "Sampled recent cs.SE, cs.AI and cs.CL listings and a topical 21-day backfill. Queries covered coding-agent repository benchmarks, cost evaluation and coordination. Full monthly archives and proceedings were not systematically scanned.",
+        "zh": "抽查 cs.SE、cs.AI、cs.CL 近期列表并按主题回扫 21 天，查询仓库基准、成本评测和协同。完整月度档案及会议未系统遍历。"
+      }
+    },
+    {
+      "id": "github",
+      "status": "partial",
+      "window_start": "2026-12-11",
+      "urls": [
+        "https://github.com/openai/codex/releases",
+        "https://github.com/anthropics/claude-code/releases",
+        "https://github.com/Max6617/agent-cost-pitfalls",
+        "https://github.com/LegoX/ProgramGen",
+        "https://github.com/AgentOptimizer/agentopt"
+      ],
+      "note": {
+        "en": "Sampled two release feeds and verified linked repositories. The sampled standalone release entries did not yield a selected outcome study.",
+        "zh": "抽查两条发版渠道并核对关联仓库。抽查到的独立发布条目没有符合本期选题的结果研究。"
+      }
     }
   ],
   "candidates": [
@@ -374,6 +411,102 @@
         "en": "Published Dec 11 UTC, Dec 12 Beijing. Quantitative and media evidence remain unverified.",
         "zh": "UTC 12 月 11 日发布，北京时间为 12 月 12 日。量化与原图证据仍待核实。"
       }
+    },
+    {
+      "id": "code-mode-cost-v1",
+      "work_id": "arxiv:2612.15434",
+      "title": "Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.15434",
+      "channels": [
+        "arxiv",
+        "github"
+      ],
+      "topics": [
+        "cost",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Gateway metering and counterbalanced reruns make the comparison inspectable. The effect varies across suites.",
+        "zh": "网关计量和顺序对调复跑使对照可核查，结果随任务集变化。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.15434v1#S8.F2"
+      ]
+    },
+    {
+      "id": "programgen-v1",
+      "work_id": "arxiv:2612.03336",
+      "title": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03336",
+      "channels": [
+        "arxiv",
+        "github"
+      ],
+      "topics": [
+        "training",
+        "long-horizon",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Public artifacts and multiple executable evaluations support the result, while the student-model scope remains narrow.",
+        "zh": "提供公开制品和多项可执行评测，学生模型覆盖范围仍有限。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.03336v1#S3.F3"
+      ]
+    },
+    {
+      "id": "swarm-visibility-v1",
+      "work_id": "arxiv:2612.10221",
+      "title": "Full Visibility Makes Agent Swarms Converge Prematurely",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10221",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The visibility-controlled runs suggest a coordination effect. The main task and replicate count limit generalization.",
+        "zh": "控制可见范围的对照显示协同差异，主任务和重复次数限制了泛化。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.10221v1#Sx5.F2"
+      ]
+    },
+    {
+      "id": "training-free-delegation-v1",
+      "work_id": "arxiv:2612.02273",
+      "title": "Does Training-Free Delegation Improve Cost Efficiency in Multi-Agent Software Engineering Systems? An Empirical Study",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.02273",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "harnesses",
+        "review",
+        "cost"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched configurations and two task families support the cost comparison. Accuracy conclusions remain limited by the samples.",
+        "zh": "配对配置和两类任务支持成本对照，任务表现结论受样本限制。"
+      },
+      "version": "v1",
+      "visual_sources": [
+        "https://arxiv.org/html/2612.02273v1#S4.F4"
+      ]
     }
   ],
   "note": {

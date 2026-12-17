@@ -31,6 +31,32 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "Verify the artifact at the boundary",
+        "zh": "在交付边界核验证据"
+      },
+      "summary": {
+        "en": "SpecMut checks the link between requirements and tests. CURVE changes the scoring lens on the same stopped runs.",
+        "zh": "SpecMut 检查规格条款和测试的对应关系。CURVE 对同一批停止运行使用两种判分口径。"
+      },
+      "links": [
+        {
+          "id": "specmut-v1",
+          "label": {
+            "en": "SpecMut",
+            "zh": "SpecMut"
+          }
+        },
+        {
+          "id": "curve-step-limits-v1",
+          "label": {
+            "en": "CURVE",
+            "zh": "CURVE"
+          }
+        }
+      ]
     }
   ],
   "items": [
@@ -425,6 +451,361 @@
           ]
         }
       ]
+    },
+    {
+      "id": "specmut-v1",
+      "work_id": "arxiv:2612.16085",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Rethinking Mutation Testing When the Natural Language Specification Is the Program",
+        "zh": "Rethinking Mutation Testing When the Natural Language Specification Is the Program"
+      },
+      "byline": "Jinhan Kim and Paolo Tonella",
+      "published": "2026-12-10",
+      "backfill": "discovery",
+      "topics": [
+        "benchmarks",
+        "review"
+      ],
+      "summary": {
+        "en": "SpecMut measures whether tests respond to changes in a natural-language specification. Across 207 reference-valid tasks, mean grounding ratio was 92.0% while mean specification coverage was 39.4%.",
+        "zh": "SpecMut 测量测试是否能察觉自然语言规格变化。207 项参考有效任务中，平均测试关联率为 92.0%，平均规格覆盖率为 39.4%。"
+      },
+      "problem": {
+        "en": "When a program is regenerated from a specification, how can we check that the test suite exercises its stated requirements?",
+        "zh": "程序由规格重新生成时，如何核查测试套件是否触达明示的需求？"
+      },
+      "method": {
+        "en": "Change individual specification clauses, regenerate programs and track which tests detect the resulting behaviors.",
+        "zh": "修改单条规格、重新生成程序，并追踪哪些测试能检出行为变化。"
+      },
+      "outcome": {
+        "en": "Tests detected 1,562 of 4,090 evaluable mutants. Many survivors reflected a generator that failed to implement the changed requirement, which calls for separate diagnosis.",
+        "zh": "测试检出了 4,090 个可评估变异中的 1,562 个。很多未检出的变异源于生成器未落实变更需求，需要单独诊断。"
+      },
+      "caveat": {
+        "en": "Coverage depends on which mutations can be generated and expressed in code. Results here are from function-level benchmark tasks.",
+        "zh": "覆盖率取决于哪些变异可生成并能体现在代码里。这里的结果来自函数级基准题。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setting",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "LiveCodeBench and HumanEval+, 207 reference-valid tasks, 1,930 clauses and 4,090 evaluable mutants.",
+            "zh": "LiveCodeBench 与 HumanEval+ 共 207 项参考有效任务、1,930 条规格和 4,090 个可评估变异。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported study",
+            "zh": "作者报告的研究"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Università della Svizzera italiana (USI)",
+            "zh": "瑞士意大利语区大学（USI）"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Numbered author figure",
+            "zh": "作者原图"
+          },
+          "url": "https://arxiv.org/html/2612.16085v1#S3.F2"
+        },
+        {
+          "label": {
+            "en": "Versioned results",
+            "zh": "版本化结果"
+          },
+          "url": "https://arxiv.org/html/2612.16085v1#S5.SS1"
+        },
+        {
+          "label": {
+            "en": "Publication history",
+            "zh": "发表记录"
+          },
+          "url": "https://arxiv.org/abs/2612.16085"
+        },
+        {
+          "label": {
+            "en": "Published authors and affiliations",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.16085v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "title": {
+            "en": "Figure 2 · From specification clauses to test evidence",
+            "zh": "图 2 · 从规格条款追到测试证据"
+          },
+          "caption": {
+            "en": "Trace a clause mutation through code regeneration and test execution, then see where its evidence lands in the clause–test matrix.",
+            "zh": "沿着一条修改过的规格观察代码重新生成和测试执行，再看证据落在条款与测试矩阵的哪里。"
+          },
+          "alt": {
+            "en": "Pipeline that maps natural-language specification mutations to tests that detect changed behavior.",
+            "zh": "把自然语言规格变异映射到能检测行为变化的测试的流程图。"
+          },
+          "credit": {
+            "en": "Jinhan Kim and Paolo Tonella · arXiv v1",
+            "zh": "Jinhan Kim and Paolo Tonella · 论文 v1"
+          },
+          "kind": "image",
+          "asset": "specmut-v1-figure-2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "The metrics describe different directions of the clause–test relationship, and their percentages use different denominators.",
+            "zh": "两个百分比分别描述从测试到条款和从条款到测试的关联，分母不同。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Mean grounding ratio, test-side",
+                "zh": "平均测试关联率，按测试计"
+              },
+              "values": [
+                "92.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mean specification coverage, clause-side",
+                "zh": "平均规格覆盖率，按条款计"
+              },
+              "values": [
+                "39.4%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mutants detected by the tests",
+                "zh": "被测试检出的变异"
+              },
+              "values": [
+                "1,562 / 4,090"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A repeatable mutation protocol and explicit denominators support the result. The generator limits the interpretation of surviving mutants.",
+          "zh": "可重复的变异流程和明确的分母支持结果，生成器能力限制了对未检出变异的解释。"
+        }
+      }
+    },
+    {
+      "id": "curve-step-limits-v1",
+      "work_id": "arxiv:2612.06816",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent",
+        "zh": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent"
+      },
+      "byline": "Amit Singh Bhatti and Vishal Vaddina",
+      "published": "2026-12-04",
+      "backfill": "discovery",
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "summary": {
+        "en": "On the same 150 SWE-bench Verified tasks at a 30-step stop, the authors’ two grading rules ranked GPT-5.4-mini and MiniMax-M3 in opposite order under both evaluated harnesses.",
+        "zh": "在同一批 150 道 SWE-bench Verified 任务上，统一到第 30 步停止后，两种判分口径在两个框架中都让 GPT-5.4-mini 与 MiniMax-M3 的排名互换。"
+      },
+      "problem": {
+        "en": "What does a step-limited agent leaderboard measure when an agent leaves working code without explicitly submitting it?",
+        "zh": "在限步排行榜里，如果智能体留下能工作的代码但未明确提交，得分衡量的是什么？"
+      },
+      "method": {
+        "en": "Rerun two models at a real 30-call cap and grade the same runs using explicit completion and the repository contents at the stopping point.",
+        "zh": "让两个模型在真实的 30 次调用上限下运行，对同一份记录分别按明确提交和停止时仓库内容判分。"
+      },
+      "outcome": {
+        "en": "Completion-only favors GPT-5.4-mini by 22 and 32 points. Scoring the stopped state favors MiniMax-M3 by 13 and 20 points, respectively.",
+        "zh": "只计完成时 GPT-5.4-mini 分别领先 22 和 32 个百分点。按停止状态计分时，MiniMax-M3 则分别领先 13 和 20 个百分点。"
+      },
+      "caveat": {
+        "en": "The ranking reversal is specific to the tested pair, tasks, harnesses and budget. The paper documents exposure to external code and reports a post-hoc sensitivity check.",
+        "zh": "排名反转适用于所测模型对、任务、框架和预算。论文记录了外部代码接触，并给出事后敏感性核查。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setting",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "150 held-out SWE-bench Verified tasks, two harnesses and a real 30-model-call cap. Margins summarize the two harnesses.",
+            "zh": "150 道留出 SWE-bench Verified 题，两个运行框架，真实上限为 30 次模型调用。表中列出两个框架的优势幅度。"
+          }
+        },
+        {
+          "label": {
+            "en": "Evidence attribution",
+            "zh": "证据归属"
+          },
+          "detail": {
+            "en": "Author-reported study",
+            "zh": "作者报告的研究"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Phi Labs, Quantiphi",
+            "zh": "Quantiphi 旗下 Phi Labs"
+          }
+        ],
+        "source": 3
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Numbered author figure",
+            "zh": "作者原图"
+          },
+          "url": "https://arxiv.org/html/2612.06816v1#S0.F1"
+        },
+        {
+          "label": {
+            "en": "Versioned results",
+            "zh": "版本化结果"
+          },
+          "url": "https://arxiv.org/html/2612.06816v1#S6.SS1"
+        },
+        {
+          "label": {
+            "en": "Publication history",
+            "zh": "发表记录"
+          },
+          "url": "https://arxiv.org/abs/2612.06816"
+        },
+        {
+          "label": {
+            "en": "Published authors and affiliations",
+            "zh": "发表版作者署名"
+          },
+          "url": "https://arxiv.org/pdf/2612.06816v1#page=1"
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · Two scoring rules, opposite winners",
+            "zh": "图 1 · 两种判分口径得出相反排名"
+          },
+          "caption": {
+            "en": "Compare the paired differences when only explicit submissions count and when the repository left at the stop is graded. The other figure panels illustrate different budgets and should be read separately.",
+            "zh": "对照只计正式提交和评测停机时仓库状态的配对差值。图中其余面板对应不同预算，需要分别解读。"
+          },
+          "alt": {
+            "en": "Author figure contrasting completion-only and stopped-state evaluation at limited steps.",
+            "zh": "对照限步条件下仅计正式提交和评测停止状态的作者图。"
+          },
+          "credit": {
+            "en": "Amit Singh Bhatti and Vishal Vaddina · arXiv v1 · rendered from the paper PDF",
+            "zh": "Amit Singh Bhatti and Vishal Vaddina · 论文 v1 · 从论文 PDF 渲染"
+          },
+          "kind": "image",
+          "asset": "curve-v1-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          },
+          "caption": {
+            "en": "Point differences compare the two models on the same runs. The favored model differs between rows.",
+            "zh": "百分点差值比较相同运行中的两个模型，两行的领先模型不同。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "terminus-2 / mini-swe-agent",
+              "zh": "terminus-2 / mini-swe-agent"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Completion-only margin, GPT-5.4-mini ahead",
+                "zh": "只计完成，GPT-5.4-mini 领先"
+              },
+              "values": [
+                "22 pp / 32 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "Stopped-state margin, MiniMax-M3 ahead",
+                "zh": "按停止状态计分，MiniMax-M3 领先"
+              },
+              "values": [
+                "13 pp / 20 pp"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The preregistered real-cap comparison isolates the scoring rule. External-code exposure and the small model set limit generalization.",
+          "zh": "预注册的真实限步对照隔离了判分口径，外部代码接触和模型覆盖限制了外推。"
+        }
+      }
     }
   ]
 }

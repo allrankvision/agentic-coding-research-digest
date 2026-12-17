@@ -94,6 +94,65 @@
         "en": "Official releases opened and official-domain research searched. No additional release passed quantitative and representative-media checks in this run.",
         "zh": "打开官方发布并搜索官方研究域名，本次未有额外发布完成量化及代表性原图核对。"
       }
+    },
+    {
+      "id": "arxiv-cs.SE-verified-1",
+      "status": "partial",
+      "window_start": "2026-12-13",
+      "window_end": "2026-12-15",
+      "rolling_window_start": "2026-11-25",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.SE/2026-11",
+        "https://arxiv.org/list/cs.SE/2026-12"
+      ],
+      "queries": [
+        "arXiv cs.SE coding agent benchmark software engineering December 2026"
+      ],
+      "note": {
+        "en": "Sampled the December 14 announcement and date-window search results. Full listing and abstract screening remain incomplete.",
+        "zh": "抽查 12 月 14 日公告及日期窗口内的搜索结果。完整列表和摘要筛查尚未完成。"
+      }
+    },
+    {
+      "id": "arxiv-cs.AI-verified-1",
+      "status": "partial",
+      "window_start": "2026-12-13",
+      "window_end": "2026-12-15",
+      "rolling_window_start": "2026-11-25",
+      "urls": [
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.AI/2026-11",
+        "https://arxiv.org/list/cs.AI/2026-12"
+      ],
+      "queries": [
+        "arXiv cs.AI coding agent benchmark software engineering December 2026"
+      ],
+      "note": {
+        "en": "Sampled recent listings and searched for coding-agent harnesses and evaluations.",
+        "zh": "抽查近期列表，检索编程智能体运行框架及评测。"
+      }
+    },
+    {
+      "id": "rolling-verified-1",
+      "status": "partial",
+      "window_start": "2026-12-13",
+      "window_end": "2026-12-15",
+      "rolling_window_start": "2026-11-25",
+      "urls": [
+        "https://arxiv.org/html/2612.13801v1#S6.F26",
+        "https://arxiv.org/html/2612.09311v1#S1.F1",
+        "https://arxiv.org/html/2612.17333v1#S1.F1"
+      ],
+      "queries": [
+        "coding agent harness efficiency MiniMax Code",
+        "RouteMatrix coding agent routers model pools",
+        "Mini-Frontier-Lab training language models"
+      ],
+      "note": {
+        "en": "Targeted 21-day backfill verified three primary research reports. Screening all archive entries remains incomplete.",
+        "zh": "有针对性地检索 21 天窗口，核实三项一手研究报告。月度归档条目尚未全部筛查。"
+      }
     }
   ],
   "candidates": [
@@ -240,25 +299,6 @@
       "reason": {
         "en": "Carried forward. Outstanding evidence and media checks remain incomplete.",
         "zh": "延续候选，证据或原图核对仍未完成。"
-      }
-    },
-    {
-      "id": "mini-frontier-lab-v1",
-      "work_id": "arxiv:2612.17333",
-      "published": "2026-12-10",
-      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
-      "primary_url": "https://arxiv.org/abs/2612.17333",
-      "channels": [
-        "rolling"
-      ],
-      "topics": [
-        "training",
-        "benchmarks"
-      ],
-      "decision": "pending_verification",
-      "reason": {
-        "en": "Current HTML is partial. Full evaluation configuration and media interpretation need further verification.",
-        "zh": "当前 HTML 不完整，完整评测配置和原图解读需继续核实。"
       }
     },
     {
@@ -504,6 +544,81 @@
         "en": "HTML conversion exposes only early sections. Complete evaluation and representative media remain to be checked.",
         "zh": "HTML 转换仅呈现前部章节，完整评测与代表性原图仍待检查。"
       }
+    },
+    {
+      "id": "minimax-code-v1",
+      "work_id": "arxiv:2612.13801",
+      "version": "v1",
+      "published": "2026-12-09",
+      "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+      "primary_url": "https://arxiv.org/html/2612.13801v1",
+      "channels": [
+        "rolling-verified-1",
+        "arxiv-cs.AI-verified-1"
+      ],
+      "topics": [
+        "harnesses",
+        "cost",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The common checkpoint isolates the harness comparison, with a single-run estimate from the authors.",
+        "zh": "相同检查点让框架对比更直接，结果来自作者的单次运行。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.13801v1#S6.F26"
+      ]
+    },
+    {
+      "id": "routematrix-v1",
+      "work_id": "arxiv:2612.09311",
+      "version": "v1",
+      "published": "2026-12-06",
+      "title": "RouteMatrix: Do Routers Adapt to Different Model Pools in Agentic Coding?",
+      "primary_url": "https://arxiv.org/html/2612.09311v1",
+      "channels": [
+        "rolling-verified-1",
+        "arxiv-cs.SE-verified-1"
+      ],
+      "topics": [
+        "benchmarks",
+        "cost",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Cross-pool comparisons directly test robustness within two benchmarks and the chosen cost conditions.",
+        "zh": "跨模型池对比直接检验了指定成本条件和两个基准内的稳健性。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.09311v1#S1.F1"
+      ]
+    },
+    {
+      "id": "mini-frontier-lab-v1",
+      "work_id": "arxiv:2612.17333",
+      "version": "v1",
+      "published": "2026-12-11",
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "primary_url": "https://arxiv.org/html/2612.17333v1",
+      "channels": [
+        "rolling-verified-1",
+        "arxiv-cs.AI-verified-1"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Executable tasks and explicit acceptance criteria support reproducibility within the benchmark setup.",
+        "zh": "可执行任务和明确验收标准支持在基准配置内复现。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.17333v1#S1.F1"
+      ]
     }
   ],
   "note": {
