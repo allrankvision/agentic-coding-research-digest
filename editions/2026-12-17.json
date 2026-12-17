@@ -1,0 +1,1654 @@
+{
+  "date": "2026-12-17",
+  "window_start": "2026-12-15",
+  "intro": {
+    "en": "Eight studies and reviews cover exploratory GUI tests, patch quality, review feedback, CUDA porting, parallel coding sessions, in-run measurements, repository questions and inherited project state. The edition includes verified backfills.",
+    "zh": "本期八项研究与综述涵盖 GUI 探索测试、补丁质量、评审反馈、CUDA 移植、并发编程会话、运行中测量、仓库问答与项目状态继承，包含已核实的补录。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What changes when the test changes",
+        "zh": "评测条件改变时，结果如何变化"
+      },
+      "summary": {
+        "en": "Compare open-ended testing with guided scenarios, and inspect how reference code and inherited patches change the interpretation of a pass rate.",
+        "zh": "比较开放测试与给定场景，再看参考实现和继承补丁如何改变通过率的含义。"
+      },
+      "links": [
+        {
+          "id": "swe-sweep-gui-v1",
+          "label": {
+            "en": "GUI testing",
+            "zh": "GUI 测试"
+          }
+        },
+        {
+          "id": "dragstrip-v1",
+          "label": {
+            "en": "CUDA porting",
+            "zh": "CUDA 移植"
+          }
+        },
+        {
+          "id": "tasks-to-projects-v1",
+          "label": {
+            "en": "Inherited state",
+            "zh": "继承状态"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What happens around the patch",
+        "zh": "补丁前后有哪些成本"
+      },
+      "summary": {
+        "en": "Read patch structure next to in-run feedback, then compare reviewing, concurrent supervision and repository exploration.",
+        "zh": "将补丁结构与运行中反馈对照，再比较评审、并发监督与仓库探索。"
+      },
+      "links": [
+        {
+          "id": "same-issues-patches-v1",
+          "label": {
+            "en": "Patch structure",
+            "zh": "补丁结构"
+          }
+        },
+        {
+          "id": "metrics-in-loop-v1",
+          "label": {
+            "en": "Feedback",
+            "zh": "反馈"
+          }
+        },
+        {
+          "id": "review-actionability-v1",
+          "label": {
+            "en": "Review filtering",
+            "zh": "评审筛选"
+          }
+        },
+        {
+          "id": "unagi-v1",
+          "label": {
+            "en": "Concurrent supervision",
+            "zh": "并发监督"
+          }
+        },
+        {
+          "id": "jet-v2",
+          "label": {
+            "en": "Tool-use efficiency",
+            "zh": "工具效率"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "swe-sweep-gui-v1",
+      "work_id": "arxiv:2612.23840",
+      "version": "v1",
+      "published": "2026-12-15",
+      "type": "paper",
+      "title": {
+        "en": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
+        "zh": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents"
+      },
+      "byline": "Xiangyang Wang et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "THU",
+            "zh": "清华大学（THU）"
+          },
+          {
+            "en": "UIUC",
+            "zh": "伊利诺伊大学厄巴纳－香槟分校（UIUC）"
+          },
+          {
+            "en": "NTU",
+            "zh": "NTU（论文机构缩写）"
+          },
+          {
+            "en": "HKUST",
+            "zh": "香港科技大学（HKUST）"
+          },
+          {
+            "en": "PKU",
+            "zh": "北京大学（PKU）"
+          },
+          {
+            "en": "Einsia.AI",
+            "zh": "Einsia.AI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Autonomous GUI testing remains difficult when agents must decide what to test.",
+        "zh": "当测试目标也由智能体自行决定时，自主 GUI 测试仍然困难。"
+      },
+      "problem": {
+        "en": "A repair task starts with a reported failure, while exploratory testing asks the agent to choose behaviors, actions and expected outcomes. The study measures how well coding agents can discover defects in real desktop software under that open-ended protocol.",
+        "zh": "修复任务从已报告的故障出发，探索测试则要求智能体自行选择行为、操作与预期结果。研究衡量编程智能体在这种开放式条件下发现真实桌面软件缺陷的能力。"
+      },
+      "method": {
+        "en": "The authors pin 110 Linux applications and reproduce 2,312 historical reference bugs. Agents get the application, manual and GUI, shell and script tools in an isolated VM for up to six hours. A separate 24-target study varies how much test guidance two models receive.",
+        "zh": "作者固定 110 个 Linux 应用版本，并复核 2,312 个历史参考缺陷。智能体在隔离虚拟机内获得应用、手册以及 GUI、终端和脚本工具，最多运行六小时。另一个包含 24 个目标的实验改变两个模型所获测试提示的详细程度。"
+      },
+      "outcome": {
+        "en": "The authors report that GPT-6.2-Astra at max effort matches 302 of 2,312 reference bugs (13.06%) across all applications. On the smaller diagnostic set at high effort, Astra matches 1 of 24 without hints and 22 of 24 with a concrete scenario. The gap measures the cost of deciding how to test on those sampled tasks.",
+        "zh": "作者报告，最高推理强度下 GPT-6.2-Astra 在全部应用中匹配 302 / 2,312 个参考缺陷（13.06%）。在较小的诊断样本中，高推理强度的 Astra 无提示时匹配 1 / 24 个，获得具体场景后匹配 22 / 24 个。这个差距体现了在该样本上自行设计测试的难度。"
+      },
+      "caveat": {
+        "en": "The main score measures recall of known bugs, and unmatched reports receive neither credit nor penalty. The diagnostic subset spans just 12 applications. An editorial next test is to independently verify sampled unmatched reports and measure precision alongside recall on more applications.",
+        "zh": "主分数衡量已知缺陷的召回率，未匹配报告既不计分也不扣分。诊断子集只覆盖 12 个应用。编辑判断是，应独立验证抽样的未匹配报告，并在更多应用中同时测量精确率与召回率。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "11 models, 21 model–harness–effort configurations, 2,310 runs. Main grader is GPT-6-Sol at max effort. The Table 3 diagnostic uses GPT-6.2-Astra and Claude Opus 5.5 at high effort.",
+            "zh": "11 个模型、21 种模型／框架／推理强度配置，共 2,310 次运行。主评判由最高推理强度的 GPT-6-Sol 执行。表 3 诊断使用高推理强度的 GPT-6.2-Astra 与 Claude Opus 5.5。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.23840v1#page=1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23840v1#S3.T3",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23840v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23840v1#S2.SS3",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.23840",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23840v1#S3.T2",
+          "label": {
+            "en": "Full configuration results",
+            "zh": "完整配置结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Test environment and discovery",
+            "zh": "图 1 · 测试环境与发现率"
+          },
+          "caption": {
+            "en": "Read the available inputs at left and the configuration-level discovery rates at right.",
+            "zh": "左侧列出可用输入，右侧展示各配置的缺陷发现率。"
+          },
+          "alt": {
+            "en": "Author overview of the testing workflow, dataset and discovery rates.",
+            "zh": "作者原图展示测试流程、数据集与发现率。"
+          },
+          "credit": {
+            "en": "Wang et al., v1, Figure 1",
+            "zh": "Wang 等，v1 图 1"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.23840v1/fig_teaser.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Discovery on the 24-target diagnostic",
+            "zh": "24 个目标上的诊断结果"
+          },
+          "caption": {
+            "en": "These high-effort runs use the same targets at increasing levels of guidance.",
+            "zh": "各组高推理强度运行使用相同目标，逐步增加提示。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "GPT-6.2-Astra",
+              "zh": "GPT-6.2-Astra"
+            },
+            {
+              "en": "Claude Opus 5.5",
+              "zh": "Claude Opus 5.5"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Open-ended",
+                "zh": "开放测试"
+              },
+              "values": [
+                "1/24 (4.2%)",
+                "0/24 (0.0%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Functional area",
+                "zh": "给出功能区域"
+              },
+              "values": [
+                "6/24 (25.0%)",
+                "4/24 (16.7%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Concrete scenario",
+                "zh": "给出具体场景"
+              },
+              "values": [
+                "22/24 (91.7%)",
+                "17/24 (70.8%)"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Pinned software and verified reference bugs support the benchmark, with limited evidence for discoveries outside the reference set.",
+          "zh": "固定软件版本和经核对的参考缺陷支持评测，但参考集之外的发现证据有限。"
+        }
+      }
+    },
+    {
+      "id": "review-actionability-v1",
+      "work_id": "arxiv:2612.24188",
+      "version": "v1",
+      "published": "2026-12-15",
+      "type": "paper",
+      "title": {
+        "en": "From Open Source to Industry: An Experience Report on Actionability Prediction for Agentic Code Reviews",
+        "zh": "From Open Source to Industry: An Experience Report on Actionability Prediction for Agentic Code Reviews"
+      },
+      "byline": "Xiaoping Yu et al.",
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "The University of Melbourne",
+            "zh": "墨尔本大学"
+          },
+          {
+            "en": "Atlassian",
+            "zh": "Atlassian"
+          }
+        ]
+      },
+      "summary": {
+        "en": "The study measures how often developers act on agent reviews and evaluates filters for those comments.",
+        "zh": "研究衡量开发者采纳智能体评审意见的频率，并评估评论筛选。"
+      },
+      "problem": {
+        "en": "Agent review can produce more comments than developers can investigate. A response may be implemented away from the commented line, so the study asks whether review-time information predicts later action across repositories.",
+        "zh": "智能体评审生成的评论可能超出开发者能检查的数量。开发者可能在评论行之外作出修改，因此这项研究检验评审时可见的信息能否预测不同仓库中的后续采纳。"
+      },
+      "method": {
+        "en": "The authors use semantic links to the final pull request to label developer action in 10,000 open-source comments and 12,000 Atlassian comments. They train predictors on open-source comments, keep whole pull requests together in each partition, and compare time-based and external performance with zero-shot baselines.",
+        "zh": "作者用评论与拉取请求最终状态之间的语义联系标注开发者行动，样本含一万条开源评论及一万两千条 Atlassian 评论。模型在开源评论上训练，按拉取请求分组切分，并在时间切分和外部数据上与零样本基线比较。"
+      },
+      "outcome": {
+        "en": "On the later open-source test set, fine-tuned Llama with comment text reaches 62.34% balanced accuracy and a 27.01% false-alarm rate. The best zero-shot balanced accuracy reported there is 60.07%, with 35.56% false alarms. In a separate threshold-transfer test, Llama retains 95.54% of actioned Atlassian comments and filters 10.26% of non-actioned ones.",
+        "zh": "在时间靠后的开源测试集上，微调的 Llama 仅用评论文本达到 62.34% 平衡准确率，误报率为 27.01%。该测试中报告的最高零样本平衡准确率为 60.07%，误报率为 35.56%。在独立的阈值迁移测试中，Llama 保留 95.54% 的 Atlassian 已采纳评论，并过滤 10.26% 的未采纳评论。"
+      },
+      "caveat": {
+        "en": "Developer action is a behavioral proxy, and a comment can be valuable even when it is left unaddressed. Manual validation covers 100 GitHub and 30 Atlassian comments. Editorially, prospective evaluation should track missed valuable findings and developer review effort.",
+        "zh": "开发者行动是行为代理指标，评论即使未被采纳也可能有价值。人工校验涵盖 100 条 GitHub 评论和 30 条 Atlassian 评论。编辑判断是，前瞻评测应跟踪漏掉的有价值问题和开发者的评审投入。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Llama-3.2-1B-Instruct uses LoRA. The time-based test is one chronological PR-level split, and the industrial dataset comes from Atlassian RovoDev. arXiv reports acceptance to ICSE 2027 SEIP.",
+            "zh": "Llama-3.2-1B-Instruct 使用 LoRA。按时间的测试只做一次拉取请求级时间切分，工业数据来自 Atlassian RovoDev。arXiv 记录其已被 ICSE 2027 SEIP 接收。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.24188v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24188v1#S4.T4",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24188v1#S4.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24188v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.24188",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24188v1#S4.T7",
+          "label": {
+            "en": "Atlassian transfer results",
+            "zh": "Atlassian 迁移结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · Retention and filtering trade-off",
+            "zh": "图 3 · 保留与筛选的权衡"
+          },
+          "caption": {
+            "en": "Compare how threshold policies move retained actioned comments and filtered non-actioned comments.",
+            "zh": "查看不同阈值策略如何影响已采纳评论保留率与未采纳评论过滤率。"
+          },
+          "alt": {
+            "en": "Author plots of review gateway retention and filtering under different policies.",
+            "zh": "作者原图对比不同策略下的评论保留与过滤。"
+          },
+          "credit": {
+            "en": "Yu et al., v1, Figure 3",
+            "zh": "Yu 等，v1 图 3"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.24188v1/rq3_gateway_policy_tradeoff.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Chronological open-source test",
+            "zh": "开源数据时间切分测试"
+          },
+          "caption": {
+            "en": "Balanced accuracy averages class recall. The false-alarm rate is measured on non-actioned comments.",
+            "zh": "平衡准确率为各类别召回率的平均值。误报率在未采纳评论上计算。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Balanced accuracy",
+              "zh": "平衡准确率"
+            },
+            {
+              "en": "False-alarm rate",
+              "zh": "误报率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Llama · comment only",
+                "zh": "Llama · 仅评论"
+              },
+              "values": [
+                "62.34%",
+                "27.01%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Haiku 5.5 High · comment and diff",
+                "zh": "Haiku 5.5 High · 评论和差异"
+              },
+              "values": [
+                "60.07%",
+                "35.56%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Always predict action",
+                "zh": "始终预测采纳"
+              },
+              "values": [
+                "50.00%",
+                "100.00%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Temporal and industrial assessments are valuable, with semantic action labels and a single external organization limiting inference.",
+          "zh": "时间切分与工业验证提供了证据，语义采纳标签和单一外部机构限制推断范围。"
+        }
+      }
+    },
+    {
+      "id": "same-issues-patches-v1",
+      "work_id": "arxiv:2612.23351",
+      "version": "v1",
+      "published": "2026-12-14",
+      "type": "paper",
+      "title": {
+        "en": "Same Issues, Different Fixes: Code Quality in LLM-Generated and Human-Written Patches",
+        "zh": "Same Issues, Different Fixes: Code Quality in LLM-Generated and Human-Written Patches"
+      },
+      "byline": "Issam Oukhay et al.",
+      "topics": [
+        "code-quality",
+        "review",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "École de technologie supérieure, University of Quebec",
+            "zh": "魁北克大学高等技术学院"
+          },
+          {
+            "en": "Concordia University",
+            "zh": "康考迪亚大学"
+          },
+          {
+            "en": "Stevens Institute of Technology",
+            "zh": "史蒂文斯理工学院"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Matched repairs reveal structural differences after the same tests pass.",
+        "zh": "通过相同测试的配对修复仍存在代码结构差异。"
+      },
+      "problem": {
+        "en": "Production code can pass an issue’s tests while introducing complexity that later reviewers must absorb. The study asks how model and human repairs differ when starting from the same code and fixing the same issue.",
+        "zh": "生产代码通过问题测试后，仍可能增加后续评审需要理解的复杂度。研究比较从同一份代码出发、修复同一问题时，模型与人类的改动有何不同。"
+      },
+      "method": {
+        "en": "The authors pair generated and human patches by issue and base commit on three Python repositories in SWE-Bench Pro. They apply identical file filters to both patches and compare changes in structural metrics and Pylint diagnostics. Of 712 test-passing pairs, 704 can be measured.",
+        "zh": "作者在 SWE-Bench Pro 的三个 Python 仓库中，按问题与基准提交配对模型和人工补丁。两类补丁采用相同文件筛选，再比较结构指标与 Pylint 诊断的变化。712 对通过测试的补丁中，704 对可测量。"
+      },
+      "outcome": {
+        "en": "The authors report median scope of one production file for every model versus two in the matched human sets. In 65.2% of measured pairs the model patch increases mean per-function cyclomatic complexity more than the human patch, compared with 17.2% in the opposite direction. Coupling and inheritance are generally similar.",
+        "zh": "作者报告，所有模型的生产代码改动文件数中位数均为一个，配对人工补丁均为两个。在 65.2% 的受测配对中，模型补丁使每函数平均圈复杂度增加更多，反方向的比例为 17.2%。耦合与继承指标总体相近。"
+      },
+      "caveat": {
+        "en": "Conditioning on successful patches leaves failures and non-production changes outside the analysis. Static metrics measure code structure, while actual review effort and future maintenance remain unmeasured. Editorially, later edits and review time would help test whether the observed complexity predicts real costs.",
+        "zh": "研究以成功补丁为条件，分析范围排除失败尝试和非生产代码改动。静态指标描述代码结构，实际评审投入及后续维护仍未测量。编辑判断是，可以通过后续修改与评审耗时检验这些复杂度差异能否预测真实成本。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Seven models, 266 eligible Python issues, 704 matched measurements. Understand and DesignitePy measure structure. Pylint measures changes in diagnostics. The model-specific successful issue subsets differ.",
+            "zh": "七个模型、266 个符合范围的 Python 问题、704 对测量。Understand 与 DesignitePy 衡量结构，Pylint 衡量诊断变化。各模型成功的问题子集不同。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.23351v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23351v1#S4.SS2",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23351v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23351v1#S7",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.23351",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23351v1#S4.T4",
+          "label": {
+            "en": "Patch scope results",
+            "zh": "补丁范围结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Matched-patch measurement",
+            "zh": "图 2 · 配对补丁测量"
+          },
+          "caption": {
+            "en": "Follow the construction of each pair into the common before-and-after analysis.",
+            "zh": "沿流程查看如何构建每对补丁并进行共同基准下的前后对比。"
+          },
+          "alt": {
+            "en": "Author diagram of matched pairs and quality measurement against a shared baseline.",
+            "zh": "作者原图展示配对及对共同基准的质量测量。"
+          },
+          "credit": {
+            "en": "Oukhay et al., v1, Figure 2",
+            "zh": "Oukhay 等，v1 图 2"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.23351v1/overview.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Direction of complexity differences",
+            "zh": "复杂度差异的方向"
+          },
+          "caption": {
+            "en": "Comparison of the two patches’ changes in mean cyclomatic complexity per function.",
+            "zh": "比较两类补丁对每函数平均圈复杂度的改变量。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Reported share",
+              "zh": "报告占比"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Larger increase for model patch",
+                "zh": "模型补丁增加更多"
+              },
+              "values": [
+                "65.2%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Larger increase for human patch",
+                "zh": "人工补丁增加更多"
+              },
+              "values": [
+                "17.2%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Issue-matched comparisons reduce task confounding. Measurements cover successful Python production patches and static properties.",
+          "zh": "同议题配对减少任务混杂，测量范围为成功的 Python 生产代码补丁及其静态属性。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "dragstrip-v1",
+      "work_id": "arxiv:2612.21036",
+      "version": "v1",
+      "published": "2026-12-13",
+      "type": "paper",
+      "title": {
+        "en": "Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation",
+        "zh": "Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation"
+      },
+      "byline": "Mingzhe Du et al.",
+      "topics": [
+        "benchmarks",
+        "cost",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "CAIR, VinUniversity",
+            "zh": "VinUniversity 的 CAIR"
+          }
+        ]
+      },
+      "summary": {
+        "en": "CUDA porting pass rates can conceal substantial differences in runtime.",
+        "zh": "CUDA 移植的通过率可能掩盖显著运行时间差异。"
+      },
+      "problem": {
+        "en": "Passing a GPU porting task establishes functional behavior under the grader. When many systems pass, teams still need to know how often the generated program meets a speed target. Dragstrip separates those outcomes on the same tasks.",
+        "zh": "GPU 移植任务通过意味着程序在评测条件下满足功能要求。当多数系统都能通过时，团队还需要知道生成程序达到速度目标的频率。Dragstrip 在同一批任务上分别衡量这两个结果。"
+      },
+      "method": {
+        "en": "Fifteen configurations port 258 OpenMP C++ programs to CUDA. The grader checks hidden inputs and times full execution on an H100 against a direct CUDA reference, including host computation and transfers. Speedup coverage counts qualifying ports over all tasks.",
+        "zh": "十五种配置将 258 个 OpenMP C++ 程序移植到 CUDA。评测使用隐藏输入检查结果，并在 H100 上对照直接 CUDA 移植版测量完整执行，涵盖主机计算和传输。加速覆盖率以全部任务为分母统计达到目标的移植。"
+      },
+      "outcome": {
+        "en": "The authors report 250 passing ports for Astra 6.2 and 251 for Sol 6.1, both using Codex. Astra exceeds 10× the CUDA reference on 153 tasks versus 74 for Sol. On the 246 tasks both pass, Astra records the higher speedup on 232.",
+        "zh": "作者报告，均使用 Codex 的 Astra 6.2 与 Sol 6.1 分别通过 250 与 251 项任务。相对直接 CUDA 参考超过 10 倍的任务数分别为 153 与 74。在双方都通过的 246 项中，Astra 有 232 项记录到更高的加速倍数。"
+      },
+      "caveat": {
+        "en": "The main matrix records one outcome per configuration and task, and budgets and tooling differ across configurations. Runtime depends on the strength of the direct CUDA references and on synthetic input distributions. Editorially, repeated generations and target-workload timings against tuned references would clarify deployment performance.",
+        "zh": "主矩阵每个配置、每项任务只记一个结果，且配置之间的预算与工具不同。运行时间还依赖直接 CUDA 参考实现的强度与合成输入分布。编辑判断是，重复生成并以目标负载对照调优参考实现计时，可以更明确地衡量部署性能。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Version 1.5.4. The benchmark uses eight paired runtime rounds per grade. Table 1 uses task bootstrap intervals with submitted ports held fixed.",
+            "zh": "版本 1.5.4。每次评测进行八轮配对计时。表 1 固定提交的程序，并按任务重采样估算区间。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.21036v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21036v1#S4.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21036v1#S5.F5",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21036v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.21036",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 5 · What accounts for speedups",
+            "zh": "图 5 · 加速来自哪里"
+          },
+          "caption": {
+            "en": "Compare variability by task and configuration, then inspect how reference strength changes the observed ratios.",
+            "zh": "先比较任务和配置所解释的差异，再看参考实现强度如何改变观测加速比。"
+          },
+          "alt": {
+            "en": "Author panels show sources of runtime variation, reference strength and host contribution.",
+            "zh": "作者原图展示耗时差异来源、参考实现强度以及主机环节贡献。"
+          },
+          "credit": {
+            "en": "Du et al., v1, Figure 5",
+            "zh": "Du 等，v1 图 5"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.21036v1/sources.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Correctness and above-10× coverage",
+            "zh": "正确率与超过 10 倍的覆盖率"
+          },
+          "caption": {
+            "en": "All percentages use the same 258-task denominator.",
+            "zh": "百分比均以 258 项任务为分母。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Pass rate",
+              "zh": "通过率"
+            },
+            {
+              "en": "Above 10×",
+              "zh": "超过 10 倍"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Astra 6.2 · Codex",
+                "zh": "Astra 6.2 · Codex"
+              },
+              "values": [
+                "96.9%",
+                "59.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Opus 5.5 · Claude Code",
+                "zh": "Opus 5.5 · Claude Code"
+              },
+              "values": [
+                "95.3%",
+                "51.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Sol 6.1 · Codex",
+                "zh": "Sol 6.1 · Codex"
+              },
+              "values": [
+                "97.3%",
+                "28.7%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired runtime grading distinguishes successful ports, with workload, reference and hardware dependence.",
+          "zh": "配对运行计时能区分成功的移植，结果依赖负载、参考实现及硬件。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "unagi-v1",
+      "work_id": "arxiv:2612.16094",
+      "version": "v1",
+      "published": "2026-12-10",
+      "type": "paper",
+      "title": {
+        "en": "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding",
+        "zh": "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding"
+      },
+      "byline": "Alexandra Savelieva, Dimitra Emmanouilidou, Billy Dickson and Ivan Tashev",
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Microsoft",
+            "zh": "微软"
+          },
+          {
+            "en": "Indiana University",
+            "zh": "印第安纳大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "A developer study compares short-term coding output with reported sustainable concurrency.",
+        "zh": "开发者实验比较短时编程产出和自报可持续并发数。"
+      },
+      "problem": {
+        "en": "Managing several coding sessions changes task throughput and the attention each task receives. UNAGI treats those outcomes and perceived sustainable workload as distinct quantities, so researchers can examine when they diverge.",
+        "zh": "管理多个编程会话会改变任务吞吐量，也会改变每个任务分到的注意力。UNAGI 分别测量这些结果与主观可持续工作负载，以便研究它们何时出现差异。"
+      },
+      "method": {
+        "en": "Twenty-four participants complete five nominally 12-minute blocks with 1, 3, 4, 5 or 10 agent sessions. The framework scores sequential milestones with executable tests and collects workload ratings. The comparison pairs each participant’s reported limit with their own observed output under each load.",
+        "zh": "24 名参与者完成五个名义时长为 12 分钟的实验区块，并发会话数分别为 1、3、4、5 或 10 个。框架用可执行测试衡量连续里程碑并收集负载评分，再将每个参与者自报的上限与不同负载下自己的实测产出配对。"
+      },
+      "outcome": {
+        "en": "The authors report that 16 of 19 participants giving a numeric limit score their highest block total above that limit. Average block scores are 399.4 at five sessions and 400.2 at ten, while coverage falls from 80.0% to 53.8%. More available tasks can support similar totals alongside shallower progress on individual tasks.",
+        "zh": "作者报告，19 名给出数字上限的参与者中，16 人的最高区块总分出现在超过该上限的负载。五会话与十会话的平均区块分数分别为 399.4 和 400.2，任务覆盖率则从 80.0% 降至 53.8%。可用任务更多时，总分可以接近，单项任务的进展却更有限。"
+      },
+      "caveat": {
+        "en": "The three-session block is always the warm-up, tasks change across loads, and the maximum obtainable score rises with session count. These choices prevent isolating the effect of concurrency or establishing a sustained optimum. Editorially, randomized task bundles and longer sessions would address both limits.",
+        "zh": "三会话区块固定用于热身，各负载使用不同任务，且可得最高分随会话数增加。这些设计无法隔离并发的影响，也无法确定可长期维持的最优值。编辑判断是，随机分配任务组合并延长会话有助于处理这两项限制。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "GitHub Copilot CLI ran through an internal wrapper requesting claude-opus-4.8. Coverage is the fraction of available tasks with nonzero milestone points. Pooled depth divides all points by productive tasks.",
+            "zh": "GitHub Copilot CLI 由内部封装器调用，请求 claude-opus-4.8。覆盖率为获得非零里程碑分数的任务占比，汇总深度为总分除以有产出的任务数。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16094v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16094v1#S6.T3",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16094v1#S6.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16094v1#S7",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16094",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Experience and output across session counts",
+            "zh": "图 2 · 各会话数下的主观体验与产出"
+          },
+          "caption": {
+            "en": "Read perceived workload in the first panel alongside points and task depth in the second.",
+            "zh": "将第一幅的主观工作负载与第二幅的分数、任务深度对照。"
+          },
+          "alt": {
+            "en": "Author figure showing workload and milestone performance across parallel session counts.",
+            "zh": "作者原图展示不同并发会话数下的工作负载与里程碑表现。"
+          },
+          "credit": {
+            "en": "Savelieva et al., v1, Figure 2 · CC BY 4.0",
+            "zh": "Savelieva 等，v1 图 2 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "unagi-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Five and ten concurrent sessions",
+            "zh": "五会话与十会话对比"
+          },
+          "caption": {
+            "en": "Group means use 24 participants. Pooled depth has a productive-task denominator.",
+            "zh": "组均值使用 24 名参与者，汇总深度以有产出的任务为分母。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Mean block points",
+              "zh": "平均区块分数"
+            },
+            {
+              "en": "Coverage",
+              "zh": "任务覆盖率"
+            },
+            {
+              "en": "Pooled depth",
+              "zh": "汇总任务深度"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Five sessions",
+                "zh": "五会话"
+              },
+              "values": [
+                "399.4",
+                "80.0%",
+                "99.8"
+              ]
+            },
+            {
+              "label": {
+                "en": "Ten sessions",
+                "zh": "十会话"
+              },
+              "values": [
+                "400.2",
+                "53.8%",
+                "74.5"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Executable milestones and workload surveys measure different outcomes, with a descriptive study design.",
+          "zh": "可执行里程碑与负载调查衡量不同结果，研究设计以描述性比较为主。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "metrics-in-loop-v1",
+      "work_id": "arxiv:2611.23817",
+      "version": "v1",
+      "published": "2026-11-18",
+      "type": "paper",
+      "title": {
+        "en": "Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code",
+        "zh": "Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code"
+      },
+      "byline": "Nicolas Chapados, Jean-François Gagné and Nouha Dziri",
+      "topics": [
+        "code-quality",
+        "harnesses",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Nera Software",
+            "zh": "Nera Software"
+          },
+          {
+            "en": "Cohere Labs",
+            "zh": "Cohere Labs"
+          },
+          {
+            "en": "Mila – Quebec Artificial Intelligence Institute",
+            "zh": "Mila 魁北克人工智能研究所"
+          },
+          {
+            "en": "ELLIS Institute Tübingen",
+            "zh": "ELLIS 图宾根研究所"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Complexity feedback during coding changes the structure agents leave behind.",
+        "zh": "编程过程中的复杂度反馈会改变智能体留下的代码结构。"
+      },
+      "problem": {
+        "en": "Long coding runs build later features on earlier decisions, so complexity can accumulate despite passing tests. The study asks whether reporting complexity while an agent can still revise the code changes that trajectory.",
+        "zh": "长程编程在早期决策基础上继续添加功能，即使测试通过，复杂度也可能累积。研究检验在智能体还能改动代码时提供复杂度报告，是否会改变这种发展过程。"
+      },
+      "method": {
+        "en": "After a code-changing turn, the harness can report changed functions with cyclomatic complexity above six, uncovered changed lines, or both. The authors hold the feedback instructions and timing fixed against a reminder-only arm. Four models run the feedback arms on three long-horizon Python benchmarks.",
+        "zh": "每次修改代码后，框架可报告圈复杂度超过六的改动函数、未被测试覆盖的改动行，或同时提供两者。作者以仅提醒组为对照，保持指令和发送时机一致。四个模型在三个长程 Python 基准上运行各反馈条件。"
+      },
+      "outcome": {
+        "en": "On the 25 Commit0 libraries, the authors estimate that complexity feedback alone reduces DeepSeek’s E₁₀ by 0.123 versus reminder-only, with a 95% interval from −0.185 to −0.061. E₁₀ measures the share of weighted complexity in high-complexity functions. Combined feedback lowers this share across models on Commit0, while per-model held-out correctness intervals include zero.",
+        "zh": "在 Commit0 的 25 个库上，作者估计仅复杂度反馈使 DeepSeek 的 E₁₀ 比仅提醒组降低 0.123，95% 区间为 −0.185 至 −0.061。E₁₀ 衡量高复杂度函数所占的加权复杂度份额。在 Commit0 上，联合反馈降低各模型的这一份额，逐模型的留出测试正确率差值区间均包含零。"
+      },
+      "caveat": {
+        "en": "Extracting helpers can improve E₁₀ while retaining much of the same control flow. Some SlopCodeBench analyses also leave room for a small correctness cost. Editorially, longer follow-up edits and direct review of readability would test whether the metric gains carry over to maintenance.",
+        "zh": "抽取辅助函数能改善 E₁₀，同时保留原有的大部分控制流。SlopCodeBench 的部分分析也无法排除小幅正确率损失。编辑判断是，长期跟踪后续修改并直接评审可读性，有助于检验指标改善能否转化为维护收益。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Oh-My-Pi with SlapKit. Commit0 uses 25 libraries and a 2M processed-token cap. SlopCodeBench uses 35 problems and up to 1M tokens per checkpoint. SWE-EVO uses 35 transitions, with 29 in combined-feedback comparisons.",
+            "zh": "使用 Oh-My-Pi 与 SlapKit。Commit0 包含 25 个库，上限为 200 万处理 token。SlopCodeBench 包含 35 个问题，每检查点最多 100 万 token。SWE-EVO 有 35 次版本过渡，联合反馈比较纳入 29 次。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2611.23817v1#page=1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23817v1#S3.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23817v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23817v1#S4",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.23817",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Erosion over the coding run",
+            "zh": "图 2 · 编程过程中复杂度集中的变化"
+          },
+          "caption": {
+            "en": "Compare the combined-feedback difference over processed tokens on Commit0 and over checkpoints on SlopCodeBench.",
+            "zh": "比较联合反馈的差值在 Commit0 上如何随已处理 token 变化，以及在 SlopCodeBench 上如何随检查点变化。"
+          },
+          "alt": {
+            "en": "Author figure plots paired E₁₀ differences over tokens and checkpoints with pointwise intervals.",
+            "zh": "作者原图按 token 与检查点绘制 E₁₀ 配对差值，并给出逐点区间。"
+          },
+          "credit": {
+            "en": "Chapados et al., v1, Figure 2 · CC BY 4.0",
+            "zh": "Chapados 等，v1 图 2 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "metrics-in-loop-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Commit0 DeepSeek feedback contrasts",
+            "zh": "Commit0 上 DeepSeek 的反馈对比"
+          },
+          "caption": {
+            "en": "C adds complexity feedback. CT adds both reports. Both are paired against reminder-only R.",
+            "zh": "C 增加复杂度报告，CT 增加两种报告，两者均与仅提醒 R 配对。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "E₁₀ change",
+              "zh": "E₁₀ 变化"
+            },
+            {
+              "en": "95% interval",
+              "zh": "95% 区间"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Complexity feedback · C − R",
+                "zh": "复杂度反馈 · C − R"
+              },
+              "values": [
+                "−0.123",
+                "[−0.185, −0.061]"
+              ]
+            },
+            {
+              "label": {
+                "en": "Combined feedback · CT − R",
+                "zh": "联合反馈 · CT − R"
+              },
+              "values": [
+                "−0.070",
+                "[−0.110, −0.030]"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired feedback arms identify changes in a structural proxy. Inlining and test analyses qualify its interpretation.",
+          "zh": "配对反馈组识别出结构代理指标的变化，内联与测试分析限定了其解释。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "jet-v2",
+      "work_id": "arxiv:2611.22539",
+      "version": "v2",
+      "published": "2026-11-17",
+      "type": "paper",
+      "title": {
+        "en": "JET: Just-Enough Exploration Tuning for Efficient Tool-Calling Agents in Repository-Level Question Answering",
+        "zh": "JET: Just-Enough Exploration Tuning for Efficient Tool-Calling Agents in Repository-Level Question Answering"
+      },
+      "byline": "Yoonho Choi, Taehyeon Han and Seonghyeon Lee",
+      "topics": [
+        "training",
+        "cost",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Kyungpook National University",
+            "zh": "庆北国立大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Training can reduce redundant repository exploration in question answering.",
+        "zh": "训练可减少仓库问答中的冗余探索。"
+      },
+      "problem": {
+        "en": "A repository assistant can keep calling tools after it has gathered sufficient evidence. Longer trajectories add inference cost and may teach the same behavior during fine-tuning. The study tests whether training the agent to recognize a stopping point reduces calls.",
+        "zh": "仓库助手已经收集到足够证据后，仍可能继续调用工具。较长轨迹增加推理成本，也可能在微调中传递同样的行为。研究检验训练智能体识别停止点是否会减少调用。"
+      },
+      "method": {
+        "en": "JET samples answers along each trace, truncates at the earliest step with the top mean judge score, and appends a rationale that explains sufficiency. Training upweights the rationale. Experiments compare two 8B models against the untuned base on self-generated traces and supervised fine-tuning on expert traces.",
+        "zh": "JET 在轨迹各步采样答案，截断到最早取得最高平均评判分数的一步，并补上说明证据为何充足的理由。训练提高理由的损失权重。在自生成轨迹上与未微调模型比较，在专家轨迹上与监督微调比较，均覆盖两个 8B 模型。"
+      },
+      "outcome": {
+        "en": "The authors report that self-trained Qwen3-8B on SWE-QA-Pro uses 12.19 calls per question versus 18.10 for the base, with judged scores of 30.84 and 30.88. Estimated inference cost falls from $19.2 to $8.5 per 1,000 questions in that comparison.",
+        "zh": "作者报告，在 SWE-QA-Pro 上，自生成轨迹训练后的 Qwen3-8B 每题调用 12.19 次，基础配置为 18.10 次，评判得分分别为 30.84 与 30.88。同一比较中，每千题的估计推理成本由 19.2 美元降至 8.5 美元。"
+      },
+      "caveat": {
+        "en": "The evaluation uses Python repository questions, one read-only scaffold, and one training run per setting. Judges both define stopping supervision and score answers, and offline label generation adds upfront compute. Editorially, repeated training and measured cost on repository editing would test whether the result transfers.",
+        "zh": "评测使用 Python 仓库问答、一个只读框架，每种设置只训练一次。模型评判用于确定停止监督和给答案打分，离线标签也增加前期计算。编辑判断是，应重复训练并在仓库编辑任务上实测成本，以检验结果能否迁移。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "SWE-QA-Pro has 260 test questions and SWE-QA has 720. The approach uses three candidate answers per labeling step. Inference cost in Table 2 is in US dollars per 1,000 questions and excludes training and offline labeling.",
+            "zh": "SWE-QA-Pro 有 260 道测试题，SWE-QA 有 720 道。每个标注步骤采样三个候选答案。表 2 的推理成本以每千题美元计，训练与离线标注成本另计。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2611.22539v2#page=1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22539v2#S5.T2",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22539v2#S3.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22539v2#Sx1",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.22539",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · Learn when the evidence is sufficient",
+            "zh": "图 3 · 学习何时证据充足"
+          },
+          "caption": {
+            "en": "Track the chosen step, shortened trajectory and weighted stopping rationale.",
+            "zh": "沿流程查看选择的步骤、截短的轨迹及加权的停止理由。"
+          },
+          "alt": {
+            "en": "Author figure showing trace truncation, rationale insertion and training.",
+            "zh": "作者原图展示轨迹截断、理由插入与训练。"
+          },
+          "credit": {
+            "en": "Choi, Han and Lee, v2, Figure 3",
+            "zh": "Choi、Han、Lee，v2 图 3"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2611.22539v2/overview.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Self-training Qwen3-8B on SWE-QA-Pro",
+            "zh": "SWE-QA-Pro 上 Qwen3-8B 的自生成轨迹训练"
+          },
+          "caption": {
+            "en": "Score and call counts follow the authors’ protocol. Cost is estimated per 1,000 questions.",
+            "zh": "分数及调用次数采用作者的评测协议。成本按千题估算。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Judge score",
+              "zh": "评判分数"
+            },
+            {
+              "en": "Calls per question",
+              "zh": "每题调用"
+            },
+            {
+              "en": "USD per 1,000",
+              "zh": "每千题美元"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Base",
+                "zh": "基础配置"
+              },
+              "values": [
+                "30.88",
+                "18.10",
+                "19.2"
+              ]
+            },
+            {
+              "label": {
+                "en": "Truncated SFT",
+                "zh": "截断轨迹监督微调"
+              },
+              "values": [
+                "31.22",
+                "13.37",
+                "10.3"
+              ]
+            },
+            {
+              "label": {
+                "en": "JET",
+                "zh": "JET"
+              },
+              "values": [
+                "30.84",
+                "12.19",
+                "8.5"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Comparable baselines quantify tool use. Judge-dependent supervision and single training runs limit inference.",
+          "zh": "可比基线量化工具调用，依赖模型评判的监督和单次训练限制推断。"
+        }
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-15",
+        "summary": {
+          "en": "The revision clarifies judging and limitations. Main Table 2 values match v1.",
+          "zh": "修订澄清评判做法与研究局限，主结果表 2 数值与 v1 一致。"
+        }
+      }
+    },
+    {
+      "id": "tasks-to-projects-v1",
+      "work_id": "arxiv:2612.21569",
+      "version": "v1",
+      "published": "2026-12-14",
+      "type": "paper",
+      "title": {
+        "en": "From Tasks to Projects: Long-Horizon Software Engineering Agents",
+        "zh": "From Tasks to Projects: Long-Horizon Software Engineering Agents"
+      },
+      "byline": "Yanlin Li et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          },
+          {
+            "en": "Hong Kong Baptist University",
+            "zh": "香港浸会大学"
+          },
+          {
+            "en": "The Chinese University of Hong Kong",
+            "zh": "香港中文大学"
+          },
+          {
+            "en": "University of Waterloo",
+            "zh": "滑铁卢大学"
+          },
+          {
+            "en": "The Australian National University",
+            "zh": "澳大利亚国立大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "The survey organizes benchmarks around inherited state and rechecking prior behavior.",
+        "zh": "综述按继承状态与既有行为复检组织长程评测。"
+      },
+      "problem": {
+        "en": "Isolated issue benchmarks discard the patch after scoring. A project carries code, requirements and evidence forward, so an earlier mistake can change the next task. The survey asks which protocols capture that dependency.",
+        "zh": "独立问题基准在评分后丢弃补丁。项目则会延续代码、需求和证据，早期错误因此可能改变下一项任务。综述分析哪些评测协议可以反映这种依赖。"
+      },
+      "method": {
+        "en": "The authors classify evaluations by who produces the inherited project state and whether previously accepted behavior is rechecked. They use published matched comparisons, including ChainSWE’s reference-state and agent-state modes, to illustrate how these design choices change what is measured.",
+        "zh": "作者按继承状态的产生者与是否复检先前验收的行为给评测分类。综述使用已发表的配对比较，包括 ChainSWE 的参考状态与智能体状态模式，说明这类设计选择如何改变测量对象。"
+      },
+      "outcome": {
+        "en": "The survey reports that GPT-5.5 resolves 69.1% of issues from reference fixes and 49.0% when inheriting its own code in ChainSWE’s baseline context configuration. Keeping prior dialogue yields 47.4% in that configuration. These figures illustrate the gap between isolated issue success and continued work on accumulated code.",
+        "zh": "综述引用 ChainSWE 的基础上下文配置结果：GPT-5.5 从参考修复起步时解决 69.1% 的问题，继承自己的代码时为 49.0%，同时保留过往对话时为 47.4%。这些数字体现了孤立问题成功率与接续累积代码之间的差距。"
+      },
+      "caveat": {
+        "en": "The cited ChainSWE chains have overlapping repairs and continue after unresolved issues. Their aggregate gap therefore combines maintenance of earlier successful changes and work inherited after failures. Editorially, reporting these cases separately with recurring regression tests would clarify the source of losses.",
+        "zh": "引用的 ChainSWE 任务链要求修复相互重叠，并会在前序问题未解决时继续。因此总体差距混合了成功改动后的维护与继承失败状态后的开发。编辑判断是，分别报告这两类并重复运行回归测试，有助于定位损失来源。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Published ChainSWE evidence quoted by the survey uses 304 issues in 100 chains from 54 repositories. Table figures below use GPT-5.5, SWE-Edit and the full-transcript configuration.",
+            "zh": "综述引用的 ChainSWE 结果包含来自 54 个仓库的 100 条任务链、304 个问题。下表使用 GPT-5.5、SWE-Edit 和完整对话记录配置。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.21569v1#page=1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.21569v1#page=19",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://longhorizonswe.github.io/#plates",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.21569v1#page=18",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.21569",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://longhorizonswe.github.io/#findings",
+          "label": {
+            "en": "Official project findings",
+            "zh": "作者项目结论"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Plate VII · Resolution by inherited state",
+            "zh": "图版 VII · 按继承状态比较解决率"
+          },
+          "caption": {
+            "en": "Compare Oracle, Seq and Seq+Mem inside each context configuration.",
+            "zh": "在各个上下文配置内部对照 Oracle、Seq 和 Seq+Mem。"
+          },
+          "alt": {
+            "en": "Author chart of ChainSWE resolution by inherited state and context strategy.",
+            "zh": "作者图版比较不同继承状态、上下文策略下的 ChainSWE 解决率。"
+          },
+          "credit": {
+            "en": "Li et al., v1 Figure 7 / project Plate VII",
+            "zh": "Li 等，v1 图 7／项目图版 VII"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://longhorizonswe.github.io/assets/figures/figure-7.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "ChainSWE GPT-5.5 · full transcript",
+            "zh": "ChainSWE GPT-5.5 · 完整对话记录"
+          },
+          "caption": {
+            "en": "The survey reproduces the ChainSWE benchmark’s reported per-issue results.",
+            "zh": "综述引用 ChainSWE 报告的逐议题结果。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Per-issue resolution",
+              "zh": "逐议题解决率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Oracle · earlier reference fixes",
+                "zh": "Oracle · 前序参考修复"
+              },
+              "values": [
+                "69.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Seq · earlier agent patches",
+                "zh": "Seq · 前序智能体补丁"
+              },
+              "values": [
+                "49.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Seq+Mem · patches plus dialogue",
+                "zh": "Seq+Mem · 补丁与对话"
+              },
+              "values": [
+                "47.4%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The survey defines useful protocol axes. Its quantitative examples depend on the underlying benchmarks and selection rules.",
+          "zh": "综述定义了评测协议的比较维度，量化示例依赖底层基准及其样本选择规则。"
+        }
+      },
+      "backfill": "discovery"
+    }
+  ]
+}

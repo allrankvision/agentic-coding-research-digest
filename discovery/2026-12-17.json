@@ -1,0 +1,851 @@
+{
+  "date": "2026-12-17",
+  "mode": "recorded",
+  "coverage": [
+    {
+      "id": "arxiv-cs.SE",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/new?show=2000",
+        "https://arxiv.org/list/cs.SE/2026-11?show=2000&skip=0",
+        "https://arxiv.org/list/cs.SE/2026-12?show=2000&skip=0"
+      ],
+      "queries": [],
+      "screened_listing_entries": 48,
+      "title_keyword_matches": 28,
+      "listing_pages": [
+        {
+          "url": "https://arxiv.org/list/cs.SE/2026-11?show=2000&skip=0",
+          "entries": 868,
+          "title_keyword_matches": 504
+        },
+        {
+          "url": "https://arxiv.org/list/cs.SE/2026-12?show=2000&skip=0",
+          "entries": 407,
+          "title_keyword_matches": 227
+        }
+      ],
+      "note": {
+        "en": "Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective.",
+        "zh": "筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。"
+      }
+    },
+    {
+      "id": "arxiv-cs.AI",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://arxiv.org/list/cs.AI/new?show=2000",
+        "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=0",
+        "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=2000",
+        "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=4000",
+        "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=6000",
+        "https://arxiv.org/list/cs.AI/2026-12?show=2000&skip=0",
+        "https://arxiv.org/list/cs.AI/2026-12?show=2000&skip=2000"
+      ],
+      "queries": [],
+      "screened_listing_entries": 453,
+      "title_keyword_matches": 135,
+      "listing_pages": [
+        {
+          "url": "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=0",
+          "entries": 2000,
+          "title_keyword_matches": 721
+        },
+        {
+          "url": "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=2000",
+          "entries": 2000,
+          "title_keyword_matches": 474
+        },
+        {
+          "url": "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=4000",
+          "entries": 2000,
+          "title_keyword_matches": 430
+        },
+        {
+          "url": "https://arxiv.org/list/cs.AI/2026-11?show=2000&skip=6000",
+          "entries": 19,
+          "title_keyword_matches": 3
+        },
+        {
+          "url": "https://arxiv.org/list/cs.AI/2026-12?show=2000&skip=0",
+          "entries": 2000,
+          "title_keyword_matches": 614
+        },
+        {
+          "url": "https://arxiv.org/list/cs.AI/2026-12?show=2000&skip=2000",
+          "entries": 1491,
+          "title_keyword_matches": 311
+        }
+      ],
+      "note": {
+        "en": "Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective.",
+        "zh": "筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。"
+      }
+    },
+    {
+      "id": "arxiv-cs.CL",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "rolling_window_start": "2026-11-27",
+      "urls": [
+        "https://arxiv.org/list/cs.CL/new?show=2000",
+        "https://arxiv.org/list/cs.CL/2026-11?show=2000&skip=0",
+        "https://arxiv.org/list/cs.CL/2026-11?show=2000&skip=2000",
+        "https://arxiv.org/list/cs.CL/2026-12?show=2000&skip=0"
+      ],
+      "queries": [],
+      "screened_listing_entries": 197,
+      "title_keyword_matches": 48,
+      "listing_pages": [
+        {
+          "url": "https://arxiv.org/list/cs.CL/2026-11?show=2000&skip=0",
+          "entries": 2000,
+          "title_keyword_matches": 370
+        },
+        {
+          "url": "https://arxiv.org/list/cs.CL/2026-11?show=2000&skip=2000",
+          "entries": 553,
+          "title_keyword_matches": 158
+        },
+        {
+          "url": "https://arxiv.org/list/cs.CL/2026-12?show=2000&skip=0",
+          "entries": 1424,
+          "title_keyword_matches": 280
+        }
+      ],
+      "note": {
+        "en": "Screened the titles of new, cross-listed and replacement papers on the December 16 announcement. Separately keyword-screened all retrieved November and December monthly pages and prioritized relevant matches for source checks. Abstract and full-text checks were selective.",
+        "zh": "筛查 12 月 16 日公告中的新稿、交叉分类及替换稿标题。独立筛查取回的 11 月和 12 月月度归档所有分页标题，并优先核对相关候选的一手来源。摘要与全文仅作选择性核查。"
+      }
+    },
+    {
+      "id": "rolling",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "window_end": "2026-12-17",
+      "urls": [
+        "https://arxiv.org/abs/2612.21036",
+        "https://arxiv.org/abs/2612.16094",
+        "https://arxiv.org/abs/2611.23817",
+        "https://arxiv.org/abs/2611.22539",
+        "https://longhorizonswe.github.io/",
+        "https://arxiv.org/pdf/2612.21569v1"
+      ],
+      "queries": [
+        "site:arxiv.org \"software engineering agent\" after:2026-11-26 before:2026-12-18",
+        "site:arxiv.org \"coding\" \"cs.CL\" \"cs.AI\" after:2026-11-26 before:2026-12-18 repository agents",
+        "site:arxiv.org \"Dragstrip: Measuring GPU Optimization by Coding Agents\" 2612.21036"
+      ],
+      "note": {
+        "en": "Independent 21-day check combined monthly title screening, targeted queries and backlog checks. The older Metrics-in-the-Loop work was verified from the prior backlog. JET’s December 15 replacement is covered at v2. Archive abstracts, non-arXiv venues and all version comparisons were not exhaustively reviewed.",
+        "zh": "独立 21 天回查结合月度标题筛查、定向检索与候选积压复核。较早的 Metrics-in-the-Loop 从前期待核实列表中确认，JET 采用 12 月 15 日替换的 v2。归档摘要、arXiv 以外的会议与期刊以及全部版本对照仍有覆盖缺口。"
+      }
+    },
+    {
+      "id": "official-releases",
+      "status": "partial",
+      "window_start": "2026-12-15",
+      "window_end": "2026-12-17",
+      "urls": [
+        "https://github.com/openai/codex/releases",
+        "https://www.anthropic.com/engineering",
+        "https://www.anthropic.com/research/economic-index-december-2026-report",
+        "https://www.anthropic.com/research/social-science-rct"
+      ],
+      "queries": [
+        "agentic coding December 2026 engineering research site:openai.com OR site:anthropic.com OR site:github.blog after:2026-12-14 before:2026-12-18"
+      ],
+      "note": {
+        "en": "OpenAI Codex release notes and Anthropic engineering were checked. No additional release-level entry passed the research evidence and media checks. The social-science experiment and the broad Economic Index concern a wider scope than this issue’s studies.",
+        "zh": "核对 OpenAI Codex 发布说明与 Anthropic 工程索引。本轮没有新增产品发布达到研究证据及原图要求。社会科学实验和综合性经济指数超出本期研究的主要范围。"
+      }
+    },
+    {
+      "id": "proceedings",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "window_end": "2026-12-17",
+      "urls": [
+        "https://conf.researchr.org/track/icse-2027/icse-2027-research-track",
+        "https://conf.researchr.org/home/icse-2027/hugs-2027",
+        "https://arxiv.org/abs/2612.24188"
+      ],
+      "queries": [
+        "site:conf.researchr.org ICSE 2027 software engineering coding agents accepted papers 2026"
+      ],
+      "note": {
+        "en": "Checked selected ICSE research and workshop pages. The actionability preprint records SEIP acceptance. Full conference and publisher proceedings coverage remains incomplete.",
+        "zh": "核对选定的 ICSE 研究轨与工作坊页面。评审评论采纳研究的预印本记录了 SEIP 接收信息。会议及出版方论文集尚未完整覆盖。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "swe-sweep-gui-v1",
+      "work_id": "arxiv:2612.23840",
+      "version": "v1",
+      "published": "2026-12-15",
+      "title": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
+      "primary_url": "https://arxiv.org/pdf/2612.23840v1#page=1",
+      "channels": [
+        "arxiv-cs.SE",
+        "arxiv-cs.AI",
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
+        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.23840v1#S0.F1"
+      ]
+    },
+    {
+      "id": "review-actionability-v1",
+      "work_id": "arxiv:2612.24188",
+      "version": "v1",
+      "published": "2026-12-15",
+      "title": "From Open Source to Industry: An Experience Report on Actionability Prediction for Agentic Code Reviews",
+      "primary_url": "https://arxiv.org/html/2612.24188v1",
+      "channels": [
+        "arxiv-cs.SE",
+        "proceedings",
+        "rolling"
+      ],
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
+        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.24188v1#S4.F3"
+      ]
+    },
+    {
+      "id": "same-issues-patches-v1",
+      "work_id": "arxiv:2612.23351",
+      "version": "v1",
+      "published": "2026-12-14",
+      "title": "Same Issues, Different Fixes: Code Quality in LLM-Generated and Human-Written Patches",
+      "primary_url": "https://arxiv.org/html/2612.23351v1",
+      "channels": [
+        "arxiv-cs.SE",
+        "rolling"
+      ],
+      "topics": [
+        "code-quality",
+        "review",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
+        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.23351v1#S3.F2"
+      ]
+    },
+    {
+      "id": "dragstrip-v1",
+      "work_id": "arxiv:2612.21036",
+      "version": "v1",
+      "published": "2026-12-13",
+      "title": "Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation",
+      "primary_url": "https://arxiv.org/html/2612.21036v1",
+      "channels": [
+        "arxiv-cs.SE",
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "cost",
+        "code-quality"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
+        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.21036v1#S5.F5"
+      ]
+    },
+    {
+      "id": "unagi-v1",
+      "work_id": "arxiv:2612.16094",
+      "version": "v1",
+      "published": "2026-12-10",
+      "title": "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding",
+      "primary_url": "https://arxiv.org/html/2612.16094v1",
+      "channels": [
+        "arxiv-cs.SE",
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
+        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.16094v1#S6.F2"
+      ]
+    },
+    {
+      "id": "metrics-in-loop-v1",
+      "work_id": "arxiv:2611.23817",
+      "version": "v1",
+      "published": "2026-11-18",
+      "title": "Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code",
+      "primary_url": "https://arxiv.org/pdf/2611.23817v1#page=1",
+      "channels": [
+        "arxiv-cs.AI",
+        "rolling"
+      ],
+      "topics": [
+        "code-quality",
+        "harnesses",
+        "long-horizon"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
+        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2611.23817v1#S3.F2"
+      ]
+    },
+    {
+      "id": "jet-v2",
+      "work_id": "arxiv:2611.22539",
+      "version": "v2",
+      "published": "2026-11-17",
+      "title": "JET: Just-Enough Exploration Tuning for Efficient Tool-Calling Agents in Repository-Level Question Answering",
+      "primary_url": "https://arxiv.org/pdf/2611.22539v2#page=1",
+      "channels": [
+        "arxiv-cs.CL",
+        "arxiv-cs.AI",
+        "rolling"
+      ],
+      "topics": [
+        "training",
+        "cost",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
+        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2611.22539v2#S3.F3"
+      ]
+    },
+    {
+      "id": "tasks-to-projects-v1",
+      "work_id": "arxiv:2612.21569",
+      "version": "v1",
+      "published": "2026-12-14",
+      "title": "From Tasks to Projects: Long-Horizon Software Engineering Agents",
+      "primary_url": "https://arxiv.org/pdf/2612.21569v1#page=1",
+      "channels": [
+        "arxiv-cs.SE",
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "harnesses"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified version and date, author affiliations, quantitative evidence and author figure. The canonical work is new to the reader.",
+        "zh": "已核对版本与日期、作者机构、量化证据及作者原图，读本此前未刊此规范作品。"
+      },
+      "visual_sources": [
+        "https://longhorizonswe.github.io/#plates"
+      ]
+    },
+    {
+      "id": "codex-0177",
+      "work_id": "github:openai/codex:rust-v0.177.0",
+      "title": "Codex 0.177.0",
+      "published": "2026-12-11",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+      "channels": [
+        "official-releases"
+      ],
+      "topics": [
+        "harnesses"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Carried forward from the previous release backlog. A quantitative research comparison and eligible original media remain unverified.",
+        "zh": "由此前发布候选延续，量化研究对比与可用原图仍未核实。"
+      }
+    },
+    {
+      "id": "codex-0177-3",
+      "work_id": "github:openai/codex:rust-v0.177.3",
+      "published": "2026-12-12",
+      "title": "Codex 0.177.3",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+      "channels": [
+        "official-releases"
+      ],
+      "topics": [
+        "harnesses"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Carried forward from the previous release backlog. A quantitative research comparison and eligible original media remain unverified.",
+        "zh": "由此前发布候选延续，量化研究对比与可用原图仍未核实。"
+      }
+    },
+    {
+      "id": "mini-frontier-lab-v1",
+      "work_id": "arxiv:2612.17333",
+      "published": "2026-12-10",
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "primary_url": "https://arxiv.org/abs/2612.17333",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "training",
+        "benchmarks"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The current HTML still stops before full evaluation. The remaining evaluation and original figure context need verification.",
+        "zh": "当前 HTML 仍未包含完整评测，剩余评测与原图上下文待核实。"
+      }
+    },
+    {
+      "id": "alpha-smith-v1",
+      "work_id": "arxiv:2612.20320",
+      "published": "2026-12-13",
+      "title": "α-Smith: Workflow-Level Fuzzing for Agent Frameworks",
+      "primary_url": "https://arxiv.org/html/2612.20320v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The current HTML still stops before full evaluation. The remaining evaluation and original figure context need verification.",
+        "zh": "当前 HTML 仍未包含完整评测，剩余评测与原图上下文待核实。"
+      }
+    },
+    {
+      "id": "waops-v1",
+      "work_id": "arxiv:2612.21445",
+      "version": "v1",
+      "published": "2026-12-14",
+      "title": "Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp",
+      "primary_url": "https://arxiv.org/abs/2612.21445",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Full text and results remain available. The HTML figures are inline under the nonexclusive arXiv license. A standalone author preview or permission for redistribution remains unresolved.",
+        "zh": "全文与结果可阅。HTML 原图为非独占 arXiv 许可下的内联图，独立作者预览或可再分发许可仍待核实。"
+      }
+    },
+    {
+      "id": "codex-0177-4",
+      "work_id": "github:openai/codex:rust-v0.177.4",
+      "published": null,
+      "title": "Codex CLI 0.177.4",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+      "channels": [
+        "official-releases"
+      ],
+      "topics": [
+        "harnesses"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Carried forward from the previous release backlog. A quantitative research comparison and eligible original media remain unverified.",
+        "zh": "由此前发布候选延续，量化研究对比与可用原图仍未核实。"
+      }
+    },
+    {
+      "id": "coding-agent-emotions-v1",
+      "work_id": "arxiv:2612.23300",
+      "version": "v1",
+      "published": "2026-12-14",
+      "title": "How Programmers Express Emotions About Coding Agents: An Exploratory Analysis of Comments on Critical YouTube Videos",
+      "primary_url": "https://arxiv.org/abs/2612.23300",
+      "channels": [
+        "arxiv-cs.AI",
+        "rolling"
+      ],
+      "topics": [],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "Exploratory evidence from comments on a selected set of critical videos. The study centers on expressed emotions and education, and provides indirect evidence for software-engineering outcomes.",
+        "zh": "以一组批评性视频的评论为探索样本，重点是情绪表达及教育，对软件工程结果提供间接证据。"
+      }
+    },
+    {
+      "id": "spec2repo-v2",
+      "work_id": "arxiv:2612.13254",
+      "version": "v2",
+      "published": "2026-12-08",
+      "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+      "primary_url": "https://arxiv.org/html/2612.13254v2#S4",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-11 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-11，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "harnesstax-v1",
+      "work_id": "arxiv:2612.05657",
+      "version": "v1",
+      "published": "2026-12-03",
+      "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "primary_url": "https://arxiv.org/html/2612.05657v1#S4",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-11 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-11，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "git-harness-v2",
+      "work_id": "arxiv:2611.40368",
+      "version": "v2",
+      "published": "2026-11-30",
+      "title": "Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness",
+      "primary_url": "https://arxiv.org/html/2611.40368v2#S4",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-11 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-11，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "releasesynth-v1",
+      "work_id": "arxiv:2612.01824",
+      "version": "v1",
+      "published": "2026-12-01",
+      "title": "ReleaseSynth: Scaling Data from Software Evolution for Long-Horizon Coding Agents",
+      "primary_url": "https://arxiv.org/html/2612.01824v1#S4",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "long-horizon",
+        "training",
+        "benchmarks"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-11 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-11，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "finecr-v1",
+      "work_id": "arxiv:2612.01019",
+      "version": "v1",
+      "published": "2026-12-01",
+      "title": "FineCR: A Fine-Grained Benchmark for Evaluating LLMs on Raising Code Review and its Resolution",
+      "primary_url": "https://arxiv.org/html/2612.01019v1#S5",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "review",
+        "benchmarks"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-11 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-11，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "search-engine-bench-v1",
+      "work_id": "arxiv:2612.16984",
+      "version": "v1",
+      "published": "2026-12-10",
+      "title": "Can Coding Agents Build Search Engines?",
+      "primary_url": "https://arxiv.org/html/2612.16984v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-12 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-12，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "agent-refactoring-v1",
+      "work_id": "arxiv:2612.17282",
+      "version": "v1",
+      "published": "2026-12-10",
+      "title": "How AI Agents Refactor, and How We Perceive It",
+      "primary_url": "https://arxiv.org/html/2612.17282v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-12 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-12，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "adherebench-v1",
+      "work_id": "arxiv:2612.12229",
+      "version": "v1",
+      "published": "2026-12-08",
+      "title": "Coding Agents (Don't) Adhere to Process Requirements",
+      "primary_url": "https://arxiv.org/html/2612.12229v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-13 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-13，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "openfrognano-v1",
+      "work_id": "arxiv:2612.14924",
+      "version": "v1",
+      "published": "2026-12-09",
+      "title": "OpenFrogNano: Training 4B Coding Agents via Loop RL",
+      "primary_url": "https://arxiv.org/html/2612.14924v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "training",
+        "benchmarks",
+        "long-horizon"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-13 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-13，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "stackevolve-v1",
+      "work_id": "arxiv:2612.16914",
+      "version": "v1",
+      "published": "2026-12-10",
+      "title": "StackEvolve: Autonomous Optimization of AI Systems with Coding Agents",
+      "primary_url": "https://arxiv.org/html/2612.16914v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-14 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-14，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "where-tokens-go-v1",
+      "work_id": "arxiv:2612.11850",
+      "version": "v1",
+      "published": "2026-12-07",
+      "title": "Where the Tokens Go: Decision Models and Harness Optimizations in a Production Coding Agent",
+      "primary_url": "https://arxiv.org/html/2612.11850v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-14 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-14，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "swe-openharmony-v1",
+      "work_id": "arxiv:2612.20489",
+      "version": "v1",
+      "published": "2026-12-13",
+      "title": "SWE-OpenHarmony: Benchmarking AI Coding Agents for Implementing OpenHarmony Apps",
+      "primary_url": "https://arxiv.org/html/2612.20489v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-15 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-15，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "goodcodebench-v5",
+      "work_id": "arxiv:2612.07307",
+      "version": "v5",
+      "published": "2026-12-04",
+      "title": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+      "primary_url": "https://arxiv.org/html/2612.07307v5",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "review",
+        "code-quality"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-15 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-15，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "single-turn-clarification-v1",
+      "work_id": "arxiv:2612.17115",
+      "version": "v1",
+      "published": "2026-12-10",
+      "title": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
+      "primary_url": "https://arxiv.org/html/2612.17115v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-15 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-15，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "context-compression-v1",
+      "work_id": "arxiv:2612.22551",
+      "version": "v1",
+      "published": "2026-12-14",
+      "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+      "primary_url": "https://arxiv.org/html/2612.22551v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "harnesses",
+        "cost"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-16 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-16，本轮未核实可另刊的后续实质结果。"
+      }
+    },
+    {
+      "id": "agenttax-v1",
+      "work_id": "arxiv:2612.22614",
+      "version": "v1",
+      "published": "2026-12-14",
+      "title": "AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload",
+      "primary_url": "https://arxiv.org/html/2612.22614v1",
+      "channels": [
+        "rolling"
+      ],
+      "topics": [
+        "harnesses",
+        "cost"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "This canonical work appears in the 2026-12-16 edition. No substantive later result was established for republication.",
+        "zh": "规范作品已刊于 2026-12-16，本轮未核实可另刊的后续实质结果。"
+      }
+    }
+  ],
+  "note": {
+    "en": "The latest earlier issue is December 16. The overlap is December 15 through 17, with independent rolling coverage from November 27 through December 17. The arXiv announcement still showed December 16 at the run start. No reader nominations were found. Accepted items and older verified backfills are reconciled by canonical work and version.",
+    "zh": "此前最新一期为 12 月 16 日。每日重叠窗口为 12 月 15—17 日，独立滚动窗口为 11 月 27 日—12 月 17 日。运行开始时 arXiv 公告仍显示 12 月 16 日。未发现读者提名，已按规范作品及版本核对入选条目与较早补录。"
+  }
+}
