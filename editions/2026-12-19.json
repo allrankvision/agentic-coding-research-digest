@@ -1,0 +1,926 @@
+{
+  "date": "2026-12-19",
+  "window_start": "2026-12-17",
+  "intro": {
+    "en": "Five studies and engineering reports cover symbolic navigation, evolving game requirements, edit-first repair, skill libraries and matched-model harness evaluation.",
+    "zh": "本期五项研究和工程报告涵盖符号导航、变化中的游戏需求、优先编辑的修复、技能库和同模型框架评测。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Keep the comparison tied to the task",
+        "zh": "按具体任务比较智能体表现"
+      },
+      "summary": {
+        "en": "A navigation tool changes exploration cost, while staged tests expose regressions that a final screen can miss. The engineering reports measure actual fixes and isolate selected harness differences.",
+        "zh": "导航工具会改变探索成本，逐阶段检查能发现仅看最终版本容易遗漏的回退。两项工程报告检验实际修复结果，并在部分评测中控制了模型条件。"
+      },
+      "links": [
+        {
+          "id": "gameevobench-v1",
+          "label": {
+            "en": "Evolving requirements",
+            "zh": "变化中的需求"
+          }
+        },
+        {
+          "id": "swelsp-v1",
+          "label": {
+            "en": "Symbol navigation",
+            "zh": "符号导航"
+          }
+        },
+        {
+          "id": "relai-skills-merge-ready-2026-12",
+          "label": {
+            "en": "Merge-ready skills evaluation",
+            "zh": "技能库与可合并评测"
+          }
+        },
+        {
+          "id": "remask-to-repair-v1",
+          "label": {
+            "en": "Edit-first repair",
+            "zh": "优先编辑的修复"
+          }
+        },
+        {
+          "id": "sakana-code-fugu-max-v2",
+          "label": {
+            "en": "Same-model harnesses",
+            "zh": "同一模型的框架对照"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "gameevobench-v1",
+      "work_id": "arxiv:2612.28293",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements",
+        "zh": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements"
+      },
+      "published": "2026-12-17",
+      "byline": "Xinyi Zhou et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Beihang University",
+            "zh": "北京航空航天大学"
+          },
+          {
+            "en": "University of Chinese Academy of Sciences",
+            "zh": "中国科学院大学"
+          },
+          {
+            "en": "Zhiman AI",
+            "zh": "Zhiman AI"
+          },
+          {
+            "en": "Tongji University",
+            "zh": "同济大学"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "On 360 evolving Godot tasks, GPT-6 Sol passed every stage in 51.4% of tasks and the final stage in 62.5%, under behavioral scoring.",
+        "zh": "在 360 项逐步变化的 Godot 任务中，按行为评分，GPT-6 Sol 在 51.4% 的任务中通过全部阶段，最终阶段通过率为 62.5%。"
+      },
+      "problem": {
+        "en": "How much does testing only the final version miss when requirements change during development?",
+        "zh": "需求在开发途中变化时，只测试最终版本会漏掉多少问题？"
+      },
+      "method": {
+        "en": "Agents modify the same project through three to nine stages. Validators check new behavior, retained behavior and removal of withdrawn requirements. A multimodal judge separately checks visible feedback.",
+        "zh": "智能体在三至九个阶段修改同一项目。验证器检查新增行为、保留行为及已撤回要求的移除，多模态评审另行检查可见反馈。"
+      },
+      "outcome": {
+        "en": "Active Specification Memory raised GPT-6 Sol’s all-stage behavioral success from 51.4% to 55.0% and DeepSeek-V4.1’s from 46.7% to 50.3%.",
+        "zh": "显式记录当前生效需求后，GPT-6 Sol 的全阶段行为通过率从 51.4% 升至 55.0%，DeepSeek-V4.1 从 46.7% 升至 50.3%。"
+      },
+      "caveat": {
+        "en": "The study uses Godot projects. The table reports executable behavioral outcomes, and screenshot judgments add a separate criterion.",
+        "zh": "研究基于 Godot 项目。表中是可执行的行为检查结果，截图评审属于另一项标准。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "360 tasks, three to nine stages each. Table 4 uses the authors’ KC configurations and compares the standard setup with Active Specification Memory.",
+            "zh": "共 360 项任务，每项三至九个阶段。表 4 使用作者标记为 KC 的配置，对比标准设置与显式需求记忆。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28293v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28293v1#S4.T4",
+          "label": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.28293v1#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "image",
+          "asset": "gameevobench-v1-figure-2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 2 · Check the requirements active at each stage",
+            "zh": "图 2 · 逐阶段核验仍然生效的需求"
+          },
+          "caption": {
+            "en": "Follow the same Godot project through requirement changes. Each stage is checked against the current requirements.",
+            "zh": "沿同一个 Godot 项目的需求变化阅读，每个阶段都按当时生效的需求检查。"
+          },
+          "alt": {
+            "en": "Overview of staged Godot project edits with executable behavior checks and screenshot-based feedback checks.",
+            "zh": "概览展示分阶段的 Godot 项目修改、可执行行为检查和基于截图的可见反馈检查。"
+          },
+          "credit": {
+            "en": "Xinyi Zhou et al., v1, Figure 2",
+            "zh": "Xinyi Zhou 等，v1，图 2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table 4, executable behavioral scoring. Figure 2 also shows the separate visual check.",
+            "zh": "表 4 采用可执行行为评分。图 2 也展示了独立的视觉检查。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Standard",
+              "zh": "标准设置"
+            },
+            {
+              "en": "With requirement memory",
+              "zh": "加入需求记忆"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT-6 Sol, all stages",
+                "zh": "GPT-6 Sol，全部阶段"
+              },
+              "values": [
+                "51.4%",
+                "55.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6 Sol, final stage",
+                "zh": "GPT-6 Sol，最终阶段"
+              },
+              "values": [
+                "62.5%",
+                "64.7%"
+              ]
+            },
+            {
+              "label": {
+                "en": "DeepSeek-V4.1, all stages",
+                "zh": "DeepSeek-V4.1，全部阶段"
+              },
+              "values": [
+                "46.7%",
+                "50.3%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Stage-by-stage executable validation measures behavior under changing requirements within a well-defined development environment.",
+          "zh": "逐阶段的可执行验证衡量特定开发环境下、需求变化时的实际行为。"
+        },
+        "total": 90
+      }
+    },
+    {
+      "id": "swelsp-v1",
+      "work_id": "arxiv:2612.29124",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents",
+        "zh": "SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents"
+      },
+      "published": "2026-12-18",
+      "byline": "Gwihwan Go et al.",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "East China Normal University",
+            "zh": "华东师范大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Symbol-indexed navigation reduced reported API cost by 10.1–21.3% on SWE-bench Multilingual while retaining comparable Pass@1.",
+        "zh": "在 SWE-bench Multilingual 上，符号索引导航使报告的 API 成本降低 10.1%–21.3%，Pass@1 保持相近。"
+      },
+      "problem": {
+        "en": "Can repository exploration use fewer tokens while preserving enough context to resolve tasks?",
+        "zh": "仓库探索能否减少 token 消耗，同时保留完成任务所需的上下文？"
+      },
+      "method": {
+        "en": "The harness annotates shell search results with symbol IDs, then uses Language Server Protocol data to retrieve complete definitions and references.",
+        "zh": "框架给终端搜索结果附加符号标识，再通过语言服务器协议数据获取完整定义与引用。"
+      },
+      "outcome": {
+        "en": "With Mini-SWE-Agent and V4-Flash, API cost drops from $0.093 to $0.073 per task, and Pass@1 is 70.7% versus 71.0%. SWE-QA reports lower cost across three OpenHands model settings.",
+        "zh": "使用 Mini-SWE-Agent 与 V4-Flash 时，每任务 API 成本从 0.093 美元降至 0.073 美元，Pass@1 从 70.7% 变为 71.0%。SWE-QA 上三种 OpenHands 模型设置的报告成本均下降。"
+      },
+      "caveat": {
+        "en": "The results reflect the tested model prices and language servers. SWE-QA uses a judge score, so its outcomes have a different meaning from passing patch tests.",
+        "zh": "结果取决于所测模型价格和语言服务器。SWE-QA 采用评审分数，与补丁通过测试的含义不同。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 1 uses Mini-SWE-Agent, comparing vanilla with SWELSP on the same SWE-bench Multilingual task set for V4-Flash, V4-Pro and GPT-5.5. Table 2 uses OpenHands on SWE-QA. The study uses 300 SWE-bench Multilingual instances and 144 SWE-QA questions.",
+            "zh": "表 1 使用 Mini-SWE-Agent，在同一套 SWE-bench Multilingual 任务上，对 V4-Flash、V4-Pro 和 GPT-5.5 分别比较原版和 SWELSP。表 2 在 SWE-QA 上使用 OpenHands。 研究使用 300 项 SWE-bench Multilingual 任务及 144 道 SWE-QA 问题。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29124v1#S4.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29124v1#S5.T1",
+          "label": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.29124v1#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "image",
+          "asset": "swelsp-v1-figure-2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 2 · From shell results to symbol navigation",
+            "zh": "图 2 · 从终端结果到符号导航"
+          },
+          "caption": {
+            "en": "Follow the symbol identifiers attached to shell output, then the retrieval of a definition or reference.",
+            "zh": "沿终端输出中的符号标识追踪到定义或引用的检索步骤。"
+          },
+          "alt": {
+            "en": "System overview showing shell outputs annotated with IDs and subsequent lookups of code definitions and references.",
+            "zh": "系统概览展示带标识的终端输出，以及后续代码定义和引用查找。"
+          },
+          "credit": {
+            "en": "Gwihwan Go et al., v1, Figure 2",
+            "zh": "Gwihwan Go 等，v1，图 2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table 1, SWE-bench Multilingual, Mini-SWE-Agent.",
+            "zh": "表 1，SWE-bench Multilingual，Mini-SWE-Agent。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Vanilla",
+              "zh": "原版"
+            },
+            {
+              "en": "With SWELSP",
+              "zh": "加入 SWELSP"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "V4-Flash, Pass@1",
+                "zh": "V4-Flash，Pass@1"
+              },
+              "values": [
+                "70.7%",
+                "71.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "V4-Flash, API cost per task",
+                "zh": "V4-Flash，每任务 API 成本"
+              },
+              "values": [
+                "$0.093",
+                "$0.073"
+              ]
+            },
+            {
+              "label": {
+                "en": "V4-Flash, cost per resolved task",
+                "zh": "V4-Flash，每项成功任务成本"
+              },
+              "values": [
+                "$0.131",
+                "$0.103"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched baselines across two benchmarks connect navigation design to measurable cost, with deployment prices held to the paper’s settings.",
+          "zh": "两个基准上的配对基线将导航设计与可量化成本关联，成本按论文的部署设置计算。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "relai-skills-merge-ready-2026-12",
+      "work_id": "post:relai:skills-merge-ready-2026-12",
+      "version": "2026-12-17",
+      "type": "blog",
+      "title": {
+        "en": "1.2M GitHub stars, 6 skills: most made Claude Code, Codex and Antigravity worse",
+        "zh": "1.2M GitHub stars, 6 skills: most made Claude Code, Codex and Antigravity worse"
+      },
+      "published": "2026-12-17",
+      "byline": "Soheil Feizi",
+      "topics": [
+        "code-quality",
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "RELAI",
+            "zh": "RELAI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "In RELAI’s 15-task comparison, 18 of 24 skill–agent combinations yielded fewer merge-ready fixes than the no-skills baseline.",
+        "zh": "RELAI 对比 15 项任务后报告，24 种技能与智能体组合中有 18 种的可合并修复少于无技能基线。"
+      },
+      "problem": {
+        "en": "Do popular debugging and testing skills improve unattended fixes under a broader merge gate?",
+        "zh": "使用更全面的合并门槛时，热门调试与测试技能能否改善无人值守的修复？"
+      },
+      "method": {
+        "en": "The author compares six skills across four model–harness configurations and a no-skills baseline, with three runs per task and condition. Merge-ready checks include hidden tests, project checks and review criteria.",
+        "zh": "作者将六种技能应用于四种模型与框架配置，并与无技能基线比较，每项任务、每种条件运行三次。可合并门槛包括隐藏测试、项目检查和评审标准。"
+      },
+      "outcome": {
+        "en": "Eighteen combinations fell below baseline, two tied and four scored higher. Codex with GPT-6.3 Astra had 20 of 45 merge-ready fixes without skills, versus 24 of 45 with the best observed skill for that configuration.",
+        "zh": "18 种组合低于基线，2 种持平，4 种更高。Codex 搭配 GPT-6.3 Astra 时，无技能为 45 次中 20 次可合并，该配置实测最好的技能为 45 次中 24 次。"
+      },
+      "caveat": {
+        "en": "Only 15 tasks were evaluated, one per repository. The observations apply to unattended bug fixes, and individual gains are too small for firm statistical conclusions.",
+        "zh": "评测仅有 15 项任务，每个仓库一项。结果适用于无人值守修复，单项增益不足以得出确定的统计结论。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "15 tasks, four configurations and seven conditions including the baseline, with three repeats. The author reports 1,260 runs.",
+            "zh": "15 项任务、四种配置、含基线共七种条件，每种重复三次。作者报告共运行 1,260 次。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse#ecb02dc6eefa",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse#ecb02dc6eefa",
+          "label": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          }
+        },
+        {
+          "url": "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "hosted_image",
+          "preview_url": "https://cdn.sanity.io/images/fek5yikh/production/19cc37692212e41ce8168deb988955fe578c6417-1600x830.png",
+          "title": {
+            "en": "Results chart · Merge-ready fixes with and without skills",
+            "zh": "结果图 · 启用技能前后的可合并修复"
+          },
+          "caption": {
+            "en": "Compare each skill with the no-skills baseline for its own agent configuration.",
+            "zh": "将每种技能和同一智能体配置的无技能基线比较。"
+          },
+          "alt": {
+            "en": "Author chart comparing merge-ready results across six skills and four coding-agent configurations.",
+            "zh": "作者图比较六种技能与四种编程智能体配置的可合并结果。"
+          },
+          "credit": {
+            "en": "Soheil Feizi, RELAI, Results chart",
+            "zh": "Soheil Feizi，RELAI，结果图"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Descriptive counts over 24 combinations, with each comparison against its own agent’s baseline.",
+            "zh": "24 种组合的描述性计数，各自与同一智能体配置的基线对照。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Skill–agent combinations",
+              "zh": "技能与智能体组合数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Below no-skills baseline",
+                "zh": "低于无技能基线"
+              },
+              "values": [
+                "18"
+              ]
+            },
+            {
+              "label": {
+                "en": "Tied with baseline",
+                "zh": "与基线持平"
+              },
+              "values": [
+                "2"
+              ]
+            },
+            {
+              "label": {
+                "en": "Above baseline",
+                "zh": "高于基线"
+              },
+              "values": [
+                "4"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The merge gate and repeated runs are useful for the tested tasks. Generalization is limited by the 15-task sample.",
+          "zh": "合并门槛和重复运行支持比较受测任务，15 项任务的样本限制了外推。"
+        },
+        "total": 74
+      }
+    },
+    {
+      "id": "remask-to-repair-v1",
+      "work_id": "arxiv:2612.26721",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models",
+        "zh": "Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models"
+      },
+      "published": "2026-12-16",
+      "backfill": "discovery",
+      "byline": "Tal Oved and Lior Wolf",
+      "topics": [
+        "benchmarks",
+        "cost",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Tel Aviv University",
+            "zh": "特拉维夫大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "On 164 HumanEvalFix bugs, edit-first repair with LLaDA reached 69.7% accuracy at 9.9 sequential forwards, versus 58.5% at 22.2 for rewriting.",
+        "zh": "在 HumanEvalFix 的 164 项缺陷上，LLaDA 优先编辑方案以平均 9.9 次串行前向实现 69.7% 修复正确率，重写方案为 22.2 次、58.5%。"
+      },
+      "problem": {
+        "en": "When is editing a function before attempting a rewrite a better use of inference?",
+        "zh": "在什么情况下，先编辑函数再考虑重写能更有效地使用推理预算？"
+      },
+      "method": {
+        "en": "The tested policy proposes localized changes first and uses visible tests to select a candidate. If no edit passes, it attempts a rewrite. Hidden tests determine final correctness.",
+        "zh": "方案先提出局部改动并用可见测试选择候选，若编辑均未通过则尝试重写。最终正确性由隐藏测试决定。"
+      },
+      "outcome": {
+        "en": "For LLaDA, five candidate edits and one fallback rewrite achieved 69.7% hidden-test repair accuracy. The rewrite-only comparator uses five attempts and reaches 58.5%.",
+        "zh": "对 LLaDA，五次编辑尝试加一次后备重写的隐藏测试修复正确率为 69.7%，五次重写对照为 58.5%。"
+      },
+      "caveat": {
+        "en": "These are function repairs with visible test feedback. The study does not establish the same cost or accuracy on repository-level changes.",
+        "zh": "实验是有可见测试反馈的函数级修复，仓库级改动的成本和正确率仍待验证。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "HumanEvalFix, 164 bugs. Table 2 reports LLaDA results averaged across three filler seeds, with accuracy judged on hidden tests.",
+            "zh": "HumanEvalFix 共 164 项缺陷。表 2 的 LLaDA 结果为三个填充器种子的平均值，由隐藏测试判定正确率。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.26721v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26721v1#S4.T2",
+          "label": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.26721v1#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.26721v1/repair_pareto3.svg",
+          "title": {
+            "en": "Figure 2 · Hidden-test accuracy versus sequential forwards",
+            "zh": "图 2 · 隐藏测试正确率与串行前向次数"
+          },
+          "caption": {
+            "en": "Within each backbone panel, compare repair accuracy at different attempt budgets. The x-axis counts sequential forwards.",
+            "zh": "在每个基础模型面板内对比不同尝试预算下的修复正确率。横轴表示串行前向次数。"
+          },
+          "alt": {
+            "en": "Plots compare HumanEvalFix repair accuracy and mean sequential forward passes for alternative edit and rewrite budgets.",
+            "zh": "分面图对比不同编辑和重写预算下 HumanEvalFix 修复正确率及平均串行前向次数。"
+          },
+          "credit": {
+            "en": "Tal Oved and Lior Wolf, v1, Figure 2",
+            "zh": "Tal Oved 和 Lior Wolf，v1，图 2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table 2, same LLaDA backbone and benchmark.",
+            "zh": "表 2，使用同一 LLaDA 基础模型和基准。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Five rewrites",
+              "zh": "五次重写"
+            },
+            {
+              "en": "Five edits + one fallback",
+              "zh": "五次编辑加一次后备重写"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Hidden-test repair accuracy",
+                "zh": "隐藏测试修复正确率"
+              },
+              "values": [
+                "58.5%",
+                "69.7%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mean sequential forwards",
+                "zh": "平均串行前向次数"
+              },
+              "values": [
+                "22.2",
+                "9.9"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "Hidden tests and matched repair baselines support the efficiency result within function-level tasks.",
+          "zh": "隐藏测试及配对修复基线支持函数级任务内的效率结论。"
+        },
+        "total": 74
+      }
+    },
+    {
+      "id": "sakana-code-fugu-max-v2",
+      "work_id": "post:sakana:sakana-code-fugu-max-v2",
+      "version": "2026-12-15",
+      "type": "blog",
+      "title": {
+        "en": "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents",
+        "zh": "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents"
+      },
+      "published": "2026-12-15",
+      "backfill": "discovery",
+      "byline": "Sakana AI",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Sakana AI",
+            "zh": "Sakana AI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "With Fugu Max v2 held fixed at xhigh, Sakana AI reports five-benchmark mean scores of 75.4% with Sakana Code, 72.5% with Codex and 73.4% with Pi.",
+        "zh": "在固定 Fugu Max v2 和 xhigh 推理强度时，Sakana AI 报告 Sakana Code、Codex 和 Pi 在五项基准上的平均分分别为 75.4%、72.5% 和 73.4%。"
+      },
+      "problem": {
+        "en": "How much do results change when the same model runs in different harnesses?",
+        "zh": "同一模型在不同框架中运行，结果会改变多少？"
+      },
+      "method": {
+        "en": "Use the vendor’s same-model comparison across Sakana Code, Codex and Pi. The table separates the five-benchmark mean from per-task cost, which covers trials across six benchmarks.",
+        "zh": "采用厂商在 Sakana Code、Codex 与 Pi 上的同模型对照。表中分别列出五项基准的均分和六项基准试验的每任务成本。"
+      },
+      "outcome": {
+        "en": "At xhigh, Sakana Code leads the aggregate in the tested configurations. At high, Sakana Code and Codex score 72.1% and 72.2%. Rankings therefore depend on the effort level and metric.",
+        "zh": "在 xhigh 下，Sakana Code 在受测配置的综合分居首。在 high 下，Sakana Code 和 Codex 分别为 72.1% 和 72.2%。排序随推理强度和指标而变。"
+      },
+      "caveat": {
+        "en": "The vendor ran the tests. The six-benchmark cost covers a wider set than the score, and the five-benchmark score excludes a benchmark whose execution conditions differed.",
+        "zh": "测试由厂商执行。成本统计包含比分数更多的基准，五项均分排除了运行条件不同的一项基准。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Fugu Max v2 in three harnesses at xhigh. The mean spans Terminal-Bench 4.0, DeepSWE, Terminal-Bench 2.1, SWE-Bench Pro and SWE-Atlas-QnA.",
+            "zh": "使用 Fugu Max v2，在三种框架上采用 xhigh。均分涵盖 Terminal-Bench 4.0、DeepSWE、Terminal-Bench 2.1、SWE-Bench Pro 和 SWE-Atlas-QnA。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sakana.ai/sakana-code-release/#co-evolving-models-and-harnesses",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://sakana.ai/sakana-code-release/#sakana-code-vs.-other-coding-agents",
+          "label": {
+            "en": "Reported results",
+            "zh": "报告结果"
+          }
+        },
+        {
+          "url": "https://sakana.ai/sakana-code-release/",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "hosted_image",
+          "preview_url": "https://sakana.ai/assets/sakana-code-release/harness-models-loop.png",
+          "title": {
+            "en": "Architecture diagram · Model and harness development",
+            "zh": "架构图 · 模型与框架的开发关系"
+          },
+          "caption": {
+            "en": "The diagram shows the product’s model–harness development loop. The table below gives the separate same-model harness comparison.",
+            "zh": "图示展示产品的模型与框架迭代流程。下表另列在同一模型上对比框架的成绩。"
+          },
+          "alt": {
+            "en": "Diagram of the feedback loop between Sakana Code and Sakana models.",
+            "zh": "Sakana Code 与 Sakana 模型之间的反馈流程图。"
+          },
+          "credit": {
+            "en": "Sakana AI, official launch post",
+            "zh": "Sakana AI，官方发布文章"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Same reported model and xhigh effort across all three rows.",
+            "zh": "三行使用同一报告模型与 xhigh 推理强度。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Mean score (5 benchmarks)",
+              "zh": "均分（5 项基准）"
+            },
+            {
+              "en": "Cost per task (6 benchmarks)",
+              "zh": "每任务成本（6 项基准）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Sakana Code",
+                "zh": "Sakana Code"
+              },
+              "values": [
+                "75.4%",
+                "$0.57"
+              ]
+            },
+            {
+              "label": {
+                "en": "Codex",
+                "zh": "Codex"
+              },
+              "values": [
+                "72.5%",
+                "$0.59"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pi",
+                "zh": "Pi"
+              },
+              "values": [
+                "73.4%",
+                "$0.55"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The matched-model comparison helps isolate harness differences within a vendor-run benchmark mix.",
+          "zh": "同模型对照有助于分析厂商基准组合中的框架差异。"
+        },
+        "total": 74
+      }
+    }
+  ]
+}

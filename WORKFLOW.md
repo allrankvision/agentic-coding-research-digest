@@ -13,6 +13,15 @@ Run daily at 09:00 Asia/Shanghai. Read this file and WATCHLIST.md at the start o
 
 Each new card includes a bilingual summary, problem, method, outcome, caveat, method_details, primary sources, topics and rating. Use editions/2026-12-17.json as the current format example. Preserve this project's work_id, version, update and results-table fields.
 
+Use the December 21 cards as examples of the expected research depth. Start each section with the essential finding so readers can scan it. Include enough verified context to explain how the finding was obtained.
+
+- Research question states the comparison, what the work measures, and why the answer matters for coding agents.
+- Method identifies the actual tasks or observations, model and harness, baseline, budget or repetitions, and scoring procedure wherever the source discloses them. Use named method details for definitions or protocol decisions that affect interpretation.
+- Results & evidence report the main measurements with units and denominators, identify the exact figure, table or section, and explain at least one informative comparison when supported. Identify author-reported estimates, observational findings and projected values where they appear.
+- Evidence limits explain which conclusions the evaluation supports and which remain untested. Prefer concrete boundaries such as a restricted sample, a proxy metric, uncontrolled variables, or lack of replication.
+
+Link the primary source locations for the main comparison and any important secondary result. Keep the short summary and the full author figure in their existing reading order.
+
 Check author affiliations on the covered version's author block or PDF title page. For posts and releases, use the original byline, official bio or team page. Record affiliations.organizations as distinct bilingual credited organizations, with affiliations.source pointing to the supporting source index. Use an empty organizations list when the checked source supplies no verifiable affiliation. Hosting platforms, hardware vendors and funders establish no authorship by themselves. Earlier cards may omit this field until verified.
 
 Lead every new card with one to four author figures or official demos, followed by a sourced results table. Inspect the original paper or project before selecting media. Preserve the full composition, axes, legends, panels, precision and units. Include bilingual title, caption, alt text and author credit, the covered version and a source index to the exact figure or demo. Captions tell the reader where to look.

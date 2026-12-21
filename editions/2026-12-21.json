@@ -1,0 +1,830 @@
+{
+  "date": "2026-12-21",
+  "window_start": "2026-12-19",
+  "intro": {
+    "en": "Four verified backfills cover internal repository comparisons, reusable skills, code-state feedback and migration context costs.",
+    "zh": "本期补录四项已核实研究，涵盖内部仓库对照、技能复用、代码状态反馈与迁移上下文成本。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Which outcomes carry over?",
+        "zh": "哪些结果可以迁移？"
+      },
+      "summary": {
+        "en": "Uber observes divergence across repositories. The papers track where skills apply, what code-state scores measure and which migrations benefit from context editing.",
+        "zh": "Uber 观察到不同仓库的结果差异。论文分别跟踪技能的适用范围、代码状态指标所衡量的结果，以及哪些迁移能从上下文编辑中获益。"
+      },
+      "links": [
+        {
+          "id": "uber-swe-benchmark-2026-12",
+          "label": {
+            "en": "Internal repository benchmarks",
+            "zh": "内部仓库基准"
+          }
+        },
+        {
+          "id": "evograph-v1",
+          "label": {
+            "en": "Repository-scoped skills",
+            "zh": "限定仓库范围的技能"
+          }
+        },
+        {
+          "id": "codeverifier-v1",
+          "label": {
+            "en": "Early code-state feedback",
+            "zh": "代码状态的早期反馈"
+          }
+        },
+        {
+          "id": "penro-loop-v1",
+          "label": {
+            "en": "Context cost in migrations",
+            "zh": "迁移中的上下文成本"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "uber-swe-benchmark-2026-12",
+      "work_id": "post:uber:uber-swe-benchmark",
+      "version": "2026-12-16",
+      "type": "blog",
+      "title": {
+        "en": "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests",
+        "zh": "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests"
+      },
+      "published": "2026-12-16",
+      "backfill": "discovery",
+      "byline": "Uday Kiran Medisetty et al.",
+      "topics": [
+        "benchmarks",
+        "cost",
+        "code-quality"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Uber Engineering",
+            "zh": "Uber 工程团队"
+          }
+        ],
+        "source": 2
+      },
+      "summary": {
+        "en": "Uber evaluated 19 models across 1,075 tasks taken from merged changes in three private monorepos. Composite scores differed substantially by repository.",
+        "zh": "Uber 在三个私有单仓库的 1,075 项已合并变更任务上评测 19 个模型。综合分随仓库明显变化。"
+      },
+      "problem": {
+        "en": "Can a model ranking measured on one private repository guide deployment on another? Uber tests whether results transfer between its Go, Java and Python monorepos once patches must build, pass tests and satisfy local review criteria.",
+        "zh": "在一个私有仓库上得到的模型排名，能否直接用于另一个仓库？Uber 比较内部 Go、Java 和 Python 单仓库，考察补丁必须通过构建、测试并满足本地评审标准时，模型表现能否迁移。"
+      },
+      "method": {
+        "en": "Uber turns 1,075 previously merged pull requests into tasks. Each run starts from the original base commit in a sandbox with a pinned toolchain. A patch must clear pass/fail gates, including build and hidden tests, before a model judges its quality. Uber multiplies the gate pass rate by the mean quality of the passing patches to compute the composite score.",
+        "zh": "Uber 将 1,075 个已合并的拉取请求转成任务。每次运行从原始基线提交出发，使用固定工具链和沙箱。补丁先通过构建、隐藏测试等硬门槛，再由模型评审通过补丁的质量。综合分等于硬门槛通过率乘以通过补丁的平均质量分。"
+      },
+      "outcome": {
+        "en": "Nineteen models were measured across all three repositories. After accounting for model strength, Uber reports relative composite scores of 0.62× for Java and 0.65× for Python versus Go. On go-code, 11 models share the top rank under Uber’s confidence-interval rule. Figure 7 distinguishes measured results from the projected Java and Python results for GPT-6.3 Astra.",
+        "zh": "19 个模型在三个仓库上均有实测。控制模型能力后，Java 和 Python 仓库的综合分分别为 Go 的 0.62 倍和 0.65 倍。按 Uber 的置信区间排名规则，Go 仓库上有 11 个模型并列第一。图 7 单独标记了 GPT-6.3 Astra 在 Java 和 Python 上的推算结果。"
+      },
+      "caveat": {
+        "en": "The task set and grading criteria reflect Uber’s internal practices. Repository, language and task mix change together, so the ratios do not isolate a language effect. A Claude model grades patch quality, and the authors note possible judge preference. Reasoning-effort sweeps only cover go-code.",
+        "zh": "任务和评分规则来自 Uber 内部实践。仓库、语言及任务构成同时变化，不能从这两个倍数单独推断编程语言的影响。补丁质量由 Claude 模型评审，作者指出可能存在评审偏差。推理强度扫描只在 Go 仓库进行。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Outcome and denominator",
+            "zh": "指标与分母"
+          },
+          "detail": {
+            "en": "Figure 7 compares composite scores. A score can stay constant if more patches pass but their average quality declines. Read gate pass rate and quality separately when comparing models.",
+            "zh": "图 7 比较的是综合分。若更多补丁通过门槛、但平均质量下降，综合分可能相同。比较模型时，硬门槛通过率与通过补丁质量应分别查看。"
+          }
+        },
+        {
+          "label": {
+            "en": "Rank and uncertainty",
+            "zh": "排名与不确定性"
+          },
+          "detail": {
+            "en": "Uber computes 95% bootstrap confidence intervals. On go-code the interval is approximately ±0.035, and overlapping intervals share a rank. Benchmark results are from the December 15 dashboard snapshot.",
+            "zh": "Uber 使用 bootstrap 计算 95% 置信区间。Go 仓库的综合分区间约为 ±0.035，区间重叠时并列排名。评测数据采用 12 月 15 日的仪表板快照。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.uber.com/gh/en/blog/uber-swe-benchmark/#rankings-change-from-one--1707",
+          "label": {
+            "en": "Author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://www.uber.com/gh/en/blog/uber-swe-benchmark/#what-the-results-show-1706",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测及结果"
+          }
+        },
+        {
+          "url": "https://www.uber.com/gh/en/blog/uber-swe-benchmark/",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        },
+        {
+          "url": "https://www.uber.com/gh/en/blog/uber-swe-benchmark/#the-composite-score-1703",
+          "label": {
+            "en": "Composite score and confidence intervals",
+            "zh": "综合分及置信区间"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://tb-static.uber.com/prod/udam-assets/9530fe19-4bd7-489a-b032-d2671f3cb8e2.png",
+          "source": 0,
+          "title": {
+            "en": "Figure 7 · Compare scores repository by repository",
+            "zh": "图 7 · 逐仓库对比分数"
+          },
+          "caption": {
+            "en": "Compare the three repositories for each model. Open markers for GPT-6.3 Astra in Java and Python are projections.",
+            "zh": "逐模型对照三个仓库。GPT-6.3 Astra 在 Java、Python 上的空心标记为推算值。"
+          },
+          "alt": {
+            "en": "Dot plot of composite scores across Uber’s Go, Java, and Python repositories, with projected results distinguished by open markers.",
+            "zh": "点图比较 Uber 的 Go、Java 与 Python 仓库综合分，以空心标记区分推算结果。"
+          },
+          "credit": {
+            "en": "Uber Engineering, Figure 7, December 16 report",
+            "zh": "Uber 工程团队，12 月 16 日发布文，图 7"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Ratios are the authors’ composite-score comparisons, not test pass rates.",
+            "zh": "倍数来自作者综合分的比较，测试通过率另计。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Value",
+              "zh": "数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Tasks",
+                "zh": "任务数"
+              },
+              "values": [
+                "1,075"
+              ]
+            },
+            {
+              "label": {
+                "en": "Java score relative to Go",
+                "zh": "Java 分数相对 Go"
+              },
+              "values": [
+                "0.62×"
+              ]
+            },
+            {
+              "label": {
+                "en": "Python score relative to Go",
+                "zh": "Python 分数相对 Go"
+              },
+              "values": [
+                "0.65×"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Real merged work and a large task set make this useful for enterprise evaluation, within one company’s environment.",
+          "zh": "真实已合并变更和较大样本为企业评测提供了依据，范围限于一家公司的环境。"
+        },
+        "total": 90
+      }
+    },
+    {
+      "id": "evograph-v1",
+      "work_id": "arxiv:2612.28888",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "History-Aware and Scope-Constrained Skill Evolution for Coding Agents",
+        "zh": "History-Aware and Scope-Constrained Skill Evolution for Coding Agents"
+      },
+      "published": "2026-12-17",
+      "backfill": "discovery",
+      "byline": "Xuyang Zheng et al.",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "Ant Group",
+            "zh": "蚂蚁集团"
+          }
+        ],
+        "source": 2
+      },
+      "summary": {
+        "en": "On SWE-bench Pro with Qwen3.6-27B, EvoGraph resolved 52.26% of tasks versus 45.69% for mini-SWE-agent, with higher mean token use.",
+        "zh": "在 SWE-bench Pro 上，使用 Qwen3.6-27B 时，EvoGraph 的任务完成率为 52.26%，mini-SWE-agent 为 45.69%，前者平均 token 用量更高。"
+      },
+      "problem": {
+        "en": "When an agent learns from earlier patches, can it keep useful guidance while preventing obsolete or repository-specific advice from affecting later work? The study separates the role of skill history from the scope in which a skill may be reused.",
+        "zh": "智能体从先前补丁中学习后，能否保留有用经验，同时减少过时或仅适用于某个仓库的指令对后续任务的影响？研究分别考察技能版本历史与允许复用的仓库范围。"
+      },
+      "method": {
+        "en": "EvoGraph is built on Claude Code and evaluated in Harbor. It records skill revisions and places repository-specific skills behind scope checks for retrieval and updates. Tasks are processed in base-commit order. Each run starts from its own copy of general skills learned from 1,000 SWE-smith tasks in repositories outside the two evaluation benchmarks, then updates its skills online.",
+        "zh": "EvoGraph 基于 Claude Code，在 Harbor 中评测。它记录技能修订历史，并在检索和更新时检查仓库特定技能的作用范围。评测任务按基线提交时间排序。每次运行独立使用一份初始通用技能，这些技能来自两个评测基准之外的 1,000 项 SWE-smith 任务，随后在运行中更新。"
+      },
+      "outcome": {
+        "en": "Table 1 shows that with Qwen3.6-27B, Pro resolution rises from 45.69% to 52.26% against mini-SWE-agent, a 6.57-point gain, while mean tokens rise from 2.103M to 3.457M. The closer Claude Code control resolves 46.65% on Pro with 2.937M tokens. In Table 2, removing repository scope reduces the full method’s Pro result to 49.66%, and removing access to skill history reduces it to 48.70%.",
+        "zh": "表 1 显示，使用 Qwen3.6-27B 时，Pro 完成率相对 mini-SWE-agent 从 45.69% 升到 52.26%，增加 6.57 个百分点，平均 token 从 210.3 万升至 345.7 万。框架更接近的原版 Claude Code 对照完成率为 46.65%，平均用量 293.7 万。表 2 显示，去除仓库范围约束后降至 49.66%，禁用历史版本访问后降至 48.70%。"
+      },
+      "caveat": {
+        "en": "The headline comparison with mini-SWE-agent changes both harness and token consumption, so it cannot isolate the effect of the graph alone. The component ablations use Qwen3.6-27B only. Chronological benchmarking reduces one source of future-information leakage and leaves long-term maintenance in production unmeasured.",
+        "zh": "与 mini-SWE-agent 的主对照同时改变了框架和 token 用量，无法单独归因于技能图。组件消融仅使用 Qwen3.6-27B。按提交时间排序可以减少一类未来信息泄漏，生产环境中的长期维护效果仍待验证。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Benchmarks and metric",
+            "zh": "基准与指标"
+          },
+          "detail": {
+            "en": "SWE-bench Verified contains 500 instances and Pro contains 731. Resolution requires the final patch to pass the associated benchmark tests. Mean tokens are per evaluated instance.",
+            "zh": "SWE-bench Verified 含 500 项任务，Pro 含 731 项。完成要求最终补丁通过对应的基准测试，平均 token 以每个评测实例计。"
+          }
+        },
+        {
+          "label": {
+            "en": "How to read the ablation",
+            "zh": "如何解读消融"
+          },
+          "detail": {
+            "en": "The scope ablation relaxes both exposure and editability of repository-specific skills. The history ablation still updates skills online but withholds past versions and their links.",
+            "zh": "范围消融同时放宽仓库特定技能的检索和编辑限制。历史消融仍在线更新技能，但隐藏旧版本及其关系。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28888v1#S3.F1",
+          "label": {
+            "en": "Author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28888v1#S4.T1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测及结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.28888v1#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28888v1#S4.T2",
+          "label": {
+            "en": "Table 2 · Component ablations",
+            "zh": "表 2 · 组件消融"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28888v1#S4.SS1",
+          "label": {
+            "en": "Experimental setup",
+            "zh": "实验设置"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.28888v1/overview.svg",
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · Reuse a skill, then maintain its history",
+            "zh": "图 1 · 复用技能并维护其版本历史"
+          },
+          "caption": {
+            "en": "Follow skill reuse and skill maintenance separately. Repository scope constrains both paths.",
+            "zh": "分别查看技能复用与维护两条路径，两者都受仓库适用范围约束。"
+          },
+          "alt": {
+            "en": "Workflow showing skill retrieval for coding tasks and updates recorded in a version graph with repository scope.",
+            "zh": "流程图展示编程任务的技能检索，以及记录于带仓库范围的版本图中的更新。"
+          },
+          "credit": {
+            "en": "Xuyang Zheng et al., v1, Figure 1",
+            "zh": "Xuyang Zheng 等，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table 1, same model. The harnesses differ.",
+            "zh": "见表 1。同一模型使用不同框架。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "mini-SWE-agent",
+              "zh": "mini-SWE-agent"
+            },
+            {
+              "en": "Claude Code",
+              "zh": "Claude Code"
+            },
+            {
+              "en": "EvoGraph",
+              "zh": "EvoGraph"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Verified resolved",
+                "zh": "Verified 完成率"
+              },
+              "values": [
+                "65.60%",
+                "66.00%",
+                "71.20%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pro resolved",
+                "zh": "Pro 完成率"
+              },
+              "values": [
+                "45.69%",
+                "46.65%",
+                "52.26%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pro mean tokens per instance",
+                "zh": "Pro 每实例平均 token 用量"
+              },
+              "values": [
+                "2.103M",
+                "2.937M",
+                "3.457M"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Verified patch tests and reported resource use show the trade-off across two benchmarks.",
+          "zh": "补丁测试与报告的资源用量展示了两个基准上的取舍。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "codeverifier-v1",
+      "work_id": "arxiv:2612.29253",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards",
+        "zh": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards"
+      },
+      "published": "2026-12-18",
+      "backfill": "discovery",
+      "byline": "Zihan Ma et al.",
+      "topics": [
+        "training",
+        "benchmarks",
+        "code-quality"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Xi’an Jiaotong University",
+            "zh": "西安交通大学"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "University of Macau",
+            "zh": "澳门大学"
+          },
+          {
+            "en": "A*STAR",
+            "zh": "新加坡科技研究局"
+          }
+        ],
+        "source": 2
+      },
+      "summary": {
+        "en": "The 9B CodeVerifier reports 86.1% verdict accuracy on the repository view. Repair-region overlap is a separate and harder prediction.",
+        "zh": "9B CodeVerifier 在仓库视图上的判定正确率为 86.1%。修复区域重叠属于单独衡量、难度更高的预测。"
+      },
+      "problem": {
+        "en": "Which signals can guide candidate selection or repair before enough executable tests are available, and how separately can a verifier learn to judge success and localize a failure?",
+        "zh": "在可执行测试尚不充分时，哪些信号能帮助选择候选代码或指导修复？验证器能否分别学好成功判定和失败定位？"
+      },
+      "method": {
+        "en": "CodeVerifier sees task and code-state snapshots, including complete programs, intermediate edits, trajectory prefixes and repository views linked to patches. Training aligns teacher-suggested regions with lines changed by successful repairs, then optimizes verdict and region outputs separately. Evaluation uses 1,435 held-out code states from competitive programs and repository views.",
+        "zh": "CodeVerifier 读取任务和代码状态快照，包括完整程序、中间编辑、轨迹前缀以及关联补丁的仓库视图。训练先将教师建议的区域对齐到成功修复实际修改的代码行，再分别优化判定和区域输出。评测包含竞技编程与仓库视图中的 1,435 个留出代码状态。"
+      },
+      "outcome": {
+        "en": "In Table 1, repository-view verdict accuracy is 0.846, 0.850 and 0.861 for 2B, 4B and 9B; repair-region IoU in the separate joint evaluation is 0.374, 0.446 and 0.461. A correct verdict can coexist with a poorly localized repair, so the two measures answer different questions.",
+        "zh": "表 1 中，2B、4B 和 9B 的仓库视图判定准确率分别为 0.846、0.850 和 0.861。另一个联合评测中的修复区域交并比分别为 0.374、0.446 和 0.461。判定可能正确而定位仍不准确，两项指标回答不同问题。"
+      },
+      "caveat": {
+        "en": "The repository inputs are patch-linked file views. When the paper needs a patch-level ranking, it aggregates multiple views. Region overlap measures agreement with observed repair locations, and a different valid fix can touch different lines. These figures alone cannot establish full-task delivery or justify skipping final execution.",
+        "zh": "仓库输入是关联补丁的文件视图。论文需要对整个补丁排名时，会汇总多个视图。区域交并比衡量与已观察修复位置的重合程度，其他有效修复可能改动不同代码行。这些数值本身无法衡量完整任务交付，也不能作为跳过最终测试的依据。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Held-out evaluation",
+            "zh": "留出评测"
+          },
+          "detail": {
+            "en": "Competitive-programming states come from AtCoder and NowCoder. Repository views come from SWE-Gym and R2E-Gym. The authors fix checkpoints before testing and run one deterministic judgment per structured test record.",
+            "zh": "竞技编程状态来自 AtCoder 和 NowCoder，仓库视图来自 SWE-Gym 和 R2E-Gym。作者在测试前固定检查点，并对每条结构化测试记录进行一次确定性判定。"
+          }
+        },
+        {
+          "label": {
+            "en": "Interpret the region score",
+            "zh": "区域分数的含义"
+          },
+          "detail": {
+            "en": "IoU divides the number of overlapping predicted and reference lines by the number of lines in their union. This is evaluated on failed instances in the joint protocol.",
+            "zh": "交并比用预测区域与参考区域的重合代码行数除以两者并集的代码行数。论文在联合评测中的失败实例上计算此指标。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29253v1#S1.F1",
+          "label": {
+            "en": "Author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29253v1#S3.T1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测及结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.29253v1#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29253v1#S4.SS1",
+          "label": {
+            "en": "Section 4.1 · Evaluation protocol",
+            "zh": "第 4.1 节 · 评测协议"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29253v1#S3.F2",
+          "label": {
+            "en": "Figure 2 · Training setup",
+            "zh": "图 2 · 训练设置"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "codeverifier-v1-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · Feedback before final tests",
+            "zh": "图 1 · 最终测试前的反馈"
+          },
+          "caption": {
+            "en": "Look at which code states lack runnable tests and what the verifier predicts while testing is still unavailable.",
+            "zh": "查看哪些代码状态尚不能运行测试，以及在此阶段验证器给出的预测。"
+          },
+          "alt": {
+            "en": "Four-panel diagram comparing gaps in executable feedback with structured verdicts for evolving code states.",
+            "zh": "四面板图比较可执行反馈的缺口，以及对变化中代码状态给出的结构化判定。"
+          },
+          "credit": {
+            "en": "Zihan Ma et al., v1, Figure 1",
+            "zh": "Zihan Ma 等，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Two distinct measures from Table 1.",
+            "zh": "两行是表 1 中不同的指标。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "2B",
+              "zh": "2B"
+            },
+            {
+              "en": "4B",
+              "zh": "4B"
+            },
+            {
+              "en": "9B",
+              "zh": "9B"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Repository-view verdict accuracy",
+                "zh": "仓库视图判定正确率"
+              },
+              "values": [
+                "0.846",
+                "0.850",
+                "0.861"
+              ]
+            },
+            {
+              "label": {
+                "en": "Repair-region IoU, joint evaluation",
+                "zh": "联合评测的修复区域交并比"
+              },
+              "values": [
+                "0.374",
+                "0.446",
+                "0.461"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Separating accuracy and localization makes the verifier easier to assess; its predictions still require downstream execution checks.",
+          "zh": "分别报告正确率和定位指标有助于评估验证器，预测结果仍需下游执行核验。"
+        },
+        "total": 80
+      }
+    },
+    {
+      "id": "penro-loop-v1",
+      "work_id": "arxiv:2612.27532",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Penro Loop: The Endless Ascent Inside a Finite Context Window",
+        "zh": "Penro Loop: The Endless Ascent Inside a Finite Context Window"
+      },
+      "published": "2026-12-17",
+      "backfill": "discovery",
+      "byline": "Xiangjin Xie",
+      "topics": [
+        "harnesses",
+        "long-horizon",
+        "cost"
+      ],
+      "affiliations": {
+        "organizations": [],
+        "source": 2
+      },
+      "summary": {
+        "en": "At a 272K window, the six-run software-migration mean rose from 0.773 to 0.893 while reported costs fell 41%. Results varied by repository.",
+        "zh": "在 272K 窗口下，六次软件迁移运行的均分从 0.773 升至 0.893，报告成本下降 41%，各仓库结果有差异。"
+      },
+      "problem": {
+        "en": "Can a coding agent trim context during a multi-stage migration and still recover the exact earlier decisions required by later stages? The paper measures whether the policy saves billed inference cost while preserving stage-level correctness.",
+        "zh": "编程智能体在多阶段迁移中缩减上下文后，能否找回后续阶段需要的早期具体决策？论文检验该策略是否减少推理账单成本，同时维持阶段级正确性。"
+      },
+      "method": {
+        "en": "Penro Loop gives the task model control over summarization and retains links back to the original turns. On Multi-step SWE, GPT-6 Astra and GPT-6.1 Sol each run three repository migrations of 8, 6 and 5 stages at a nominal 272K context window. The study equally averages the six run-level stage scores and compares cost with native handling.",
+        "zh": "Penro Loop 让执行任务的模型决定何时总结，并保留返回原始对话的链接。在 Multi-step SWE 上，GPT-6 Astra 与 GPT-6.1 Sol 各运行三个仓库迁移，分别有 8、6、5 个阶段，名义上下文窗口为 272K。研究对六次运行的阶段得分等权平均，并与原生处理比较成本。"
+      },
+      "outcome": {
+        "en": "Table 2 reports native handling at 0.773 and 100% relative cost, Penro Loop at 0.893 and 59%, and the simpler Penro-Base at 0.787 and 57%. Penro Loop scores 0.903 for Astra versus 0.721 native, and 0.883 for Sol versus 0.825 native. By repository, Python improves by 0.412, frontend falls by 0.052, and the held-out repository ties at 0.978 while costing 34% less.",
+        "zh": "表 2 中，原生处理为 0.773 分和 100% 相对成本，Penro Loop 为 0.893 分和 59%，较简单的 Penro-Base 为 0.787 分和 57%。Astra 从 0.721 升至 0.903，Sol 从 0.825 升至 0.883。按仓库拆分，Python 提升 0.412，前端下降 0.052，留出仓库同为 0.978，成本下降 34%。"
+      },
+      "caveat": {
+        "en": "The average is based on three repository tasks per model, and it masks the opposite directions seen in Python and frontend work. The relative cost depends on the model, window and cache prices. The paper’s 1M continuous question-answering results use a different workload and should be read separately.",
+        "zh": "均值来自每个模型三个仓库任务，掩盖了 Python 与前端方向相反的结果。相对成本取决于模型、窗口和缓存计价。论文中 1M 窗口连续问答属于另一种负载，需要单独解读。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Context and scoring",
+            "zh": "上下文与评分"
+          },
+          "detail": {
+            "en": "A nominal 272K window leaves a 256K working input budget in this setup. Each repository is scored by its official stage mean before weighting the six runs equally.",
+            "zh": "本设置中，名义 272K 窗口对应 256K 的工作输入预算。先计算各仓库的官方阶段均分，再对六次运行等权汇总。"
+          }
+        },
+        {
+          "label": {
+            "en": "Lowest cost and highest score",
+            "zh": "最低成本与最高得分"
+          },
+          "detail": {
+            "en": "Penro-Base has the lowest aggregate cost in this table. Penro Loop has the highest aggregate score, with a two-point higher relative cost than Penro-Base.",
+            "zh": "在该表中，Penro-Base 的汇总成本最低。Penro Loop 的汇总分最高，相对成本比 Penro-Base 高 2 个百分点。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27532v1#S4.F2",
+          "label": {
+            "en": "Author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27532v1#S4.T2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测及结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.27532v1#page=1",
+          "label": {
+            "en": "Author and affiliation record",
+            "zh": "作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27532v1#S4.SS2",
+          "label": {
+            "en": "Section 4.2 · Task quality and cost",
+            "zh": "第 4.2 节 · 任务质量与成本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.27532v1/exp2.svg",
+          "source": 0,
+          "title": {
+            "en": "Figure 2 · Task score against relative cost",
+            "zh": "图 2 · 任务分数与相对成本"
+          },
+          "caption": {
+            "en": "Panel B aggregates the software migration comparison at 272K. Read the axes separately for each panel.",
+            "zh": "面板 B 汇总 272K 软件迁移对照，各面板的坐标分别读取。"
+          },
+          "alt": {
+            "en": "Four panels plotting relative inference cost on logarithmic axes against task scores.",
+            "zh": "四个面板使用对数成本轴，展示相对推理成本与任务分数。"
+          },
+          "credit": {
+            "en": "Xiangjin Xie, v1, Figure 2",
+            "zh": "Xiangjin Xie，v1，图 2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table 2, aggregate across six software migration runs at 272K.",
+            "zh": "见表 2，汇总 272K 下的六次软件迁移运行。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Native",
+              "zh": "原生处理"
+            },
+            {
+              "en": "Penro-Base",
+              "zh": "Penro-Base"
+            },
+            {
+              "en": "Penro Loop",
+              "zh": "Penro Loop"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Mean stage score",
+                "zh": "平均阶段得分"
+              },
+              "values": [
+                "0.773",
+                "0.787",
+                "0.893"
+              ]
+            },
+            {
+              "label": {
+                "en": "Relative cost",
+                "zh": "相对成本"
+              },
+              "values": [
+                "100%",
+                "57%",
+                "59%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched runs account for context cost, with only three repositories in the software comparison.",
+          "zh": "配对运行记录上下文成本，软件对比只覆盖三个仓库。"
+        },
+        "total": 74
+      }
+    }
+  ]
+}

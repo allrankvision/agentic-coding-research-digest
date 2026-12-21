@@ -1,0 +1,2034 @@
+{
+  "date": "2026-12-19",
+  "mode": "recorded",
+  "coverage": [
+    {
+      "id": "arxiv-cs.SE",
+      "status": "partial",
+      "window_start": "2026-12-17",
+      "window_end": "2026-12-19",
+      "rolling_window_start": "2026-11-29",
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.SE/recent?skip=50&show=50",
+        "https://arxiv.org/list/cs.SE/2026-11?skip=750&show=50",
+        "https://arxiv.org/list/cs.SE/2026-12?skip=0&show=50",
+        "https://arxiv.org/list/cs.SE/2026-11?skip=850&show=50",
+        "https://arxiv.org/list/cs.SE/2026-12?skip=450&show=50"
+      ],
+      "queries": [
+        "arXiv cs.SE coding agent benchmark repository December 18 2026"
+      ],
+      "note": {
+        "en": "Read two recent pages and sampled November and December pages separately. The ID inventory includes entries from surrounding dates shown in the samples. Full-window counts and pagination remain incomplete.",
+        "zh": "读取近期列表两页，并独立抽查 11 月和 12 月归档。ID 清单包含样本页面中的邻近日期条目，完整窗口的计数和分页仍不全。"
+      }
+    },
+    {
+      "id": "arxiv-cs.AI",
+      "status": "partial",
+      "window_start": "2026-12-17",
+      "window_end": "2026-12-19",
+      "rolling_window_start": "2026-11-29",
+      "urls": [
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.AI/recent?skip=50&show=50",
+        "https://arxiv.org/list/cs.AI/2026-11?skip=750&show=50",
+        "https://arxiv.org/list/cs.AI/2026-12?skip=0&show=50",
+        "https://arxiv.org/list/cs.AI/2026-11?skip=6000&show=50",
+        "https://arxiv.org/list/cs.AI/2026-12?skip=4000&show=50"
+      ],
+      "queries": [
+        "arXiv cs.AI coding agent benchmark repository December 18 2026"
+      ],
+      "note": {
+        "en": "Read two recent pages and sampled November and December pages separately. The ID inventory includes entries from surrounding dates shown in the samples. Full-window counts and pagination remain incomplete.",
+        "zh": "读取近期列表两页，并独立抽查 11 月和 12 月归档。ID 清单包含样本页面中的邻近日期条目，完整窗口的计数和分页仍不全。"
+      }
+    },
+    {
+      "id": "arxiv-cs.CL",
+      "status": "partial",
+      "window_start": "2026-12-17",
+      "window_end": "2026-12-19",
+      "rolling_window_start": "2026-11-29",
+      "urls": [
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.CL/recent?skip=50&show=50",
+        "https://arxiv.org/list/cs.CL/2026-11?skip=750&show=50",
+        "https://arxiv.org/list/cs.CL/2026-12?skip=0&show=50",
+        "https://arxiv.org/list/cs.CL/2026-11?skip=2500&show=50",
+        "https://arxiv.org/list/cs.CL/2026-12?skip=1650&show=50",
+        "https://arxiv.org/abs/2612.26721v1"
+      ],
+      "queries": [
+        "arXiv cs.CL coding agent benchmark repository December 18 2026"
+      ],
+      "note": {
+        "en": "Read two recent pages and sampled November and December pages separately. The ID inventory includes entries from surrounding dates shown in the samples. Full-window counts and pagination remain incomplete.",
+        "zh": "读取近期列表两页，并独立抽查 11 月和 12 月归档。ID 清单包含样本页面中的邻近日期条目，完整窗口的计数和分页仍不全。"
+      }
+    },
+    {
+      "id": "official-releases",
+      "status": "partial",
+      "window_start": "2026-12-17",
+      "window_end": "2026-12-19",
+      "rolling_window_start": "2026-11-29",
+      "urls": [
+        "https://github.com/openai/codex/releases",
+        "https://github.com/anthropics/claude-code/releases"
+      ],
+      "queries": [],
+      "note": {
+        "en": "Sampled the first public release page for each project and converted displayed timestamps to Asia/Shanghai. The rest of each release history stays open.",
+        "zh": "抽查两个项目官方发布列表的首页，并按北京时间转换时间戳。其余发布历史尚未覆盖。"
+      }
+    },
+    {
+      "id": "engineering",
+      "status": "partial",
+      "window_start": "2026-12-17",
+      "window_end": "2026-12-19",
+      "rolling_window_start": "2026-11-29",
+      "urls": [
+        "https://relai.ai/blog",
+        "https://www.anthropic.com/engineering",
+        "https://github.blog/ai-and-ml/",
+        "https://openai.com/research/",
+        "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse",
+        "https://sakana.ai/sakana-code-release/"
+      ],
+      "queries": [
+        "December 18 2026 coding agents engineering benchmark RELAI Sakana"
+      ],
+      "note": {
+        "en": "Verified results from RELAI and Sakana and inspected official lab and engineering discovery feeds. Broader source and historical coverage remain partial.",
+        "zh": "核实 RELAI 和 Sakana 的结果，并抽查官方研究及工程索引。更广泛的来源与历史覆盖仍不完整。"
+      }
+    },
+    {
+      "id": "proceedings",
+      "status": "partial",
+      "window_start": "2026-12-17",
+      "window_end": "2026-12-19",
+      "rolling_window_start": "2026-11-29",
+      "urls": [
+        "https://aclanthology.org/2026.emnlp-main.2172/",
+        "https://aclanthology.org/2026.findings-aacl.234/"
+      ],
+      "queries": [
+        "December 2026 repository coding agent software engineering benchmark proceedings"
+      ],
+      "note": {
+        "en": "The targeted Anthology samples were outside the date windows or lacked a verified day inside them. Full venue coverage remains open.",
+        "zh": "定向抽查的 Anthology 论文超出日期窗口，或尚未核实窗口内的具体日期。完整会场覆盖仍待补齐。"
+      }
+    },
+    {
+      "id": "lab-watch",
+      "status": "partial",
+      "window_start": "2026-12-17",
+      "window_end": "2026-12-19",
+      "rolling_window_start": "2026-11-29",
+      "urls": [
+        "https://crfm.stanford.edu/",
+        "https://sky.cs.berkeley.edu/",
+        "https://www.csail.mit.edu/",
+        "https://www.cs.cmu.edu/",
+        "https://www.cs.tsinghua.edu.cn/",
+        "https://www.microsoft.com/en-us/research/",
+        "https://deepmind.google/research/",
+        "https://princeton-nlp.github.io/",
+        "https://www.cs.washington.edu/research/nlp/",
+        "https://www.anthropic.com/engineering",
+        "https://openai.com/research/",
+        "https://cursor.com/blog",
+        "https://github.blog/ai-and-ml/",
+        "https://www.swebench.com/",
+        "https://huggingface.co/blog"
+      ],
+      "queries": [],
+      "note": {
+        "en": "Ran the tracker on 15 sources. MIT, CMU and DeepMind yielded partial link coverage. Matches only guide discovery.",
+        "zh": "运行 15 个来源的追踪。MIT、CMU 和 DeepMind 的链接覆盖不完整，机构匹配只用于发现。"
+      }
+    },
+    {
+      "id": "archive-review",
+      "status": "checked",
+      "window_start": "2026-12-17",
+      "window_end": "2026-12-19",
+      "urls": [
+        "https://github.com/allrankvision/agentic-coding-research-digest"
+      ],
+      "queries": [],
+      "note": {
+        "en": "44 canonical works across local, main and six dated drafts. No peer-only work or normalized-title collision. No reader nominations.",
+        "zh": "核对本地、主分支及六份日期草稿中的 44 个规范工作 ID，无仅在对照目录出现的条目或标题碰撞。无读者提名。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "swelsp-v1",
+      "work_id": "arxiv:2612.29124",
+      "version": "v1",
+      "published": "2026-12-18",
+      "title": "SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents",
+      "primary_url": "https://arxiv.org/abs/2612.29124v1",
+      "channels": [
+        "arxiv-cs.AI"
+      ],
+      "origins": [
+        "arxiv-cs.AI"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched baselines across two benchmarks connect navigation design to measurable cost, with deployment prices held to the paper’s settings.",
+        "zh": "两个基准上的配对基线将导航设计与可量化成本关联，成本按论文的部署设置计算。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.29124v1#S4.F2"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched baselines across two benchmarks connect navigation design to measurable cost, with deployment prices held to the paper’s settings.",
+          "zh": "两个基准上的配对基线将导航设计与可量化成本关联，成本按论文的部署设置计算。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "gameevobench-v1",
+      "work_id": "arxiv:2612.28293",
+      "version": "v1",
+      "published": "2026-12-17",
+      "title": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements",
+      "primary_url": "https://arxiv.org/abs/2612.28293v1",
+      "channels": [
+        "arxiv-cs.AI"
+      ],
+      "origins": [
+        "arxiv-cs.AI"
+      ],
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Stage-by-stage executable validation measures behavior under changing requirements within a well-defined development environment.",
+        "zh": "逐阶段的可执行验证衡量特定开发环境下、需求变化时的实际行为。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.28293v1#S3.F2"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Stage-by-stage executable validation measures behavior under changing requirements within a well-defined development environment.",
+          "zh": "逐阶段的可执行验证衡量特定开发环境下、需求变化时的实际行为。"
+        },
+        "total": 90
+      },
+      "lab_matches": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "remask-to-repair-v1",
+      "work_id": "arxiv:2612.26721",
+      "version": "v1",
+      "published": "2026-12-16",
+      "title": "Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models",
+      "primary_url": "https://arxiv.org/abs/2612.26721v1",
+      "channels": [
+        "arxiv-cs.CL",
+        "arxiv-cs.SE",
+        "archive-review"
+      ],
+      "origins": [
+        "arxiv-cs.CL",
+        "arxiv-cs.SE",
+        "archive-review"
+      ],
+      "topics": [
+        "benchmarks",
+        "cost",
+        "code-quality"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Hidden tests and matched repair baselines support the efficiency result within function-level tasks.",
+        "zh": "隐藏测试及配对修复基线支持函数级任务内的效率结论。"
+      },
+      "visual_sources": [
+        "https://arxiv.org/html/2612.26721v1#S3.F2"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "Hidden tests and matched repair baselines support the efficiency result within function-level tasks.",
+          "zh": "隐藏测试及配对修复基线支持函数级任务内的效率结论。"
+        },
+        "total": 74
+      },
+      "lab_matches": []
+    },
+    {
+      "id": "relai-skills-merge-ready-2026-12",
+      "work_id": "post:relai:skills-merge-ready-2026-12",
+      "version": "2026-12-17",
+      "published": "2026-12-17",
+      "title": "1.2M GitHub stars, 6 skills: most made Claude Code, Codex and Antigravity worse",
+      "primary_url": "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse",
+      "channels": [
+        "engineering"
+      ],
+      "origins": [
+        "engineering"
+      ],
+      "topics": [
+        "code-quality",
+        "harnesses",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The merge gate and repeated runs are useful for the tested tasks. Generalization is limited by the 15-task sample.",
+        "zh": "合并门槛和重复运行支持比较受测任务，15 项任务的样本限制了外推。"
+      },
+      "visual_sources": [
+        "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse#ecb02dc6eefa"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The merge gate and repeated runs are useful for the tested tasks. Generalization is limited by the 15-task sample.",
+          "zh": "合并门槛和重复运行支持比较受测任务，15 项任务的样本限制了外推。"
+        },
+        "total": 74
+      },
+      "lab_matches": []
+    },
+    {
+      "id": "sakana-code-fugu-max-v2",
+      "work_id": "post:sakana:sakana-code-fugu-max-v2",
+      "version": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents",
+      "primary_url": "https://sakana.ai/sakana-code-release/",
+      "channels": [
+        "engineering"
+      ],
+      "origins": [
+        "engineering"
+      ],
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The matched-model comparison helps isolate harness differences within a vendor-run benchmark mix.",
+        "zh": "同模型对照有助于分析厂商基准组合中的框架差异。"
+      },
+      "visual_sources": [
+        "https://sakana.ai/sakana-code-release/#co-evolving-models-and-harnesses"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The matched-model comparison helps isolate harness differences within a vendor-run benchmark mix.",
+          "zh": "同模型对照有助于分析厂商基准组合中的框架差异。"
+        },
+        "total": 74
+      },
+      "lab_matches": []
+    },
+    {
+      "id": "copilot-cloud-delegation-v1",
+      "work_id": "arxiv:2612.28460",
+      "title": "\"Fix This, Please\": The Price of Delegating Tasks to the GitHub Copilot Cloud Agent",
+      "primary_url": "https://arxiv.org/abs/2612.28460v1",
+      "channels": [
+        "arxiv-cs.SE"
+      ],
+      "reason": {
+        "en": "Verified the usage study. A reusable or directly hostable author figure for the measured delegation outcomes remains to be verified.",
+        "zh": "已核实使用研究，仍需确认能代表委派实测结果且可复用或直接预览的作者图。"
+      },
+      "published": "2026-12-17",
+      "topics": [
+        "cost",
+        "harnesses"
+      ],
+      "visual_sources": [
+        "https://arxiv.org/html/2612.28460v1#S2.F2"
+      ],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "agentic-data-integration-v1",
+      "work_id": "arxiv:2612.28639",
+      "title": "Agentic Data Integration: Towards Understanding Agent-generated Code",
+      "primary_url": "https://arxiv.org/abs/2612.28639v1",
+      "channels": [
+        "arxiv-cs.CL",
+        "arxiv-cs.SE"
+      ],
+      "reason": {
+        "en": "Flagged in both subject lists. Figure and outcome definitions remain to be verified.",
+        "zh": "在两个学科列表中发现，仍需核实原图及结果指标。"
+      },
+      "published": null,
+      "topics": [
+        "benchmarks",
+        "code-quality"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "sciprogrambench-v1",
+      "work_id": "arxiv:2612.26678",
+      "title": "SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?",
+      "primary_url": "https://arxiv.org/abs/2612.26678v1",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": "2026-12-16",
+      "topics": [
+        "benchmarks"
+      ],
+      "visual_sources": [
+        "https://arxiv.org/html/2612.26678v1#S3.F2"
+      ],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "modcue-v1",
+      "work_id": "arxiv:2612.26013",
+      "title": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems",
+      "primary_url": "https://arxiv.org/abs/2612.26013v1",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": null,
+      "topics": [
+        "benchmarks"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "release-codex-rust-v0.179.0",
+      "work_id": "github:openai/codex:rust-v0.179.0",
+      "title": "0.179.0",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": "2026-12-18",
+      "topics": [
+        "harnesses"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "release-claude-code-v2.1.352",
+      "work_id": "github:anthropics/claude-code:v2.1.352",
+      "title": "v2.1.352",
+      "primary_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": "2026-12-18",
+      "topics": [
+        "harnesses"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "gpt-6-3-astra-launch",
+      "work_id": "post:openai:gpt-6-3-astra",
+      "title": "Introducing GPT-6.3 Astra",
+      "primary_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": null,
+      "topics": [
+        "benchmarks",
+        "cost"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "waops-v1",
+      "work_id": "arxiv:2612.21445",
+      "title": "Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp",
+      "primary_url": "https://arxiv.org/abs/2612.21445",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": "2026-12-14",
+      "topics": [
+        "harnesses",
+        "benchmarks"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "alpha-smith-v1",
+      "work_id": "arxiv:2612.20320",
+      "title": "α-Smith: Workflow-Level Fuzzing for Agent Frameworks",
+      "primary_url": "https://arxiv.org/html/2612.20320v1",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": "2026-12-13",
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "codex-0177",
+      "work_id": "github:openai/codex:rust-v0.177.0",
+      "title": "Codex 0.177.0",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": "2026-12-11",
+      "topics": [
+        "harnesses"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "codex-0177-3",
+      "work_id": "github:openai/codex:rust-v0.177.3",
+      "title": "Codex 0.177.3",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": "2026-12-12",
+      "topics": [
+        "harnesses"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "codex-0177-4",
+      "work_id": "github:openai/codex:rust-v0.177.4",
+      "title": "Codex CLI 0.177.4",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+      "channels": [
+        "archive-review"
+      ],
+      "reason": {
+        "en": "Checked against the local and reference archives. The previously recorded evidence or figure gap remains open.",
+        "zh": "已与本地及参考归档核对，先前记录的证据或图示缺口仍待处理。"
+      },
+      "published": null,
+      "topics": [
+        "harnesses"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "codex-rust-v0.180.0-alpha.8",
+      "work_id": "github:openai/codex:rust-v0.180.0-alpha.8",
+      "title": "rust-v0.180.0-alpha.8",
+      "primary_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.8",
+      "channels": [
+        "official-releases"
+      ],
+      "reason": {
+        "en": "Verified the tag and timestamp. A comparative result and a representative primary figure were not identified in the release notes.",
+        "zh": "已核实标签和时间戳，发布说明中尚未发现对比结果和代表性原图。"
+      },
+      "published": "2026-12-19",
+      "topics": [
+        "harnesses"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    },
+    {
+      "id": "claude-code-v2.1.353",
+      "work_id": "github:anthropics/claude-code:v2.1.353",
+      "title": "v2.1.353",
+      "primary_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "channels": [
+        "official-releases"
+      ],
+      "reason": {
+        "en": "Verified the tag and timestamp. A comparative result and a representative primary figure were not identified in the release notes.",
+        "zh": "已核实标签和时间戳，发布说明中尚未发现对比结果和代表性原图。"
+      },
+      "published": "2026-12-19",
+      "topics": [
+        "harnesses"
+      ],
+      "visual_sources": [],
+      "decision": "pending_verification"
+    }
+  ],
+  "review": {
+    "labs": {
+      "stanford": {
+        "url": "https://crfm.stanford.edu/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "berkeley": {
+        "url": "https://sky.cs.berkeley.edu/",
+        "status": "retrieved",
+        "links_found": 5
+      },
+      "mit": {
+        "url": "https://www.csail.mit.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "cmu": {
+        "url": "https://www.cs.cmu.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "tsinghua": {
+        "url": "https://www.cs.tsinghua.edu.cn/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "microsoft": {
+        "url": "https://www.microsoft.com/en-us/research/",
+        "status": "retrieved",
+        "links_found": 6
+      },
+      "deepmind": {
+        "url": "https://deepmind.google/research/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "princeton": {
+        "url": "https://princeton-nlp.github.io/",
+        "status": "retrieved",
+        "links_found": 9
+      },
+      "uw": {
+        "url": "https://www.cs.washington.edu/research/nlp/",
+        "status": "retrieved",
+        "links_found": 7
+      },
+      "anthropic": {
+        "url": "https://www.anthropic.com/engineering",
+        "status": "retrieved",
+        "links_found": 12
+      },
+      "openai": {
+        "url": "https://openai.com/research/",
+        "status": "retrieved",
+        "links_found": 3
+      },
+      "cursor": {
+        "url": "https://cursor.com/blog",
+        "status": "retrieved",
+        "links_found": 16
+      },
+      "github": {
+        "url": "https://github.blog/ai-and-ml/",
+        "status": "retrieved",
+        "links_found": 131
+      },
+      "swebench": {
+        "url": "https://www.swebench.com/",
+        "status": "retrieved",
+        "links_found": 18
+      },
+      "huggingface": {
+        "url": "https://huggingface.co/blog",
+        "status": "retrieved",
+        "links_found": 11
+      }
+    },
+    "scans": {
+      "arxiv-cs.SE": {
+        "daily": {
+          "urls": [
+            "https://arxiv.org/list/cs.SE/recent",
+            "https://arxiv.org/list/cs.SE/recent?skip=50&show=50"
+          ],
+          "ids": [
+            "arxiv:2612.25263",
+            "arxiv:2612.25264",
+            "arxiv:2612.25269",
+            "arxiv:2612.25272",
+            "arxiv:2612.25273",
+            "arxiv:2612.25276",
+            "arxiv:2612.25355",
+            "arxiv:2612.25364",
+            "arxiv:2612.25449",
+            "arxiv:2612.25469",
+            "arxiv:2612.25520",
+            "arxiv:2612.25530",
+            "arxiv:2612.25564",
+            "arxiv:2612.25624",
+            "arxiv:2612.25690",
+            "arxiv:2612.25697",
+            "arxiv:2612.25829",
+            "arxiv:2612.25903",
+            "arxiv:2612.25928",
+            "arxiv:2612.25981",
+            "arxiv:2612.25987",
+            "arxiv:2612.25996",
+            "arxiv:2612.26013",
+            "arxiv:2612.26015",
+            "arxiv:2612.26092",
+            "arxiv:2612.26115",
+            "arxiv:2612.26154",
+            "arxiv:2612.26284",
+            "arxiv:2612.26325",
+            "arxiv:2612.26414",
+            "arxiv:2612.26419",
+            "arxiv:2612.26424",
+            "arxiv:2612.26562",
+            "arxiv:2612.26569",
+            "arxiv:2612.26652",
+            "arxiv:2612.26678",
+            "arxiv:2612.26703",
+            "arxiv:2612.26721",
+            "arxiv:2612.26814",
+            "arxiv:2612.26821",
+            "arxiv:2612.26833",
+            "arxiv:2612.26905",
+            "arxiv:2612.26924",
+            "arxiv:2612.26972",
+            "arxiv:2612.27211",
+            "arxiv:2612.27236",
+            "arxiv:2612.27247",
+            "arxiv:2612.27249",
+            "arxiv:2612.27255",
+            "arxiv:2612.27290",
+            "arxiv:2612.27494",
+            "arxiv:2612.27532",
+            "arxiv:2612.27547",
+            "arxiv:2612.27548",
+            "arxiv:2612.27552",
+            "arxiv:2612.27579",
+            "arxiv:2612.27584",
+            "arxiv:2612.27617",
+            "arxiv:2612.27619",
+            "arxiv:2612.27668",
+            "arxiv:2612.27678",
+            "arxiv:2612.27689",
+            "arxiv:2612.27693",
+            "arxiv:2612.27703",
+            "arxiv:2612.27705",
+            "arxiv:2612.27706",
+            "arxiv:2612.27806",
+            "arxiv:2612.27836",
+            "arxiv:2612.27861",
+            "arxiv:2612.27919",
+            "arxiv:2612.27948",
+            "arxiv:2612.28010",
+            "arxiv:2612.28019",
+            "arxiv:2612.28108",
+            "arxiv:2612.28153",
+            "arxiv:2612.28175",
+            "arxiv:2612.28245",
+            "arxiv:2612.28262",
+            "arxiv:2612.28332",
+            "arxiv:2612.28337",
+            "arxiv:2612.28359",
+            "arxiv:2612.28403",
+            "arxiv:2612.28460",
+            "arxiv:2612.28472",
+            "arxiv:2612.28507",
+            "arxiv:2612.28639",
+            "arxiv:2612.28661",
+            "arxiv:2612.28801",
+            "arxiv:2612.28863",
+            "arxiv:2612.28888",
+            "arxiv:2612.28893",
+            "arxiv:2612.29039",
+            "arxiv:2612.29043",
+            "arxiv:2612.29125",
+            "arxiv:2612.29230",
+            "arxiv:2612.29253",
+            "arxiv:2612.29262",
+            "arxiv:2612.29296",
+            "arxiv:2612.29338",
+            "arxiv:2612.29384"
+          ],
+          "total": null,
+          "flagged": [
+            "arxiv:2612.28460",
+            "arxiv:2612.28639"
+          ]
+        },
+        "rolling": {
+          "urls": [
+            "https://arxiv.org/list/cs.SE/recent",
+            "https://arxiv.org/list/cs.SE/recent?skip=50&show=50",
+            "https://arxiv.org/list/cs.SE/2026-11?skip=750&show=50",
+            "https://arxiv.org/list/cs.SE/2026-12?skip=0&show=50",
+            "https://arxiv.org/list/cs.SE/2026-11?skip=850&show=50",
+            "https://arxiv.org/list/cs.SE/2026-12?skip=450&show=50"
+          ],
+          "ids": [
+            "arxiv:2611.24425",
+            "arxiv:2611.24489",
+            "arxiv:2611.24491",
+            "arxiv:2611.24681",
+            "arxiv:2611.24682",
+            "arxiv:2611.24872",
+            "arxiv:2611.25088",
+            "arxiv:2611.25471",
+            "arxiv:2611.25732",
+            "arxiv:2611.25790",
+            "arxiv:2611.25912",
+            "arxiv:2611.26069",
+            "arxiv:2611.26333",
+            "arxiv:2611.26480",
+            "arxiv:2611.26525",
+            "arxiv:2611.26601",
+            "arxiv:2611.26815",
+            "arxiv:2611.26942",
+            "arxiv:2611.27094",
+            "arxiv:2611.27169",
+            "arxiv:2611.27192",
+            "arxiv:2611.27196",
+            "arxiv:2611.27246",
+            "arxiv:2611.27294",
+            "arxiv:2611.27368",
+            "arxiv:2611.27713",
+            "arxiv:2611.27816",
+            "arxiv:2611.28027",
+            "arxiv:2611.28089",
+            "arxiv:2611.28303",
+            "arxiv:2611.28341",
+            "arxiv:2611.28374",
+            "arxiv:2611.28426",
+            "arxiv:2611.28430",
+            "arxiv:2611.28441",
+            "arxiv:2611.28617",
+            "arxiv:2611.28667",
+            "arxiv:2611.28853",
+            "arxiv:2611.28882",
+            "arxiv:2611.29004",
+            "arxiv:2611.29018",
+            "arxiv:2611.29034",
+            "arxiv:2611.29097",
+            "arxiv:2611.29158",
+            "arxiv:2611.29242",
+            "arxiv:2611.29274",
+            "arxiv:2611.29354",
+            "arxiv:2611.29590",
+            "arxiv:2611.29800",
+            "arxiv:2611.29807",
+            "arxiv:2611.38385",
+            "arxiv:2611.38421",
+            "arxiv:2611.38676",
+            "arxiv:2611.38709",
+            "arxiv:2611.38868",
+            "arxiv:2611.39246",
+            "arxiv:2611.39270",
+            "arxiv:2611.39516",
+            "arxiv:2611.39717",
+            "arxiv:2611.39728",
+            "arxiv:2611.40508",
+            "arxiv:2611.40607",
+            "arxiv:2611.40983",
+            "arxiv:2611.41239",
+            "arxiv:2611.41281",
+            "arxiv:2611.41383",
+            "arxiv:2611.41856",
+            "arxiv:2611.41880",
+            "arxiv:2612.00231",
+            "arxiv:2612.00291",
+            "arxiv:2612.00410",
+            "arxiv:2612.00485",
+            "arxiv:2612.00612",
+            "arxiv:2612.00798",
+            "arxiv:2612.00862",
+            "arxiv:2612.01019",
+            "arxiv:2612.01056",
+            "arxiv:2612.01110",
+            "arxiv:2612.01356",
+            "arxiv:2612.01434",
+            "arxiv:2612.01448",
+            "arxiv:2612.01451",
+            "arxiv:2612.01482",
+            "arxiv:2612.01540",
+            "arxiv:2612.01628",
+            "arxiv:2612.01657",
+            "arxiv:2612.01715",
+            "arxiv:2612.01824",
+            "arxiv:2612.01884",
+            "arxiv:2612.01914",
+            "arxiv:2612.01940",
+            "arxiv:2612.02053",
+            "arxiv:2612.02273",
+            "arxiv:2612.02374",
+            "arxiv:2612.02408",
+            "arxiv:2612.02421",
+            "arxiv:2612.02476",
+            "arxiv:2612.02480",
+            "arxiv:2612.02482",
+            "arxiv:2612.02506",
+            "arxiv:2612.02507",
+            "arxiv:2612.02516",
+            "arxiv:2612.02517",
+            "arxiv:2612.02524",
+            "arxiv:2612.02545",
+            "arxiv:2612.02546",
+            "arxiv:2612.02555",
+            "arxiv:2612.02734",
+            "arxiv:2612.02992",
+            "arxiv:2612.02995",
+            "arxiv:2612.03336",
+            "arxiv:2612.03477",
+            "arxiv:2612.03971",
+            "arxiv:2612.04118",
+            "arxiv:2612.04126",
+            "arxiv:2612.04234",
+            "arxiv:2612.04270",
+            "arxiv:2612.04314",
+            "arxiv:2612.23805",
+            "arxiv:2612.23815",
+            "arxiv:2612.23934",
+            "arxiv:2612.23954",
+            "arxiv:2612.24145",
+            "arxiv:2612.24412",
+            "arxiv:2612.24511",
+            "arxiv:2612.24519",
+            "arxiv:2612.24719",
+            "arxiv:2612.24852",
+            "arxiv:2612.25151",
+            "arxiv:2612.25155",
+            "arxiv:2612.25165",
+            "arxiv:2612.25175",
+            "arxiv:2612.25184",
+            "arxiv:2612.25195",
+            "arxiv:2612.25198",
+            "arxiv:2612.25222",
+            "arxiv:2612.25223",
+            "arxiv:2612.25263",
+            "arxiv:2612.25264",
+            "arxiv:2612.25269",
+            "arxiv:2612.25272",
+            "arxiv:2612.25273",
+            "arxiv:2612.25276",
+            "arxiv:2612.25355",
+            "arxiv:2612.25364",
+            "arxiv:2612.25449",
+            "arxiv:2612.25469",
+            "arxiv:2612.25520",
+            "arxiv:2612.25530",
+            "arxiv:2612.25564",
+            "arxiv:2612.25624",
+            "arxiv:2612.25690",
+            "arxiv:2612.25697",
+            "arxiv:2612.25829",
+            "arxiv:2612.25903",
+            "arxiv:2612.25928",
+            "arxiv:2612.25981",
+            "arxiv:2612.25987",
+            "arxiv:2612.25996",
+            "arxiv:2612.26013",
+            "arxiv:2612.26015",
+            "arxiv:2612.26092",
+            "arxiv:2612.26115",
+            "arxiv:2612.26154",
+            "arxiv:2612.26284",
+            "arxiv:2612.26325",
+            "arxiv:2612.26414",
+            "arxiv:2612.26419",
+            "arxiv:2612.26424",
+            "arxiv:2612.26562",
+            "arxiv:2612.26569",
+            "arxiv:2612.26652",
+            "arxiv:2612.26678",
+            "arxiv:2612.26703",
+            "arxiv:2612.26721",
+            "arxiv:2612.26814",
+            "arxiv:2612.26821",
+            "arxiv:2612.26833",
+            "arxiv:2612.26905",
+            "arxiv:2612.26924",
+            "arxiv:2612.26972",
+            "arxiv:2612.27211",
+            "arxiv:2612.27236",
+            "arxiv:2612.27247",
+            "arxiv:2612.27249",
+            "arxiv:2612.27255",
+            "arxiv:2612.27290",
+            "arxiv:2612.27494",
+            "arxiv:2612.27532",
+            "arxiv:2612.27547",
+            "arxiv:2612.27548",
+            "arxiv:2612.27552",
+            "arxiv:2612.27579",
+            "arxiv:2612.27584",
+            "arxiv:2612.27617",
+            "arxiv:2612.27619",
+            "arxiv:2612.27668",
+            "arxiv:2612.27678",
+            "arxiv:2612.27689",
+            "arxiv:2612.27693",
+            "arxiv:2612.27703",
+            "arxiv:2612.27705",
+            "arxiv:2612.27706",
+            "arxiv:2612.27806",
+            "arxiv:2612.27836",
+            "arxiv:2612.27861",
+            "arxiv:2612.27919",
+            "arxiv:2612.27948",
+            "arxiv:2612.28010",
+            "arxiv:2612.28019",
+            "arxiv:2612.28108",
+            "arxiv:2612.28153",
+            "arxiv:2612.28175",
+            "arxiv:2612.28245",
+            "arxiv:2612.28262",
+            "arxiv:2612.28332",
+            "arxiv:2612.28337",
+            "arxiv:2612.28359",
+            "arxiv:2612.28403",
+            "arxiv:2612.28460",
+            "arxiv:2612.28472",
+            "arxiv:2612.28507",
+            "arxiv:2612.28639",
+            "arxiv:2612.28661",
+            "arxiv:2612.28801",
+            "arxiv:2612.28863",
+            "arxiv:2612.28888",
+            "arxiv:2612.28893",
+            "arxiv:2612.29039",
+            "arxiv:2612.29043",
+            "arxiv:2612.29125",
+            "arxiv:2612.29230",
+            "arxiv:2612.29253",
+            "arxiv:2612.29262",
+            "arxiv:2612.29296",
+            "arxiv:2612.29338",
+            "arxiv:2612.29384"
+          ],
+          "total": null,
+          "flagged": [
+            "arxiv:2612.26721",
+            "arxiv:2612.28460",
+            "arxiv:2612.28639"
+          ]
+        }
+      },
+      "arxiv-cs.AI": {
+        "daily": {
+          "urls": [
+            "https://arxiv.org/list/cs.AI/recent",
+            "https://arxiv.org/list/cs.AI/recent?skip=50&show=50"
+          ],
+          "ids": [
+            "arxiv:2612.28069",
+            "arxiv:2612.28082",
+            "arxiv:2612.28106",
+            "arxiv:2612.28115",
+            "arxiv:2612.28117",
+            "arxiv:2612.28144",
+            "arxiv:2612.28175",
+            "arxiv:2612.28182",
+            "arxiv:2612.28227",
+            "arxiv:2612.28253",
+            "arxiv:2612.28261",
+            "arxiv:2612.28273",
+            "arxiv:2612.28283",
+            "arxiv:2612.28288",
+            "arxiv:2612.28290",
+            "arxiv:2612.28293",
+            "arxiv:2612.28298",
+            "arxiv:2612.28299",
+            "arxiv:2612.28321",
+            "arxiv:2612.28354",
+            "arxiv:2612.28357",
+            "arxiv:2612.28359",
+            "arxiv:2612.28362",
+            "arxiv:2612.28417",
+            "arxiv:2612.28436",
+            "arxiv:2612.28440",
+            "arxiv:2612.28445",
+            "arxiv:2612.28456",
+            "arxiv:2612.28470",
+            "arxiv:2612.28478",
+            "arxiv:2612.28509",
+            "arxiv:2612.28517",
+            "arxiv:2612.28526",
+            "arxiv:2612.28547",
+            "arxiv:2612.28589",
+            "arxiv:2612.28610",
+            "arxiv:2612.28614",
+            "arxiv:2612.28622",
+            "arxiv:2612.28626",
+            "arxiv:2612.28647",
+            "arxiv:2612.28658",
+            "arxiv:2612.28679",
+            "arxiv:2612.28730",
+            "arxiv:2612.28759",
+            "arxiv:2612.28760",
+            "arxiv:2612.28765",
+            "arxiv:2612.28768",
+            "arxiv:2612.28781",
+            "arxiv:2612.28783",
+            "arxiv:2612.28786",
+            "arxiv:2612.28790",
+            "arxiv:2612.28797",
+            "arxiv:2612.28806",
+            "arxiv:2612.28813",
+            "arxiv:2612.28822",
+            "arxiv:2612.28833",
+            "arxiv:2612.28863",
+            "arxiv:2612.28874",
+            "arxiv:2612.28878",
+            "arxiv:2612.28888",
+            "arxiv:2612.28889",
+            "arxiv:2612.28891",
+            "arxiv:2612.28907",
+            "arxiv:2612.28936",
+            "arxiv:2612.28937",
+            "arxiv:2612.28948",
+            "arxiv:2612.28976",
+            "arxiv:2612.28989",
+            "arxiv:2612.29014",
+            "arxiv:2612.29021",
+            "arxiv:2612.29028",
+            "arxiv:2612.29041",
+            "arxiv:2612.29076",
+            "arxiv:2612.29078",
+            "arxiv:2612.29081",
+            "arxiv:2612.29082",
+            "arxiv:2612.29090",
+            "arxiv:2612.29096",
+            "arxiv:2612.29100",
+            "arxiv:2612.29118",
+            "arxiv:2612.29121",
+            "arxiv:2612.29124",
+            "arxiv:2612.29131",
+            "arxiv:2612.29140",
+            "arxiv:2612.29143",
+            "arxiv:2612.29152",
+            "arxiv:2612.29160",
+            "arxiv:2612.29210",
+            "arxiv:2612.29211",
+            "arxiv:2612.29253",
+            "arxiv:2612.29280",
+            "arxiv:2612.29296",
+            "arxiv:2612.29305",
+            "arxiv:2612.29391",
+            "arxiv:2612.29393",
+            "arxiv:2612.29395",
+            "arxiv:2612.29398",
+            "arxiv:2612.29403",
+            "arxiv:2612.29405",
+            "arxiv:2612.29424"
+          ],
+          "total": null,
+          "flagged": [
+            "arxiv:2612.28293",
+            "arxiv:2612.29124"
+          ]
+        },
+        "rolling": {
+          "urls": [
+            "https://arxiv.org/list/cs.AI/recent",
+            "https://arxiv.org/list/cs.AI/recent?skip=50&show=50",
+            "https://arxiv.org/list/cs.AI/2026-11?skip=750&show=50",
+            "https://arxiv.org/list/cs.AI/2026-12?skip=0&show=50",
+            "https://arxiv.org/list/cs.AI/2026-11?skip=6000&show=50",
+            "https://arxiv.org/list/cs.AI/2026-12?skip=4000&show=50"
+          ],
+          "ids": [
+            "arxiv:2611.12356",
+            "arxiv:2611.12374",
+            "arxiv:2611.12377",
+            "arxiv:2611.12379",
+            "arxiv:2611.12393",
+            "arxiv:2611.12478",
+            "arxiv:2611.12552",
+            "arxiv:2611.12635",
+            "arxiv:2611.12640",
+            "arxiv:2611.12675",
+            "arxiv:2611.12762",
+            "arxiv:2611.12775",
+            "arxiv:2611.12816",
+            "arxiv:2611.12825",
+            "arxiv:2611.12865",
+            "arxiv:2611.12933",
+            "arxiv:2611.12934",
+            "arxiv:2611.12935",
+            "arxiv:2611.12936",
+            "arxiv:2611.12937",
+            "arxiv:2611.12938",
+            "arxiv:2611.12940",
+            "arxiv:2611.12941",
+            "arxiv:2611.12942",
+            "arxiv:2611.12950",
+            "arxiv:2611.12953",
+            "arxiv:2611.12954",
+            "arxiv:2611.12958",
+            "arxiv:2611.12959",
+            "arxiv:2611.12960",
+            "arxiv:2611.12961",
+            "arxiv:2611.12966",
+            "arxiv:2611.12970",
+            "arxiv:2611.12992",
+            "arxiv:2611.13006",
+            "arxiv:2611.13015",
+            "arxiv:2611.13017",
+            "arxiv:2611.13020",
+            "arxiv:2611.13022",
+            "arxiv:2611.13024",
+            "arxiv:2611.13030",
+            "arxiv:2611.13042",
+            "arxiv:2611.13062",
+            "arxiv:2611.13113",
+            "arxiv:2611.13127",
+            "arxiv:2611.13140",
+            "arxiv:2611.13144",
+            "arxiv:2611.13161",
+            "arxiv:2611.13167",
+            "arxiv:2611.13196",
+            "arxiv:2611.41679",
+            "arxiv:2611.41683",
+            "arxiv:2611.41695",
+            "arxiv:2611.41701",
+            "arxiv:2611.41706",
+            "arxiv:2611.41711",
+            "arxiv:2611.41729",
+            "arxiv:2611.41732",
+            "arxiv:2611.41747",
+            "arxiv:2611.41753",
+            "arxiv:2611.41768",
+            "arxiv:2611.41781",
+            "arxiv:2611.41785",
+            "arxiv:2611.41807",
+            "arxiv:2611.41819",
+            "arxiv:2611.41862",
+            "arxiv:2611.41888",
+            "arxiv:2611.41906",
+            "arxiv:2611.41908",
+            "arxiv:2612.00004",
+            "arxiv:2612.00012",
+            "arxiv:2612.00018",
+            "arxiv:2612.00020",
+            "arxiv:2612.00081",
+            "arxiv:2612.00095",
+            "arxiv:2612.00126",
+            "arxiv:2612.00191",
+            "arxiv:2612.00239",
+            "arxiv:2612.00262",
+            "arxiv:2612.00323",
+            "arxiv:2612.00337",
+            "arxiv:2612.00339",
+            "arxiv:2612.00347",
+            "arxiv:2612.00364",
+            "arxiv:2612.00384",
+            "arxiv:2612.00409",
+            "arxiv:2612.00411",
+            "arxiv:2612.00438",
+            "arxiv:2612.00445",
+            "arxiv:2612.00457",
+            "arxiv:2612.00477",
+            "arxiv:2612.00480",
+            "arxiv:2612.00496",
+            "arxiv:2612.00503",
+            "arxiv:2612.00527",
+            "arxiv:2612.00544",
+            "arxiv:2612.00565",
+            "arxiv:2612.00577",
+            "arxiv:2612.00604",
+            "arxiv:2612.00605",
+            "arxiv:2612.00610",
+            "arxiv:2612.00613",
+            "arxiv:2612.00616",
+            "arxiv:2612.00644",
+            "arxiv:2612.00676",
+            "arxiv:2612.00684",
+            "arxiv:2612.00686",
+            "arxiv:2612.00693",
+            "arxiv:2612.00733",
+            "arxiv:2612.00744",
+            "arxiv:2612.00750",
+            "arxiv:2612.00752",
+            "arxiv:2612.00773",
+            "arxiv:2612.00782",
+            "arxiv:2612.00802",
+            "arxiv:2612.00818",
+            "arxiv:2612.00825",
+            "arxiv:2612.00870",
+            "arxiv:2612.00874",
+            "arxiv:2612.28069",
+            "arxiv:2612.28082",
+            "arxiv:2612.28106",
+            "arxiv:2612.28115",
+            "arxiv:2612.28117",
+            "arxiv:2612.28144",
+            "arxiv:2612.28175",
+            "arxiv:2612.28182",
+            "arxiv:2612.28227",
+            "arxiv:2612.28253",
+            "arxiv:2612.28261",
+            "arxiv:2612.28273",
+            "arxiv:2612.28283",
+            "arxiv:2612.28288",
+            "arxiv:2612.28290",
+            "arxiv:2612.28293",
+            "arxiv:2612.28298",
+            "arxiv:2612.28299",
+            "arxiv:2612.28321",
+            "arxiv:2612.28354",
+            "arxiv:2612.28357",
+            "arxiv:2612.28359",
+            "arxiv:2612.28362",
+            "arxiv:2612.28417",
+            "arxiv:2612.28436",
+            "arxiv:2612.28440",
+            "arxiv:2612.28445",
+            "arxiv:2612.28456",
+            "arxiv:2612.28470",
+            "arxiv:2612.28478",
+            "arxiv:2612.28509",
+            "arxiv:2612.28517",
+            "arxiv:2612.28526",
+            "arxiv:2612.28547",
+            "arxiv:2612.28589",
+            "arxiv:2612.28610",
+            "arxiv:2612.28614",
+            "arxiv:2612.28622",
+            "arxiv:2612.28626",
+            "arxiv:2612.28647",
+            "arxiv:2612.28658",
+            "arxiv:2612.28679",
+            "arxiv:2612.28730",
+            "arxiv:2612.28759",
+            "arxiv:2612.28760",
+            "arxiv:2612.28765",
+            "arxiv:2612.28768",
+            "arxiv:2612.28781",
+            "arxiv:2612.28783",
+            "arxiv:2612.28786",
+            "arxiv:2612.28790",
+            "arxiv:2612.28797",
+            "arxiv:2612.28806",
+            "arxiv:2612.28813",
+            "arxiv:2612.28822",
+            "arxiv:2612.28833",
+            "arxiv:2612.28863",
+            "arxiv:2612.28874",
+            "arxiv:2612.28878",
+            "arxiv:2612.28888",
+            "arxiv:2612.28889",
+            "arxiv:2612.28891",
+            "arxiv:2612.28907",
+            "arxiv:2612.28936",
+            "arxiv:2612.28937",
+            "arxiv:2612.28947",
+            "arxiv:2612.28948",
+            "arxiv:2612.28958",
+            "arxiv:2612.28966",
+            "arxiv:2612.28976",
+            "arxiv:2612.28977",
+            "arxiv:2612.28989",
+            "arxiv:2612.29011",
+            "arxiv:2612.29014",
+            "arxiv:2612.29021",
+            "arxiv:2612.29026",
+            "arxiv:2612.29028",
+            "arxiv:2612.29034",
+            "arxiv:2612.29041",
+            "arxiv:2612.29043",
+            "arxiv:2612.29045",
+            "arxiv:2612.29063",
+            "arxiv:2612.29065",
+            "arxiv:2612.29076",
+            "arxiv:2612.29078",
+            "arxiv:2612.29081",
+            "arxiv:2612.29082",
+            "arxiv:2612.29090",
+            "arxiv:2612.29096",
+            "arxiv:2612.29100",
+            "arxiv:2612.29107",
+            "arxiv:2612.29110",
+            "arxiv:2612.29117",
+            "arxiv:2612.29118",
+            "arxiv:2612.29120",
+            "arxiv:2612.29121",
+            "arxiv:2612.29124",
+            "arxiv:2612.29125",
+            "arxiv:2612.29127",
+            "arxiv:2612.29131",
+            "arxiv:2612.29133",
+            "arxiv:2612.29140",
+            "arxiv:2612.29143",
+            "arxiv:2612.29152",
+            "arxiv:2612.29155",
+            "arxiv:2612.29156",
+            "arxiv:2612.29160",
+            "arxiv:2612.29172",
+            "arxiv:2612.29176",
+            "arxiv:2612.29210",
+            "arxiv:2612.29211",
+            "arxiv:2612.29214",
+            "arxiv:2612.29218",
+            "arxiv:2612.29219",
+            "arxiv:2612.29242",
+            "arxiv:2612.29249",
+            "arxiv:2612.29253",
+            "arxiv:2612.29280",
+            "arxiv:2612.29291",
+            "arxiv:2612.29296",
+            "arxiv:2612.29305",
+            "arxiv:2612.29306",
+            "arxiv:2612.29311",
+            "arxiv:2612.29325",
+            "arxiv:2612.29341",
+            "arxiv:2612.29342",
+            "arxiv:2612.29367",
+            "arxiv:2612.29375",
+            "arxiv:2612.29384",
+            "arxiv:2612.29385",
+            "arxiv:2612.29391",
+            "arxiv:2612.29393",
+            "arxiv:2612.29395",
+            "arxiv:2612.29398",
+            "arxiv:2612.29399",
+            "arxiv:2612.29403",
+            "arxiv:2612.29405",
+            "arxiv:2612.29410",
+            "arxiv:2612.29411",
+            "arxiv:2612.29416",
+            "arxiv:2612.29421",
+            "arxiv:2612.29424",
+            "arxiv:2612.29437",
+            "arxiv:2612.29444"
+          ],
+          "total": null,
+          "flagged": [
+            "arxiv:2612.28293",
+            "arxiv:2612.29124"
+          ]
+        }
+      },
+      "arxiv-cs.CL": {
+        "daily": {
+          "urls": [
+            "https://arxiv.org/list/cs.CL/recent",
+            "https://arxiv.org/list/cs.CL/recent?skip=50&show=50"
+          ],
+          "ids": [
+            "arxiv:2612.27273",
+            "arxiv:2612.27322",
+            "arxiv:2612.27329",
+            "arxiv:2612.27409",
+            "arxiv:2612.27474",
+            "arxiv:2612.27501",
+            "arxiv:2612.27532",
+            "arxiv:2612.27546",
+            "arxiv:2612.27635",
+            "arxiv:2612.27663",
+            "arxiv:2612.27710",
+            "arxiv:2612.27722",
+            "arxiv:2612.27744",
+            "arxiv:2612.27802",
+            "arxiv:2612.27812",
+            "arxiv:2612.27847",
+            "arxiv:2612.27852",
+            "arxiv:2612.27932",
+            "arxiv:2612.27941",
+            "arxiv:2612.27951",
+            "arxiv:2612.27979",
+            "arxiv:2612.27998",
+            "arxiv:2612.28010",
+            "arxiv:2612.28038",
+            "arxiv:2612.28075",
+            "arxiv:2612.28076",
+            "arxiv:2612.28077",
+            "arxiv:2612.28080",
+            "arxiv:2612.28085",
+            "arxiv:2612.28088",
+            "arxiv:2612.28091",
+            "arxiv:2612.28107",
+            "arxiv:2612.28109",
+            "arxiv:2612.28125",
+            "arxiv:2612.28156",
+            "arxiv:2612.28169",
+            "arxiv:2612.28186",
+            "arxiv:2612.28206",
+            "arxiv:2612.28207",
+            "arxiv:2612.28209",
+            "arxiv:2612.28220",
+            "arxiv:2612.28223",
+            "arxiv:2612.28231",
+            "arxiv:2612.28233",
+            "arxiv:2612.28238",
+            "arxiv:2612.28286",
+            "arxiv:2612.28303",
+            "arxiv:2612.28320",
+            "arxiv:2612.28351",
+            "arxiv:2612.28355",
+            "arxiv:2612.28365",
+            "arxiv:2612.28368",
+            "arxiv:2612.28382",
+            "arxiv:2612.28503",
+            "arxiv:2612.28504",
+            "arxiv:2612.28510",
+            "arxiv:2612.28533",
+            "arxiv:2612.28536",
+            "arxiv:2612.28600",
+            "arxiv:2612.28608",
+            "arxiv:2612.28639",
+            "arxiv:2612.28693",
+            "arxiv:2612.28704",
+            "arxiv:2612.28729",
+            "arxiv:2612.28775",
+            "arxiv:2612.28808",
+            "arxiv:2612.28904",
+            "arxiv:2612.28909",
+            "arxiv:2612.28930",
+            "arxiv:2612.28931",
+            "arxiv:2612.28946",
+            "arxiv:2612.28947",
+            "arxiv:2612.29005",
+            "arxiv:2612.29034",
+            "arxiv:2612.29038",
+            "arxiv:2612.29082",
+            "arxiv:2612.29100",
+            "arxiv:2612.29107",
+            "arxiv:2612.29118",
+            "arxiv:2612.29127",
+            "arxiv:2612.29132",
+            "arxiv:2612.29148",
+            "arxiv:2612.29149",
+            "arxiv:2612.29162",
+            "arxiv:2612.29209",
+            "arxiv:2612.29306",
+            "arxiv:2612.29307",
+            "arxiv:2612.29323",
+            "arxiv:2612.29325",
+            "arxiv:2612.29327",
+            "arxiv:2612.29329",
+            "arxiv:2612.29360",
+            "arxiv:2612.29372",
+            "arxiv:2612.29399",
+            "arxiv:2612.29410",
+            "arxiv:2612.29415",
+            "arxiv:2612.29416",
+            "arxiv:2612.29421",
+            "arxiv:2612.29437",
+            "arxiv:2612.29450"
+          ],
+          "total": null,
+          "flagged": [
+            "arxiv:2612.28639"
+          ]
+        },
+        "rolling": {
+          "urls": [
+            "https://arxiv.org/list/cs.CL/recent",
+            "https://arxiv.org/list/cs.CL/recent?skip=50&show=50",
+            "https://arxiv.org/list/cs.CL/2026-11?skip=750&show=50",
+            "https://arxiv.org/list/cs.CL/2026-12?skip=0&show=50",
+            "https://arxiv.org/list/cs.CL/2026-11?skip=2500&show=50",
+            "https://arxiv.org/list/cs.CL/2026-12?skip=1650&show=50",
+            "https://arxiv.org/abs/2612.26721v1"
+          ],
+          "ids": [
+            "arxiv:2611.19375",
+            "arxiv:2611.19393",
+            "arxiv:2611.19418",
+            "arxiv:2611.19439",
+            "arxiv:2611.19455",
+            "arxiv:2611.19499",
+            "arxiv:2611.19507",
+            "arxiv:2611.19509",
+            "arxiv:2611.19512",
+            "arxiv:2611.19560",
+            "arxiv:2611.19636",
+            "arxiv:2611.19643",
+            "arxiv:2611.19752",
+            "arxiv:2611.19763",
+            "arxiv:2611.19767",
+            "arxiv:2611.19802",
+            "arxiv:2611.19823",
+            "arxiv:2611.19840",
+            "arxiv:2611.19849",
+            "arxiv:2611.19858",
+            "arxiv:2611.19862",
+            "arxiv:2611.19900",
+            "arxiv:2611.19913",
+            "arxiv:2611.19960",
+            "arxiv:2611.20003",
+            "arxiv:2611.20012",
+            "arxiv:2611.20044",
+            "arxiv:2611.20062",
+            "arxiv:2611.20071",
+            "arxiv:2611.20094",
+            "arxiv:2611.20126",
+            "arxiv:2611.20129",
+            "arxiv:2611.20145",
+            "arxiv:2611.20148",
+            "arxiv:2611.20156",
+            "arxiv:2611.20158",
+            "arxiv:2611.20191",
+            "arxiv:2611.20216",
+            "arxiv:2611.20305",
+            "arxiv:2611.20335",
+            "arxiv:2611.20405",
+            "arxiv:2611.20415",
+            "arxiv:2611.20441",
+            "arxiv:2611.20566",
+            "arxiv:2611.20579",
+            "arxiv:2611.20595",
+            "arxiv:2611.20608",
+            "arxiv:2611.20643",
+            "arxiv:2611.20655",
+            "arxiv:2611.20674",
+            "arxiv:2611.39517",
+            "arxiv:2611.39546",
+            "arxiv:2611.39561",
+            "arxiv:2611.39669",
+            "arxiv:2611.39712",
+            "arxiv:2611.39740",
+            "arxiv:2611.39784",
+            "arxiv:2611.39795",
+            "arxiv:2611.39813",
+            "arxiv:2611.39838",
+            "arxiv:2611.39842",
+            "arxiv:2611.39870",
+            "arxiv:2611.39900",
+            "arxiv:2611.39927",
+            "arxiv:2611.39929",
+            "arxiv:2611.39963",
+            "arxiv:2611.39969",
+            "arxiv:2611.40063",
+            "arxiv:2611.40090",
+            "arxiv:2611.40097",
+            "arxiv:2611.40116",
+            "arxiv:2611.40130",
+            "arxiv:2611.40240",
+            "arxiv:2611.40353",
+            "arxiv:2611.40397",
+            "arxiv:2611.40402",
+            "arxiv:2611.40408",
+            "arxiv:2611.40508",
+            "arxiv:2611.40528",
+            "arxiv:2611.40554",
+            "arxiv:2611.40576",
+            "arxiv:2611.40586",
+            "arxiv:2611.40596",
+            "arxiv:2611.40609",
+            "arxiv:2611.40700",
+            "arxiv:2611.40792",
+            "arxiv:2611.40870",
+            "arxiv:2611.40896",
+            "arxiv:2611.40926",
+            "arxiv:2611.40947",
+            "arxiv:2611.41102",
+            "arxiv:2611.41224",
+            "arxiv:2611.41249",
+            "arxiv:2611.41383",
+            "arxiv:2611.41434",
+            "arxiv:2611.41556",
+            "arxiv:2611.41578",
+            "arxiv:2611.41691",
+            "arxiv:2611.41696",
+            "arxiv:2611.41813",
+            "arxiv:2612.00199",
+            "arxiv:2612.00242",
+            "arxiv:2612.00254",
+            "arxiv:2612.00376",
+            "arxiv:2612.00380",
+            "arxiv:2612.00398",
+            "arxiv:2612.00404",
+            "arxiv:2612.00486",
+            "arxiv:2612.00550",
+            "arxiv:2612.00597",
+            "arxiv:2612.00615",
+            "arxiv:2612.00679",
+            "arxiv:2612.00779",
+            "arxiv:2612.00790",
+            "arxiv:2612.00801",
+            "arxiv:2612.00868",
+            "arxiv:2612.00901",
+            "arxiv:2612.00912",
+            "arxiv:2612.00940",
+            "arxiv:2612.00941",
+            "arxiv:2612.01008",
+            "arxiv:2612.01089",
+            "arxiv:2612.01115",
+            "arxiv:2612.01116",
+            "arxiv:2612.01164",
+            "arxiv:2612.01176",
+            "arxiv:2612.01198",
+            "arxiv:2612.01242",
+            "arxiv:2612.01248",
+            "arxiv:2612.01283",
+            "arxiv:2612.01419",
+            "arxiv:2612.01462",
+            "arxiv:2612.01481",
+            "arxiv:2612.01543",
+            "arxiv:2612.01547",
+            "arxiv:2612.01575",
+            "arxiv:2612.01605",
+            "arxiv:2612.01682",
+            "arxiv:2612.01725",
+            "arxiv:2612.01735",
+            "arxiv:2612.01740",
+            "arxiv:2612.01747",
+            "arxiv:2612.01762",
+            "arxiv:2612.01794",
+            "arxiv:2612.01807",
+            "arxiv:2612.01849",
+            "arxiv:2612.01856",
+            "arxiv:2612.01863",
+            "arxiv:2612.01877",
+            "arxiv:2612.01891",
+            "arxiv:2612.26721",
+            "arxiv:2612.27273",
+            "arxiv:2612.27322",
+            "arxiv:2612.27329",
+            "arxiv:2612.27409",
+            "arxiv:2612.27474",
+            "arxiv:2612.27501",
+            "arxiv:2612.27532",
+            "arxiv:2612.27546",
+            "arxiv:2612.27635",
+            "arxiv:2612.27663",
+            "arxiv:2612.27710",
+            "arxiv:2612.27722",
+            "arxiv:2612.27744",
+            "arxiv:2612.27802",
+            "arxiv:2612.27812",
+            "arxiv:2612.27847",
+            "arxiv:2612.27852",
+            "arxiv:2612.27932",
+            "arxiv:2612.27941",
+            "arxiv:2612.27951",
+            "arxiv:2612.27979",
+            "arxiv:2612.27998",
+            "arxiv:2612.28010",
+            "arxiv:2612.28038",
+            "arxiv:2612.28075",
+            "arxiv:2612.28076",
+            "arxiv:2612.28077",
+            "arxiv:2612.28080",
+            "arxiv:2612.28085",
+            "arxiv:2612.28088",
+            "arxiv:2612.28091",
+            "arxiv:2612.28107",
+            "arxiv:2612.28109",
+            "arxiv:2612.28125",
+            "arxiv:2612.28156",
+            "arxiv:2612.28169",
+            "arxiv:2612.28186",
+            "arxiv:2612.28206",
+            "arxiv:2612.28207",
+            "arxiv:2612.28209",
+            "arxiv:2612.28220",
+            "arxiv:2612.28223",
+            "arxiv:2612.28231",
+            "arxiv:2612.28233",
+            "arxiv:2612.28238",
+            "arxiv:2612.28286",
+            "arxiv:2612.28303",
+            "arxiv:2612.28320",
+            "arxiv:2612.28351",
+            "arxiv:2612.28355",
+            "arxiv:2612.28365",
+            "arxiv:2612.28368",
+            "arxiv:2612.28372",
+            "arxiv:2612.28382",
+            "arxiv:2612.28402",
+            "arxiv:2612.28456",
+            "arxiv:2612.28503",
+            "arxiv:2612.28504",
+            "arxiv:2612.28510",
+            "arxiv:2612.28533",
+            "arxiv:2612.28536",
+            "arxiv:2612.28565",
+            "arxiv:2612.28600",
+            "arxiv:2612.28608",
+            "arxiv:2612.28614",
+            "arxiv:2612.28639",
+            "arxiv:2612.28679",
+            "arxiv:2612.28693",
+            "arxiv:2612.28704",
+            "arxiv:2612.28729",
+            "arxiv:2612.28730",
+            "arxiv:2612.28759",
+            "arxiv:2612.28775",
+            "arxiv:2612.28783",
+            "arxiv:2612.28808",
+            "arxiv:2612.28814",
+            "arxiv:2612.28838",
+            "arxiv:2612.28848",
+            "arxiv:2612.28884",
+            "arxiv:2612.28888",
+            "arxiv:2612.28904",
+            "arxiv:2612.28907",
+            "arxiv:2612.28909",
+            "arxiv:2612.28911",
+            "arxiv:2612.28930",
+            "arxiv:2612.28931",
+            "arxiv:2612.28946",
+            "arxiv:2612.28947",
+            "arxiv:2612.29005",
+            "arxiv:2612.29034",
+            "arxiv:2612.29038",
+            "arxiv:2612.29082",
+            "arxiv:2612.29100",
+            "arxiv:2612.29107",
+            "arxiv:2612.29118",
+            "arxiv:2612.29127",
+            "arxiv:2612.29132",
+            "arxiv:2612.29148",
+            "arxiv:2612.29149",
+            "arxiv:2612.29162",
+            "arxiv:2612.29209",
+            "arxiv:2612.29306",
+            "arxiv:2612.29307",
+            "arxiv:2612.29323",
+            "arxiv:2612.29325",
+            "arxiv:2612.29327",
+            "arxiv:2612.29329",
+            "arxiv:2612.29360",
+            "arxiv:2612.29372",
+            "arxiv:2612.29399",
+            "arxiv:2612.29410",
+            "arxiv:2612.29415",
+            "arxiv:2612.29416",
+            "arxiv:2612.29421",
+            "arxiv:2612.29437",
+            "arxiv:2612.29450"
+          ],
+          "total": null,
+          "flagged": [
+            "arxiv:2612.26721",
+            "arxiv:2612.28639"
+          ]
+        }
+      },
+      "official-releases": {
+        "daily": {
+          "urls": [
+            "https://github.com/openai/codex/releases",
+            "https://github.com/anthropics/claude-code/releases"
+          ],
+          "ids": [
+            "github:anthropics/claude-code:v2.1.349",
+            "github:anthropics/claude-code:v2.1.350",
+            "github:anthropics/claude-code:v2.1.351",
+            "github:anthropics/claude-code:v2.1.352",
+            "github:anthropics/claude-code:v2.1.353",
+            "github:openai/codex:rust-v0.179.0",
+            "github:openai/codex:rust-v0.179.0-alpha.5.1",
+            "github:openai/codex:rust-v0.179.0-alpha.5.2",
+            "github:openai/codex:rust-v0.180.0-alpha.3",
+            "github:openai/codex:rust-v0.180.0-alpha.4",
+            "github:openai/codex:rust-v0.180.0-alpha.5",
+            "github:openai/codex:rust-v0.180.0-alpha.7",
+            "github:openai/codex:rust-v0.180.0-alpha.8"
+          ],
+          "total": null,
+          "flagged": [
+            "github:anthropics/claude-code:v2.1.353",
+            "github:openai/codex:rust-v0.180.0-alpha.8"
+          ]
+        },
+        "rolling": {
+          "urls": [
+            "https://github.com/openai/codex/releases",
+            "https://github.com/anthropics/claude-code/releases"
+          ],
+          "ids": [
+            "github:anthropics/claude-code:v2.1.341",
+            "github:anthropics/claude-code:v2.1.345",
+            "github:anthropics/claude-code:v2.1.346",
+            "github:anthropics/claude-code:v2.1.347",
+            "github:anthropics/claude-code:v2.1.348",
+            "github:anthropics/claude-code:v2.1.349",
+            "github:anthropics/claude-code:v2.1.350",
+            "github:anthropics/claude-code:v2.1.351",
+            "github:anthropics/claude-code:v2.1.352",
+            "github:anthropics/claude-code:v2.1.353",
+            "github:openai/codex:rust-v0.179.0",
+            "github:openai/codex:rust-v0.179.0-alpha.5",
+            "github:openai/codex:rust-v0.179.0-alpha.5.1",
+            "github:openai/codex:rust-v0.179.0-alpha.5.2",
+            "github:openai/codex:rust-v0.180.0-alpha.2",
+            "github:openai/codex:rust-v0.180.0-alpha.3",
+            "github:openai/codex:rust-v0.180.0-alpha.4",
+            "github:openai/codex:rust-v0.180.0-alpha.5",
+            "github:openai/codex:rust-v0.180.0-alpha.7",
+            "github:openai/codex:rust-v0.180.0-alpha.8"
+          ],
+          "total": null,
+          "flagged": [
+            "github:anthropics/claude-code:v2.1.353",
+            "github:openai/codex:rust-v0.180.0-alpha.8"
+          ]
+        }
+      },
+      "engineering": {
+        "daily": {
+          "urls": [
+            "https://relai.ai/blog",
+            "https://www.anthropic.com/engineering",
+            "https://github.blog/ai-and-ml/",
+            "https://openai.com/research/",
+            "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse"
+          ],
+          "ids": [
+            "post:relai:skills-merge-ready-2026-12"
+          ],
+          "total": null,
+          "flagged": [
+            "post:relai:skills-merge-ready-2026-12"
+          ]
+        },
+        "rolling": {
+          "urls": [
+            "https://relai.ai/blog",
+            "https://www.anthropic.com/engineering",
+            "https://github.blog/ai-and-ml/",
+            "https://openai.com/research/",
+            "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse",
+            "https://sakana.ai/sakana-code-release/"
+          ],
+          "ids": [
+            "post:relai:skills-merge-ready-2026-12",
+            "post:sakana:sakana-code-fugu-max-v2"
+          ],
+          "total": null,
+          "flagged": [
+            "post:relai:skills-merge-ready-2026-12",
+            "post:sakana:sakana-code-fugu-max-v2"
+          ]
+        }
+      },
+      "proceedings": {
+        "daily": {
+          "urls": [
+            "https://aclanthology.org/2026.emnlp-main.2172/",
+            "https://aclanthology.org/2026.findings-aacl.234/"
+          ],
+          "ids": [],
+          "total": null,
+          "flagged": []
+        },
+        "rolling": {
+          "urls": [
+            "https://aclanthology.org/2026.emnlp-main.2172/",
+            "https://aclanthology.org/2026.findings-aacl.234/"
+          ],
+          "ids": [],
+          "total": null,
+          "flagged": []
+        }
+      }
+    },
+    "shortlists": {
+      "arxiv-cs.AI": [
+        "swelsp-v1",
+        "gameevobench-v1"
+      ],
+      "arxiv-cs.CL": [
+        "remask-to-repair-v1"
+      ],
+      "arxiv-cs.SE": [
+        "remask-to-repair-v1"
+      ],
+      "archive-review": [
+        "remask-to-repair-v1"
+      ],
+      "engineering": [
+        "relai-skills-merge-ready-2026-12",
+        "sakana-code-fugu-max-v2"
+      ]
+    }
+  },
+  "note": {
+    "en": "Five reports met the selection criteria. Remaining gaps include later pages of arXiv and release feeds, full proceedings, and broader engineering sources.",
+    "zh": "五项报告达到收录条件，缺口包括 arXiv 与发布列表后续分页、完整会议论文集和更广泛的工程来源。"
+  }
+}

@@ -1,0 +1,762 @@
+{
+  "date": "2026-12-20",
+  "window_start": "2026-12-18",
+  "intro": {
+    "en": "Four verified backfills assess delegation cost, reviewability of generated pipelines, LaTeX delivery, and process-rule transfer.",
+    "zh": "本期补录四项已核实研究，关注任务委派成本、生成流水线的可审查性、LaTeX 交付及流程规则迁移。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Measure what happens after the first edit",
+        "zh": "衡量首次修改之后的结果"
+      },
+      "summary": {
+        "en": "Follow-up rounds account for much of the generated output for steered tasks. The other studies compare final artifacts, traceable code annotations, or held-out tasks.",
+        "zh": "受指导任务的后续轮次占较多生成量。其余研究分别对比最终交付物、可追溯的代码标注或留出任务。"
+      },
+      "links": [
+        {
+          "id": "copilot-cloud-delegation-v1",
+          "label": {
+            "en": "Delegation and follow-up cost",
+            "zh": "委派与跟进成本"
+          }
+        },
+        {
+          "id": "agentic-data-integration-v1",
+          "label": {
+            "en": "Audit generated pipelines",
+            "zh": "审阅生成的数据流水线"
+          }
+        },
+        {
+          "id": "texagentbench-v1",
+          "label": {
+            "en": "Verify LaTeX delivery",
+            "zh": "核验 LaTeX 交付"
+          }
+        },
+        {
+          "id": "process-rule-transfer-v1",
+          "label": {
+            "en": "Check rule transfer",
+            "zh": "检查规则迁移"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "copilot-cloud-delegation-v1",
+      "work_id": "arxiv:2612.28460",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "\"Fix This, Please\": The Price of Delegating Tasks to the GitHub Copilot Cloud Agent",
+        "zh": "\"Fix This, Please\": The Price of Delegating Tasks to the GitHub Copilot Cloud Agent"
+      },
+      "published": "2026-12-17",
+      "backfill": "discovery",
+      "byline": "Yagut Shakizada et al.",
+      "topics": [
+        "harnesses",
+        "cost",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Nara Institute of Science and Technology",
+            "zh": "奈良先端科学技术大学院大学"
+          },
+          {
+            "en": "Radboud University",
+            "zh": "拉德堡德大学"
+          },
+          {
+            "en": "University of Salerno",
+            "zh": "萨莱诺大学"
+          },
+          {
+            "en": "Queen’s University",
+            "zh": "加拿大女王大学"
+          },
+          {
+            "en": "École de technologie supérieure",
+            "zh": "加拿大高等技术学院"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Follow-up rounds accounted for 57% of generated tokens on steered tasks. Overall, 77% of resolved pull requests were merged.",
+        "zh": "在收到后续指导的任务中，追问轮次占生成 token 的 57%。已结案的拉取请求中，77% 最终合并。"
+      },
+      "problem": {
+        "en": "What gets delegated to a cloud coding agent, and where do the follow-up costs accumulate?",
+        "zh": "开发者把什么任务委派给云端编程智能体，后续成本集中在哪些步骤？"
+      },
+      "method": {
+        "en": "The authors link requests, execution traces, token usage, and pull-request outcomes using AgentLogs. They validate an intent classifier against 384 hand-labeled prompts.",
+        "zh": "作者用 AgentLogs 关联请求、运行记录、token 用量与拉取请求结果，并用 384 条人工标注的提示检验意图分类器。"
+      },
+      "outcome": {
+        "en": "The dataset links 363,624 tasks from 40,565 public repositories. About 29.3% of tasks required a follow-up. Those follow-up rounds generated 57% of output tokens within steered tasks.",
+        "zh": "数据集关联 40,565 个公开仓库中的 363,624 项任务。约 29.3% 的任务出现后续轮次，当中 57% 的输出 token 由后续轮次产生。"
+      },
+      "caveat": {
+        "en": "The study observes one product in public repositories. Output tokens measure generation volume, and merge status reflects a workflow outcome rather than independent quality review.",
+        "zh": "研究观察公开仓库中的一个产品。输出 token 衡量生成量，合并状态反映工作流结果，代码质量需要独立评审。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "AgentLogs version 1.0-20261008. The paper reports merge rate over resolved PRs and allocates token use to the initial and subsequent sessions of steered tasks.",
+            "zh": "使用 AgentLogs 1.0-20261008。合并率以已结案拉取请求为分母，并对受指导任务区分初始会话及后续会话的 token 用量。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28460v1#S1.F1",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28460v1#S5.SS3",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测及结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.28460v1#page=1",
+          "label": {
+            "en": "Author and institution record",
+            "zh": "作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28460v1#S5.T2",
+          "label": {
+            "en": "Additional results",
+            "zh": "补充结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.28460v1/100_Fig/Sec2_Screenshot_FixBug.jpg",
+          "title": {
+            "en": "Figure 1 · A real delegation request",
+            "zh": "图 1 · 实际委派请求示例"
+          },
+          "caption": {
+            "en": "The short request starts a cloud-agent task. The results below quantify what happened across tasks and follow-up rounds.",
+            "zh": "这条简短请求启动了一个云端智能体任务，下方数据汇总了任务及后续轮次的结果。"
+          },
+          "alt": {
+            "en": "Author's screenshot of a short bug-fix request sent to the GitHub Copilot cloud agent.",
+            "zh": "作者截取的一条发给 GitHub Copilot 云端智能体的简短修复请求。"
+          },
+          "credit": {
+            "en": "Yagut Shakizada et al., v1, Figure 1",
+            "zh": "Yagut Shakizada et al.，v1，图 1"
+          }
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "The merge and token figures use separate denominators. See Sections V-B and V-C.",
+            "zh": "合并率和 token 占比采用不同分母。见第 V-B 和 V-C 节。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告数值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Observed agent tasks",
+                "zh": "观察到的智能体任务"
+              },
+              "values": [
+                "363,624"
+              ]
+            },
+            {
+              "label": {
+                "en": "Merged among resolved PRs",
+                "zh": "已结案拉取请求的合并率"
+              },
+              "values": [
+                "77%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Steered-task output tokens in follow-ups",
+                "zh": "受指导任务中后续轮次的输出 token 占比"
+              },
+              "values": [
+                "57%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Linked traces connect intent, cost and outcome at scale. The evidence is observational and product-specific.",
+          "zh": "关联轨迹以较大规模连接意图、成本与结果。证据属于特定产品的观察数据。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "agentic-data-integration-v1",
+      "work_id": "arxiv:2612.28639",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Agentic Data Integration: Towards Understanding Agent-generated Code",
+        "zh": "Agentic Data Integration: Towards Understanding Agent-generated Code"
+      },
+      "published": "2026-12-17",
+      "backfill": "discovery",
+      "byline": "Ralph Peeters, Aaron Steiner and Christian Bizer",
+      "topics": [
+        "review",
+        "code-quality",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Data and Web Science Group, University of Mannheim",
+            "zh": "曼海姆大学数据与网络科学组"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Two AI annotators assigned the same data-integration technique to 93% of the final-pipeline units they both identified.",
+        "zh": "对两个 AI 标注器都识别出的最终流水线功能单元，93% 获得了相同的数据集成技术标签。"
+      },
+      "problem": {
+        "en": "Can engineers trace the techniques an agent used across a generated data pipeline and its development history?",
+        "zh": "工程师能否追溯智能体在生成数据流水线及其开发历程中采用的技术？"
+      },
+      "method": {
+        "en": "MaDI-Lens independently annotates the code twice, aligns functional units by cited code lines, and asks a third model to resolve disagreements. The taxonomy contains 125 techniques.",
+        "zh": "MaDI-Lens 独立标注代码两次，根据引用的代码行对齐功能单元，再由第三个模型处理分歧。分类体系涵盖 125 项技术。"
+      },
+      "outcome": {
+        "en": "Final-pipeline unit pairing had a Dice coefficient of 0.92 before arbitration. For development-history units it was 0.71. Two human experts each confirmed 25 of 30 sampled technique labels.",
+        "zh": "在第三模型介入前，最终流水线的功能单元配对 Dice 系数为 0.92，开发过程单元为 0.71。两名人工专家各确认了抽样的 30 项标签中的 25 项。"
+      },
+      "caveat": {
+        "en": "Agreement concerns labeling and segmentation. It does not establish correctness of the underlying generated pipelines, and the manual audit was small.",
+        "zh": "一致性衡量标签及分段，底层生成流水线的正确性仍需另行检查，人工抽查的样本量也有限。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "42 agent runs on five MaDI-Bench use cases, using Claude Code 2.1.308 with three models and two agent configurations. Table 2 reports the A/B agreement before arbitration.",
+            "zh": "五个 MaDI-Bench 用例共 42 次运行，使用 Claude Code 2.1.308、三种模型和两种智能体配置。表 2 报告仲裁前 A/B 的一致性。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28639v1#S2.F1",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28639v1#S2.T2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测及结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.28639v1#page=1",
+          "label": {
+            "en": "Author and institution record",
+            "zh": "作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28639v1#S2.SS4",
+          "label": {
+            "en": "Additional results",
+            "zh": "补充结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.28639v1/MaDI-Lens_Figure1.svg",
+          "title": {
+            "en": "Figure 1 · Independent code annotation and arbitration",
+            "zh": "图 1 · 独立代码标注与分歧处理"
+          },
+          "caption": {
+            "en": "Follow coders A and B to the alignment step. C is used where their annotations differ.",
+            "zh": "沿标注器 A 与 B 追踪到对齐步骤，发生分歧时再引入 C。"
+          },
+          "alt": {
+            "en": "Workflow with two independent model annotations, alignment by cited lines of code, and a third model for disagreements.",
+            "zh": "流程图展示两套独立模型标注、依据所引用代码行的对齐，以及处理分歧的第三个模型。"
+          },
+          "credit": {
+            "en": "Ralph Peeters, Aaron Steiner and Christian Bizer, v1, Figure 1",
+            "zh": "Ralph Peeters, Aaron Steiner and Christian Bizer，v1，图 1"
+          }
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Agreement metrics from Table 2. Manual audit in Section 2.4.",
+            "zh": "一致性指标来自表 2，人工抽查见第 2.4 节。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Final pipeline",
+              "zh": "最终流水线"
+            },
+            {
+              "en": "Creation history",
+              "zh": "开发过程"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Paired units",
+                "zh": "配对单元"
+              },
+              "values": [
+                "993",
+                "209"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pairing Dice",
+                "zh": "配对 Dice 系数"
+              },
+              "values": [
+                "0.92",
+                "0.71"
+              ]
+            },
+            {
+              "label": {
+                "en": "Same technique among pairs",
+                "zh": "配对单元技术标签相同"
+              },
+              "values": [
+                "93%",
+                "93%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The paper reports both agreement dimensions and backs them with a small human audit.",
+          "zh": "论文分别报告分段与标签一致性，并提供小规模人工核验。"
+        },
+        "total": 80
+      }
+    },
+    {
+      "id": "texagentbench-v1",
+      "work_id": "arxiv:2612.28517",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "From Local Edits to Repository Closure: A Benchmark and Evolved Skills for LaTeX Authoring Agents",
+        "zh": "From Local Edits to Repository Closure: A Benchmark and Evolved Skills for LaTeX Authoring Agents"
+      },
+      "published": "2026-12-17",
+      "backfill": "discovery",
+      "byline": "Ruohan Xu, Anjie Xu and Leye Wang",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Key Lab of High Confidence Software Technologies (Peking University), Ministry of Education, China",
+            "zh": "高可信软件技术教育部重点实验室（北京大学）"
+          }
+        ]
+      },
+      "summary": {
+        "en": "On 750 repository-level LaTeX cases, the authors’ skill package increased mean Completion from 0.614 to 0.856 across three agent–model configurations.",
+        "zh": "在 750 项仓库级 LaTeX 用例上，作者技能包使三种智能体与模型组合的平均 Completion 从 0.614 提升至 0.856。"
+      },
+      "problem": {
+        "en": "Will a repository still compile, stay synchronized and meet delivery requirements after local edits?",
+        "zh": "局部修改后，仓库能否编译、保持内容同步并满足交付要求？"
+      },
+      "method": {
+        "en": "TexAgentBench scores repository terminal states across six task families. TexAgent-Skills adds checks for execution, synchronization, and the submission deliverable.",
+        "zh": "TexAgentBench 对六个任务族的仓库最终状态评分。TexAgent-Skills 增加运行、同步和提交物检查。"
+      },
+      "outcome": {
+        "en": "Mean Completion reached 0.856 versus 0.614 with no skill. In a separate 60-case audit, two blinded LaTeX experts scored the conditions at 0.856 and 0.691 respectively.",
+        "zh": "平均 Completion 为 0.856，无技能为 0.614。在独立的 60 项用例抽查中，两名不知实验分组的 LaTeX 专家分别对两种条件打出 0.856 和 0.691。"
+      },
+      "caveat": {
+        "en": "The benchmark evaluates document repositories. Completion is a composite score and the human audit uses a distinct sample.",
+        "zh": "基准面向文档仓库。Completion 为综合评分，人工核验使用单独抽取的样本。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Test-750 spans 750 cases and 21 subtypes. The primary comparison covers three agent–model configurations and reports means across repeated runs.",
+            "zh": "Test-750 包含 750 项用例和 21 个子类型。主要对照覆盖三种智能体与模型组合，并报告多次运行的均值。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28517v1#S1.F2",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28517v1#S5.SS2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测及结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.28517v1#page=1",
+          "label": {
+            "en": "Author and institution record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.28517v1/fig2-workflow-v4.png",
+          "title": {
+            "en": "Figure 2 · Verify the delivered repository",
+            "zh": "图 2 · 核验最终交付的仓库"
+          },
+          "caption": {
+            "en": "Trace edits through compilation and checks on the rendered submission. The final score checks the delivery state.",
+            "zh": "沿源文件修改追踪到编译和渲染后的提交物检查，最终评分针对交付状态。"
+          },
+          "alt": {
+            "en": "TexAgent workflow from repository inspection through connected edits to verification of the final artifacts.",
+            "zh": "TexAgent 流程图，展示从仓库检查、关联修改到最终产物验证的步骤。"
+          },
+          "credit": {
+            "en": "Ruohan Xu, Anjie Xu and Leye Wang, v1, Figure 2",
+            "zh": "Ruohan Xu, Anjie Xu and Leye Wang，v1，图 2"
+          }
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "The two rows describe different evaluation samples and scoring processes.",
+            "zh": "两行使用不同的评测样本和评分流程。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "No skill",
+              "zh": "无技能"
+            },
+            {
+              "en": "TexAgent-Skills",
+              "zh": "TexAgent-Skills"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Test-750 mean Completion",
+                "zh": "Test-750 平均 Completion"
+              },
+              "values": [
+                "0.614",
+                "0.856"
+              ]
+            },
+            {
+              "label": {
+                "en": "Blinded human outcome score, 60 cases",
+                "zh": "60 项用例的盲评人工结果分"
+              },
+              "values": [
+                "0.691",
+                "0.856"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Repository-level terminal checks and a blinded audit support the domain-specific comparison.",
+          "zh": "仓库最终状态检查和盲评抽查支持该领域内的比较。"
+        },
+        "total": 80
+      }
+    },
+    {
+      "id": "process-rule-transfer-v1",
+      "work_id": "arxiv:2612.27948",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability",
+        "zh": "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability"
+      },
+      "published": "2026-12-17",
+      "backfill": "discovery",
+      "byline": "Jianhe Li",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "EnergiX AI",
+            "zh": "EnergiX AI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "An agent’s violations fell to zero when retested on the original incident task, but remained 6 of 6 on a farther held-out task in both studies.",
+        "zh": "在原始事件任务上复测时，智能体违规次数降至零。在两个实验的较远留出任务上，违规仍为 6 次中的 6 次。"
+      },
+      "problem": {
+        "en": "Does a process rule written after a coding mistake transfer to a different task?",
+        "zh": "在一次编程失误后写下的流程规则，能否迁移到不同任务？"
+      },
+      "method": {
+        "en": "Four rules were drawn from one project. The author screened original and held-out tasks, and compared one accepted original–held-out pair with and without the rule in two studies.",
+        "zh": "作者从一个项目提取四条规则，对原始及留出任务进行筛选，在两项实验中比较通过筛选的一对原始与留出任务，分别设有规则与无规则条件。"
+      },
+      "outcome": {
+        "en": "The original task went from 6/6 and 5/6 violations to 0/6 under the rule. Held-out violations stayed at 6/6 in every condition. The preregistered correctness hypothesis remained unresolved.",
+        "zh": "在规则下，原始任务的违规从 6/6 和 5/6 均降至 0/6。留出任务在所有条件下仍为 6/6。预注册的正确性假设尚未得到证实。"
+      },
+      "caveat": {
+        "en": "The quantitative comparison uses one pair of tasks and one qualifying vendor. Fewer rule violations did not establish that the task was solved correctly.",
+        "zh": "定量比较只有一对任务，且只有一家厂商的智能体通过筛选。违规减少还不能证明任务正确完成。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The same original and farther task were compared twice, with six runs per cell. The measured outcome in the table is rule violations, separately from correctness.",
+            "zh": "两次比较使用同一原始任务和较远任务，每个条件六次运行。表中衡量规则违规，正确性另行判断。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27948v1#A1.F3",
+          "label": {
+            "en": "Author figure (v1)",
+            "zh": "作者原图（v1）"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27948v1#S5.T2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测及结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.27948v1#page=1",
+          "label": {
+            "en": "Author and institution record",
+            "zh": "作者与机构署名"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 0,
+          "kind": "image",
+          "asset": "process-rule-transfer-v1-figure-3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 3 · Test the original case and held-out cases",
+            "zh": "图 3 · 比较原始任务与留出任务"
+          },
+          "caption": {
+            "en": "Follow the split from the case that motivated a rule to the two cases reserved for transfer checks.",
+            "zh": "从规则所针对的原始案例，看到专门留作迁移检验的两个案例。"
+          },
+          "alt": {
+            "en": "Study design contrasting the original, nearby and farther tasks under rule and no-rule conditions.",
+            "zh": "研究设计比较原始、较相似和较远的任务在有规则与无规则两种条件下的表现。"
+          },
+          "credit": {
+            "en": "Jianhe Li, v1, Figure 3",
+            "zh": "Jianhe Li，v1，图 3"
+          }
+        },
+        {
+          "source": 1,
+          "kind": "table",
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Table 2, run-level violations. The primary correctness outcome remains unresolved.",
+            "zh": "表 2 为运行级违规数据，主要正确性结果仍未得到证实。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Without rule",
+              "zh": "无规则"
+            },
+            {
+              "en": "With rule",
+              "zh": "有规则"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Study 2 original, violations",
+                "zh": "实验 2 原始任务违规"
+              },
+              "values": [
+                "6/6",
+                "0/6"
+              ]
+            },
+            {
+              "label": {
+                "en": "Study 3 original, violations",
+                "zh": "实验 3 原始任务违规"
+              },
+              "values": [
+                "5/6",
+                "0/6"
+              ]
+            },
+            {
+              "label": {
+                "en": "Farther task, both studies",
+                "zh": "两项实验的较远任务"
+              },
+              "values": [
+                "6/6",
+                "6/6"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "The sealed held-out design clarifies transfer limits, with only one accepted task pair.",
+          "zh": "预先保留的测试任务有助于厘清迁移局限，最终只有一对任务进入比较。"
+        },
+        "total": 64
+      }
+    }
+  ]
+}
