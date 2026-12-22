@@ -1,0 +1,702 @@
+{
+  "date": "2026-12-22",
+  "window_start": "2026-12-20",
+  "intro": {
+    "en": "Three preprints first posted December 18 surfaced in the rolling check. Read the authors’ figures for task construction, failed-patch attribution and migration effort, then compare the measurements and validation limits.",
+    "zh": "滚动回查收录三篇 12 月 18 日首发的预印本。先看作者图解如何构造难题、归因补丁失败、记录迁移投入，再对照指标与验证边界。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Figure 2 · How the task gets deeper",
+        "zh": "图 2 · 同一题如何变深"
+      },
+      "summary": {
+        "en": "When 64 repair tasks required more supporting code to be rebuilt, five models lost 17.2–32.8 percentage points on the same paired tasks.",
+        "zh": "把 64 道修复题扩成还需重建配套代码的版本后，五个模型在成对任务上的通过率下降 17.2–32.8 个百分点。"
+      },
+      "links": [
+        {
+          "id": "deeper-swe-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Figure 1 · Where the 100 tasks were lost",
+        "zh": "图 1 · 100 道任务卡在哪一步"
+      },
+      "summary": {
+        "en": "On 100 Python issues, Gemma 4 E4B’s largest patch pool had no passing patch for 63 tasks. Selection could recover only from the remaining pool.",
+        "zh": "在 100 个 Python issue 中，Gemma 4 E4B 最大补丁池有 63 题连一个通过测试的补丁都没有。重排只能在剩下的候选中找回解法。"
+      },
+      "links": [
+        {
+          "id": "gemma-edit-error-budget-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Figure 1 · Model usage and human intervention",
+        "zh": "图 1 · 模型用量与人工干预"
+      },
+      "summary": {
+        "en": "A self-hosted agent ported a roughly 110,000-line Fortran codebase. Independent testing reported bitwise agreement on examined outputs, with a platform-specific library workaround.",
+        "zh": "自托管智能体迁移了约 11 万行的 Fortran 代码。独立验证报告所测输出逐位一致，其中一处平台相关的库行为需要单独处理。"
+      },
+      "links": [
+        {
+          "id": "fortran-cfd-port-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "deeper-swe-v1",
+      "work_id": "arxiv:2612.30583",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "DeeperSWE: Same Repository, Deeper Tasks for Coding Agents",
+        "zh": "DeeperSWE: Same Repository, Deeper Tasks for Coding Agents"
+      },
+      "published": "2026-12-18",
+      "backfill": "discovery",
+      "byline": "Sicong Li et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Ant Healthcare, Ant Group",
+            "zh": "蚂蚁集团蚂蚁医疗"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.30583v1#S2.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30583v1#S4.T2",
+          "label": {
+            "en": "Results and comparison",
+            "zh": "结果与对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30583v1",
+          "label": {
+            "en": "v1 byline and affiliation",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30583v1#S3.F3",
+          "label": {
+            "en": "Study design and evidence",
+            "zh": "设计与证据"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30583v1#S4.SS1",
+          "label": {
+            "en": "Limits or evaluation setup",
+            "zh": "局限或评测设置"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 0,
+          "asset": "deeper-swe-v1-figure-2.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 2 · How the task gets deeper",
+            "zh": "图 2 · 同一题如何变深"
+          },
+          "caption": {
+            "en": "Follow the reference behavior through dependency discovery, code removal and task verification.",
+            "zh": "顺着图看如何追踪参考行为、移除依赖代码并验证扩展任务。"
+          },
+          "alt": {
+            "en": "Pipeline for transforming original repair tasks into deeper, paired tasks using code carving.",
+            "zh": "原始修复任务经过代码裁剪和验证，形成更深的成对任务。"
+          },
+          "credit": {
+            "en": "Sicong Li et al., v1, Figure 2",
+            "zh": "Sicong Li et al.，v1，图 2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Selected Table 2 rows. Each cell compares the same 64 task pairs, and pp means percentage points.",
+            "zh": "节选原文表 2。每行比较同样的 64 对任务，pp 表示百分点。"
+          },
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "Original",
+              "zh": "原始版"
+            },
+            {
+              "en": "Expanded",
+              "zh": "扩展版"
+            },
+            {
+              "en": "Change",
+              "zh": "变化"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT-6.2-Sol",
+                "zh": "GPT-6.2-Sol"
+              },
+              "values": [
+                "34/64 (53.1%)",
+                "23/64 (35.9%)",
+                "−17.2 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "Qwen4-Max",
+                "zh": "Qwen4-Max"
+              },
+              "values": [
+                "31/64 (48.4%)",
+                "16/64 (25.0%)",
+                "−23.4 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "DeepSeek-V4.1-Flash",
+                "zh": "DeepSeek-V4.1-Flash"
+              },
+              "values": [
+                "33/64 (51.6%)",
+                "14/64 (21.9%)",
+                "−29.7 pp"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 100,
+        "rationale": {
+          "en": "A matched intervention plus an assertion audit makes the observed depth effect interpretable within the sampled tasks.",
+          "zh": "成对改变起始代码并审计测试断言，能在所选任务范围内解释难度变化。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Paired scoring",
+            "zh": "成对评分"
+          },
+          "detail": {
+            "en": "Read the original and expanded columns for the same model and benchmark slice. Each percentage in the aggregate uses 64 tasks.",
+            "zh": "按同一个模型、同一个基准分组对照原始版和扩展版。汇总列每个百分比都以 64 道任务为分母。"
+          }
+        },
+        {
+          "label": {
+            "en": "Test audit",
+            "zh": "测试审计"
+          },
+          "detail": {
+            "en": "Outside Verified Hard, 11,272 of 12,550 failed assertions were judged inferable from the public task. The other assertions were excluded from grading.",
+            "zh": "在 Verified Hard 以外的题目中，12,550 条失败断言有 11,272 条被判定可从公开任务推知。其余断言排除出评分。"
+          }
+        },
+        {
+          "label": {
+            "en": "Harness and run limits",
+            "zh": "框架与运行预算"
+          },
+          "detail": {
+            "en": "All five models use mini-swe-agent, a 250-step cap and a 3,000–3,600 second timeout. Pass@1 counts unfinished runs as unresolved.",
+            "zh": "五个模型均使用 mini-swe-agent，最多 250 步，超时为 3,000–3,600 秒。Pass@1 将未完成的运行计作未解决。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "When 64 repair tasks required more supporting code to be rebuilt, five models lost 17.2–32.8 percentage points on the same paired tasks.",
+        "zh": "把 64 道修复题扩成还需重建配套代码的版本后，五个模型在成对任务上的通过率下降 17.2–32.8 个百分点。"
+      },
+      "problem": {
+        "en": "If the issue and repository stay fixed, how much does a model’s task pass rate change when it must also reconstruct supporting code? The comparison probes the amount of implementation work required under a familiar issue description.",
+        "zh": "固定 issue 和仓库后，如果智能体还得重建配套代码，整题通过率会下降多少？研究用同一份问题描述，成对比较不同实现工作量。"
+      },
+      "method": {
+        "en": "SWE-Carve combines reference-patch call graphs and execution traces to choose supporting code to remove from the base snapshot. The issue, test patch and environment stay fixed. The resulting 64 pairs cover seven languages and four sources: 45 DeepSWE, nine SWE-bench Verified Hard, seven SWE-bench Pro and three SWE-bench Multilingual tasks. Each expanded task requires changes spanning at least three files and 150 removed lines.",
+        "zh": "SWE-Carve 结合参考补丁的调用图与执行轨迹，选择要从起始快照移除的配套代码。issue、测试补丁和运行环境保持一致。64 对任务覆盖七种语言，其中 DeepSWE 45 道、SWE-bench Verified Hard 9 道、SWE-bench Pro 7 道、SWE-bench Multilingual 3 道。扩展任务涉及至少三个文件、移除至少 150 行。"
+      },
+      "outcome": {
+        "en": "All five tested models scored lower on the expanded versions, with task pass rates of 12.5–35.9% across the 64 tasks. GPT-6.2-Sol went from 34/64 to 23/64, and Qwen4-Max went from 31/64 to 16/64. The top-two gap widened from 1.6 to 10.9 points. Table 2 gives matched results, and Figure 3 documents the test audit.",
+        "zh": "五个受测模型在扩展版本上均下降，64 道题的通过率为 12.5%–35.9%。GPT-6.2-Sol 从 34/64 降到 23/64，Qwen4-Max 从 31/64 降到 16/64。前两名的差距由 1.6 扩大到 10.9 个百分点。原文表 2 可查成对结果，图 3 可查测试审计。"
+      },
+      "caveat": {
+        "en": "The benchmark deliberately selects and transforms existing issues, so its scores describe this harder starting state and selected task mix. Reconstruction also changes what clues are visible in the workspace. The measured difference combines this change with extra implementation work.",
+        "zh": "基准有意筛选并改造既有 issue，分数反映这些题目与较难的起始状态。移除代码同时改变了工作区里可见的线索，因此分数变化也包含线索减少的影响。"
+      }
+    },
+    {
+      "id": "gemma-edit-error-budget-v1",
+      "work_id": "arxiv:2612.30224",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks",
+        "zh": "Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks"
+      },
+      "published": "2026-12-18",
+      "backfill": "discovery",
+      "byline": "Harsh Patel",
+      "topics": [
+        "benchmarks",
+        "review",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": []
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.30224v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30224v1#S6.T6",
+          "label": {
+            "en": "Results and comparison",
+            "zh": "结果与对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30224v1",
+          "label": {
+            "en": "v1 byline and affiliation",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30224v1#S5.T2",
+          "label": {
+            "en": "Study design and evidence",
+            "zh": "设计与证据"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30224v1#S1.F1",
+          "label": {
+            "en": "Limits or evaluation setup",
+            "zh": "局限或评测设置"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 0,
+          "asset": "gemma-edit-error-budget-v1-figure-1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · Where the 100 tasks were lost",
+            "zh": "图 1 · 100 道任务卡在哪一步"
+          },
+          "caption": {
+            "en": "Compare the gray no-passing-candidate segments with the smaller amber segments where reranking could still help.",
+            "zh": "对比灰色的无通过候选区，以及仍可通过重排挽回的较小橙色区。"
+          },
+          "alt": {
+            "en": "Stacked bars divide tasks into agent success, selector gain, passing candidate missed, and no passing candidate.",
+            "zh": "堆叠条形图把任务分为自选通过、选择器新增、错过通过候选、无通过候选。"
+          },
+          "credit": {
+            "en": "Harsh Patel, v1, Figure 1",
+            "zh": "Harsh Patel，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 4,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Figure 1 counts, out of 100 test tasks per model.",
+            "zh": "图 1 计数，每个模型的分母均为 100 道测试题。"
+          },
+          "row_heading": {
+            "en": "Outcome",
+            "zh": "结果"
+          },
+          "columns": [
+            {
+              "en": "Gemma 4 E4B",
+              "zh": "Gemma 4 E4B"
+            },
+            {
+              "en": "Gemma 4 E2B",
+              "zh": "Gemma 4 E2B"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Agent patch passed",
+                "zh": "自选补丁通过"
+              },
+              "values": [
+                "23",
+                "8"
+              ]
+            },
+            {
+              "label": {
+                "en": "CodeT gain (net)",
+                "zh": "CodeT 净增"
+              },
+              "values": [
+                "7",
+                "8"
+              ]
+            },
+            {
+              "label": {
+                "en": "Passing candidate missed",
+                "zh": "有通过候选但未选中"
+              },
+              "values": [
+                "7",
+                "15"
+              ]
+            },
+            {
+              "label": {
+                "en": "No passing candidate",
+                "zh": "无通过候选"
+              },
+              "values": [
+                "63",
+                "69"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Held-out execution makes the bottleneck measurable, within one task suite and two small models.",
+          "zh": "留出执行测试可以量化瓶颈，证据限于一套任务和两个小模型。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Selection budget",
+            "zh": "选择预算"
+          },
+          "detail": {
+            "en": "Table 6 uses pool B for E4B and pool C for E2B. The learned selector was evaluated in five task-grouped folds under five fold seeds, and its differences from CodeT were inconclusive.",
+            "zh": "表 6 对 E4B 使用候选池 B，对 E2B 使用候选池 C。学习型选择器按任务分组做五折交叉验证，使用五个划分种子，与 CodeT 的差异未得到确证。"
+          }
+        },
+        {
+          "label": {
+            "en": "Counting rules",
+            "zh": "计数口径"
+          },
+          "detail": {
+            "en": "Figure 1 counts one flaky E4B baseline task as unresolved. E2B selection adds nine tasks and loses one, reported as a net gain of eight.",
+            "zh": "图 1 将 E4B 基线里一道结果不稳定的题目计作未解决。E2B 选择器增加九道、丢失一道，净增八道。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On 100 Python issues, Gemma 4 E4B’s largest patch pool had no passing patch for 63 tasks. Selection could recover only from the remaining pool.",
+        "zh": "在 100 个 Python issue 中，Gemma 4 E4B 最大补丁池有 63 题连一个通过测试的补丁都没有。重排只能在剩下的候选中找回解法。"
+      },
+      "problem": {
+        "en": "When a small coding agent misses a repository issue, how often did it already generate a correct patch that the selector missed? The study separates the gain available from reranking existing patches from the gain that would require producing better patches.",
+        "zh": "小模型编程智能体解题失败时，有多少次其实已生成正确补丁，只是没选中？研究把重排现有补丁有机会挽回的题目，与必须改善补丁生成才能解决的题目分开。"
+      },
+      "method": {
+        "en": "Independent researcher Harsh Patel tests Gemma 4 E4B and E2B on 100 held-out issues from 15 small to midsize Python libraries. The largest pools contain about 50 candidate patches per task. CodeT uses generated tests to select candidates. The author runs separate held-out execution tests and assigns every task to one of four outcome bins.",
+        "zh": "独立研究者 Harsh Patel 用来自 15 个中小型 Python 库的 100 道留出题测试 Gemma 4 E4B 和 E2B。最大的候选池每题约有 50 个补丁。CodeT 用生成的测试选补丁，作者再用独立的留出执行测试判定，并将每题归入四个互斥类别。"
+      },
+      "outcome": {
+        "en": "In Figure 1, E4B’s own patch resolves 23/100 tasks, CodeT adds 7, 7 more have a passing candidate that was missed, and 63 have none. E2B’s corresponding counts are 8, 8 net, 15 and 69. For E4B, a passing candidate exists for 57% of single-site fixes versus 18% of multi-site fixes. Table 6 compares CodeT with a learned selector.",
+        "zh": "图 1 中，E4B 自选补丁解决 23/100 题，CodeT 新增 7 题，另有 7 题有正确候选但未选中，63 题没有通过候选。E2B 对应为 8、净增 8、15 和 69 题。E4B 单处修改题有通过候选的比例为 57%，多处修改题为 18%。表 6 比较 CodeT 和学习型选择器。"
+      },
+      "caveat": {
+        "en": "The decomposition is conditional on these two Gemma variants, the generated pools and the grader. File or site overlap is a diagnostic proxy for localization. Single- and multi-site fixes may differ in other ways, and the comparison does not isolate the effect of edit count.",
+        "zh": "分解结果取决于这两个 Gemma 版本、已生成的候选池和评分器。与参考补丁的文件或位置重叠只是定位代理指标。单处与多处修改的题目可能还有其他差异，不能从这一对比单独推断修改位置数量的影响。"
+      }
+    },
+    {
+      "id": "fortran-cfd-port-v1",
+      "work_id": "arxiv:2612.30539",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Porting a Production CFD Code from Fortran to C++ Using a Self-Hosted LLM with Bitwise Validation",
+        "zh": "Porting a Production CFD Code from Fortran to C++ Using a Self-Hosted LLM with Bitwise Validation"
+      },
+      "published": "2026-12-18",
+      "backfill": "discovery",
+      "byline": "Kengo Suzuki et al.",
+      "topics": [
+        "harnesses",
+        "cost",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Kyoto University",
+            "zh": "京都大学"
+          },
+          {
+            "en": "Academic Center for Computing and Media Studies, Kyoto University",
+            "zh": "京都大学学术信息媒体中心"
+          },
+          {
+            "en": "Department of Mechanical Engineering and Science, Kyoto University",
+            "zh": "京都大学机械理工学专攻"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.30539v1#S4.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30539v1#S4.SS3",
+          "label": {
+            "en": "Results and comparison",
+            "zh": "结果与对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30539v1",
+          "label": {
+            "en": "v1 byline and affiliation",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30539v1#S3.SS1",
+          "label": {
+            "en": "Study design and evidence",
+            "zh": "设计与证据"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30539v1#S5.SS4",
+          "label": {
+            "en": "Limits or evaluation setup",
+            "zh": "局限或评测设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30539v1#S4",
+          "label": {
+            "en": "Porting execution results",
+            "zh": "迁移执行结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 0,
+          "asset": "fortran-cfd-port-v1-figure-1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · Model usage and human intervention",
+            "zh": "图 1 · 模型用量与人工干预"
+          },
+          "caption": {
+            "en": "Read the token and instruction traces alongside the stages of porting and verification.",
+            "zh": "对照 token、指令用量与迁移及验证阶段。"
+          },
+          "alt": {
+            "en": "Time series for usage and porting progress with human activity during setup, refactoring and validation.",
+            "zh": "时间序列展示用量、迁移进度和设置、重构、验证期间的人工活动。"
+          },
+          "credit": {
+            "en": "Kengo Suzuki et al., v1, Figure 1",
+            "zh": "Kengo Suzuki et al.，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 5,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Author-reported execution and validation figures for one port, Sections 4.1–4.3.",
+            "zh": "原文第 4.1–4.3 节报告的单次迁移执行与验证数据。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Original Fortran code",
+                "zh": "原 Fortran 代码"
+              },
+              "values": [
+                "≈110,000 LOC"
+              ]
+            },
+            {
+              "label": {
+                "en": "Active days / human instructions",
+                "zh": "活跃天数／人工指令"
+              },
+              "values": [
+                "18 / 865"
+              ]
+            },
+            {
+              "label": {
+                "en": "Token usage / cached",
+                "zh": "用量／缓存 token"
+              },
+              "values": [
+                "7.2B / 7.0B"
+              ]
+            },
+            {
+              "label": {
+                "en": "AArch64 validation run length (steps)",
+                "zh": "AArch64 验证步数"
+              },
+              "values": [
+                ">10,000"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "total": 80,
+        "rationale": {
+          "en": "Reporting independent numerical validation and token-cache accounting improves the value of this single case study.",
+          "zh": "给出独立数值验证和缓存用量口径，让单案例结果更可解读。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Execution environment",
+            "zh": "运行环境"
+          },
+          "detail": {
+            "en": "The port used GCC 13.3.0 and Open MPI 4.1.6. The original implementation and the C++ port were built with corresponding Fortran and C++ drivers.",
+            "zh": "迁移采用 GCC 13.3.0 和 Open MPI 4.1.6。原实现与迁移版本分别使用对应的 Fortran 和 C++ 编译器驱动。"
+          }
+        },
+        {
+          "label": {
+            "en": "Budget and activity",
+            "zh": "预算与活动"
+          },
+          "detail": {
+            "en": "Figure 1 aligns human instructions and model usage with changes in porting progress. Temporary duplicate C++ code can make the progress trace exceed 100%.",
+            "zh": "图 1 将人工指令和模型用量与迁移进度对齐。暂时重复的 C++ 代码会令进度曲线超过 100%。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A self-hosted agent ported a roughly 110,000-line Fortran codebase. Independent testing reported bitwise agreement on examined outputs, with a platform-specific library workaround.",
+        "zh": "自托管智能体迁移了约 11 万行的 Fortran 代码。独立验证报告所测输出逐位一致，其中一处平台相关的库行为需要单独处理。"
+      },
+      "problem": {
+        "en": "Can a self-hosted coding agent translate a production scientific codebase while preserving numerical outputs bit for bit? The authors compare the original Fortran implementation with the generated C++ on outputs checked independently by a human.",
+        "zh": "自托管编程智能体能否迁移生产级科学代码，同时保留数值输出的逐位一致性？作者将原 Fortran 与生成的 C++ 实现进行对照，由人独立核验输出。"
+      },
+      "method": {
+        "en": "The case study uses DeepSeek-V4-Flash-0731 through SGLang 0.5.16 on four A100 80 GB GPUs, with OpenCode 2.0.27 and role-specific prompts. Human operators set the strategy, restarted interrupted work and expanded validation. The Fortran version serves as the numerical reference. Independent checks compare the selected outputs bit for bit under fixed toolchains.",
+        "zh": "案例在四张 A100 80 GB 上通过 SGLang 0.5.16 运行 DeepSeek-V4-Flash-0731，使用 OpenCode 2.0.27 和按角色区分的提示。人负责定策略、恢复中断任务及扩大验证范围。原 Fortran 实现是数值基准，独立检查在固定工具链下逐位比较选定输出。"
+      },
+      "outcome": {
+        "en": "The authors report 18 active working days, 865 human instructions and 7.2 billion tokens, 7.0 billion cached. On AArch64, the original and port matched bit for bit for all examined quantities across configurations run for more than 10,000 steps. On x86_64, a matrix-multiplication path initially diverged, and agreement required calling the Fortran runtime routine from C++. Section 4.3 gives the validation comparison.",
+        "zh": "作者报告 18 个活跃工作日、865 条人工指令和 72 亿 token，其中 70 亿命中缓存。AArch64 上，运行超过 10,000 步的多组配置中，原实现和迁移版的所测量逐位一致。x86_64 上一条矩阵乘法路径起初不一致，随后通过让 C++ 调用 Fortran 运行库例程才对齐。第 4.3 节说明了验证对照。"
+      },
+      "caveat": {
+        "en": "The evidence covers one codebase, one agent setup and selected outputs and execution paths. Human work included strategy and validation, and there was no manual-port baseline from which to infer time saved. Cached tokens are included in the reported budget.",
+        "zh": "证据覆盖一个代码库、一套智能体配置，以及选定的执行路径和输出。人工承担了策略和验证工作，研究没有人工迁移对照供估算节省时间。报告的预算包含缓存 token。"
+      }
+    }
+  ]
+}
