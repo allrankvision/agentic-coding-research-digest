@@ -1,0 +1,472 @@
+{
+  "date": "2026-12-23",
+  "window_start": "2026-12-21",
+  "intro": {
+    "en": "Two benchmark studies compare aggregate success with the constraints that matter in practice: physical motion in editable animation and verification cost in Python maintenance. Both are discoveries from the rolling review.",
+    "zh": "两项基准研究把汇总成绩与实际约束分开看：可编辑动画中的物理动态，以及 Python 维护中的验证成本。两项均来自滚动回查。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Figure 2 · From task specification to animation evidence",
+        "zh": "图 2 · 从任务规范到动画证据"
+      },
+      "summary": {
+        "en": "Eleven agents produced 1,265 editable animation deliverables. The overall leader scored 70.09/100, while still passing only 47.29% of the physical-dynamics criteria.",
+        "zh": "11 个智能体交付了 1,265 份可编辑动画。综合分第一的配置得 70.09/100，但物理动态类判据的通过率仅 47.29%。"
+      },
+      "links": [
+        {
+          "id": "frontieranimation-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Figure 7 · Read the hidden-test and token trade-off together",
+        "zh": "图 7 · 同时看隐藏测试与 token 开销"
+      },
+      "summary": {
+        "en": "Independent verification used more tokens in a 15-task matched comparison. Hidden-test success stayed near the ceiling, so the controlled experiment does not establish a quality gain.",
+        "zh": "在 15 道配对任务中，独立验证耗用更多 token。隐藏测试通过率已接近上限，受控实验尚无法确认质量提升。"
+      },
+      "links": [
+        {
+          "id": "verification-stopping-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "frontieranimation-v1",
+      "work_id": "arxiv:2612.33372",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "FrontierAnimation: Benchmarking the Limits of Coding Agents on Complex 2D and 3D Animation Tasks",
+        "zh": "FrontierAnimation: Benchmarking the Limits of Coding Agents on Complex 2D and 3D Animation Tasks"
+      },
+      "published": "2026-12-20",
+      "backfill": "discovery",
+      "byline": "Qihang Peng et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "CUHK MMLab",
+            "zh": "香港中文大学多媒体实验室"
+          },
+          {
+            "en": "Alibaba Token Hub, Alibaba Group",
+            "zh": "阿里巴巴集团 Alibaba Token Hub"
+          },
+          {
+            "en": "University of Hong Kong",
+            "zh": "香港大学"
+          },
+          {
+            "en": "Beijing University of Posts and Telecommunications",
+            "zh": "北京邮电大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.33372v1#S3.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33372v1#S4.T1",
+          "label": {
+            "en": "Table 1 · Overall scores",
+            "zh": "表 1 · 综合分"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33372v1",
+          "label": {
+            "en": "v1 byline and affiliations",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33372v1#A5.T12",
+          "label": {
+            "en": "Table S12 · Diagnostic rates",
+            "zh": "表 S12 · 分类通过率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33372v1#A4.T11",
+          "label": {
+            "en": "Table S11 · Human agreement",
+            "zh": "表 S11 · 人工一致率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33372v1#S5.SS1",
+          "label": {
+            "en": "Agent budgets and harnesses",
+            "zh": "智能体预算和框架"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.33372v1/construction_evaluation.png",
+          "title": {
+            "en": "Figure 2 · From task specification to animation evidence",
+            "zh": "图 2 · 从任务规范到动画证据"
+          },
+          "caption": {
+            "en": "The upper panel traces how benchmark requirements are built. The lower panel distinguishes evidence for visual quality from evidence for specific requirements.",
+            "zh": "上半部分看任务要求如何构建。下半部分看哪些证据用于评价视觉质量，哪些用于验证具体要求。"
+          },
+          "alt": {
+            "en": "Two-panel workflow showing benchmark construction and how animation, audio and project evidence feed rubric and visual-quality judging.",
+            "zh": "双面板流程展示任务构建，以及动画、音频和项目证据如何用于判据核验与视觉质量评估。"
+          },
+          "credit": {
+            "en": "Qihang Peng et al., v1, Figure 2",
+            "zh": "Qihang Peng 等，v1，图 2"
+          },
+          "source": 0
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Overall scores are out of 100 across 115 tasks (Table 1). Physical Dynamics uses 203 criteria across 79 tasks (Table S12).",
+            "zh": "综合分满分为 100，覆盖 115 道题（表 1）。物理动态类覆盖 79 道题中的 203 条判据（表 S12）。"
+          },
+          "row_heading": {
+            "en": "Configuration",
+            "zh": "配置"
+          },
+          "columns": [
+            {
+              "en": "Overall",
+              "zh": "综合分"
+            },
+            {
+              "en": "Physical Dynamics pass rate",
+              "zh": "物理动态判据通过率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Opus 5.5",
+                "zh": "Claude Opus 5.5"
+              },
+              "values": [
+                "70.09/100",
+                "47.29%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Sonnet 5.5",
+                "zh": "Claude Sonnet 5.5"
+              },
+              "values": [
+                "68.64/100",
+                "50.25%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6 Astra",
+                "zh": "GPT-6 Astra"
+              },
+              "values": [
+                "66.88/100",
+                "40.89%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Item-level diagnostics and a human-comparison audit make the score reversal interpretable in this benchmark.",
+          "zh": "逐判据诊断与人工对照让这个基准上的排名反转有据可查。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Scoring and denominators",
+            "zh": "评分与分母"
+          },
+          "detail": {
+            "en": "Overall averages the rubric and visual-quality scores, then weights each task equally. Appendix Table S12 pools effective binary decisions within a diagnostic category. Prerequisite gates can cause a dependent criterion to fail.",
+            "zh": "综合分先等权平均判据分与视觉质量分，再对任务等权平均。附录表 S12 按诊断类别汇总二元有效判定，前置条件失败时可连带影响从属判据。"
+          }
+        },
+        {
+          "label": {
+            "en": "Human comparison",
+            "zh": "人工对照"
+          },
+          "detail": {
+            "en": "Appendix Table S11 reports 83.67% agreement for overall pairwise preferences on 698 filtered comparisons from 103 tasks, with a task-bootstrap 95% interval of 80.42–86.84%.",
+            "zh": "附录表 S11 在 103 道任务的 698 个筛选后配对中，报告综合偏好与人工评审有 83.67% 一致，按任务自助抽样得到的 95% 区间为 80.42%–86.84%。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Eleven agents produced 1,265 editable animation deliverables. The overall leader scored 70.09/100, while still passing only 47.29% of the physical-dynamics criteria.",
+        "zh": "11 个智能体交付了 1,265 份可编辑动画。综合分第一的配置得 70.09/100，但物理动态类判据的通过率仅 47.29%。"
+      },
+      "problem": {
+        "en": "Can coding agents turn written and multimodal specifications into editable animations that remain consistent across a sequence? The benchmark compares overall output quality with how often the same deliverables satisfy concrete motion and interaction requirements.",
+        "zh": "编程智能体能否将文字与多模态规范转成在整段时序上保持一致的可编辑动画？研究将同一批交付物的整体质量与具体运动、交互要求的通过率分开比较。"
+      },
+      "method": {
+        "en": "FrontierAnimation v1 has 115 tasks (40 2D, 75 3D), across 14 domains and four rendering stacks. Eleven model–harness configurations each attempted every task in an isolated workspace using official harnesses, high or maximum reasoning effort and up to 2,000 tool calls. Qwen3.8-Flash reviewed rendered evidence and project state against 1,437 withheld binary criteria and separate visual-quality anchors.",
+        "zh": "FrontierAnimation v1 跨 14 个领域和四套渲染工具链，共有 115 道任务（2D 40 道、3D 75 道）。11 套模型与官方框架组合各在独立工作区完成整套任务，采用高或最高推理强度，每题最多 2,000 次工具调用。Qwen3.8-Flash 根据渲染证据及项目状态，评估 1,437 条隐藏二元判据，并独立评定视觉质量。"
+      },
+      "outcome": {
+        "en": "In Table 1, Claude Opus 5.5 averaged 70.09/100 over 115 tasks, ahead of Sonnet 5.5 at 68.64. In Table S12 the physical-dynamics ranking reverses: Opus passed 47.29% and Sonnet 50.25% of the same 203 criteria across 79 tasks. The overall score and category-level pass rate use different units and denominators.",
+        "zh": "原文表 1 中，Claude Opus 5.5 在 115 道题上平均得 70.09/100，高于 Sonnet 5.5 的 68.64。表 S12 的物理动态排名相反：对照同样来自 79 道题的 203 条判据，Opus 通过率为 47.29%，Sonnet 为 50.25%。综合分与分类通过率的单位和分母不同。"
+      },
+      "caveat": {
+        "en": "Task selection and cross-model filtering emphasize difficult animation requirements. Models also use different official harnesses, so scores combine model and harness effects. The human comparison uses a subset of paired deliverables; agreement on ranking does not verify every judge decision or transfer to general repository repair.",
+        "zh": "任务筛选和跨模型过滤有意覆盖较难的动画要求。各模型使用各自的官方框架，分数同时反映模型与框架。人工对照只检查部分成对交付物，排名吻合无法逐条验证评判，也无法推及通用仓库修复。"
+      }
+    },
+    {
+      "id": "verification-stopping-v1",
+      "work_id": "arxiv:2612.31933",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "The Verification-Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation",
+        "zh": "The Verification-Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation"
+      },
+      "published": "2026-12-19",
+      "backfill": "discovery",
+      "byline": "Wenhui Jin and Wutong Sun",
+      "topics": [
+        "long-horizon",
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Sectrend Information Technology Co., Ltd.",
+            "zh": "Sectrend Information Technology Co., Ltd."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.31933v1#S7.F7",
+          "label": {
+            "en": "Figure 7",
+            "zh": "图 7"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31933v1#S7.T13",
+          "label": {
+            "en": "Table 13 · Five-arm comparison",
+            "zh": "表 13 · 五组对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31933v1",
+          "label": {
+            "en": "v1 byline and affiliations",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31933v1#S7.T14",
+          "label": {
+            "en": "Table 14 · Compacted context",
+            "zh": "表 14 · 压缩上下文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31933v1#S7.SS3",
+          "label": {
+            "en": "Paired protocol and budgets",
+            "zh": "配对方案与预算"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31933v1#S8",
+          "label": {
+            "en": "Field and experiment boundaries",
+            "zh": "现场观察与实验边界"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "verification-stopping-v1-figure-7.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 7 · Read the hidden-test and token trade-off together",
+            "zh": "图 7 · 同时看隐藏测试与 token 开销"
+          },
+          "caption": {
+            "en": "Start with the five-arm results in panel (b). Compare the similar pass rates with the different median token budgets; panel (a) gives separate evidence from fixtures and replay.",
+            "zh": "先看（b）的五组结果，对照接近的通过率和各组 token 中位数。（a）是另一组证据，来自固定用例与历史回放。"
+          },
+          "alt": {
+            "en": "Author chart comparing fixture and replay results with hidden-test pass rates and median net tokens under five agent verification setups.",
+            "zh": "作者原图对照固定用例与回放结果，并展示五种验证方案的隐藏测试通过率和净 token 中位数。"
+          },
+          "credit": {
+            "en": "Wenhui Jin and Wutong Sun, v1, Figure 7",
+            "zh": "Wenhui Jin、Wutong Sun，v1，图 7"
+          },
+          "source": 0
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Three matched arms from Table 13, Panel B. Each arm contains 15 tasks; the tokens are net medians.",
+            "zh": "表 13 B 面板的三个配对组。各组均有 15 道题，token 为净用量中位数。"
+          },
+          "row_heading": {
+            "en": "Verification setup",
+            "zh": "验证方案"
+          },
+          "columns": [
+            {
+              "en": "Hidden-test passes",
+              "zh": "隐藏测试通过"
+            },
+            {
+              "en": "Median net tokens",
+              "zh": "净 token 中位数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Global rules",
+                "zh": "通用规则"
+              },
+              "values": [
+                "14/15",
+                "75,228"
+              ]
+            },
+            {
+              "label": {
+                "en": "Enforced independent review",
+                "zh": "强制独立验证"
+              },
+              "values": [
+                "15/15",
+                "120,457"
+              ]
+            },
+            {
+              "label": {
+                "en": "Turn-matched self-review",
+                "zh": "同轮数自审"
+              },
+              "values": [
+                "15/15",
+                "103,407"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Matched controls expose the token cost even though the small, near-ceiling outcome sample cannot resolve a quality effect.",
+          "zh": "配对对照能揭示 token 成本。样本较小且通过率接近上限，质量差异仍待验证。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Paired arms and budget",
+            "zh": "配对组与预算"
+          },
+          "detail": {
+            "en": "Compare the three arms on the same 15 inputs in Table 13, panel B. The self-review arm receives three review rounds. Median net tokens are the paper’s sum of uncached input, cache creation and output; the task tests supply the correctness endpoint.",
+            "zh": "在表 13 B 面板按相同的 15 个输入比较三组。自审组有三轮核验。净 token 中位数包含未缓存输入、创建缓存和输出，正确性由任务验收测试判定。"
+          }
+        },
+        {
+          "label": {
+            "en": "One compaction boundary",
+            "zh": "单次上下文压缩"
+          },
+          "detail": {
+            "en": "Table 14 reports 14/15 for same-context review and 15/15 for independent review after compaction, versus 15/15 in both full-context groups. These are 15 runs per arm under the same model and retained on-disk contracts.",
+            "zh": "表 14 中，压缩后同上下文自审为 14/15、独立验证为 15/15。完整上下文两组均为 15/15。各组均在同一模型下运行 15 次，并保留磁盘上的约定。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Independent verification used more tokens in a 15-task matched comparison. Hidden-test success stayed near the ceiling, so the controlled experiment does not establish a quality gain.",
+        "zh": "在 15 道配对任务中，独立验证耗用更多 token。隐藏测试通过率已接近上限，受控实验尚无法确认质量提升。"
+      },
+      "problem": {
+        "en": "Does enforced independent review improve hidden-test acceptance over global rules or equally many rounds of self-review? The paper contrasts this controlled question with verification problems observed during longer maintenance work.",
+        "zh": "强制独立验证能否比通用规则或同轮数自审提高隐藏测试通过率？论文将这个受控问题与长期维护中观察到的验证困难相对照。"
+      },
+      "method": {
+        "en": "The authors pair 15 Python tasks across five repositories with five review setups and run two Regime I batches (150 runs). All use gemini-4-hydrogen-tiered-high. The comparison separates visible tests from hidden behavioral acceptance. A further 60 runs cross an uncompacted versus compacted start with same-context versus independent review. The longitudinal component covers 28 deduplicated projects from one practitioner.",
+        "zh": "作者在五个 Python 仓库的 15 道任务上成对比较五种验证方案，两批第一组实验共 150 次运行，统一使用 gemini-4-hydrogen-tiered-high。实验区分公开测试与隐藏行为验收。另有 60 次运行将完整或压缩的起始上下文与同一上下文自审或独立核验交叉比较。长期观察覆盖一名实践者的 28 个去重项目。"
+      },
+      "outcome": {
+        "en": "Table 13’s under-specified batch reports 14/15 hidden-test passes for global rules and 15/15 for enforced independent review. Turn-matched self-review also passed 15/15. Median net tokens were 75,228, 120,457 and 103,407, respectively. The one-task difference versus global rules was inconclusive under the authors’ paired test. Figure 7 presents the comparison alongside fixture and archival evidence.",
+        "zh": "原文表 13 的规格不完整批次中，通用规则通过隐藏测试 14/15，强制独立验证为 15/15，同轮数自审也是 15/15。三组净 token 中位数依次为 75,228、120,457、103,407。独立验证较通用规则多通过一道题，作者的配对检验未能确认差异。图 7 同时展示了固定用例、历史回放及此项实测。"
+      },
+      "caveat": {
+        "en": "One model, 15 tasks and near-ceiling passes limit what the experiment can detect. The compacted-start runs retain requirements on disk, so they do not test obligations lost from chat alone over repeated compactions. Field patterns from a single practitioner are observational, separate from the controlled comparison.",
+        "zh": "受控比较只使用一个模型和 15 道题，通过率又接近上限，能分辨的效果有限。压缩起步后的要求仍留在磁盘，实验没有覆盖多轮压缩中只写在对话里的约束丢失。单个实践者的长期记录属于观察证据，与受控对照分开解读。"
+      }
+    }
+  ]
+}
