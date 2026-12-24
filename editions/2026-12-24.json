@@ -1,0 +1,461 @@
+{
+  "date": "2026-12-24",
+  "window_start": "2026-12-22",
+  "intro": {
+    "en": "Two studies ask where a passing patch stops telling the whole story. Compare strict task acceptance with partial functional credit, then see how stale documentation changes the path to a passing solution.",
+    "zh": "两项研究考察通过测试还有哪些信息看不见。先对照严格任务验收与部分功能分，再看过期文档如何改变做出通过补丁的过程。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Figure 4 · Strict passes and cross-model coverage",
+        "zh": "图 4 · 严格通过与跨模型覆盖"
+      },
+      "summary": {
+        "en": "On 227 repository tasks, the best model passed 113. A different model scored higher on average functional checks, showing that partial credit and full delivery can rank models differently.",
+        "zh": "在 227 道仓库任务中，成绩最好的模型完整通过 113 道。另一模型的平均功能测试分更高，说明部分完成和整题交付可能给出不同排名。"
+      },
+      "links": [
+        {
+          "id": "deepswe-pro-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Figure 2 · Turn real documentation drift into paired trials",
+        "zh": "图 2 · 从真实文档漂移构造配对实验"
+      },
+      "summary": {
+        "en": "Even when patches passed, stale documentation changed observed behavior in 32.7%–41.6% of resolved runs, depending on the agent scaffold.",
+        "zh": "即使补丁通过，过期文档仍令 32.7%–41.6% 的已解决运行出现可观察的行为变化，比例随框架而异。"
+      },
+      "links": [
+        {
+          "id": "fabi-code-doc-inconsistency-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "deepswe-pro-v1",
+      "work_id": "arxiv:2612.37611",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?",
+        "zh": "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?"
+      },
+      "published": "2026-12-23",
+      "byline": "Yuanyi Wang et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "InfiX.ai",
+            "zh": "InfiX.ai"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.37611v1#S5.F4",
+          "label": {
+            "en": "Figure 4 · Strict resolution",
+            "zh": "图 4 · 严格通过"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37611v1#S5.F5",
+          "label": {
+            "en": "Figure 5 · Functional checks",
+            "zh": "图 5 · 功能测试"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37611v1",
+          "label": {
+            "en": "v1 byline and affiliations",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37611v1#S6.T2",
+          "label": {
+            "en": "Table 2 · Near misses",
+            "zh": "表 2 · 近乎通过"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37611v1#S5.SS1",
+          "label": {
+            "en": "Model and run settings",
+            "zh": "模型与运行配置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37611v1#S3.F3",
+          "label": {
+            "en": "Figure 3 · Task structure",
+            "zh": "图 3 · 任务结构"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "deepswe-pro-v1-figure-4.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 4 · Strict passes and cross-model coverage",
+            "zh": "图 4 · 严格通过与跨模型覆盖"
+          },
+          "caption": {
+            "en": "Read individual pass@1 in panel (a) and the overlap of solved tasks in panel (b). Each cell in the coverage panel is one task.",
+            "zh": "先看（a）的单模型 pass@1，再看（b）解题范围的重叠。覆盖图的每个格子代表一道题。"
+          },
+          "alt": {
+            "en": "A pass@1 comparison for nine models beside a task grid indicating how many models solve each issue.",
+            "zh": "并列展示九个模型的 pass@1 和任务网格，网格标记每道题被多少模型解决。"
+          },
+          "credit": {
+            "en": "Yuanyi Wang et al., v1, Figure 4",
+            "zh": "Yuanyi Wang 等，v1，图 4"
+          },
+          "source": 0
+        },
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Measured model outcomes on the same 227 tasks. Strict counts are from Figure 4; task-averaged functional scores are from Figure 5.",
+            "zh": "同一组 227 道题的实测。严格通过数来自图 4，平均功能分来自图 5。"
+          },
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "Strict pass@1",
+              "zh": "严格 pass@1"
+            },
+            {
+              "en": "Mean functional score",
+              "zh": "平均功能分"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT-6.2 Astra",
+                "zh": "GPT-6.2 Astra"
+              },
+              "values": [
+                "113/227 (49.78%)",
+                "86.55%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6.2 Sol",
+                "zh": "GPT-6.2 Sol"
+              },
+              "values": [
+                "110/227 (48.46%)",
+                "89.60%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 100,
+        "rationale": {
+          "en": "The shared harness and separate acceptance measures make the difference between partial progress and delivery measurable across a substantial task set.",
+          "zh": "统一框架和分开的验收指标让功能部分完成与整题交付的差别能在较大任务集上量化。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Scope comparison",
+            "zh": "功能范围对照"
+          },
+          "detail": {
+            "en": "DeepSWE-Pro averages 8.95 functional units versus 6.98 in DeepSWE, with dependency depth of 5.17 versus 2.98 units. On tasks with 7–10 units, average coverage by dependency chains of at least four units is 73.07% versus 17.01%.",
+            "zh": "DeepSWE-Pro 平均有 8.95 个功能单元，DeepSWE 为 6.98 个，依赖深度分别为 5.17 和 2.98 个单元。限定为 7–10 个单元的任务后，至少四个单元长的依赖链平均覆盖率为 73.07% 和 17.01%。"
+          }
+        },
+        {
+          "label": {
+            "en": "Partial-credit threshold",
+            "zh": "部分完成门槛"
+          },
+          "detail": {
+            "en": "Table 2 defines a qualifying submission as passing all regression checks and at least 90% of functional checks. The 130 jointly qualifying tasks are a selected subset of the 227 official tasks.",
+            "zh": "表 2 将通过所有回归测试且功能测试通过率至少为 90% 的提交定义为达到门槛。四个模型均达标的 130 道题是 227 道官方任务的子集。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On 227 repository tasks, the best model passed 113. A different model scored higher on average functional checks, showing that partial credit and full delivery can rank models differently.",
+        "zh": "在 227 道仓库任务中，成绩最好的模型完整通过 113 道。另一模型的平均功能测试分更高，说明部分完成和整题交付可能给出不同排名。"
+      },
+      "problem": {
+        "en": "How well do agents deliver changes whose requirements depend on one another? The study compares strict acceptance with average functional progress, and asks whether patch quality varies with reasoning demands once functional scope is comparable.",
+        "zh": "面对互相依赖的要求，智能体能否完整交付？研究比较严格验收与平均功能完成度，也在功能范围相近时考察推理要求与任务解决率的关系。"
+      },
+      "method": {
+        "en": "DeepSWE-Pro v1 contains 227 original tasks across 94 repositories and 22 languages. Nine models use mini-SWE-agent, one attempt per model and task, at most 1,000 steps and three hours, with no external network. Patches are graded on pinned revisions. Strict pass@1 requires every mandatory functional and regression check to succeed.",
+        "zh": "DeepSWE-Pro v1 收录 94 个仓库、22 种语言的 227 道原创任务。九个模型统一使用 mini-SWE-agent，每个模型每题一次，最多 1,000 步和三小时，禁用外网。补丁在固定仓库版本上验收。严格 pass@1 要求所有必需功能测试和回归测试通过。"
+      },
+      "outcome": {
+        "en": "Figure 4 reports 113/227 (49.78%) for GPT-6.2 Astra and 110/227 (48.46%) for GPT-6.2 Sol. Figure 5 reverses their ordering on task-averaged functional check scores (86.55% versus 89.60%). At least one of nine models resolved 165/227 tasks. In Table 2, 65 of the 130 tasks on which all four leading models met the partial-credit threshold yielded both a full resolution and a near miss.",
+        "zh": "图 4 显示 GPT-6.2 Astra 与 Sol 的严格通过率分别为 113/227（49.78%）和 110/227（48.46%）。图 5 按任务等权平均功能测试分时排名反转，分别为 86.55% 和 89.60%。九个模型合计至少解决了 165/227 道题。表 2 中，四个领先模型都达到部分完成门槛的 130 道题，有 65 道同时出现完整通过和近乎通过。"
+      },
+      "caveat": {
+        "en": "Results depend on this scaffold, attempt budget and task-specific verifiers. Scope-matched comparisons do not isolate how changing a dependency would affect the very same task. Cross-model coverage pools nine separate attempts per task and cannot be read as the success rate of one agent.",
+        "zh": "结果取决于该框架、运行预算和各任务的验证器。按功能范围配平的对照无法单独识别修改同一道题的依赖关系会产生什么影响。跨模型覆盖率汇总了每题九次独立尝试，不能当成单个智能体的成功率。"
+      }
+    },
+    {
+      "id": "fabi-code-doc-inconsistency-v1",
+      "work_id": "arxiv:2612.33345",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Same Code, Different Behavior: A Controlled Mutation Study of Code--Documentation Inconsistency in Coding Agents",
+        "zh": "Same Code, Different Behavior: A Controlled Mutation Study of Code--Documentation Inconsistency in Coding Agents"
+      },
+      "published": "2026-12-20",
+      "byline": "Zongyi Lyu et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "Guangzhou HKUST Fok Ying Tung Research Institute",
+            "zh": "广州香港科技大学霍英东研究院"
+          },
+          {
+            "en": "Nara Institute of Science and Technology",
+            "zh": "奈良先端科学技术大学院大学"
+          },
+          {
+            "en": "Southern University of Science and Technology",
+            "zh": "南方科技大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.33345v1#S3.F2",
+          "label": {
+            "en": "Figure 2 · Experiment design",
+            "zh": "图 2 · 实验设计"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33345v1#S4.T8",
+          "label": {
+            "en": "Table 8 · Behavioral outcomes",
+            "zh": "表 8 · 行为结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33345v1",
+          "label": {
+            "en": "v1 byline and affiliations",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33345v1#S4.T7",
+          "label": {
+            "en": "Table 7 · Pass@1 and cost",
+            "zh": "表 7 · 通过率和成本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33345v1#S5.T12",
+          "label": {
+            "en": "Table 12 · Mutation validation",
+            "zh": "表 12 · 变体验证"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.33345v1/framework_overview.png",
+          "title": {
+            "en": "Figure 2 · Turn real documentation drift into paired trials",
+            "zh": "图 2 · 从真实文档漂移构造配对实验"
+          },
+          "caption": {
+            "en": "Follow the historical examples into controlled documentation changes, then into clean-versus-mutated agent runs.",
+            "zh": "从左侧历史案例看到受控文档变更，再对照干净和变更后的智能体运行。"
+          },
+          "alt": {
+            "en": "Workflow diagram linking historical inconsistencies to controlled document variants and measured agent behavior.",
+            "zh": "流程图将历史文档不一致、受控文档变体和智能体行为测量连接起来。"
+          },
+          "credit": {
+            "en": "Zongyi Lyu et al., v1, Figure 2",
+            "zh": "Zongyi Lyu 等，v1，图 2"
+          },
+          "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
+          "source": 0
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Affected is a share of resolved runs. Explicit recognition is a share of affected runs.",
+            "zh": "受影响率以已解决运行为分母，明确识别率以受影响运行为分母。"
+          },
+          "row_heading": {
+            "en": "Agent scaffold",
+            "zh": "智能体框架"
+          },
+          "columns": [
+            {
+              "en": "Resolved runs",
+              "zh": "已解决运行"
+            },
+            {
+              "en": "Affected",
+              "zh": "受影响率"
+            },
+            {
+              "en": "Explicit recognition",
+              "zh": "明确识别率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "SWE-Agent",
+                "zh": "SWE-Agent"
+              },
+              "values": [
+                "476",
+                "41.6%",
+                "2.02%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Codex",
+                "zh": "Codex"
+              },
+              "values": [
+                "806",
+                "37.8%",
+                "7.54%"
+              ]
+            },
+            {
+              "label": {
+                "en": "OpenCode",
+                "zh": "OpenCode"
+              },
+              "values": [
+                "725",
+                "32.7%",
+                "4.22%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Holding the underlying task fixed and reporting behavioral denominators clarify where test outcomes miss workflow changes.",
+          "zh": "固定底层任务并给出行为指标分母，有助于识别测试成绩掩盖的过程变化。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Behavioral label",
+            "zh": "行为标签口径"
+          },
+          "detail": {
+            "en": "An affected run reads the altered documentation and subsequently departs from clean trajectories in a way attributed to the altered claim. Explicit conflict recognition uses the affected runs as its denominator.",
+            "zh": "受影响运行需先读取改动文档，再出现可归因于该改动的轨迹偏离。明确识别冲突以受影响运行作为分母。"
+          }
+        },
+        {
+          "label": {
+            "en": "Mutation validation",
+            "zh": "文档变体核验"
+          },
+          "detail": {
+            "en": "Two annotators independently examined 200 sampled mutants. Table 12 reports 92.5% plausibility and 99.0% executable invariance for the sample.",
+            "zh": "两名标注者独立检查 200 个抽样变体。表 12 报告该样本的合理性为 92.5%，可执行行为不变率为 99.0%。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Even when patches passed, stale documentation changed observed behavior in 32.7%–41.6% of resolved runs, depending on the agent scaffold.",
+        "zh": "即使补丁通过，过期文档仍令 32.7%–41.6% 的已解决运行出现可观察的行为变化，比例随框架而异。"
+      },
+      "problem": {
+        "en": "Holding the executable code fixed, how much does documentation inconsistency change the way a coding agent resolves an issue? The study compares clean and mutated documentation and looks for detours among successful runs that pass/fail grading would miss.",
+        "zh": "固定可执行代码时，文档与代码不一致会怎样改变智能体解决问题的过程？研究对照原文档与变更文档，并在成功运行中寻找通过与失败二元评分看不见的偏离。"
+      },
+      "method": {
+        "en": "FABI v1 runs SWE-Agent, Codex and OpenCode with GPT-5.4-mini at temperature zero on SWE-bench Lite, the Python subset of SWE-bench Pro and SWE-bench Live Lite. For each task–harness pair the clean state must pass all three runs. The authors explore up to five document variants, select one, and repeat it three times. Benchmark tests judge completion; trajectory labels measure separately whether documentation influenced behavior.",
+        "zh": "FABI v1 在 SWE-bench Lite、SWE-bench Pro 的 Python 子集及 SWE-bench Live Lite 上测试 SWE-Agent、Codex 和 OpenCode，统一采用 GPT-5.4-mini，温度为 0。每个任务与框架组合的干净基线须连续三次通过。作者探索最多五种文档变体，选定一种后重复三次。基准测试判定完成情况，轨迹标签另行衡量文档是否改变行为。"
+      },
+      "outcome": {
+        "en": "Table 7 reports relative pass@1 declines of 10.3%–27.5% across nine scaffold–benchmark combinations. Table 8 labels 41.6% of SWE-Agent’s 476 resolved runs and 32.7% of OpenCode’s 725 as affected; Codex is at 37.8% of 806. Among the affected runs, explicit recognition ranges from 2.02% to 7.54%. These are trajectory labels distinct from whether a patch passed tests.",
+        "zh": "表 7 中，九个框架与基准组合的 pass@1 相对下降 10.3%–27.5%。表 8 中，SWE-Agent 的 476 次已解决运行有 41.6% 被判定受影响，OpenCode 的 725 次中为 32.7%，Codex 的 806 次中为 37.8%。在受影响的运行中，明确识别冲突的比例为 2.02%–7.54%。这些是轨迹标签，与补丁是否通过测试分开计量。"
+      },
+      "caveat": {
+        "en": "The authors retain consistently solved tasks and search for informative documentation variants. These percentages therefore describe the chosen stress-test scenarios. They do not estimate how often stale documentation affects routine work. Trace attribution is a proxy, and the same backend cannot establish generality across models.",
+        "zh": "作者选入稳定解决的任务并搜索有代表性的文档变体，因此百分比描述所选压力测试场景，不能用来估计日常项目中过期文档造成偏差的频率。轨迹归因是代理指标，统一后端也无法验证结论是否跨模型成立。"
+      },
+      "backfill": "discovery"
+    }
+  ]
+}
