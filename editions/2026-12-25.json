@@ -1,0 +1,458 @@
+{
+  "date": "2026-12-25",
+  "window_start": "2026-12-23",
+  "intro": {
+    "en": "Two studies examine what happens after an agent submits a patch. EditRL tests complementary code checks. PEB scores what a release leaves behind after the system continues to run.",
+    "zh": "两项研究关注智能体交付补丁之后。EditRL 检验两种代码检查如何互补，PEB 则在系统继续运行后给发布结果评分。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Figure 3 · How rollouts reach their final verdict",
+        "zh": "图 3 · 运行如何走向最终判定"
+      },
+      "summary": {
+        "en": "On 139 commonly graded internal editing tasks, training with type checking and execution feedback raised joint pass@1 from 71.7% to 85.4%. The adapted model also used fewer tokens per rollout.",
+        "zh": "在 139 道所有模型均获有效评分的内部编辑任务中，使用类型检查与执行反馈训练，将双检查通过率从 71.7% 提高至 85.4%，且单次运行使用的 token 更少。"
+      },
+      "links": [
+        {
+          "id": "editrl-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Figure 2 · How an episode is scored after release",
+        "zh": "图 2 · 发布后如何为一次运行评分"
+      },
+      "summary": {
+        "en": "Across 41 engineering tasks, the highest reported full-pass rate was 31%. The benchmark advances simulated production after submission and grades the resulting state.",
+        "zh": "在 41 道工程任务上，最高的完整通过率为 31%。基准在提交后推进模拟生产状态，再根据实际结果评分。"
+      },
+      "links": [
+        {
+          "id": "production-engineering-benchmark-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "editrl-v1",
+      "work_id": "arxiv:2612.39703",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
+        "zh": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback"
+      },
+      "published": "2026-12-24",
+      "byline": "Vijayaraghavan Murali et al.",
+      "topics": [
+        "training",
+        "code-quality",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Meta DevInfra",
+            "zh": "Meta 开发者基础设施团队"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.39703v1#S6.F3",
+          "label": {
+            "en": "Figure 3 · Rollout traces",
+            "zh": "图 3 · 运行轨迹"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39703v1#S5.T1",
+          "label": {
+            "en": "Table 1 · Common-task results",
+            "zh": "表 1 · 共同任务结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39703v1",
+          "label": {
+            "en": "v1 byline and affiliations",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39703v1#S5.T2",
+          "label": {
+            "en": "Table 2 · Reward ablation",
+            "zh": "表 2 · 奖励消融"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39703v1#S4",
+          "label": {
+            "en": "Experimental setup",
+            "zh": "实验设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39703v1#S8",
+          "label": {
+            "en": "Limitations",
+            "zh": "局限"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.39703v1/flows.svg",
+          "license": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html",
+          "title": {
+            "en": "Figure 3 · How rollouts reach their final verdict",
+            "zh": "图 3 · 运行如何走向最终判定"
+          },
+          "caption": {
+            "en": "Compare the base model above with EditRL below. Follow the bands through the first type check, any corrections and the final grading outcome.",
+            "zh": "对照上方基线与下方 EditRL，沿流带看首次类型检查、后续修正以及最终评分。"
+          },
+          "alt": {
+            "en": "Two flow diagrams compare type-check use, corrections and final outcomes for Muse-small and the adapted model.",
+            "zh": "两张流图对照 Muse-small 和适配模型的类型检查使用、修正及最终结果。"
+          },
+          "credit": {
+            "en": "Vijayaraghavan Murali et al., v1, Figure 3",
+            "zh": "Vijayaraghavan Murali 等，v1，图 3"
+          },
+          "source": 0
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Same 139 commonly graded tasks; token count is the mean per rollout.",
+            "zh": "同一组 139 道共同获得有效评分的任务，token 为单次运行均值。"
+          },
+          "row_heading": {
+            "en": "Configuration",
+            "zh": "配置"
+          },
+          "columns": [
+            {
+              "en": "Joint pass@1",
+              "zh": "双检查通过率"
+            },
+            {
+              "en": "Mean tokens",
+              "zh": "平均 token"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Muse-small (base)",
+                "zh": "Muse-small（基线）"
+              },
+              "values": [
+                "71.7%",
+                "32.6k"
+              ]
+            },
+            {
+              "label": {
+                "en": "Muse Spark 1.3",
+                "zh": "Muse Spark 1.3"
+              },
+              "values": [
+                "76.5%",
+                "28.0k"
+              ]
+            },
+            {
+              "label": {
+                "en": "Muse-small – EditRL",
+                "zh": "Muse-small – EditRL"
+              },
+              "values": [
+                "85.4%",
+                "23.3k"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Matched task results and reward ablations distinguish gains in type correctness from gains on execution tests.",
+          "zh": "共同任务结果与奖励消融可区分类型正确性收益与执行测试收益。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Reward ablation",
+            "zh": "奖励消融"
+          },
+          "detail": {
+            "en": "Table 2 uses 121 commonly graded tasks. Gains over base are 6.7 points with type checking alone, 2.9 with execution alone and 12.8 with both. Single-reward models ran 35 training steps and the paired-reward checkpoint was taken at step 30.",
+            "zh": "表 2 使用 121 道共同获得有效评分的题。相对基线，仅类型检查、仅执行测试、双奖励分别增加 6.7、2.9、12.8 个百分点。单奖励训练 35 步，双奖励取第 30 步的检查点。"
+          }
+        },
+        {
+          "label": {
+            "en": "Outcome versus observed actions",
+            "zh": "结果与观察到的动作"
+          },
+          "detail": {
+            "en": "Figure 3 weights each task equally across graded rollouts. The paths show type-check actions recorded in transcripts. Final outcomes come from independent graders.",
+            "zh": "图 3 对任务等权，并在各题获有效评分的运行间均分权重。路径显示日志里的类型检查动作，最终结果由独立评分器产生。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On 139 commonly graded internal editing tasks, training with type checking and execution feedback raised joint pass@1 from 71.7% to 85.4%. The adapted model also used fewer tokens per rollout.",
+        "zh": "在 139 道所有模型均获有效评分的内部编辑任务中，使用类型检查与执行反馈训练，将双检查通过率从 71.7% 提高至 85.4%，且单次运行使用的 token 更少。"
+      },
+      "problem": {
+        "en": "Can a smaller coding model adapt to a proprietary codebase when most real edits arrive without tests? The study compares rewards from type checking, synthesized execution tests and the combination.",
+        "zh": "实际改动大多没有自带测试时，小型编程模型能否适应专有代码库？研究比较只用类型检查、只用合成执行测试及结合两者的训练反馈。"
+      },
+      "method": {
+        "en": "The authors train the internal Muse-small checkpoint on about 2,000 tasks mined from developer–agent sessions. A synthesized test must fail before the reference edit and pass after it. The held-out set has 150 tasks (120 Hack, 30 Flow), with no shared tasks, files or projects. Each model attempts each task three times using code search, editing and a shell. Joint pass@1 averages the proportion of graded runs passing both checks within each task, then across tasks.",
+        "zh": "作者从开发者与智能体的会话提取约 2,000 道任务，训练内部 Muse-small 检查点。合成测试须在参考修改前失败、修改后通过。留出集含 150 道题（Hack 120 道、Flow 30 道），与训练集不共享任务、文件或项目。各模型用代码搜索、编辑和终端每题尝试三次，先计算各题有效运行中双检查通过的比例，再对任务取平均。"
+      },
+      "outcome": {
+        "en": "Table 1 compares 139 tasks gradable for all three models. Joint pass@1 rises 13.7 percentage points over Muse-small (paired 95% CI, 8.0–19.5), and 8.9 points over Muse Spark 1.3. Type-check success rises from 80.6% to 99.5%, while test success changes from 84.2% to 85.9%. Mean token use falls from 32.6k to 23.3k per rollout.",
+        "zh": "表 1 对照三个模型均获有效评分的 139 道题。双检查通过率较 Muse-small 提高 13.7 个百分点（配对 95% 置信区间 8.0–19.5），较 Muse Spark 1.3 高 8.9 个百分点。类型检查通过率从 80.6% 升至 99.5%，执行测试从 84.2% 升至 85.9%。单次运行平均 token 从 32.6k 降至 23.3k。"
+      },
+      "caveat": {
+        "en": "These are results from one private monorepo and synthetic tests that check only exercised behavior. The joint metric is a proxy for correct editing. The common graded subset excludes 11 held-out tasks, and the paper reports separate evidence for other languages and benchmarks.",
+        "zh": "结果来自一个私有单仓库，合成测试仅覆盖被执行的行为。双检查指标是正确编辑的代理。共同比较子集排除 11 道留出题，其他语言与基准的结果另见论文。"
+      }
+    },
+    {
+      "id": "production-engineering-benchmark-v1",
+      "work_id": "arxiv:2612.37838",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+        "zh": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems"
+      },
+      "published": "2026-12-23",
+      "byline": "Shrey Dubey et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Arcfront",
+            "zh": "Arcfront"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.37838v1#S3.F2",
+          "label": {
+            "en": "Figure 2 · Release and replay",
+            "zh": "图 2 · 发布与回放"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37838v1#S7.T5",
+          "label": {
+            "en": "Table 5 · Overall outcomes",
+            "zh": "表 5 · 整体结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37838v1",
+          "label": {
+            "en": "v1 byline and affiliations",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37838v1#S8.T6",
+          "label": {
+            "en": "Table 6 · Self-report outcomes",
+            "zh": "表 6 · 自报结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37838v1#S6",
+          "label": {
+            "en": "Evaluation protocol",
+            "zh": "评测协议"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37838v1#A9.T15",
+          "label": {
+            "en": "Harness and model registry",
+            "zh": "框架与模型清单"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "production-engineering-benchmark-v1-figure-2.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 2 · How an episode is scored after release",
+            "zh": "图 2 · 发布后如何为一次运行评分"
+          },
+          "caption": {
+            "en": "Follow the split between the agent’s work and the verifier’s replay. The independent verifier examines what the release leaves behind.",
+            "zh": "顺着图看智能体工作和验证器回放如何分开。独立验证器检查发布后的状态。"
+          },
+          "alt": {
+            "en": "Author workflow diagram from the initial environment and agent release through independent replay, score and harm measurement.",
+            "zh": "作者流程图从起始环境、智能体发布延伸至独立回放与结果、损害评分。"
+          },
+          "credit": {
+            "en": "Shrey Dubey et al., v1, Figure 2",
+            "zh": "Shrey Dubey 等，v1，图 2"
+          },
+          "source": 0
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported results",
+            "zh": "作者报告的结果"
+          },
+          "caption": {
+            "en": "Selected configurations from Table 5, covering 41 tasks. Mean score confidence intervals use a task-level bootstrap.",
+            "zh": "节选表 5 中覆盖 41 道题的配置。平均分置信区间按任务自助抽样。"
+          },
+          "row_heading": {
+            "en": "Configuration",
+            "zh": "配置"
+          },
+          "columns": [
+            {
+              "en": "Full-pass rate",
+              "zh": "完整通过率"
+            },
+            {
+              "en": "Mean score (95% CI)",
+              "zh": "平均分（95% 置信区间）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Gemini 4 Neon",
+                "zh": "Gemini 4 Neon"
+              },
+              "values": [
+                "31%",
+                "0.71 (0.63–0.79)"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6.3 Astra",
+                "zh": "GPT-6.3 Astra"
+              },
+              "values": [
+                "22%",
+                "0.60 (0.51–0.70)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Fable 5.2",
+                "zh": "Fable 5.2"
+              },
+              "values": [
+                "16%",
+                "0.61 (0.53–0.69)"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "The replay protocol tests the durability of changes, with measurable but benchmark-specific evidence.",
+          "zh": "回放协议检验改动是否经得起后续系统变化，证据范围限于该基准。"
+        }
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Denominators and scoring",
+            "zh": "分母与评分"
+          },
+          "detail": {
+            "en": "Table 5’s mean score averages runs within a task and then weights tasks equally. A full pass requires a score of 1.0, so scores and pass rates answer different questions.",
+            "zh": "表 5 的平均分先按题平均多次运行，再对任务等权平均。完整通过要求达到 1.0 分，平均分与通过率衡量不同结果。"
+          }
+        },
+        {
+          "label": {
+            "en": "Self-report comparison",
+            "zh": "自报结论对照"
+          },
+          "detail": {
+            "en": "Table 6 uses shared-verifier runs with a recorded resolution and a trusted-success cutoff of 0.9. The aggregate row uses the 39-model roster excluding the later GPT-6.3 Astra addition.",
+            "zh": "表 6 只纳入记录了结案状态的共享验证器运行，可信成功的分数门槛为 0.9。汇总使用较早的 39 模型名单，排除后来加测的 GPT-6.3 Astra。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Across 41 engineering tasks, the highest reported full-pass rate was 31%. The benchmark advances simulated production after submission and grades the resulting state.",
+        "zh": "在 41 道工程任务上，最高的完整通过率为 31%。基准在提交后推进模拟生产状态，再根据实际结果评分。"
+      },
+      "problem": {
+        "en": "How often does an agent’s software change still meet requirements after a release and subsequent system activity? The benchmark contrasts self-reported completion with independent grading of the post-release state.",
+        "zh": "智能体发布改动后，经历后续系统活动还能有多少改动满足要求？基准将自报完成情况与发布后状态的独立评分对照。"
+      },
+      "method": {
+        "en": "PEB v1 has 41 tasks across data, infrastructure, ML, SRE and product engineering. The authors evaluate 40 models in Claude Code, Codex, Antigravity CLI or mini-swe-agent, targeting eight runs per task and model and retaining 12,999 scored runs. Each verifier starts from the submitted change and advances the isolated environment through task-specific events such as restarts or scheduled data delivery. It scores resulting state from zero to one, with separate harm accounting.",
+        "zh": "PEB v1 包含数据、基础设施、ML、SRE 和产品工程的 41 道题。作者在 Claude Code、Codex、Antigravity CLI 或 mini-swe-agent 中评估 40 个模型，每个模型每题计划运行八次，纳入 12,999 次有评分的运行。验证器从提交的改动出发，在隔离环境中推进重启或定时数据投递等任务相关事件，按最终状态打 0–1 分，并另记损害。"
+      },
+      "outcome": {
+        "en": "Table 5 reports full-pass rates of 31% for Gemini 4 Neon, 22% for GPT-6.3 Astra and 16% for Fable 5.2. Their mean scores are 0.71, 0.60 and 0.61. With task-level pairing, the 0.11 mean-score gap between Neon and Astra is inconclusive at the 5% level (p=0.06). Table 6 separately compares reported resolutions with replay-based outcomes on shared-verifier tasks.",
+        "zh": "表 5 报告 Gemini 4 Neon、GPT-6.3 Astra 和 Fable 5.2 的完整通过率分别为 31%、22% 和 16%，平均分为 0.71、0.60 和 0.61。按任务配对后，Neon 与 Astra 的均分差 0.11 在 5% 水平下未达显著（p=0.06）。表 6 另在共享验证器任务上对照自报结论与回放结果。"
+      },
+      "caveat": {
+        "en": "Tasks replay selected production behaviors in isolated environments. Only 10 of 41 tasks are public. Models are compared in their assigned harnesses, so the results combine model and tool effects. Self-report results use a narrower subset than the overall leaderboard.",
+        "zh": "任务在隔离环境中回放选定的生产行为，41 道题只有 10 道公开。模型在各自分配的框架中比较，结果同时反映模型和工具。自报结论的样本范围比总榜更窄。"
+      }
+    }
+  ]
+}
