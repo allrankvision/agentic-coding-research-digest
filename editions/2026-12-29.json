@@ -1,0 +1,652 @@
+{
+  "date": "2026-12-29",
+  "window_start": "2026-12-24",
+  "intro": {
+    "en": "Three studies compare post-edit regression recovery, 3D coding harnesses and agent-built physical design tools. Follow the author figures before comparing the outcome and cost measures.",
+    "zh": "三项研究分别比较改动后的回归修复、三维编程框架和智能体开发的物理设计工具。先看作者原图，再对照成效与成本口径。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Figure 1 · From coding to independent layout evaluation",
+        "zh": "图 1 · 从编写工具到独立评估布局"
+      },
+      "summary": {
+        "en": "An agent built separate physical-design tools for 14 design–technology pairs. The resulting layouts met setup timing in 12 cases, compared with 10 for the tested commercial flow and one for OpenROAD.",
+        "zh": "智能体为 14 个设计与工艺组合分别开发物理设计工具。所得布局中 12 个满足建立时序要求，对照商业流程为 10 个，OpenROAD 为 1 个。"
+      },
+      "links": [
+        {
+          "id": "agent-built-eda-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Figure 1 · How the benchmark connects inputs, code and evaluation",
+        "zh": "图 1 · 基准如何连接输入、代码与评测"
+      },
+      "summary": {
+        "en": "On six-view 3D reconstruction, Code2Object’s harness improved geometry and mesh scores for two models using fewer tokens. Average API cost was higher for both.",
+        "zh": "在六视图三维重建中，Code2Object 框架用更少 token 提升了两个模型的几何与网格得分，但二者平均 API 费用都更高。"
+      },
+      "links": [
+        {
+          "id": "code2object-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Figure 1 · How partial successes are verified",
+        "zh": "图 1 · 如何核实部分成功状态"
+      },
+      "summary": {
+        "en": "Across 67 intermediate patches that fixed an issue but introduced a regression, the best of six model–prompt settings recovered both behaviors on fewer than one quarter of states.",
+        "zh": "67 个中间补丁修复了原问题却引入回归。六组模型与提示组合中，最好的一组也只在不到四分之一的状态上同时恢复两种行为。"
+      },
+      "links": [
+        {
+          "id": "patch-regression-recovery-v1",
+          "label": {
+            "en": "Read the evidence",
+            "zh": "查看证据"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "agent-built-eda-v1",
+      "work_id": "arxiv:2612.35488",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+        "zh": "LLM Agents Can Beat Commercial EDA Tool from Scratch"
+      },
+      "published": "2026-12-22",
+      "backfill": "discovery",
+      "byline": "Ming Chen et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "State Key Laboratory of Novel Software Technology, Nanjing University",
+            "zh": "南京大学计算机软件新技术全国重点实验室"
+          },
+          {
+            "en": "School of Artificial Intelligence, Nanjing University",
+            "zh": "南京大学人工智能学院"
+          },
+          {
+            "en": "Huawei Noah’s Ark Lab",
+            "zh": "华为诺亚方舟实验室"
+          }
+        ]
+      },
+      "summary": {
+        "en": "An agent built separate physical-design tools for 14 design–technology pairs. The resulting layouts met setup timing in 12 cases, compared with 10 for the tested commercial flow and one for OpenROAD.",
+        "zh": "智能体为 14 个设计与工艺组合分别开发物理设计工具。所得布局中 12 个满足建立时序要求，对照商业流程为 10 个，OpenROAD 为 1 个。"
+      },
+      "problem": {
+        "en": "Can a coding agent build a physical design tool from an empty workspace and produce layouts competitive with established flows on the same inputs? The comparison measures layout quality and feasibility on the authors’ benchmark suite.",
+        "zh": "编程智能体能否从空工作区开发物理设计工具，并在相同输入上与既有流程竞争？研究在作者的基准套件上比较布局质量和可行性。"
+      },
+      "method": {
+        "en": "GPT-6.3-Astra with the Codex harness at high reasoning effort developed separate C++ tools for seven open RISC-V designs at 45 nm and 7 nm. All flows started from identical netlists and floorplans. The agent ran in a network-isolated 4-CPU, 16 GiB container with 24 hours per 45 nm case and eight hours per 7 nm case, followed by a separate electrical design-rule closure stage. An independent evaluator checked submissions and returned power, performance and area metrics plus verification feedback.",
+        "zh": "GPT-6.3-Astra 以高推理强度运行于 Codex 框架，为七个开源 RISC-V 设计在 45 nm 和 7 nm 工艺上分别开发 C++ 工具。各流程从相同网表和初始布局起步。智能体在隔离网络的 4 CPU、16 GiB 容器中运行，45 nm 每组预算 24 小时，7 nm 每组八小时，之后另有电气设计规则修正阶段。独立评估器检查提交并反馈功耗、性能、面积和验证结果。"
+      },
+      "outcome": {
+        "en": "Table 3 reports setup timing met on 12/14 pairs for the agent-built tools, 10/14 for the commercial baseline and 1/14 for OpenROAD. All 14 agent-produced layouts passed equivalence checks and had zero physical and electrical design-rule violations. For the agent’s remaining failing design, the worst setup violation was 254 versus 690 ps at 45 nm, and 17 versus 172 ps at 7 nm, compared with the commercial baseline.",
+        "zh": "表 3 报告智能体工具、商业基线和 OpenROAD 分别在 12/14、10/14 和 1/14 个组合上满足建立时序。智能体生成的全部 14 份布局通过等价性检查，物理及电气设计规则违规均为零。在仍未达标的设计上，最严重的建立时序违例在 45 nm 为 254 对 690 ps，在 7 nm 为 17 对 172 ps，均为智能体与商业基线的对照。"
+      },
+      "caveat": {
+        "en": "These are author-reported tool-development experiments on seven related open processor designs and two characterized technologies. Each design–technology pair gives the agent its own development run. The comparison supports the reported layout outcomes under those budgets and evaluator settings. It does not show that a single unchanged agent-built tool wins across unseen chips, that development resources are matched, or that these are manufacturing results.",
+        "zh": "这些数据来自作者在七个相关开源处理器和两种工艺上开展的工具开发实验。每个设计与工艺组合都有单独的开发运行。对照支持给定预算和验证设置下的布局结果，不能推断一个未经改动的智能体工具可在未见芯片上普遍领先、各方开发资源相等，或结果已在制造中验证。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Common inputs and baselines",
+            "zh": "共同输入与基线"
+          },
+          "detail": {
+            "en": "Section 4.2 uses a uniform OpenROAD configuration and high-effort commercial settings. The time-budget table separately identifies the post-budget electrical rule closure stage.",
+            "zh": "第 4.2 节对 OpenROAD 使用统一配置，对商业流程启用高强度设置。预算表另列截止后电气规则修正阶段。"
+          }
+        },
+        {
+          "label": {
+            "en": "Timing and validity are distinct",
+            "zh": "时序与有效性分别计量"
+          },
+          "detail": {
+            "en": "Setup timing checks whether the layout meets its target clock period. Equivalence and design-rule checks independently verify function and physical or electrical constraints.",
+            "zh": "建立时序核查布局是否达到目标时钟周期。等价性与设计规则检查分别核验功能和物理或电气约束。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.35488v1#S1.F1",
+          "label": {
+            "en": "Figure 1 · Author overview",
+            "zh": "图 1 · 作者总览"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.35488v1#S4.T3",
+          "label": {
+            "en": "Table 3 · Matched input comparison",
+            "zh": "表 3 · 相同输入对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.35488v1",
+          "label": {
+            "en": "v1 byline and affiliations",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.35488v1#S4.SS2",
+          "label": {
+            "en": "Section 4.2 · Design and results",
+            "zh": "第 4.2 节 · 设计及结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.35488v1#A2.T10",
+          "label": {
+            "en": "Table 10 · Resource budgets",
+            "zh": "表 10 · 资源预算"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "agent-built-eda-v1-figure-1.png",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source": 0,
+          "title": {
+            "en": "Figure 1 · From coding to independent layout evaluation",
+            "zh": "图 1 · 从编写工具到独立评估布局"
+          },
+          "caption": {
+            "en": "Start with the development and verification loop at the top, then compare the full-chip results in panel (a). Panels (b)–(d) report distinct experiments.",
+            "zh": "先看上方的开发与独立验证循环，再看（a）的全芯片对照。（b）至（d）为其他实验。"
+          },
+          "alt": {
+            "en": "Author overview with an iterative development and independent evaluation loop above four panels for two-dimensional layout, transfer, contest and 3D experiments.",
+            "zh": "作者总览图上方为迭代开发和独立评估循环，下方四个面板分别为二维布局、迁移、竞赛及三维实验。"
+          },
+          "credit": {
+            "en": "Ming Chen et al., v1, Figure 1",
+            "zh": "Ming Chen 等，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported timing results",
+            "zh": "报告的时序结果"
+          },
+          "caption": {
+            "en": "Counts from Table 3 use the same 14 design–technology pairs.",
+            "zh": "表 3 的计数以相同的 14 个设计与工艺组合为分母。"
+          },
+          "row_heading": {
+            "en": "Flow",
+            "zh": "流程"
+          },
+          "columns": [
+            {
+              "en": "Setup timing met",
+              "zh": "满足建立时序"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Agent-built tools",
+                "zh": "智能体开发工具"
+              },
+              "values": [
+                "12/14"
+              ]
+            },
+            {
+              "label": {
+                "en": "Commercial baseline",
+                "zh": "商业基线"
+              },
+              "values": [
+                "10/14"
+              ]
+            },
+            {
+              "label": {
+                "en": "OpenROAD",
+                "zh": "OpenROAD"
+              },
+              "values": [
+                "1/14"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Common inputs and an independent verifier support the measured layout comparison within the selected designs.",
+          "zh": "共同输入和独立验证器支持所选设计范围内的布局结果对照。"
+        }
+      }
+    },
+    {
+      "id": "code2object-v1",
+      "work_id": "arxiv:2612.39734",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Code2Object : Benchmarking and Harnessing Agentic 3D Code Generation",
+        "zh": "Code2Object : Benchmarking and Harnessing Agentic 3D Code Generation"
+      },
+      "published": "2026-12-24",
+      "byline": "Qinfeng Xiao et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Hong Kong Polytechnic University",
+            "zh": "香港理工大学"
+          },
+          {
+            "en": "Tencent Hunyuan Team",
+            "zh": "腾讯混元团队"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "University of Chinese Academy of Sciences",
+            "zh": "中国科学院大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "On six-view 3D reconstruction, Code2Object’s harness improved geometry and mesh scores for two models using fewer tokens. Average API cost was higher for both.",
+        "zh": "在六视图三维重建中，Code2Object 框架用更少 token 提升了两个模型的几何与网格得分，但二者平均 API 费用都更高。"
+      },
+      "problem": {
+        "en": "Does a task-specific 3D coding harness improve geometry and mesh quality over comparable native coding agents? The study measures quality, tokens and API cost separately on the same six-view reconstruction task.",
+        "zh": "专用三维编程框架能否比同模型的原生编程智能体获得更好的几何和网格质量？研究在同一六视图重建任务中分别评估质量、token 与 API 费用。"
+      },
+      "method": {
+        "en": "Code2Object-Bench v1 contains 368 artist-authored assets across 11 categories, rendered into 1,104 task instances across three input modes. The harness comparison uses the six-view RGB mode and GPT-6.1 Sol at xhigh or Claude Opus 5.5 at high, against the matching native Codex and Claude Code agents plus three other 3D harnesses. Table 7 counts failed builds as zero for the two quality scores and includes retries in mean per-asset usage.",
+        "zh": "Code2Object-Bench v1 包含 11 类共 368 个由艺术家制作的资产，三种输入模式共组成 1,104 个任务实例。框架比较采用六视图 RGB 输入，用 GPT-6.1 Sol（xhigh）和 Claude Opus 5.5（high）分别对照同模型的原生 Codex、Claude Code 及另外三种三维框架。表 7 的两项质量分将构建失败计为零，逐资产平均用量包含重试。"
+      },
+      "outcome": {
+        "en": "Tables 6–7 report fidelity/mesh gains of +2.87/+4.15 points on Sol and +1.32/+1.56 on Opus, with all four paired bootstrap intervals excluding zero. Mean tokens per asset fell from 0.86M to 0.50M on Sol and from 0.75M to 0.27M on Opus. Mean API cost rose from $0.59 to $1.66 and from $0.92 to $1.97, respectively. The authors attribute this to more output tokens and less cache reuse.",
+        "zh": "表 6–7 中，Sol 的几何保真与网格质量提高 2.87 和 4.15 分，Opus 提高 1.32 和 1.56 分，四项配对自助抽样区间均不含零。逐资产平均 token 由 Sol 的 86 万降至 50 万，Opus 的 75 万降至 27 万；平均 API 费用分别从 0.59 升至 1.66 美元、从 0.92 升至 1.97 美元。作者将其归因于输出 token 增加与缓存复用减少。"
+      },
+      "caveat": {
+        "en": "Results come from six uncalibrated, clean rendered views of static assets and two model configurations. The harness comparison omits code quality, even though the broader benchmark measures it. The reported token and dollar effects depend on retry behavior, price and cache accounting.",
+        "zh": "结果来自静态资产的六张干净、未标定渲染视图及两个模型配置。完整基准衡量代码质量，但此项框架对照未评估代码质量。token 和美元费用的变化取决于重试、价格及缓存计费。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Two-score comparison",
+            "zh": "双指标对照"
+          },
+          "detail": {
+            "en": "Section 7 ranks systems by the mean of geometric fidelity and mesh quality. These composite scores measure different aspects and do not directly verify semantic editability.",
+            "zh": "第 7 节按几何保真与网格质量的均值排名。两项综合分衡量不同方面，无法直接检验语义可编辑性。"
+          }
+        },
+        {
+          "label": {
+            "en": "Matched model, different workflow",
+            "zh": "同模型、不同工作流"
+          },
+          "detail": {
+            "en": "Native agents receive brief task instructions. Each competing framework uses its own workflow. Table 8’s component ablations use a separate 12-asset validation subset.",
+            "zh": "原生智能体接收简短任务提示，各对照框架使用各自工作流。表 8 的组件消融使用单独的 12 个资产验证子集。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.39734v1#S0.F1",
+          "label": {
+            "en": "Figure 1 · Author overview",
+            "zh": "图 1 · 作者总览"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.39734v1#page=23",
+          "label": {
+            "en": "Table 7 · Cost and quality measurements",
+            "zh": "表 7 · 成本与质量实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.39734v1#page=1",
+          "label": {
+            "en": "v1 byline and affiliations",
+            "zh": "v1 作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.39734v1#page=22",
+          "label": {
+            "en": "Table 6 · Comparison protocol",
+            "zh": "表 6 · 对照协议"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 0,
+          "asset": "code2object-v1-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · How the benchmark connects inputs, code and evaluation",
+            "zh": "图 1 · 基准如何连接输入、代码与评测"
+          },
+          "caption": {
+            "en": "Read the benchmark, evaluation and harness as distinct components. The quantitative table below uses only the six-view harness comparison.",
+            "zh": "图中可分别查看基准、评测和框架。下方的量化表只使用六视图框架对照结果。"
+          },
+          "alt": {
+            "en": "The authors’ overview of Code2Object’s dataset, reconstruction inputs, evaluation components and agentic harness.",
+            "zh": "作者总览图展示 Code2Object 的数据、重建输入、评测组件与智能体框架。"
+          },
+          "credit": {
+            "en": "Qinfeng Xiao et al., v1, Figure 1",
+            "zh": "Qinfeng Xiao 等，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported six-view outcomes",
+            "zh": "报告的六视图结果"
+          },
+          "caption": {
+            "en": "Table 7. Values compare each native configuration with Code2Object-Harness. Usage and costs are means per reconstructed asset.",
+            "zh": "原文表 7。各项以原生配置对照 Code2Object-Harness，用量和费用均为逐资产均值。"
+          },
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "Fidelity / mesh gain",
+              "zh": "保真／网格增分"
+            },
+            {
+              "en": "Mean tokens",
+              "zh": "平均 token"
+            },
+            {
+              "en": "Mean API cost",
+              "zh": "平均 API 费用"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT-6.1 Sol",
+                "zh": "GPT-6.1 Sol"
+              },
+              "values": [
+                "+2.87 / +4.15",
+                "0.86M → 0.50M",
+                "$0.59 → $1.66"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Opus 5.5",
+                "zh": "Claude Opus 5.5"
+              },
+              "values": [
+                "+1.32 / +1.56",
+                "0.75M → 0.27M",
+                "$0.92 → $1.97"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Matched native controls and per-asset budgets show why lower token usage can coexist with greater API cost.",
+          "zh": "同模型原生对照与逐资产预算揭示 token 下降可以和 API 费用上升同时发生。"
+        }
+      }
+    },
+    {
+      "id": "patch-regression-recovery-v1",
+      "work_id": "arxiv:2612.41320",
+      "version": "v1",
+      "type": "paper",
+      "title": {
+        "en": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
+        "zh": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents"
+      },
+      "published": "2026-12-25",
+      "byline": "Lang Hong Nguyet Anh and Ho Viet Duc Luong",
+      "topics": [
+        "benchmarks",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "Hanoi University of Science and Technology",
+            "zh": "河内理工大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Across 67 intermediate patches that fixed an issue but introduced a regression, the best of six model–prompt settings recovered both behaviors on fewer than one quarter of states.",
+        "zh": "67 个中间补丁修复了原问题却引入回归。六组模型与提示组合中，最好的一组也只在不到四分之一的状态上同时恢复两种行为。"
+      },
+      "problem": {
+        "en": "Can an agent remove a regression from an existing partial fix without undoing the intended behavior? The study compares a generic recovery prompt with a prompt that explicitly names both obligations.",
+        "zh": "智能体能否在保留原修复效果的同时消除新增回归？研究比较通用恢复提示与明确指出两项义务的提示。"
+      },
+      "method": {
+        "en": "Repair-the-Repair v1 contains 67 behaviorally verified states from 43 SWE-bench issues. Qwen3-Coder, Gemini 3 Flash and MiniMax M2.5 each make one attempt per state and prompt at temperature zero, without intermediate test feedback. Recovery@1 requires both the original fail-to-pass tests and the previously passing regression tests to pass.",
+        "zh": "Repair-the-Repair v1 包含 43 个 SWE-bench 问题中的 67 个行为已验证状态。Qwen3-Coder、Gemini 3 Flash 和 MiniMax M2.5 对每个状态及提示组合以温度 0 各尝试一次，过程中无测试反馈。Recovery@1 要求原来失败的目标测试与先前通过的回归测试全部通过。"
+      },
+      "outcome": {
+        "en": "Figure 3 shows 11.9%–23.9% complete recovery across the six settings. Gemini rises from 11.9% to 20.9% when both obligations are explicit, but MiniMax remains at 11.9%. Figure 4 reports that regression repair increases in all three models; for Qwen that increase coincides with a decline in preservation of the target fix.",
+        "zh": "图 3 中六组的完整恢复率为 11.9%–23.9%。明示两项义务后，Gemini 从 11.9% 升至 20.9%，MiniMax 保持 11.9%。图 4 报告三种模型的回归修复率均上升，但 Qwen 的目标修复保留率下降。"
+      },
+      "caveat": {
+        "en": "The benchmark selects partial successes with observable regressions. Results do not represent all software issues or recovery with iterative test feedback. Qwen’s edit interface differs from that of Gemini and MiniMax, which limits comparisons between model families.",
+        "zh": "基准筛选的是已有可观测回归的部分成功状态。结果不能代表全部软件问题，也未覆盖可依靠测试反馈迭代的恢复过程。Qwen 的编辑接口不同于 Gemini 和 MiniMax，限制了跨模型比较。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Paired prompt comparison",
+            "zh": "配对提示对照"
+          },
+          "detail": {
+            "en": "Both prompts start from the same frozen patch. The effect-aware condition names the existing fix and regression but does not supply test feedback or a repair.",
+            "zh": "两种提示从同一个固定补丁出发。显式条件指出已有修复和回归，但不提供测试反馈或修复方案。"
+          }
+        },
+        {
+          "label": {
+            "en": "State and issue are different denominators",
+            "zh": "状态与问题的分母不同"
+          },
+          "detail": {
+            "en": "There are 67 states and 43 underlying issues. Fourteen issues provide more than one verified state, enabling within-issue comparisons.",
+            "zh": "实验有 67 个状态与 43 个原始问题，其中 14 个问题含多个已验证状态，可在同一问题内比较。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41320v1#S4.F1",
+          "label": {
+            "en": "Figure 1 · Construction",
+            "zh": "图 1 · 构建过程"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41320v1#S6.F3",
+          "label": {
+            "en": "Figure 3 · Recovery outcomes",
+            "zh": "图 3 · 恢复结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41320v1",
+          "label": {
+            "en": "v1 byline",
+            "zh": "v1 作者署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41320v1#S6.F4",
+          "label": {
+            "en": "Figure 4 · Prompt shifts",
+            "zh": "图 4 · 提示效果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41320v1#S5",
+          "label": {
+            "en": "Experimental design",
+            "zh": "实验设计"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 0,
+          "asset": "patch-regression-recovery-v1-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · How partial successes are verified",
+            "zh": "图 1 · 如何核实部分成功状态"
+          },
+          "caption": {
+            "en": "Follow the original coding-agent artifacts through behavioral checking to see which states enter the recovery benchmark.",
+            "zh": "从原始智能体改动顺着行为核验流程，看哪些中间状态进入恢复基准。"
+          },
+          "alt": {
+            "en": "Construction pipeline for recovering from verified partial-success patches using SWE-bench behavior checks.",
+            "zh": "使用 SWE-bench 行为检查筛选部分成功补丁并构建恢复基准的流程图。"
+          },
+          "credit": {
+            "en": "Lang Hong Nguyet Anh and Ho Viet Duc Luong, v1, Figure 1",
+            "zh": "Lang Hong Nguyet Anh、Ho Viet Duc Luong，v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Complete recovery",
+            "zh": "完整恢复"
+          },
+          "caption": {
+            "en": "Each setting uses the same 67 states. Counts are derived from the authors’ rounded percentages.",
+            "zh": "各组使用相同的 67 个状态，计数由作者公布的舍入百分比换算。"
+          },
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "Generic",
+              "zh": "通用提示"
+            },
+            {
+              "en": "Effect-aware",
+              "zh": "明示两项义务"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Gemini 3 Flash",
+                "zh": "Gemini 3 Flash"
+              },
+              "values": [
+                "8/67 (11.9%)",
+                "14/67 (20.9%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "MiniMax M2.5",
+                "zh": "MiniMax M2.5"
+              },
+              "values": [
+                "8/67 (11.9%)",
+                "8/67 (11.9%)"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Paired behavior checks distinguish new regression repair from preservation of the original fix.",
+          "zh": "配对行为测试将消除新增回归与保留原修复分开衡量。"
+        }
+      }
+    }
+  ]
+}
