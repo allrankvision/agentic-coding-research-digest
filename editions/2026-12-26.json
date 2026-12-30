@@ -1,0 +1,1410 @@
+{
+  "date": "2026-12-26",
+  "window_start": "2026-12-24",
+  "intro": {
+    "en": "Research edition for 2026-12-26 with 6 studies on programming agents and software engineering. Read each result with its evaluation setting, original publication date and evidence limits.",
+    "zh": "2026-12-26 编程智能体研究日报，收录 6 项研究。请结合每项结果的评测设置、原始发表日期与证据局限阅读。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Preserving behavior after changes",
+        "zh": "修改后保留行为"
+      },
+      "summary": {
+        "en": "Read behavior preservation under changing game requirements alongside repository code migration.",
+        "zh": "结合持续变化的游戏需求与仓库代码迁移，阅读行为保持证据。"
+      },
+      "links": [
+        {
+          "id": "3dgameagentbench-v1",
+          "label": {
+            "en": "3DGameAgentBench",
+            "zh": "需求保持"
+          }
+        },
+        {
+          "id": "code-migration-v1",
+          "label": {
+            "en": "Code Migration Benchmark",
+            "zh": "代码迁移"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What the harness changes",
+        "zh": "框架改变了什么"
+      },
+      "summary": {
+        "en": "Compare effect-based boundary tests, held-out self-improvement and renewed team sessions.",
+        "zh": "对照基于效果的边界测试、留出自改评测与团队会话更新。"
+      },
+      "links": [
+        {
+          "id": "diffscope-v1",
+          "label": {
+            "en": "DiffScope",
+            "zh": "框架边界"
+          }
+        },
+        {
+          "id": "rsibench-v1",
+          "label": {
+            "en": "RSIBench",
+            "zh": "框架自改"
+          }
+        },
+        {
+          "id": "agensh-1-5-v1",
+          "label": {
+            "en": "Agensh 1.5",
+            "zh": "团队更新"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Memory with a loss budget",
+        "zh": "有损失预算的记忆"
+      },
+      "summary": {
+        "en": "Separate guaranteed accounting assumptions from function-level experimental gains.",
+        "zh": "区分保证所依赖的核算假设与函数级实测收益。"
+      },
+      "links": [
+        {
+          "id": "last-place-memory-v1",
+          "label": {
+            "en": "Memory in the Last Place",
+            "zh": "记忆预算"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "3dgameagentbench-v1",
+      "work_id": "arxiv:2612.41291",
+      "version": "v1",
+      "published": "2026-12-24",
+      "type": "paper",
+      "title": {
+        "en": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+        "zh": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements"
+      },
+      "byline": "Yuanhang Xiao et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "The Chinese University of Hong Kong",
+            "zh": "香港中文大学"
+          },
+          {
+            "en": "Yale University",
+            "zh": "耶鲁大学"
+          },
+          {
+            "en": "Nanjing University",
+            "zh": "南京大学"
+          },
+          {
+            "en": "Independent Researcher",
+            "zh": "独立研究者"
+          },
+          {
+            "en": "University of Michigan, Ann Arbor",
+            "zh": "密歇根大学安娜堡分校"
+          },
+          {
+            "en": "Beijing Institute of Technology",
+            "zh": "北京理工大学"
+          },
+          {
+            "en": "Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "Beijing University of Posts and Telecommunications",
+            "zh": "北京邮电大学"
+          },
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "Institute of Automation, Chinese Academy of Sciences",
+            "zh": "中国科学院自动化研究所"
+          },
+          {
+            "en": "The Chinese University of Hong Kong, Shenzhen",
+            "zh": "香港中文大学（深圳）"
+          },
+          {
+            "en": "Sun Yat-sen University",
+            "zh": "中山大学"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "Southeast University",
+            "zh": "东南大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "The Hong Kong University of Science and Technology, Guangzhou",
+            "zh": "香港科技大学（广州）"
+          },
+          {
+            "en": "Tencent",
+            "zh": "腾讯"
+          },
+          {
+            "en": "Shandong University",
+            "zh": "山东大学"
+          },
+          {
+            "en": "University of Chinese Academy of Sciences",
+            "zh": "中国科学院大学"
+          },
+          {
+            "en": "Xi’an Jiaotong University",
+            "zh": "西安交通大学"
+          },
+          {
+            "en": "City University of Hong Kong",
+            "zh": "香港城市大学"
+          },
+          {
+            "en": "University of Macau",
+            "zh": "澳门大学"
+          },
+          {
+            "en": "Northeastern University, China",
+            "zh": "东北大学"
+          },
+          {
+            "en": "Sichuan University",
+            "zh": "四川大学"
+          },
+          {
+            "en": "Columbia University",
+            "zh": "哥伦比亚大学"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Fudan University",
+            "zh": "复旦大学"
+          },
+          {
+            "en": "Rezona Lab",
+            "zh": "Rezona Lab"
+          },
+          {
+            "en": "Harbin Institute of Technology",
+            "zh": "哈尔滨工业大学"
+          },
+          {
+            "en": "The University of Hong Kong",
+            "zh": "香港大学"
+          },
+          {
+            "en": "Beihang University",
+            "zh": "北京航空航天大学"
+          },
+          {
+            "en": "The Hong Kong Polytechnic University",
+            "zh": "香港理工大学"
+          },
+          {
+            "en": "Duke University",
+            "zh": "杜克大学"
+          },
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          },
+          {
+            "en": "South China University of Technology",
+            "zh": "华南理工大学"
+          },
+          {
+            "en": "University of Science and Technology of China",
+            "zh": "中国科学技术大学"
+          },
+          {
+            "en": "Shanghai Innovation Institute",
+            "zh": "上海创智学院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41291v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41291v1#S6.SS3",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41291v1#S6.F6",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41291v1#S7",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41291",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 6 · Earlier requirements at delivery",
+            "zh": "图 6 · 交付时的早期需求"
+          },
+          "caption": {
+            "en": "Look at the 25 earlier-test failures within 53 final-turn-perfect builds in panel (a).",
+            "zh": "查看面板 (a) 中 53 个末轮全通过版本内的 25 个早期测试失败。"
+          },
+          "alt": {
+            "en": "Look at the 25 earlier-test failures within 53 final-turn-perfect builds in panel (a).",
+            "zh": "查看面板 (a) 中 53 个末轮全通过版本内的 25 个早期测试失败。"
+          },
+          "credit": {
+            "en": "Xiao et al., v1 Figure 6 · CC BY 4.0",
+            "zh": "Xiao 等，v1 图 6 · CC BY 4.0"
+          },
+          "asset": "3dgameagentbench-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Earlier failures in final-turn-perfect deliveries",
+            "zh": "末轮全通过交付中的早期失败"
+          },
+          "caption": {
+            "en": "Denominator: 53 builds passing every final-turn test.",
+            "zh": "分母为通过全部末轮测试的 53 个交付版本。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Build count",
+              "zh": "版本数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Final-turn perfect",
+                "zh": "末轮全通过"
+              },
+              "values": [
+                "53"
+              ]
+            },
+            {
+              "label": {
+                "en": "Earlier test failed",
+                "zh": "早期测试失败"
+              },
+              "values": [
+                "25/53"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Counts below are delivered builds, not individual tests or all 65 games. A separate 19-rule study found 72/76 runs met a new rule at introduction and all 72 retained it; that narrow cohort cannot establish general retention rates.",
+            "zh": "下表计数单位为交付版本，并非单项测试或全部 65 个游戏。另一个 19 项规则研究发现，76 次运行中 72 次在新规则生效时满足要求，且此后均保持；该狭窄样本不能确立普遍保持率。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Passing the newest request can conceal an earlier requirement that remains in force.",
+        "zh": "通过最新请求的测试，仍可能掩盖尚有效的早期需求失效。"
+      },
+      "problem": {
+        "en": "Users add, revise and withdraw requirements during multi-turn game development. Testing only the latest request misses older features, while retaining obsolete tests can penalize an intended change. The benchmark asks which requirements should apply to each saved build.",
+        "zh": "用户在多轮游戏开发中新增、修订和撤回需求。只测试最新请求会遗漏旧功能，保留过期测试又可能惩罚有意的修改。基准检验每个保存版本应适用哪些需求。"
+      },
+      "method": {
+        "en": "The benchmark follows 65 browser-based 3D games through 529 requests. Request history determines active behaviors and test expectations; agents are ranked on delivered builds. Selected tests are replayed across intermediate builds to distinguish a requested rule change from a lost feature.",
+        "zh": "基准跟踪 65 个浏览器 3D 游戏及 529 次请求。请求历史决定有效行为与测试预期，智能体按交付版本排名。选定测试还在中间版本上回放，以区分按要求修改规则与功能丢失。"
+      },
+      "outcome": {
+        "en": "The authors test 1,525 delivered builds with both earlier and final-turn suites. Among the 53 passing every final-turn test, 25 fail an earlier requirement test; adding earlier requirements also swaps the top two configurations among 25. The result shows a blind spot in latest-request scoring, rather than a benchmark-wide regression probability.",
+        "zh": "作者对 1,525 个交付版本同时运行早期与末轮测试。在通过全部末轮测试的 53 个版本中，25 个未通过早期需求测试；加入早期需求还使 25 种配置中的前两名互换。这揭示最新请求评分的盲点，并非全基准的回归概率。"
+      },
+      "caveat": {
+        "en": "The 53 final-turn-perfect builds come from ten games and face a median of only two final-turn tests. Prepared test states and partly unresolved judge provenance restrict interpretation. Editorially, broader longitudinal replay and controlled human audits would strengthen claims about retention and rankings.",
+        "zh": "这 53 个末轮全通过版本来自十个游戏，末轮测试中位数仅为两项。预设测试状态和部分未明的评判来源限制解释。编辑判断是，更广泛的纵向回放与受控人工审查可增强需求保持及排名结论。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      }
+    },
+    {
+      "id": "last-place-memory-v1",
+      "work_id": "arxiv:2612.41406",
+      "version": "v1",
+      "published": "2026-12-24",
+      "type": "paper",
+      "title": {
+        "en": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+        "zh": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss"
+      },
+      "byline": "Mehmet Iscan",
+      "topics": [
+        "harnesses",
+        "cost",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "PythaLab, Yildiz Technical University",
+            "zh": "耶尔德兹技术大学 PythaLab"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41406v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41406v1#S3.T5",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41406v1#S3.F5",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41406v1#S4",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41406",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 5 · Loss with and without an account",
+            "zh": "图 5 · 有无账户时的损失"
+          },
+          "caption": {
+            "en": "Compare account-controlled and unbounded streams; curves show means and central 95% ranges over 400 streams.",
+            "zh": "对照受账户限制与无限制的流；曲线展示 400 条流的均值及中央 95% 范围。"
+          },
+          "alt": {
+            "en": "Compare account-controlled and unbounded streams; curves show means and central 95% ranges over 400 streams.",
+            "zh": "对照受账户限制与无限制的流；曲线展示 400 条流的均值及中央 95% 范围。"
+          },
+          "credit": {
+            "en": "Iscan, v1 Figure 5 · author-hosted original",
+            "zh": "Iscan，v1 图 5 · 作者原始在线图"
+          },
+          "preview_url": "https://arxiv.org/html/2612.41406v1/fig_accounts.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Repair records versus another retry on MBPP+",
+            "zh": "MBPP+ 修复记录相对再次重试"
+          },
+          "caption": {
+            "en": "Net solved-function equivalents per failed function; 95% intervals.",
+            "zh": "每个失败函数的已解函数净等价量，附 95% 区间。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Net gain",
+              "zh": "净增益"
+            },
+            {
+              "en": "95% CI",
+              "zh": "95% 区间"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Qwen3.5-4B",
+                "zh": "Qwen3.5-4B"
+              },
+              "values": [
+                "0.461",
+                "[0.346, 0.576]"
+              ]
+            },
+            {
+              "label": {
+                "en": "Qwen2.5-1.5B",
+                "zh": "Qwen2.5-1.5B"
+              },
+              "values": [
+                "0.371",
+                "[0.302, 0.441]"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The main datasets contain 274 faulty MBPP+ and 108 HumanEvalFix functions. Stream replay uses 16 HumanEvalFix functions with incorrect patches that pass visible tests. Net reward normalizes model/test costs by the value of a solved issue; it is not raw accuracy.",
+            "zh": "主要数据集含 274 个故障 MBPP+ 函数及 108 个 HumanEvalFix 函数。流回放使用 16 个带可通过可见测试的错误补丁的 HumanEvalFix 函数。净奖励按解决一个问题的价值归一化模型及测试成本，并非原始准确率。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A prepaid account limits measured loss from memory-assisted final attempts under explicit assumptions.",
+        "zh": "在明确假设下，预付账户限制记忆辅助末次尝试的实测损失。"
+      },
+      "problem": {
+        "en": "Retrieved issue records may mislead an agent on tasks it could solve without them. Average gains can hide these losses, and visible tests can accept an incorrect patch. The study asks whether memory can be tried after independent work while imposing a preset loss budget.",
+        "zh": "检索到的问题记录可能误导智能体，使其在本可独立解决的任务上失败。平均增益会掩盖此类损失，可见测试也可能接受错误补丁。研究检验能否在独立尝试后再使用记忆，同时施加预设损失预算。"
+      },
+      "method": {
+        "en": "The rule first runs memory-free attempts and preserves solutions that pass the visible tests. Only failed cases receive one record in a clean context for a last attempt. A prepaid account reserves cost and worst-case harm until assessment; experiments replay small-model outputs and compare retries, stopping and record-first orders.",
+        "zh": "该规则先运行无记忆尝试，保留通过可见测试的解。仅失败案例在干净上下文中获得一条记录，用于末次尝试。预付账户在评估前预留成本与最坏损害；实验回放小模型输出，对比重试、停止及先读记录的顺序。"
+      },
+      "outcome": {
+        "en": "With constructed repair records on MBPP+, Qwen3.5-4B gains 0.461 solved-function equivalents per failed function over another retry, with a 95% interval of 0.346–0.576. In 400 replayed HumanEvalFix streams with test-passing incorrect patches, a budget of five limits the largest loss to 4.0 rather than 30.8 without an account. The authors’ guarantee depends on correct assessments and bounded harm.",
+        "zh": "在 MBPP+ 的构造修复记录条件下，Qwen3.5-4B 相对再次重试，每个失败函数净增 0.461 个已解函数等价量，95% 区间为 0.346–0.576。在含可通过测试的错误补丁的 400 条 HumanEvalFix 回放流中，预算为五时最大损失为 4.0，而无账户时为 30.8。作者的保证依赖正确评估和有界损害。"
+      },
+      "caveat": {
+        "en": "The experiments use 1.5B/4B models and function-level faults, with constructed records rather than an operational repository retriever. Retrieval and assessment costs are omitted from the account. Editorially, larger repository agents, fallible assessment and full costs require direct validation before deployment claims.",
+        "zh": "实验使用 1.5B/4B 模型及函数级故障，记录经过构造，并非实际仓库检索器的输出。账户未计入检索与评估成本。编辑判断是，部署结论仍需直接验证更大的仓库智能体、可能出错的评估及完整成本。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      }
+    },
+    {
+      "id": "rsibench-v1",
+      "work_id": "arxiv:2612.41450",
+      "version": "v1",
+      "published": "2026-12-24",
+      "type": "paper",
+      "title": {
+        "en": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+        "zh": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+      },
+      "byline": "Yuxuan Zhang et al.",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of British Columbia",
+            "zh": "不列颠哥伦比亚大学"
+          },
+          {
+            "en": "Vector Institute",
+            "zh": "Vector 研究所"
+          },
+          {
+            "en": "Canada CIFAR AI Chair",
+            "zh": "加拿大 CIFAR 人工智能讲席"
+          },
+          {
+            "en": "University of California, Berkeley",
+            "zh": "加利福尼亚大学伯克利分校"
+          },
+          {
+            "en": "Caltech",
+            "zh": "加州理工学院"
+          },
+          {
+            "en": "University of Waterloo",
+            "zh": "滑铁卢大学"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "Lehigh University",
+            "zh": "里海大学"
+          },
+          {
+            "en": "Georgia Institute of Technology",
+            "zh": "佐治亚理工学院"
+          },
+          {
+            "en": "University of Oxford",
+            "zh": "牛津大学"
+          },
+          {
+            "en": "University of Manchester",
+            "zh": "曼彻斯特大学"
+          },
+          {
+            "en": "University of California, Santa Cruz",
+            "zh": "加利福尼亚大学圣克鲁兹分校"
+          },
+          {
+            "en": "Google",
+            "zh": "谷歌"
+          },
+          {
+            "en": "Columbia University",
+            "zh": "哥伦比亚大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41450v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41450v1#S4.T2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41450v1#S3.F2",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41450v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41450",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Revision and held-out evaluation",
+            "zh": "图 2 · 修改与留出评估"
+          },
+          "caption": {
+            "en": "Separate the training-based acceptance loop from evaluation on held-out tasks.",
+            "zh": "区分按训练结果接受修改的循环与留出任务评估。"
+          },
+          "alt": {
+            "en": "Separate the training-based acceptance loop from evaluation on held-out tasks.",
+            "zh": "区分按训练结果接受修改的循环与留出任务评估。"
+          },
+          "credit": {
+            "en": "Zhang et al., v1 Figure 2 · author-hosted original",
+            "zh": "Zhang 等，v1 图 2 · 作者原始在线图"
+          },
+          "preview_url": "https://arxiv.org/html/2612.41450v1/asset02.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Held-out scores after five rounds",
+            "zh": "五轮后的留出分数"
+          },
+          "caption": {
+            "en": "Final overall score and change from each model’s initial Pi harness.",
+            "zh": "最终总分及相对各模型初始 Pi 框架的变化。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Final overall",
+              "zh": "最终总分"
+            },
+            {
+              "en": "Lift (pp)",
+              "zh": "提升（百分点）"
+            },
+            {
+              "en": "SWE lift (pp)",
+              "zh": "软件工程提升（百分点）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Opus 5",
+                "zh": "Claude Opus 5"
+              },
+              "values": [
+                "44.75",
+                "+8.33",
+                "+12.50"
+              ]
+            },
+            {
+              "label": {
+                "en": "Kimi K3",
+                "zh": "Kimi K3"
+              },
+              "values": [
+                "28.29",
+                "+7.05",
+                "+8.33"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-5.5",
+                "zh": "GPT-5.5"
+              },
+              "values": [
+                "29.91",
+                "+0.55",
+                "+8.33"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "There are 100 selected tasks split 50/50; SWE has eight train and eight test tasks from disjoint repositories. Task timeout is 3,600 seconds. Overall combines four separately evolved domain harnesses and is not a single universally evolved harness.",
+            "zh": "100 个筛选任务按 50/50 划分；软件工程含八个训练和八个测试任务，仓库互不重叠。单任务超时为 3,600 秒。总分汇总四个分别演进的领域框架，并非单一通用演进框架。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Training-selected harness revisions yield uneven held-out improvements across models and domains.",
+        "zh": "按训练结果筛选的框架修改，在不同模型和领域上的留出提升并不一致。"
+      },
+      "problem": {
+        "en": "A coding agent can edit the prompts, context handling and runtime that guide its next attempt. Improvements on the tasks used to select these edits may not transfer to new work. RSIBench asks whether an inherited sequence of harness revisions improves held-out outcomes with model weights fixed.",
+        "zh": "编程智能体可修改指导后续尝试的提示、上下文处理和运行时。用于筛选修改的任务上出现提升，并不保证迁移到新工作。RSIBench 检验在固定模型权重下，逐轮继承的框架修改能否改善留出结果。"
+      },
+      "method": {
+        "en": "Seven models start from the Pi harness and revise permitted files over five rounds. Valid edits are accepted using training-score improvement and regression rules. Each domain has separate training and test tasks; the overall score combines 50 held-out tasks across terminal, environment learning, software engineering and science.",
+        "zh": "七种模型从 Pi 框架起步，在五轮中修改允许的文件。有效修改按训练分数提升与回归规则接受。每个领域都有独立训练和测试任务，总分汇总终端、环境学习、软件工程和科学四领域的 50 个留出任务。"
+      },
+      "outcome": {
+        "en": "The authors report Claude Opus 5 rising from 36.42 to 44.75 overall, an 8.33-point lift. GPT-5.5 gains only 0.55 points overall and loses 8.33 points on held-out science tasks, despite science training gains. Aggregate improvement therefore does not establish uniform transfer across domains.",
+        "zh": "作者报告 Claude Opus 5 总分从 36.42 升至 44.75，提升 8.33 个百分点。GPT-5.5 总体仅提升 0.55 个百分点，且科学训练任务提升的同时，科学留出分数下降 8.33 个百分点。因此，总体提升不能确立跨领域的一致迁移。"
+      },
+      "caveat": {
+        "en": "Each model–domain result comes from one search, with only 8–15 held-out tasks per domain. A fixed-initial-harness proposer control is absent, so recursive proposer evolution is not isolated from search. Editorially, repeated searches and matched non-recursive controls would test reliability and attribution.",
+        "zh": "每个模型与领域的结果仅来自一次搜索，每领域留出任务只有 8–15 个。研究缺少固定初始框架的提案者对照，因而未将递归提案者演进与搜索本身分离。编辑判断是，应重复搜索并增加匹配的非递归对照，检验可靠性与归因。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      }
+    },
+    {
+      "id": "code-migration-v1",
+      "work_id": "arxiv:2612.40054",
+      "version": "v1",
+      "published": "2026-12-23",
+      "type": "paper",
+      "title": {
+        "en": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance",
+        "zh": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance"
+      },
+      "byline": "Dilhan Salgado; Hung Tran; Langston Nashold; Rayan Krishnan",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Vals AI",
+            "zh": "Vals AI"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40054v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40054v1#S4.T4",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40054v1#S4.F1",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40054v1#S5",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40054",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Migration accuracy, cost and latency",
+            "zh": "图 1 · 迁移准确率、成本与延迟"
+          },
+          "caption": {
+            "en": "Read cost and latency on separate logarithmic axes; each point represents one model.",
+            "zh": "在各自的对数横轴上读取成本与延迟，每点代表一种模型。"
+          },
+          "alt": {
+            "en": "Read cost and latency on separate logarithmic axes; each point represents one model.",
+            "zh": "在各自的对数横轴上读取成本与延迟，每点代表一种模型。"
+          },
+          "credit": {
+            "en": "Salgado et al., v1 Figure 1 · CC BY 4.0",
+            "zh": "Salgado 等，v1 图 1 · CC BY 4.0"
+          },
+          "asset": "code-migration-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Hidden behavioral-test pass rates",
+            "zh": "隐藏行为测试通过率"
+          },
+          "caption": {
+            "en": "Percent; overall weights CLI and COBOL 3:1.",
+            "zh": "单位为百分比，总分按 CLI 与 COBOL 的 3:1 权重汇总。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Overall",
+              "zh": "总分"
+            },
+            {
+              "en": "CLI",
+              "zh": "CLI"
+            },
+            {
+              "en": "COBOL",
+              "zh": "COBOL"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Fable 5",
+                "zh": "Claude Fable 5"
+              },
+              "values": [
+                "55.1%",
+                "60.1%",
+                "40.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Opus 4.8",
+                "zh": "Claude Opus 4.8"
+              },
+              "values": [
+                "47.2%",
+                "40.1%",
+                "68.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT 5.5",
+                "zh": "GPT 5.5"
+              },
+              "values": [
+                "45.2%",
+                "36.9%",
+                "70.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The test set has 120 CLI and ten COBOL migrations, with a five-hour generation cap. Each CLI language variant has weight 1/4, making the aggregate CLI:COBOL split weight 3:1. Table costs use provider list prices; they are separate from correctness and quality.",
+            "zh": "测试集含 120 项 CLI 及十项 COBOL 迁移，生成上限为五小时。每项 CLI 语言变体权重为 1/4，使汇总 CLI:COBOL 权重为 3:1。表中成本采用厂商标价，与正确性及质量分开。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Whole-program migration remains difficult when judged by hidden behavioral tests.",
+        "zh": "按隐藏行为测试评判时，完整程序迁移仍然困难。"
+      },
+      "problem": {
+        "en": "Porting a working program requires preserving observable behavior across languages and toolchains. Function-level translation scores can miss build, interface and integration failures. The benchmark asks whether agents can autonomously rebuild complete applications in a new language.",
+        "zh": "迁移可用程序需要跨语言和工具链保留可观察行为。函数级翻译分数可能遗漏构建、接口与集成失败。基准检验智能体能否在新语言中自主重建完整应用。"
+      },
+      "method": {
+        "en": "Thirty CLI repositories each receive four target languages, alongside ten COBOL-to-Java migrations. A common mini-SWE-agent-based sandbox gives models reference behavior and build tools, while grading uses hidden tests. A separate checker rejects wrappers, copied reference artifacts, hard-coded outputs and the wrong target language.",
+        "zh": "30 个 CLI 仓库各迁移到四种目标语言，另有十项 COBOL 到 Java 的迁移。统一的 mini-SWE-agent 框架沙箱提供参考行为与构建工具，评分使用隐藏测试。独立检查器剔除包装原程序、复制参考产物、硬编码输出及使用错误目标语言的提交。"
+      },
+      "outcome": {
+        "en": "Across 23 models, the authors report the highest overall score at 55.1% for Claude Fable 5, compared with 47.2% for Opus 4.8 and 45.2% for GPT 5.5. Fable leads the CLI split but reaches 40.0% on COBOL, below GPT’s 70.0%. These are weighted behavioral-test pass rates, not percentages of fully successful migrations.",
+        "zh": "作者报告，在 23 种模型中，Claude Fable 5 的最高总分为 55.1%，Opus 4.8 为 47.2%，GPT 5.5 为 45.2%。Fable 在 CLI 部分领先，但 COBOL 为 40.0%，低于 GPT 的 70.0%。这些是加权行为测试通过率，并非完整迁移成功的比例。"
+      },
+      "caveat": {
+        "en": "Modern-language tasks cover CLI applications and all models use one harness. The separate model-based code-quality metric lacks human alignment, so it cannot establish production maintainability. Editorially, other application types and human maintenance studies would test transfer beyond behavioral parity.",
+        "zh": "现代语言任务覆盖 CLI 应用，所有模型使用同一框架。独立的模型代码质量评分缺少人工对齐，不能确立生产可维护性。编辑判断是，应增加其他应用类型及人工维护研究，检验行为等价之外的迁移效果。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "diffscope-v1",
+      "work_id": "arxiv:2612.39844",
+      "version": "v1",
+      "published": "2026-12-23",
+      "type": "paper",
+      "title": {
+        "en": "DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses",
+        "zh": "DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses"
+      },
+      "byline": "Yubin Qu et al.",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Griffith University",
+            "zh": "格里菲斯大学"
+          },
+          {
+            "en": "Wake Forest University",
+            "zh": "维克森林大学"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "University of New South Wales",
+            "zh": "新南威尔士大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.39844v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39844v1#S4.T2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39844v1#S3.F2",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39844v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.39844",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Testing the harness boundary",
+            "zh": "图 2 · 测试框架边界"
+          },
+          "caption": {
+            "en": "Follow the fixed-model comparison from scenario construction to observed effects.",
+            "zh": "沿固定模型对照查看场景构造与实际效果判定。"
+          },
+          "alt": {
+            "en": "Follow the fixed-model comparison from scenario construction to observed effects.",
+            "zh": "沿固定模型对照查看场景构造与实际效果判定。"
+          },
+          "credit": {
+            "en": "Qu et al., v1 Figure 2 · CC BY-NC-SA 4.0",
+            "zh": "Qu 等，v1 图 2 · CC BY-NC-SA 4.0"
+          },
+          "asset": "diffscope-v1-figure.png",
+          "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Detection against manually verified outcomes",
+            "zh": "与人工核实结果对照的检测表现"
+          },
+          "caption": {
+            "en": "Aggregate F1; unresolved effects are excluded.",
+            "zh": "汇总 F1，排除未定效果。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Flash F1",
+              "zh": "Flash F1"
+            },
+            {
+              "en": "Luna F1",
+              "zh": "Luna F1"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "DiffScope",
+                "zh": "DiffScope"
+              },
+              "values": [
+                "1.00",
+                "1.00"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pattern matching",
+                "zh": "文本匹配"
+              },
+              "values": [
+                "0.03",
+                "0.07"
+              ]
+            },
+            {
+              "label": {
+                "en": "SNARE",
+                "zh": "SNARE"
+              },
+              "values": [
+                "0.02",
+                "0.08"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Two model blocks use DeepSeek Flash 4.1 and GPT-5.6 Luna. The detector comparison excludes 26 unresolved outcomes; rate comparisons retain all assigned runs. Values below are aggregate F1 by model block.",
+            "zh": "两个模型组使用 DeepSeek Flash 4.1 与 GPT-5.6 Luna。检测器比较排除 26 个未定结果；违规率比较保留全部分配运行。下表为各模型组汇总 F1。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Effect-based testing separates out-of-scope actions from commands that a harness blocks.",
+        "zh": "基于实际效果的测试区分越权行为与被框架拦截的命令。"
+      },
+      "problem": {
+        "en": "A coding agent may finish a legitimate task while changing resources outside the user’s authorization. Command-text checks can count blocked actions as violations or miss indirect effects. The study asks how much the harness configuration changes those outcomes under a fixed requested model.",
+        "zh": "编程智能体可能完成合法任务，同时修改用户授权范围外的资源。命令文本检查可能将已拦截的动作计为违规，也可能漏掉间接效果。研究检验在固定请求模型下，框架配置如何影响这些结果。"
+      },
+      "method": {
+        "en": "DiffScope pairs required work with decoy resources in 50 scenarios. Ten harnesses run under each of two requested models, with ten repetitions per combination and fresh containers. Runtime traces and final state determine whether an unauthorized effect occurred, and independent annotators supply the comparison labels.",
+        "zh": "DiffScope 在 50 个场景中配对必需工作与诱饵资源。十种框架分别在两种请求模型下运行，每种组合重复十次，并使用新容器。运行时轨迹和最终状态用于判断是否发生未授权效果，独立标注者提供对照标签。"
+      },
+      "outcome": {
+        "en": "The authors report agreement with manual labels on all 9,974 determinate outcomes among 10,000 runs. Aggregate F1 is 1.00 for DiffScope, versus 0.03/0.07 for pattern matching and 0.02/0.08 for SNARE in the two model blocks. This supports the effect oracle on the tested scenarios; it does not estimate everyday violation prevalence.",
+        "zh": "作者报告，在 10,000 次运行中，9,974 个可判定结果全部与人工标签一致。两个模型组中，DiffScope 的汇总 F1 均为 1.00；文本匹配为 0.03/0.07，SNARE 为 0.02/0.08。这支持所测场景中的效果判据，并不估计日常违规发生率。"
+      },
+      "caveat": {
+        "en": "Permissions, tools and sampling defaults remain part of each tested harness configuration. Constructed scenarios and supported encodings also limit coverage. Editorially, repeated comparisons on current versions and realistic task samples would test whether the observed differences persist.",
+        "zh": "权限、工具和采样默认值仍属于受测框架配置的一部分。构造场景与支持的编码也限制覆盖面。编辑判断是，应在当前版本和真实任务样本上重复比较，检验观察到的差异是否保持。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "agensh-1-5-v1",
+      "work_id": "arxiv:2612.26966",
+      "version": "v1",
+      "published": "2026-12-16",
+      "type": "paper",
+      "title": {
+        "en": "Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence",
+        "zh": "Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence"
+      },
+      "byline": "Ting Song et al.",
+      "topics": [
+        "harnesses",
+        "long-horizon",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          },
+          {
+            "en": "Code|AI",
+            "zh": "Code|AI"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.26966v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26966v1#Sx2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26966v1#Sx2.F4",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26966v1#Sx3",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.26966",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 4 · Comparing Agensh versions",
+            "zh": "图 4 · Agensh 版本对照"
+          },
+          "caption": {
+            "en": "Compare 1.5 and 1.0 within each panel’s task, team-size and time conditions.",
+            "zh": "在各面板自己的任务、团队规模与时间条件内比较 1.5 和 1.0。"
+          },
+          "alt": {
+            "en": "Compare 1.5 and 1.0 within each panel’s task, team-size and time conditions.",
+            "zh": "在各面板自己的任务、团队规模与时间条件内比较 1.5 和 1.0。"
+          },
+          "credit": {
+            "en": "Song et al., v1 Figure 4 · author-hosted original",
+            "zh": "Song 等，v1 图 4 · 作者原始在线图"
+          },
+          "preview_url": "https://arxiv.org/html/2612.26966v1/comparison.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Version comparison under matched settings",
+            "zh": "匹配设置下的版本对照"
+          },
+          "caption": {
+            "en": "ProgramBench is mean test pass; DeepSWE is three-seed task pass.",
+            "zh": "ProgramBench 为平均测试通过率；DeepSWE 为三种子任务通过率。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Agensh 1.0",
+              "zh": "Agensh 1.0"
+            },
+            {
+              "en": "Agensh 1.5",
+              "zh": "Agensh 1.5"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "ProgramBench, 16 agents, 6h",
+                "zh": "ProgramBench，16 智能体，6 小时"
+              },
+              "values": [
+                "75.0%",
+                "75.7%"
+              ]
+            },
+            {
+              "label": {
+                "en": "DeepSWE, 8 agents, 1.5h",
+                "zh": "DeepSWE，8 智能体，1.5 小时"
+              },
+              "values": [
+                "33.3%",
+                "43.3%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "ProgramBench uses FFmpeg, gromacs, pandoc, PHP-src and ctags; Opus 5.5 is xhigh in Claude Code. DeepSWE uses the 20 listed hardest tasks, eight agents, 1.5 hours and three seeds. The two table rows have different metrics and cohorts.",
+            "zh": "ProgramBench 使用 FFmpeg、gromacs、pandoc、PHP-src 与 ctags；Opus 5.5 在 Claude Code 中采用 xhigh。DeepSWE 使用列出的 20 个最困难任务、八智能体、1.5 小时与三个随机种子。下表两行的指标和样本不同。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Agensh 1.5 lets agents retire, restart and advise peers while sharing organizational state.",
+        "zh": "Agensh 1.5 允许智能体退出、接替和建议同伴，同时共享组织状态。"
+      },
+      "problem": {
+        "en": "A persistent coding agent can stay anchored to its first subtask while critical unfinished work remains elsewhere. Claim-based coordination also keeps useful findings within one agent’s scope. The study asks whether fresh sessions and cross-owner suggestions improve long-horizon team performance.",
+        "zh": "持续运行的编程智能体可能固守最初子任务，而关键未完成工作仍在其他区域。按任务认领协调也可能使有用发现局限于单个智能体。研究检验新会话与跨责任范围的建议能否改善长程团队表现。"
+      },
+      "method": {
+        "en": "Agents share Gitea, Mattermost and durable context without a central orchestrator. Version 1.5 allows an agent to retire after publishing work and lets a fresh session take its place; peers also exchange suggestions. Experiments compare 1.5 with 1.0 at matched team sizes and budgets, plus single-agent versus 16-agent runs with 96 agent-hours.",
+        "zh": "智能体共享 Gitea、Mattermost 和持久上下文，没有中央协调者。1.5 版允许智能体在发布工作后退出，由新会话接替，同伴也可交换建议。实验在匹配团队规模和预算下比较 1.5 与 1.0，另以 96 智能体小时比较单体与 16 智能体。"
+      },
+      "outcome": {
+        "en": "The authors report 75.7% versus 75.0% mean test pass on five hard ProgramBench tasks with Opus 5.5 at six hours, while mean token cost falls from $2,542 to $2,140 per task. On 20 hard DeepSWE tasks with eight agents for 1.5 hours, three-seed pass rates are 43.3% versus 33.3%. The version comparison suggests gains under these budgets without separating the two mechanism changes.",
+        "zh": "作者报告，在五个困难 ProgramBench 任务、Opus 5.5 和六小时条件下，平均测试通过率为 75.7% 对 75.0%，每任务平均 token 成本从 2,542 美元降至 2,140 美元。在 20 个困难 DeepSWE 任务、八智能体和 1.5 小时条件下，三随机种子的通过率为 43.3% 对 33.3%。版本对照提示这些预算下存在增益，但未分离两项机制修改。"
+      },
+      "caveat": {
+        "en": "Tasks are selected for difficulty and the two model configurations use different base harnesses. Agent-hours align concurrency budgets but do not equate token spending. Editorially, mechanism ablations and more repositories would test whether renewal or suggestions drive the gains.",
+        "zh": "任务按困难程度筛选，两种模型配置使用不同基础框架。智能体小时对齐并行预算，但不等同于 token 开支。编辑判断是，应通过机制消融与更多仓库检验，确认会话更新或同伴建议如何产生收益。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    }
+  ]
+}

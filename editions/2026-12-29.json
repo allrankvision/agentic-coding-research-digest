@@ -1,9 +1,9 @@
 {
   "date": "2026-12-29",
-  "window_start": "2026-12-24",
+  "window_start": "2026-12-27",
   "intro": {
-    "en": "Three studies compare post-edit regression recovery, 3D coding harnesses and agent-built physical design tools. Follow the author figures before comparing the outcome and cost measures.",
-    "zh": "三项研究分别比较改动后的回归修复、三维编程框架和智能体开发的物理设计工具。先看作者原图，再对照成效与成本口径。"
+    "en": "Research edition for 2026-12-29 with 5 studies on programming agents and software engineering. Read each result with its evaluation setting, original publication date and evidence limits.",
+    "zh": "2026-12-29 编程智能体研究日报，收录 5 项研究。请结合每项结果的评测设置、原始发表日期与证据局限阅读。"
   },
   "briefing": [
     {
@@ -59,6 +59,32 @@
           "label": {
             "en": "Read the evidence",
             "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Check the measurement before the headline",
+        "zh": "先检查测量，再阅读结论"
+      },
+      "summary": {
+        "en": "Read benchmark consistency alongside the limits of commit-based developer and code-quality measures.",
+        "zh": "结合评测一致性，以及基于提交的开发者与代码质量指标局限阅读。"
+      },
+      "links": [
+        {
+          "id": "benchsage-v1",
+          "label": {
+            "en": "BenchSage",
+            "zh": "BenchSage"
+          }
+        },
+        {
+          "id": "hyperactive-developers-v1",
+          "label": {
+            "en": "Hyperactive developers",
+            "zh": "高活跃开发者"
           }
         }
       ]
@@ -265,6 +291,244 @@
       }
     },
     {
+      "id": "benchsage-v1",
+      "work_id": "arxiv:2612.40707",
+      "version": "v1",
+      "published": "2026-12-24",
+      "type": "paper",
+      "title": {
+        "en": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+        "zh": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests"
+      },
+      "byline": "Yixuan Tang; Yi Yang",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40707v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40707v1#S3.T1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40707v1#S1.F1",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40707v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40707",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40707v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40707v1#S3.T2",
+          "label": {
+            "en": "Checklist validity table",
+            "zh": "清单有效性表"
+          }
+        },
+        {
+          "url": "https://github.com/yixuantt/BenchSage",
+          "label": {
+            "en": "Author repository",
+            "zh": "作者仓库"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Skill distillation and benchmark construction",
+            "zh": "图 1 · 技能提炼与评测构建"
+          },
+          "caption": {
+            "en": "Read the full skill-distillation panel and both feedback loops; verifier checks include gold, empty and wrong submissions.",
+            "zh": "阅读完整技能提炼面板与两套反馈循环；验证者检查包含标准、空白及错误提交。"
+          },
+          "alt": {
+            "en": "Read the full skill-distillation panel and both feedback loops; verifier checks include gold, empty and wrong submissions.",
+            "zh": "阅读完整技能提炼面板与两套反馈循环；验证者检查包含标准、空白及错误提交。"
+          },
+          "credit": {
+            "en": "Tang and Yang, v1 Figure 1 · unmodified author SVG · CC BY-NC-SA 4.0",
+            "zh": "Tang 与 Yang，v1 图 1 · 未修改作者 SVG · CC BY-NC-SA 4.0"
+          },
+          "asset": "benchsage-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Coding benchmark properties",
+            "zh": "编程评测属性"
+          },
+          "caption": {
+            "en": "Table 1 and Table 2, means across three builders. Validity is LLM-judged, not task pass rate.",
+            "zh": "表 1 与表 2，三组构建器均值。有效性为模型判定，并非任务通过率。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Mean discrimination",
+              "zh": "平均区分度"
+            },
+            {
+              "en": "Split-half reliability",
+              "zh": "分半信度"
+            },
+            {
+              "en": "Overall validity",
+              "zh": "总体有效性"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Naive Agent",
+                "zh": "朴素智能体"
+              },
+              "values": [
+                "0.86",
+                "0.34",
+                "57.9%"
+              ]
+            },
+            {
+              "label": {
+                "en": "AutoBencher",
+                "zh": "AutoBencher"
+              },
+              "values": [
+                "0.78",
+                "0.47",
+                "32.5%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Benchmark-Agent",
+                "zh": "Benchmark-Agent"
+              },
+              "values": [
+                "0.65",
+                "0.01",
+                "53.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "BenchSage without skills",
+                "zh": "BenchSage 去技能"
+              },
+              "values": [
+                "0.77",
+                "0.40",
+                "73.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "BenchSage",
+                "zh": "BenchSage"
+              },
+              "values": [
+                "1.44",
+                "0.67",
+                "83.7%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Thirty suites contain 600 tasks: two domains × three builders × five construction methods × 20 tasks. Builders are Claude/Sonnet 5.5, Codex/GPT-6.1 Sol and DeepSeek Harness/DeepSeek-V4.1-Flash. Coding cells below are means across three builders. Reliability and discrimination are different scales; checklist validity uses GPT-6 Astra. The no-skill condition preserves the four-role pipeline.",
+            "zh": "30 套评测共 600 题，即两领域乘三组构建器、五种构建方法及 20 题。构建器为 Claude/Sonnet 5.5、Codex/GPT-6.1 Sol 及 DeepSeek Harness/DeepSeek-V4.1-Flash。下表编程数据为三组构建器的均值。信度与区分度量纲不同，清单有效性使用 GPT-6 Astra 判定。去技能条件保留四角色流程。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A skill library and independent review loops produce coding benchmarks with more consistent model rankings in the reported experiment.",
+        "zh": "在所报告实验中，技能库与独立审查循环生成的编程评测具有更一致的模型排名。"
+      },
+      "problem": {
+        "en": "An executable benchmark needs realistic tasks, working environments and graders that reject incorrect patches. Asking a single agent to create and check everything can yield easy tasks or unreliable tests. BenchSage asks whether reusable benchmark-building knowledge and separate review roles improve the tests used to compare coding agents.",
+        "zh": "可执行评测需要真实任务、可运行环境，以及能拒绝错误补丁的评分器。让单个智能体包办构建与检查，可能生成过易任务或不可靠测试。BenchSage 检验可复用评测构建知识与独立审查角色，能否改善用于比较编程智能体的测试。"
+      },
+      "method": {
+        "en": "The authors distill 1,167 paper–repository pairs into 269 skills across 15 domains. Planner, plan reviewer, builder and verifier roles form two review loops, including execution checks. Three builder model-and-harness pairs construct 20-task suites for coding and scientific discovery under five methods, including a no-skill ablation and three adapted baselines; 14 solvers yield 8,400 model-task evaluations.",
+        "zh": "作者从 1,167 组论文与仓库中提炼跨 15 个领域的 269 项技能。规划者、计划审查者、构建者与验证者组成两套审查循环，包含执行检查。三组构建模型与框架在编程及科学发现任务上，按五种方法构建各含 20 题的评测，包括去技能消融和三种改编基线；14 个求解模型共形成 8,400 次模型与任务评测。"
+      },
+      "outcome": {
+        "en": "On Coding, Table 1 reports mean split-half reliability of 0.67 with skills versus 0.40 without, and mean item discrimination of 1.44 versus 0.77. The LLM checklist audit reports overall validity of 83.7% versus 73.6%, a 10.1-point difference. These measure consistency and judged validity of the generated tests, rather than a gain in the coding ability of any solver; the frequently quoted 0.85 reliability belongs to Scientific Discovery.",
+        "zh": "在编程任务上，表 1 报告加入技能后的平均分半信度为 0.67，去技能为 0.40；平均题目区分度分别为 1.44 与 0.77。模型清单审查的总体有效性为 83.7% 与 73.6%，相差 10.1 个百分点。这衡量生成测试的一致性与模型判定有效性，并非某个求解模型编程能力的提升；常被引用的 0.85 信度属于科学发现任务。"
+      },
+      "caveat": {
+        "en": "Evaluation covers two domains and only 14 solver models, while validity is assessed by a model checklist rather than independent human ground truth. Some comparison systems were originally designed for static questions and are adapted here, limiting a general superiority claim. The authors note dependence on prior-domain benchmarks and extra construction cost; editorially, human grader audits, unseen repositories and external ranking replication would test transfer.",
+        "zh": "评测覆盖两个领域及 14 个求解模型，有效性由模型清单判定，缺少独立人工真值。部分对照系统原本面向静态问答，在此经改编，限制普遍优越性结论。作者指出依赖既有领域评测且构建成本更高；编辑判断是，应通过人工评分器审查、未见仓库及外部排名复现，检验迁移。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
       "id": "code2object-v1",
       "work_id": "arxiv:2612.39734",
       "version": "v1",
@@ -460,7 +724,8 @@
           "en": "Matched native controls and per-asset budgets show why lower token usage can coexist with greater API cost.",
           "zh": "同模型原生对照与逐资产预算揭示 token 下降可以和 API 费用上升同时发生。"
         }
-      }
+      },
+      "backfill": "discovery"
     },
     {
       "id": "patch-regression-recovery-v1",
@@ -471,7 +736,7 @@
         "en": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
         "zh": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents"
       },
-      "published": "2026-12-25",
+      "published": "2026-12-24",
       "byline": "Lang Hong Nguyet Anh and Ho Viet Duc Luong",
       "topics": [
         "benchmarks",
@@ -526,6 +791,16 @@
             "en": "There are 67 states and 43 underlying issues. Fourteen issues provide more than one verified state, enabling within-issue comparisons.",
             "zh": "实验有 67 个状态与 43 个原始问题，其中 14 个问题含多个已验证状态，可在同一问题内比较。"
           }
+        },
+        {
+          "label": {
+            "en": "Publication chronology",
+            "zh": "发表时间线"
+          },
+          "detail": {
+            "en": "The covered v1 was first submitted to arXiv at 2026-12-24T17:46:25Z (UTC). The original submission date is distinct from the Shanghai calendar date and announcement date.",
+            "zh": "所采用 v1 首次提交 arXiv 的时刻为 2026-12-24T17:46:25Z（UTC）。原始提交日期与上海日历日期及公告日期区分。"
+          }
         }
       ],
       "sources": [
@@ -562,6 +837,13 @@
           "label": {
             "en": "Experimental design",
             "zh": "实验设计"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41320v1",
+          "label": {
+            "en": "Covered submission history",
+            "zh": "采用版本提交历史"
           }
         }
       ],
@@ -646,7 +928,252 @@
           "en": "Paired behavior checks distinguish new regression repair from preservation of the original fix.",
           "zh": "配对行为测试将消除新增回归与保留原修复分开衡量。"
         }
-      }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "hyperactive-developers-v1",
+      "work_id": "arxiv:2612.34896",
+      "version": "v1",
+      "published": "2026-12-21",
+      "type": "paper",
+      "title": {
+        "en": "What Are They Doing?! A Commit-Level Study of Hyperactive AI-Augmented Developers on GitHub",
+        "zh": "What Are They Doing?! A Commit-Level Study of Hyperactive AI-Augmented Developers on GitHub"
+      },
+      "byline": "Fabian Meerkötter; Ragnar Mogk; Georges Aaron Randrianaina; Larissa Schmid; Thomas Degueule; Amir Molzam Sharifloo; Shane McIntosh; Mira Mezini; Romain Robbes; Martin Monperrus",
+      "topics": [
+        "code-quality",
+        "review",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Technical University of Darmstadt",
+            "zh": "达姆施塔特工业大学"
+          },
+          {
+            "en": "University of Waterloo",
+            "zh": "滑铁卢大学"
+          },
+          {
+            "en": "University of Bordeaux",
+            "zh": "波尔多大学"
+          },
+          {
+            "en": "CNRS",
+            "zh": "法国国家科学研究中心"
+          },
+          {
+            "en": "Bordeaux INP",
+            "zh": "波尔多国立理工学院"
+          },
+          {
+            "en": "LaBRI",
+            "zh": "波尔多计算机研究实验室"
+          },
+          {
+            "en": "KTH Royal Institute of Technology",
+            "zh": "瑞典皇家理工学院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.34896v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34896v1#S5.T11",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34896v1#S5.F10",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34896v1#S6.SS2",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.34896",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.34896v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.25485974",
+          "label": {
+            "en": "Author dataset · retrieval blocked this run",
+            "zh": "作者数据集 · 本轮取回受阻"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 10 · Growth accounting for 55 projects",
+            "zh": "图 10 · 55 个项目的增长分解"
+          },
+          "caption": {
+            "en": "Shared log axis: points are projects clipped at ×30, bars are interquartile ranges and red diamonds are median paired ratios. Row labels show separately computed endpoint medians.",
+            "zh": "共用对数轴：点为项目并在 30 倍处截断，粗线为四分位区间，红菱形为配对比值中位数。行标签是分别计算的两端中位数。"
+          },
+          "alt": {
+            "en": "Shared log axis: points are projects clipped at ×30, bars are interquartile ranges and red diamonds are median paired ratios. Row labels show separately computed endpoint medians.",
+            "zh": "共用对数轴：点为项目并在 30 倍处截断，粗线为四分位区间，红菱形为配对比值中位数。行标签是分别计算的两端中位数。"
+          },
+          "credit": {
+            "en": "Meerkötter et al., v1 Figure 10 · unmodified author SVG · CC BY 4.0",
+            "zh": "Meerkötter 等，v1 图 10 · 未修改作者 SVG · CC BY 4.0"
+          },
+          "asset": "hyperactive-developers-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Quality trends per doubling of code written",
+            "zh": "写入代码每翻倍时的质量趋势"
+          },
+          "caption": {
+            "en": "Table 11; intervals have at least 95% coverage. These are observational static-analysis trends.",
+            "zh": "表 11；区间覆盖率至少 95%。这些为观察性静态分析趋势。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Median slope",
+              "zh": "中位斜率"
+            },
+            {
+              "en": "Interval",
+              "zh": "区间"
+            },
+            {
+              "en": "Projects",
+              "zh": "项目数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Technical debt / kLOC",
+                "zh": "技术债 / 千行"
+              },
+              "values": [
+                "−1.30",
+                "[−2.56, 0]",
+                "48"
+              ]
+            },
+            {
+              "label": {
+                "en": "Code smells / kLOC",
+                "zh": "代码异味 / 千行"
+              },
+              "values": [
+                "−0.24",
+                "[−0.71, −0.08]",
+                "42"
+              ]
+            },
+            {
+              "label": {
+                "en": "Cognitive complexity / kLOC",
+                "zh": "认知复杂度 / 千行"
+              },
+              "values": [
+                "−3.63",
+                "[−5.73, 0]",
+                "48"
+              ]
+            },
+            {
+              "label": {
+                "en": "Duplication percentage points",
+                "zh": "重复率百分点"
+              },
+              "values": [
+                "+0.15",
+                "[0, +0.63]",
+                "48"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Quality trends use per-project Theil–Sen slopes against log2 cumulative lines added, summarized by the median with exact order-statistic intervals of at least 95% coverage. There are 48 eligible projects and 42 for code smells due to Clippy execution gaps. An interval entirely above zero marks worsening; one reaching zero does not. Figure 10 uses all 55 projects and last/first ratios, so its denominator and quantity differ from Table 11.",
+            "zh": "质量趋势为每项目指标对累计新增行数 log2 的 Theil–Sen 斜率，再以中位数与覆盖率至少 95% 的精确次序统计区间汇总。合格项目为 48 个，Clippy 执行缺口使代码异味仅有 42 个。区间完全大于零才标为恶化，触及零则不标记。图 10 使用全部 55 个项目及末次与首次观测之比，分母与量值不同于表 11。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A small, deliberately selected cohort shows why commit volume and agent trailers are weak proxies for human effort or overall software quality.",
+        "zh": "一个有意筛选的小群体揭示，提交数量与智能体署名难以代表人工投入或整体软件质量。"
+      },
+      "problem": {
+        "en": "Coding agents can keep producing commits while a developer works elsewhere or rests. Conventional measures such as commit timestamps, changed lines and co-author trailers may then misdescribe work and agent adoption. The study examines how extremely active AI-augmented developers organize their output and how selected code-quality measures evolve.",
+        "zh": "编程智能体可在开发者处理其他工作或休息时继续提交代码。提交时间、修改行数与共同作者署名等传统指标，因此可能误述工作投入与智能体采用情况。研究考察极高活跃度 AI 增强开发者的产出模式，以及选定代码质量指标如何演变。"
+      },
+      "method": {
+        "en": "The researchers curate nine developers and mine 146,587 commits in 443 repositories from September 2025 through April 2026. Harness attribution combines commit fields, messages and repository traces; seven developers respond to follow-up questions. Quality analysis uses daily SonarQube 10.3 snapshots of 55 mainly solo-authored projects, with growth-trend tests on 48 projects and only 42 for code smells; historical studies supply context rather than matched controls.",
+        "zh": "研究者筛选九位开发者，挖掘其 2025 年 9 月至 2026 年 4 月间、443 个仓库的 146,587 次提交。框架归因结合提交字段、消息与仓库痕迹；七位开发者回应后续询问。质量分析采用 55 个主要由单人开发项目的每日 SonarQube 10.3 快照，增长趋势检验使用 48 个项目，代码异味仅用 42 个；历史研究提供背景，并非匹配对照。"
+      },
+      "outcome": {
+        "en": "The median developer has no detectable harness signal in 60.1% of commits, so missing attribution cannot identify human-written code. For code smells, the median slope is −0.24 per thousand lines per doubling of code written, with an interval of [−0.71, −0.08]. Duplication has a +0.15-point slope and [0, +0.63] interval: the authors detect no worsening trend under their rule, which does not establish that architecture, correctness or productivity is unchanged.",
+        "zh": "开发者层面的中位数显示，60.1% 的提交没有可检测框架信号，因此缺少署名不能识别人工代码。代码异味在累计写入代码每翻倍时，每千行的中位斜率为 −0.24，区间为 [−0.71, −0.08]。重复率斜率为 +0.15 个百分点，区间为 [0, +0.63]：按作者规则未检测到恶化趋势，但这不能证明架构、正确性或生产率保持不变。"
+      },
+      "caveat": {
+        "en": "Nine purposively selected heavy users cannot represent typical developers or identify the causal effect of agents. Static per-line metrics can be diluted by rapidly growing boilerplate, and repository enumeration caps omit some activity. The dataset endpoint returned HTTP 403 in this run, so the digest verifies reported evidence without reproducing it; editorially, representative cohorts, matched baselines and architecture and defect measures are needed.",
+        "zh": "九位目的性筛选的重度用户不能代表普通开发者，也不能识别智能体的因果效应。按行归一的静态指标可能被快速增长的样板代码稀释，仓库枚举上限也遗漏部分活动。本轮数据集入口返回 HTTP 403，因此日报核对报告证据而未复现；编辑判断是，仍需代表性群体、匹配基线，以及架构与缺陷指标。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 74,
+        "rationale": {
+          "en": "Public longitudinal traces, explicit trend intervals and developer checks support measurement findings. The tiny selected cohort and unmatched historical context limit causal and population claims.",
+          "zh": "公开纵向轨迹、明确趋势区间与开发者核对支持测量结论。极小筛选群体及不匹配历史背景限制因果与总体结论。"
+        }
+      },
+      "backfill": "discovery"
     }
   ]
 }

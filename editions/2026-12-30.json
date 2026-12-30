@@ -1,0 +1,1966 @@
+{
+  "date": "2026-12-30",
+  "window_start": "2026-12-28",
+  "intro": {
+    "en": "Nine studies on coordination, executable evaluation, local models, review and engineering judgment. Six are first-time backfills with original December 21 or 25 submission dates; three were submitted December 28. Publication, announcement and digest dates remain distinct.",
+    "zh": "九项研究覆盖协作、可执行评测、本地模型、审查与工程判断。六项为首次补录，保留 12 月 21 日或 25 日提交日期；三项于 12 月 28 日提交。区分提交、公告及日报日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Choose compute and coordination deliberately",
+        "zh": "有依据地分配计算与协作"
+      },
+      "summary": {
+        "en": "Compare self-management, delegation alternatives and tree search with their distinct time and cost baselines.",
+        "zh": "结合各自不同的时间及费用基线，比较自我管理、委派替代策略与树搜索。"
+      },
+      "links": [
+        {
+          "id": "smat-v1",
+          "label": {
+            "en": "Self-Managing Agent Teams Achieve Collective Intelligence",
+            "zh": "自我管理团队"
+          }
+        },
+        {
+          "id": "sos-v1",
+          "label": {
+            "en": "Solo or Spawn",
+            "zh": "独立还是委派"
+          }
+        },
+        {
+          "id": "swe-xplorer-v1",
+          "label": {
+            "en": "SWE-Xplorer",
+            "zh": "迭代树搜索"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Inspect what success measures",
+        "zh": "检查成功究竟衡量什么"
+      },
+      "summary": {
+        "en": "Separate complete reconstruction from partial tests, and delivered patches from interface changes.",
+        "zh": "区分完整重建与部分测试，也区分交付补丁与接口变化。"
+      },
+      "links": [
+        {
+          "id": "webprogrambench-v1",
+          "label": {
+            "en": "webProgramBench",
+            "zh": "应用黑盒重建"
+          }
+        },
+        {
+          "id": "autose-v1",
+          "label": {
+            "en": "AutoSE",
+            "zh": "本地模型框架"
+          }
+        },
+        {
+          "id": "afterswe-v1",
+          "label": {
+            "en": "AfterSWE",
+            "zh": "接口变化"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Read, train and review engineering judgment",
+        "zh": "理解、训练并审查工程判断"
+      },
+      "summary": {
+        "en": "Read human understanding, rubric training and review efficiency with their specific controls.",
+        "zh": "结合具体对照，阅读人的理解、细则训练及审查效率。"
+      },
+      "links": [
+        {
+          "id": "intent-debt-v1",
+          "label": {
+            "en": "Intent Debt Paid, Cognitive Debt Remains",
+            "zh": "意图与理解"
+          }
+        },
+        {
+          "id": "engineering-judgment-v1",
+          "label": {
+            "en": "Teaching Coding Agents Engineering Judgment",
+            "zh": "工程判断训练"
+          }
+        },
+        {
+          "id": "flashcodereview-v1",
+          "label": {
+            "en": "FlashCodeReview",
+            "zh": "高效代码审查"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "flashcodereview-v1",
+      "work_id": "arxiv:2612.45092",
+      "version": "v1",
+      "published": "2026-12-28",
+      "type": "paper",
+      "title": {
+        "en": "FlashCodeReview: Efficient Agentic Code Review with Breadth-First Reasoning",
+        "zh": "FlashCodeReview: Efficient Agentic Code Review with Breadth-First Reasoning"
+      },
+      "byline": "Xuning He; Zibin Feng; Qingyuan Shi; Anping Su; Binghuan Wang; Yu Wu; Xue Jiang; Yihong Dong",
+      "topics": [
+        "review",
+        "cost",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 5,
+        "organizations": [
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Shanghai Qi Zhi Institute",
+            "zh": "上海期智研究院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.45092v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.45092v1#S6.T1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.45092v1#S4.F3",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.45092v1#S6.SS2",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.45092",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.45092v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · Evidence-first parallel review",
+            "zh": "图 3 · 先收集证据，再并行审查"
+          },
+          "caption": {
+            "en": "Follow shared change-group evidence into General and Scenario Agents, then the verification and synthesis stage.",
+            "zh": "沿共享变更组证据进入通用及场景智能体，再查看验证与综合阶段。"
+          },
+          "alt": {
+            "en": "Follow shared change-group evidence into General and Scenario Agents, then the verification and synthesis stage.",
+            "zh": "沿共享变更组证据进入通用及场景智能体，再查看验证与综合阶段。"
+          },
+          "credit": {
+            "en": "He et al., v1 Figure 3 · original author-hosted PNG",
+            "zh": "He 等，v1 图 3 · 作者托管原始 PNG"
+          },
+          "preview_url": "https://arxiv.org/html/2612.45092v1/FlashCodeReview_method.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "AACR-Bench v2 review and resource use",
+            "zh": "AACR-Bench v2 审查与资源用量"
+          },
+          "caption": {
+            "en": "Same main model; full system includes Scenario Agent. F1 is a percentage.",
+            "zh": "相同主要模型，完整系统含场景智能体。F1 为百分数。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "F1",
+              "zh": "F1"
+            },
+            {
+              "en": "Seconds / PR",
+              "zh": "秒 / PR"
+            },
+            {
+              "en": "Tokens / PR",
+              "zh": "token / PR"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "OpenCodeReview",
+                "zh": "OpenCodeReview"
+              },
+              "values": [
+                "28.81",
+                "110.40",
+                "1,943.1k"
+              ]
+            },
+            {
+              "label": {
+                "en": "FlashCodeReview full",
+                "zh": "FlashCodeReview 完整版"
+              },
+              "values": [
+                "31.03",
+                "15.04",
+                "89.2k"
+              ]
+            },
+            {
+              "label": {
+                "en": "Without Scenario Agent",
+                "zh": "去场景智能体"
+              },
+              "values": [
+                "33.02",
+                "15.38",
+                "56.3k"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "AACR-Bench v2 revision c99d126f17ad contains 151 PRs and 944 reference comments. Frozen code and commit ranges are shared, references are evaluator-only. Main adapters and judge use DeepSeek-V4.1-Flash with thinking off. Table 1 reports mean seconds and tokens per PR; tokens are not monetary costs and cached pricing is not inferred.",
+            "zh": "AACR-Bench v2 版本 c99d126f17ad 含 151 个 PR 和 944 条参考评论。共用冻结代码与提交范围，参考仅供评测器使用。主要适配器与评分器使用关闭 thinking 的 DeepSeek-V4.1-Flash。表 1 报告每 PR 平均秒数及 token，token 不等于货币费用，也不据此推断缓存定价。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Gathering code evidence before parallel review reduces measured review time and token use in the reported configurations.",
+        "zh": "在并行审查前收集代码证据，降低了所报告配置的审查时间与 token 用量。"
+      },
+      "problem": {
+        "en": "Reviewers know the code change in advance, but depth-first agents repeatedly retrieve dependencies as their context grows. Repeated or empty retrieval can consume most of the budget. FlashCodeReview tests whether gathering shared evidence up front and reasoning from complementary perspectives makes review more efficient.",
+        "zh": "审查者预先知道代码变更，但深度优先智能体会在上下文增长时反复检索依赖。重复或空检索可能消耗大部分预算。FlashCodeReview 检验先收集共享证据、再从互补角度推理，能否提高审查效率。"
+      },
+      "method": {
+        "en": "The system groups related changes, gathers dependencies, then runs a General Agent and optional Scenario Agent on shared evidence. Additional retrieval is requested only when needed; PR-level synthesis checks and merges findings. Three benchmarks compare four external baselines, with DeepSeek-V4.1-Flash used for review and judging without thinking in the main experiment; ablations separate the two configurations.",
+        "zh": "系统将相关变更分组并收集依赖，然后让通用智能体与可选场景智能体读取共享证据。仅在必要时补充检索，PR 级综合检查并合并发现。三个基准比较四个外部基线，主实验以关闭 thinking 的 DeepSeek-V4.1-Flash 审查和评分，并用消融区分两种配置。"
+      },
+      "outcome": {
+        "en": "On AACR-Bench v2, the authors report F1 31.03 for the full system versus OpenCodeReview’s 28.81, with mean time 15.04 versus 110.40 seconds per PR, a 7.34-fold speedup. Its tokens fall from 1,943.1k to 89.2k, or 95.4%. The 97.1% token reduction belongs to the variant without the Scenario Agent, which uses 56.3k tokens and scores F1 33.02; the headline numbers should not be assigned to one configuration.",
+        "zh": "在 AACR-Bench v2 上，作者报告完整系统 F1 为 31.03，OpenCodeReview 为 28.81；每 PR 平均时间为 15.04 与 110.40 秒，即 7.34 倍加速。其 token 从 1,943.1k 降至 89.2k，减少 95.4%。97.1% token 降幅属于去除场景智能体的版本，该版本使用 56.3k token、F1 为 33.02；不能把标题数字都归给同一配置。"
+      },
+      "caveat": {
+        "en": "Benchmark findings are matched to reference comments with model judging, which does not measure every useful or harmful review comment. The main judge and reviewer share a model, and model-specific results do not show a uniform F1 gain. Editorially, independent human adjudication and production PR trials with measured reviewer effort would test the deployment benefit.",
+        "zh": "基准通过模型判断把发现与参考评论匹配，并未衡量每条有用或有害审查评论。主要评分器与审查者共享模型，不同模型结果也未显示一致的 F1 提升。编辑判断是，应独立人工裁决，并在生产 PR 中测量审查者投入，以检验部署收益。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      }
+    },
+    {
+      "id": "swe-xplorer-v1",
+      "work_id": "arxiv:2612.44936",
+      "version": "v1",
+      "published": "2026-12-28",
+      "type": "paper",
+      "title": {
+        "en": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+        "zh": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search"
+      },
+      "byline": "Mahir Labib Dihan; Mohammed Eunus Ali; Md Rizwan Parvez",
+      "topics": [
+        "harnesses",
+        "cost",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Bangladesh University of Engineering and Technology",
+            "zh": "孟加拉国工程技术大学"
+          },
+          {
+            "en": "Monash University",
+            "zh": "莫纳什大学"
+          },
+          {
+            "en": "Qatar Computing Research Institute",
+            "zh": "卡塔尔计算研究所"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.44936v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44936v1#S4.T2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44936v1#S4.F2",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44936v1#A2",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.44936",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.44936v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Repair rate across search budgets",
+            "zh": "图 2 · 搜索预算与修复率"
+          },
+          "caption": {
+            "en": "Red shows selected-patch repair rate; gray dashed marks the candidate-pool ceiling if a resolving patch were always selected. Note the broken vertical axis.",
+            "zh": "红线为选定补丁的修复率，灰虚线为总能选中成功补丁时的候选池上限。注意纵轴断轴。"
+          },
+          "alt": {
+            "en": "Red shows selected-patch repair rate; gray dashed marks the candidate-pool ceiling if a resolving patch were always selected. Note the broken vertical axis.",
+            "zh": "红线为选定补丁的修复率，灰虚线为总能选中成功补丁时的候选池上限。注意纵轴断轴。"
+          },
+          "credit": {
+            "en": "Dihan et al., v1 Figure 2 · unmodified author SVG · CC BY 4.0",
+            "zh": "Dihan 等，v1 图 2 · 未修改作者 SVG · CC BY 4.0"
+          },
+          "asset": "swe-xplorer-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Verified repair rate and reported resource use",
+            "zh": "Verified 修复率与报告资源用量"
+          },
+          "caption": {
+            "en": "All 500 tasks, gpt-5-mini. Reward-model compute is unpriced.",
+            "zh": "全部 500 题，gpt-5-mini。奖励模型计算未计价。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Resolved",
+              "zh": "解决率"
+            },
+            {
+              "en": "API dollars / task",
+              "zh": "API 美元 / 题"
+            },
+            {
+              "en": "Minutes / task",
+              "zh": "分钟 / 题"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "SWE-Search · limit 50",
+                "zh": "SWE-Search · 上限 50"
+              },
+              "values": [
+                "54.8%",
+                "$0.390",
+                "27.03"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWE-Xplorer · limit 30",
+                "zh": "SWE-Xplorer · 上限 30"
+              },
+              "values": [
+                "54.6%",
+                "$0.095",
+                "12.36"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWE-Xplorer · limit 50",
+                "zh": "SWE-Xplorer · 上限 50"
+              },
+              "values": [
+                "61.4%",
+                "$0.137",
+                "18.32"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 2 uses SWE-bench Verified, gpt-5-mini, branching factor and expansion limit matched to SWE-Search. SWE-Xplorer may stop at iteration boundaries and caches repeated state-action observations. Reported API costs exclude monetary reward-model inference; its contribution is not isolated. Budgets 30 and 50 correspond to three and five iterations.",
+            "zh": "表 2 使用 SWE-bench Verified 与 gpt-5-mini，分支因子及扩展上限匹配 SWE-Search。SWE-Xplorer 可在迭代边界停止，并缓存重复状态动作观测。报告 API 费用未计奖励模型推理货币成本，且未分离其贡献。预算 30 与 50 对应三轮及五轮。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Iterative tree search improves repair accuracy in the tested range, with an important unpriced reward-model cost.",
+        "zh": "迭代树搜索在受测范围内改善修复正确率，但奖励模型计算未计价。"
+      },
+      "problem": {
+        "en": "More search branches do not help if a coding agent repeatedly explores weak patches or loses useful findings across paths. Search also adds latency and auxiliary model calls. SWE-Xplorer tests repeated exploration, reconciliation and selection as a way to use additional repair compute.",
+        "zh": "增加分支未必有用，智能体可能反复探索弱补丁，或丢失不同路径的有用发现。搜索还增加延迟及辅助模型调用。SWE-Xplorer 检验重复探索、路径协调和筛选，能否有效利用更多修复计算。"
+      },
+      "method": {
+        "en": "Each iteration expands alternative trajectories, shares information between paths with the same code state and selects promising paths for the next iteration. Reward scores guide exploration and a final tournament selects the patch. The study compares three backbones on Verified and Multilingual tasks, with detailed budget, cost and runtime contrasts on all 500 SWE-bench Verified tasks using gpt-5-mini.",
+        "zh": "每轮扩展替代轨迹，在代码状态相同的路径间共享信息，并选择下一轮的有希望路径。奖励分数引导探索，最终锦标赛选择补丁。研究在 Verified 及 Multilingual 上比较三种基础模型，并以 gpt-5-mini 在全部 500 个 SWE-bench Verified 任务上详细对比预算、费用和时间。"
+      },
+      "outcome": {
+        "en": "At expansion limit 50, the authors report 61.4% resolved for SWE-Xplorer versus 54.8% for SWE-Search, a 6.6-point gain. Reported API cost is $0.137 versus $0.390 per task and runtime 18.32 versus 27.03 minutes, reductions of 64.9% and 32.2%. Actual mean expansions differ at 30.1 versus 40.9, and the cost assigns zero price to the self-hosted reward model, so this is not a matched-total-compute saving.",
+        "zh": "在扩展上限 50 时，作者报告 SWE-Xplorer 解决率为 61.4%，SWE-Search 为 54.8%，增加 6.6 个百分点。报告的每题 API 费用为 0.137 与 0.390 美元，时间为 18.32 与 27.03 分钟，分别减少 64.9% 与 32.2%。实际平均扩展数为 30.1 与 40.9，且自托管奖励模型按零费用计算，因此不是匹配总计算量的节省。"
+      },
+      "caveat": {
+        "en": "The strongest cost comparison covers one backend and benchmark, and matching expansion limits does not match tokens or auxiliary calls. Relative to mini-swe-agent, the method costs about five times as much and takes about 7.6 times as long; independent sampling also wins at lower tested budgets. Editorially, pricing reward-model inference and repeating matched-cost tests across models would establish the practical frontier.",
+        "zh": "最强费用对照只覆盖一种后端与基准，匹配扩展上限不等于匹配 token 或辅助调用。相对 mini-swe-agent，该方法费用约五倍、时间约 7.6 倍；独立采样在较低受测预算也胜出。编辑判断是，应计入奖励模型推理费用，并跨模型重复匹配费用评测，才能确立实践前沿。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      }
+    },
+    {
+      "id": "webprogrambench-v1",
+      "work_id": "arxiv:2612.44359",
+      "version": "v1",
+      "published": "2026-12-28",
+      "type": "paper",
+      "title": {
+        "en": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+        "zh": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?"
+      },
+      "byline": "Xuanwang Zhang; Yuteng Han; Xinyu Liu; Junze Zhu; Kaiyuan Peng; Yumeng Zhang; Kunze Meng; Yanquan Chen; Mingyu Pei; Zheng Ma; Lewei Lu; Zhen Wu; Xinyu Dai",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Nanjing University",
+            "zh": "南京大学"
+          },
+          {
+            "en": "SenseTime",
+            "zh": "商汤科技"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.44359v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44359v1#S4.T3",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44359v1#S1.F2",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44359v1#A3",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.44359",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.44359v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44359v1#A4.T11",
+          "label": {
+            "en": "Shared execution budget",
+            "zh": "共用执行预算"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Black-box reconstruction and cross-layer evaluation",
+            "zh": "图 2 · 黑盒重建与跨层评测"
+          },
+          "caption": {
+            "en": "Follow reference exploration into a deployable candidate, then inspect the interface, service and persistence checks together.",
+            "zh": "沿参考应用探索进入可部署候选，再结合界面、服务及持久化检查阅读。"
+          },
+          "alt": {
+            "en": "Follow reference exploration into a deployable candidate, then inspect the interface, service and persistence checks together.",
+            "zh": "沿参考应用探索进入可部署候选，再结合界面、服务及持久化检查阅读。"
+          },
+          "credit": {
+            "en": "Zhang et al., v1 Figure 2 · unmodified author PNG · CC BY 4.0",
+            "zh": "Zhang 等，v1 图 2 · 未修改作者 PNG · CC BY 4.0"
+          },
+          "asset": "webprogrambench-v1-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reconstruction across 40 applications",
+            "zh": "40 个应用的重建"
+          },
+          "caption": {
+            "en": "Test pass rate is averaged across applications; near-complete requires at least 95% on one application.",
+            "zh": "测试通过率跨应用平均；单应用达到至少 95% 才属近完整。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Cross-layer test pass rate",
+              "zh": "跨层测试通过率"
+            },
+            {
+              "en": "Near-complete applications",
+              "zh": "近完整应用"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT-6.3 Astra",
+                "zh": "GPT-6.3 Astra"
+              },
+              "values": [
+                "41.02%",
+                "0/40"
+              ]
+            },
+            {
+              "label": {
+                "en": "DeepSeek V4.1 Flash 1214",
+                "zh": "DeepSeek V4.1 Flash 1214"
+              },
+              "values": [
+                "26.82%",
+                "0/40"
+              ]
+            },
+            {
+              "label": {
+                "en": "Gemini 4 Neon",
+                "zh": "Gemini 4 Neon"
+              },
+              "values": [
+                "25.16%",
+                "0/40"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Opus 5",
+                "zh": "Claude Opus 5"
+              },
+              "values": [
+                "23.08%",
+                "0/40"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6.1 Sol",
+                "zh": "GPT-6.1 Sol"
+              },
+              "values": [
+                "19.23%",
+                "0/40"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Six-hour wall-clock limit; 600-second shell timeout; no explicit total token cap. Internet access remains enabled with source-code blocklists. The interface verifier uses OpenCode with DeepSeek-V4.1 Flash-1017 and thinking off. Test pass rate requires all selected layers to pass; assertion-level reward grants partial credit and is a different metric.",
+            "zh": "墙钟上限六小时，shell 超时 600 秒，没有明确总 token 上限。允许联网，但屏蔽参考源码。界面验证器使用 OpenCode 与关闭 thinking 的 DeepSeek-V4.1 Flash-1017。测试通过率要求全部选定层通过；断言级奖励给予部分分数，是不同指标。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Joint interface, service and persistence checks expose gaps in black-box application reconstruction.",
+        "zh": "界面、服务及持久化联合检查，揭示黑盒应用重建的缺口。"
+      },
+      "problem": {
+        "en": "A reconstructed application can look plausible while storing no data or replacing real services with mocks. Screenshot similarity and isolated tests can miss those shortcuts. webProgramBench asks agents to explore a live application and reproduce its behavior without reading its source.",
+        "zh": "重建应用可能外观可信，却未存储数据，或用模拟接口替代真实服务。截图相似度与孤立测试可能遗漏这些捷径。webProgramBench 要求智能体探索运行中的应用，并在不能阅读源码的条件下复现行为。"
+      },
+      "method": {
+        "en": "Forty applications across six domains provide black-box references. Five models use a common mini-swe-agent harness with Chrome DevTools MCP, isolated environments and six hours per task. The authors generate 14,302 reference-validated tests with 526,229 assertions, jointly checking interface, service and persistence; hidden evaluation tests are unavailable to the builders.",
+        "zh": "40 个跨六领域应用提供黑盒参考。五种模型使用共同的 mini-swe-agent、Chrome DevTools MCP、隔离环境及每题六小时预算。作者生成 14,302 项经参考应用验证的测试，含 526,229 项断言，联合检查界面、服务与持久化；构建者无法访问隐藏评测测试。"
+      },
+      "outcome": {
+        "en": "The authors report GPT-6.3 Astra’s highest mean cross-layer test pass rate at 41.02%, with the other models at 19.23–26.82%. None reaches the 95% near-complete threshold on any of the 40 applications. Across model results, interface-only evaluation averages 53.85% versus 27.06% for full joint verification, illustrating how omitted layers can accept incomplete behavior.",
+        "zh": "作者报告，GPT-6.3 Astra 的平均跨层测试通过率最高，为 41.02%，其余模型为 19.23–26.82%。五种模型在 40 个应用上均未达到 95% 的近完整阈值。跨模型结果中，仅界面评测平均为 53.85%，完整联合验证为 27.06%，说明遗漏层级可能接受不完整行为。"
+      },
+      "caveat": {
+        "en": "The benchmark checks behavioral rather than visual or runtime-performance equivalence, so passing would not establish stylistic similarity or scalability. Generated suites accept a minimum 70% validated execution coverage, leaving some planned behaviors untested, and interface verification uses an agent. Editorially, independent test audits, stricter coverage and repeated construction runs would test evaluator reliability and transfer.",
+        "zh": "基准检查行为等价，而非视觉或运行性能等价，因此通过也不能确立外观相似或可扩展性。生成测试套件接受至少 70% 的验证执行覆盖，部分计划行为仍未测试，界面验证也使用智能体。编辑判断是，需独立测试审查、更严格覆盖及重复构建，检验评测器可靠性与迁移。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      }
+    },
+    {
+      "id": "afterswe-v1",
+      "work_id": "arxiv:2612.41689",
+      "version": "v1",
+      "published": "2026-12-25",
+      "type": "paper",
+      "title": {
+        "en": "AfterSWE: What Coding Agents Leave Behind",
+        "zh": "AfterSWE: What Coding Agents Leave Behind"
+      },
+      "byline": "Xingdi Yuan; Zhengyan Shi",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "review"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Scalable Worlds",
+            "zh": "Scalable Worlds"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41689v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41689v1#S3.T1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41689v1#S3.F4",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41689v1#S4",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41689",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41689v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        },
+        {
+          "url": "https://scalableworlds.ai/research/afterswe/",
+          "label": {
+            "en": "Official report and original preview",
+            "zh": "官方报告与原始预览"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 4 · Passing patches and interface-change counts",
+            "zh": "图 4 · 通过补丁与接口变化数量"
+          },
+          "caption": {
+            "en": "Read the first five segments as passing patches separated by detected changes; later segments distinguish failed or broken outcomes.",
+            "zh": "前五段为按检测变化数量分组的通过补丁，后续段区分失败或损坏结果。"
+          },
+          "alt": {
+            "en": "Read the first five segments as passing patches separated by detected changes; later segments distinguish failed or broken outcomes.",
+            "zh": "前五段为按检测变化数量分组的通过补丁，后续段区分失败或损坏结果。"
+          },
+          "credit": {
+            "en": "Yuan and Shi, v1 Figure 4 · official author-hosted SVG",
+            "zh": "Yuan 与 Shi，v1 图 4 · 官方作者托管 SVG"
+          },
+          "preview_url": "https://scalableworlds.ai/research/afterswe/assets/figure-4.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Same delivery, different interface changes",
+            "zh": "相同交付，不同接口变化"
+          },
+          "caption": {
+            "en": "The last column is a count among 198 passing patches, not all 200 attempts.",
+            "zh": "末列为 198 个通过补丁中的计数，并非全部 200 次尝试。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Passing patches",
+              "zh": "通过补丁"
+            },
+            {
+              "en": "At least four changes",
+              "zh": "至少四项变化"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Haiku 5.5",
+                "zh": "Claude Haiku 5.5"
+              },
+              "values": [
+                "198/200",
+                "22/198 (11.1%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6.1 Sol",
+                "zh": "GPT-6.1 Sol"
+              },
+              "values": [
+                "198/200",
+                "50/198 (25.3%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Qwen3.8-Flash",
+                "zh": "Qwen3.8-Flash"
+              },
+              "values": [
+                "198/200",
+                "105/198 (53.0%)"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Reference results use 200 runs per system. Delivery means project tests pass; mean detected changes includes zero for broken tools. Probe-changed rates can include broken tools and use all runs, whereas the four-change counts below use only passing patches. These denominators must not be interchanged.",
+            "zh": "参考结果为每系统 200 次。交付表示通过项目测试；平均检测变化将损坏工具记为零。探针变化率可包含损坏工具并使用全部运行，下表四变化计数仅使用通过补丁。各分母不能互换。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Patches that pass tests can add several interface changes when a request leaves the solution open.",
+        "zh": "请求未限定方案时，通过测试的补丁仍可能引入多项接口变化。"
+      },
+      "problem": {
+        "en": "An open request to improve a command-line tool can be satisfied by adding options, changing defaults or combining both. Existing tests may accept those different contracts without showing what users must now maintain. AfterSWE measures the interface and existing-call changes that agents leave behind.",
+        "zh": "改进命令行工具的开放请求，可以通过添加选项、改变默认值或组合两者完成。既有测试可能接受不同契约，却不能显示用户此后需要维护什么。AfterSWE 测量智能体留下的接口及既有调用变化。"
+      },
+      "method": {
+        "en": "The screening covers 116 open requests across 29 projects and 4,640 runs from eight systems, with 1,840 narrow-request runs as a contrast. A closer reference set selects the 40 open requests most likely to elicit multiple changes. Each system then makes five attempts per request, with source and behavior probes counting detected changes and project tests defining delivery.",
+        "zh": "筛查覆盖 29 个项目的 116 个开放请求，以及八个系统的 4,640 次运行，并以 1,840 次窄请求运行为对照。更细的参考集选择最容易引发多项变化的 40 个开放请求。每系统每题尝试五次，以源码及行为探针计数检测到的变化，并由项目测试定义交付。"
+      },
+      "outcome": {
+        "en": "The authors observe at least two detected changes in 26% of open-request runs versus 0.5% of narrow-request runs, a 25.5-point difference across these screening populations. In the selected 40-request set, Haiku 5.5, GPT-6.1 Sol and Qwen3.8-Flash each deliver 198/200 passing patches, yet 22, 50 and 105 of those patches have at least four detected changes. Equal delivery counts therefore conceal substantial differences in the resulting interfaces.",
+        "zh": "作者在开放请求运行中观察到至少两项变化的比例为 26%，窄请求为 0.5%，两个筛查群体相差 25.5 个百分点。在选定 40 题中，Haiku 5.5、GPT-6.1 Sol、Qwen3.8-Flash 均交付 198/200 个通过补丁，但其中分别有 22、50、105 个含至少四项变化。因此，相同交付数掩盖了结果接口的明显差异。"
+      },
+      "caveat": {
+        "en": "The detailed set deliberately enriches requests that trigger multiple changes and does not estimate prevalence across typical coding work. Probes cover selected interface surfaces; a detected change is not automatically unwanted or defective. Editorially, maintainer judgments and maintenance-cost tracking would establish which changes create a real burden.",
+        "zh": "详细集合有意富集容易触发多项变化的请求，不能估计普通编程工作的发生率。探针覆盖选定接口表面，检测到变化也不自动表示不需要或有缺陷。编辑判断是，需维护者判断及维护费用跟踪，才能确立哪些变化造成实际负担。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "engineering-judgment-v1",
+      "work_id": "arxiv:2612.42393",
+      "version": "v1",
+      "published": "2026-12-25",
+      "type": "paper",
+      "title": {
+        "en": "Teaching Coding Agents Engineering Judgment",
+        "zh": "Teaching Coding Agents Engineering Judgment"
+      },
+      "byline": "Sushant Mehta; Nick Heiner; Edwin Chen",
+      "topics": [
+        "training",
+        "code-quality",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Surge AI",
+            "zh": "Surge AI"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.42393v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.42393v1#S5.T2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.42393v1#page=2",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.42393v1#S8",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.42393",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.42393v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Base and trained model pass@1",
+            "zh": "图 1 · 基础与训练模型的 pass@1"
+          },
+          "caption": {
+            "en": "Compare blue with orange within each benchmark; bold labels are percentage-point gains, not relative percentages.",
+            "zh": "在每个基准内比较蓝色与橙色；粗体标注为百分点增益，并非相对百分比。"
+          },
+          "alt": {
+            "en": "Compare blue with orange within each benchmark; bold labels are percentage-point gains, not relative percentages.",
+            "zh": "在每个基准内比较蓝色与橙色；粗体标注为百分点增益，并非相对百分比。"
+          },
+          "credit": {
+            "en": "Mehta et al., v1 Figure 1 · original PDF rendered · CC BY 4.0",
+            "zh": "Mehta 等，v1 图 1 · 原始 PDF 渲染 · CC BY 4.0"
+          },
+          "asset": "engineering-judgment-v1-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Pass@1 before and after rubric-reward training",
+            "zh": "细则奖励训练前后的 pass@1"
+          },
+          "caption": {
+            "en": "Full benchmark results; paired analysis uses smaller subsets.",
+            "zh": "完整基准结果，配对分析使用较小子集。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Base",
+              "zh": "基础"
+            },
+            {
+              "en": "Trained",
+              "zh": "训练后"
+            },
+            {
+              "en": "Gain",
+              "zh": "增益"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "sudo L7 · 60 tasks",
+                "zh": "sudo L7 · 60 题"
+              },
+              "values": [
+                "14.4%",
+                "30.3%",
+                "+15.9 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "Terminal-Bench 4 · 66 tasks",
+                "zh": "Terminal-Bench 4 · 66 题"
+              },
+              "values": [
+                "34.8%",
+                "59.1%",
+                "+24.3 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "DeepSWE · 113 tasks",
+                "zh": "DeepSWE · 113 题"
+              },
+              "values": [
+                "66.9%",
+                "75.2%",
+                "+8.3 pp"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Full benchmark sizes are sudo L7 60, Terminal-Bench 4 66 and DeepSWE 113 tasks. Paired first-attempt analysis uses 57 and 112 tasks for the latter two. DeepSWE and Terminal-Bench use mini-SWE-agent 2.4.6, also used in training; sudo L7 uses OpenCode. Passing sudo L7 requires every gating rubric criterion; external benchmarks use their tests or verifier.",
+            "zh": "完整基准规模为 sudo L7 60 题、Terminal-Bench 4 66 题、DeepSWE 113 题。后两者的首次尝试配对分析使用 57 与 112 题。DeepSWE 和 Terminal-Bench 使用训练时也采用的 mini-SWE-agent 2.4.6，sudo L7 使用 OpenCode。sudo L7 通过要求全部门槛细则通过，外部基准采用各自测试或验证器。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Rubric-reward post-training improves the tested model on judgment and external executable benchmarks.",
+        "zh": "评分细则奖励后训练，改善受测模型的判断力及外部可执行评测结果。"
+      },
+      "problem": {
+        "en": "Passing tests need not show that an agent questioned an unconfirmed requirement, covered the whole request or checked its completion claim. Those decisions affect whether a patch is useful even when it compiles. The study tests whether expert-written rubrics can train such engineering judgment.",
+        "zh": "通过测试未必说明智能体质疑了未经确认的要求、覆盖完整请求，或核实完成声明。这些决策影响补丁是否有用，即使它能编译。研究检验专家编写的细则能否训练这类工程判断。"
+      },
+      "method": {
+        "en": "Professional engineers construct 2,209 single-request tasks on 73 codebases, with 1,838 prepared for training. An agentic grader inspects transcripts and can run code, supplying severity-weighted rubric rewards. Forty reinforcement-learning updates train a rank-32 LoRA adapter on GLM-5.3; the base and trained model are then compared on held-out sudo L7, Terminal-Bench 4 and DeepSWE.",
+        "zh": "专业工程师在 73 个代码库构建 2,209 个单请求任务，其中 1,838 个用于训练准备。智能体评分器检查记录并可运行代码，提供按严重程度加权的细则奖励。在 GLM-5.3 上以 40 次强化学习更新训练 rank-32 LoRA，再在留出的 sudo L7、Terminal-Bench 4 及 DeepSWE 比较基础与训练模型。"
+      },
+      "outcome": {
+        "en": "The authors report pass@1 rising from 14.4% to 30.3% on sudo L7, 34.8% to 59.1% on Terminal-Bench 4, and 66.9% to 75.2% on DeepSWE. On the 57 Terminal-Bench tasks with paired transcripts, the trained model gains 17 tasks and loses one, with exact McNemar p=0.00014. The 24.3-point aggregate Terminal-Bench gain and 28.1-point paired-subset gain use different denominators.",
+        "zh": "作者报告 pass@1 在 sudo L7 从 14.4% 升至 30.3%，Terminal-Bench 4 从 34.8% 升至 59.1%，DeepSWE 从 66.9% 升至 75.2%。在有配对记录的 57 个 Terminal-Bench 任务上，训练模型新增通过 17 题、失去一题，精确 McNemar p=0.00014。总体 Terminal-Bench 的 24.3 个百分点增益与配对子集的 28.1 个百分点使用不同分母。"
+      },
+      "caveat": {
+        "en": "The comparison studies one base model and one training run, without isolating the contributions of rubric content, task distribution and reinforcement learning. Most codebases in the dataset are privately licensed, limiting fully public inspection. Editorially, independent replication and matched training ablations would test whether the reward design causes the transfer gains.",
+        "zh": "对照研究一种基础模型及一次训练运行，未分离细则内容、任务分布与强化学习各自贡献。数据集中大多数代码库采用私有许可，限制完整公开检查。编辑判断是，需独立复现与匹配训练消融，检验奖励设计是否导致迁移增益。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "sos-v1",
+      "work_id": "arxiv:2612.41716",
+      "version": "v1",
+      "published": "2026-12-25",
+      "type": "paper",
+      "title": {
+        "en": "Solo or Spawn: Do Coding Agents Delegate When It Pays Off?",
+        "zh": "Solo or Spawn: Do Coding Agents Delegate When It Pays Off?"
+      },
+      "byline": "Xingdi Yuan; Zhengyan Shi",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Scalable Worlds",
+            "zh": "Scalable Worlds"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41716v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41716v1#S3",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41716v1#S1.F1",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41716v1#S5",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41716",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41716v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        },
+        {
+          "url": "https://scalableworlds.ai/research/sos/",
+          "label": {
+            "en": "Official report and original preview",
+            "zh": "官方报告与原始预览"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Completion, delegation and unused efficiency",
+            "zh": "图 1 · 完成、委派与未利用的效率"
+          },
+          "caption": {
+            "en": "Green earns credit; blue is the efficiency deduction and orange denotes incomplete repair. A higher score does not mean lower absolute cost.",
+            "zh": "绿色为得分，蓝色为效率扣分，橙色为未完成修复。更高分不代表绝对费用更低。"
+          },
+          "alt": {
+            "en": "Green earns credit; blue is the efficiency deduction and orange denotes incomplete repair. A higher score does not mean lower absolute cost.",
+            "zh": "绿色为得分，蓝色为效率扣分，橙色为未完成修复。更高分不代表绝对费用更低。"
+          },
+          "credit": {
+            "en": "Yuan and Shi, v1 Figure 1 · official author-hosted SVG",
+            "zh": "Yuan 与 Shi，v1 图 1 · 官方作者托管 SVG"
+          },
+          "preview_url": "https://scalableworlds.ai/research/sos/assets/figure-1.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Same-system efficiency contrasts",
+            "zh": "同系统效率对照"
+          },
+          "caption": {
+            "en": "Opus 5.5; record time differs from measured waiting time.",
+            "zh": "Opus 5.5；记录时间不同于实测等待时间。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Comparison",
+              "zh": "比较"
+            },
+            {
+              "en": "Reported result",
+              "zh": "报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "black, ten bugs",
+                "zh": "black，十缺陷"
+              },
+              "values": [
+                "FREE → SPAWN",
+                "855 → 387 s record time / 记录秒数"
+              ]
+            },
+            {
+              "label": {
+                "en": "Explicit delegation request",
+                "zh": "明确委派请求"
+              },
+              "values": [
+                "FREE → ASKED",
+                "Clear elapsed-time reduction on 1/3 tasks / 仅 1/3 题明确减少实际等待"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Main efficiency scores compare each system with its own successful alternatives, not with faster competitors. FREE has five attempts per task and each reference has three. Record time preserves logged overlap with fixed call and command speeds; infrastructure is excluded. Codex’s request-only delegation instruction is removed in FREE.",
+            "zh": "主效率评分比较同一系统成功的替代策略，并非与更快的竞争系统比较。FREE 每题五次，各参考策略三次。记录时间以固定调用及命令速度保留日志重叠，不含基础设施。FREE 移除了 Codex 仅按请求委派的指令。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Completing every repair can still leave substantial savings from a different division of work.",
+        "zh": "即使每次都完成修复，换一种分工仍可能显著节省时间或模型费用。"
+      },
+      "problem": {
+        "en": "A parent agent can work alone, delegate independent repairs, or waste calls by assigning work that one edit would finish. Task pass rates do not show whether that division was efficient. Solo or Spawn compares the chosen strategy with alternatives for the same model and harness.",
+        "zh": "主智能体可以独立工作、委派独立修复，也可能把一次编辑即可完成的工作拆分而浪费调用。任务通过率不能说明分工是否高效。Solo or Spawn 将自主选择的策略与相同模型及框架的替代策略比较。"
+      },
+      "method": {
+        "en": "Fifteen tasks combine bugs from four Python projects, including a one-command repair trap. Eight systems run FREE five times per task and SOLO and fixed-split SPAWN three times each. FREE and SOLO share four cores; SPAWN gives each of four workers four cores, so the main score uses replayed record time, while a separate ASKED condition holds the shared CPU budget fixed.",
+        "zh": "15 个任务组合四个 Python 项目的缺陷，含一次命令即可修复的陷阱。八个系统在每题运行五次自主 FREE，以及各三次独立 SOLO 与固定分工 SPAWN。FREE 与 SOLO 共用四核，SPAWN 给四名工作者各四核，因此主评分采用回放记录时间，另用 ASKED 条件固定共享 CPU 预算。"
+      },
+      "outcome": {
+        "en": "The authors find five systems completing every FREE repair; each has at least one task where an alternative halves mean record time or model cost without increasing the other. On the ten-bug black bundle, Opus 5.5 takes 855 seconds in FREE versus 387 in SPAWN at similar cost, a 54.7% reduction in record time. Explicit requests induce delegation on all three tested Opus tasks, but clearly reduce actual waiting time on only one.",
+        "zh": "作者发现五个系统完成全部 FREE 修复；每个系统至少有一题可由替代策略将平均记录时间或模型费用减半，同时不增加另一项。在 black 十缺陷任务中，Opus 5.5 的 FREE 为 855 秒，SPAWN 为 387 秒，费用相近，记录时间减少 54.7%。明确要求委派使 Opus 在受测三题均委派，但仅一题的实际等待时间明确缩短。"
+      },
+      "caveat": {
+        "en": "Tasks are few, share some bugs and may contain familiar upstream fixes. Replayed time removes contention in test execution, but cannot remove the extra cores’ influence on what workers choose to do; model cost also omits infrastructure. Editorially, broader unseen tasks under equal total resources and measured elapsed time would test practical savings.",
+        "zh": "任务数量少，部分共享缺陷，且上游修复可能已被模型见过。回放时间消除了测试执行争用，却不能消除额外核心对工作者决策的影响；模型费用也不含基础设施。编辑判断是，应在更广的未见任务上固定总资源并测量实际等待时间，检验实践收益。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "smat-v1",
+      "work_id": "arxiv:2612.34628",
+      "version": "v1",
+      "published": "2026-12-21",
+      "type": "paper",
+      "title": {
+        "en": "Self-Managing Agent Teams Achieve Collective Intelligence",
+        "zh": "Self-Managing Agent Teams Achieve Collective Intelligence"
+      },
+      "byline": "Xinglang Zhang; Hang Li; Donglin Bai; Yiqiu Guo; Xueting Han; Jing Bai",
+      "topics": [
+        "long-horizon",
+        "harnesses",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          },
+          {
+            "en": "Microsoft Research Asia",
+            "zh": "微软亚洲研究院"
+          },
+          {
+            "en": "Fudan University",
+            "zh": "复旦大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.34628v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34628v1#S3.T1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34628v1#S3.F3",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34628v1#S7",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.34628",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.34628v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · Program reconstruction versus token cost",
+            "zh": "图 3 · 程序重建与 token 费用"
+          },
+          "caption": {
+            "en": "Compare each program’s curve with its independent-run union. Blue dots mark hours 1, 2 and 3, with the final point circled; the last panel averages all five programs.",
+            "zh": "逐程序比较曲线与独立运行并集。蓝点标注第 1、2、3 小时，末点加圈；最后面板平均全部五个程序。"
+          },
+          "alt": {
+            "en": "Compare each program’s curve with its independent-run union. Blue dots mark hours 1, 2 and 3, with the final point circled; the last panel averages all five programs.",
+            "zh": "逐程序比较曲线与独立运行并集。蓝点标注第 1、2、3 小时，末点加圈；最后面板平均全部五个程序。"
+          },
+          "credit": {
+            "en": "Zhang et al., v1 Figure 3 · original author-hosted SVG",
+            "zh": "Zhang 等，v1 图 3 · 作者托管原始 SVG"
+          },
+          "preview_url": "https://arxiv.org/html/2612.34628v1/acc-cost.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "ProgramBench aggregate comparisons",
+            "zh": "ProgramBench 汇总对照"
+          },
+          "caption": {
+            "en": "Five hardest programs; costs sum across programs. Rows use different time or selection conditions.",
+            "zh": "最难五个程序；费用跨程序求和。各行时间或选择条件不同。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Mean test pass rate",
+              "zh": "平均测试通过率"
+            },
+            {
+              "en": "Total token cost",
+              "zh": "总 token 费用"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Agensh 32, 3 h",
+                "zh": "Agensh 32，三小时"
+              },
+              "values": [
+                "64.14%",
+                "$3,051"
+              ]
+            },
+            {
+              "label": {
+                "en": "SMAT, 3 h",
+                "zh": "SMAT，三小时"
+              },
+              "values": [
+                "73.05%",
+                "$1,731"
+              ]
+            },
+            {
+              "label": {
+                "en": "Independent union@16",
+                "zh": "独立并集@16"
+              },
+              "values": [
+                "63.04%",
+                "$1,861"
+              ]
+            },
+            {
+              "label": {
+                "en": "SMAT within union budget",
+                "zh": "SMAT 在并集预算内"
+              },
+              "values": [
+                "71.40%",
+                "$1,207"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 1 macro-averages five program pass rates and sums listed token costs. Three-hour SMAT is compared with three-hour Agensh N=32; within-budget checkpoints are a different comparison. ProgramBench has no Internet access. SWE-sweep uses GPT-6.1-sol xhigh and published baselines, and is not pooled into the reconstruction percentages.",
+            "zh": "表 1 对五个程序通过率取宏平均，并汇总所列 token 费用。三小时 SMAT 与三小时 Agensh N=32 比较；预算内检查点是另一个对照。ProgramBench 禁止联网。SWE-sweep 使用 GPT-6.1-sol xhigh 与已发表基线，不并入重建百分比。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Giving team members authority to recruit and curate shared context improves the reported long-horizon reconstruction results.",
+        "zh": "赋予团队成员招募及维护共享上下文的权限，改善了所报告的长程重建结果。"
+      },
+      "problem": {
+        "en": "A fixed team cannot add help when it discovers new work, while a single lead can become a coordination bottleneck. Long software rebuilds also leave shared notes stale as dependencies change. SMAT tests whether members managing both team structure and shared context outperform fixed teams and independent runs.",
+        "zh": "固定团队发现新工作时不能增加帮助，单一负责人也可能成为协调瓶颈。长程软件重建中，依赖变化还会使共享笔记过时。SMAT 检验成员共同管理团队结构与共享上下文，能否超过固定团队及独立运行。"
+      },
+      "method": {
+        "en": "Any member can recruit, pause, resume or retire peers and update the shared board; recruits receive the same authority. The study compares the five hardest ProgramBench reconstructions, 948 SWE-sweep bugs and 56 Terminal-Bench 4.1 tasks. ProgramBench uses GPT-6.2-sol through Copilot at high effort, with three-hour SMAT, fixed-team and independent runs plus longer single-agent and lead-agent baselines.",
+        "zh": "任一成员可招募、暂停、恢复或退出同伴，并更新共享看板；新成员获得相同权限。研究比较 ProgramBench 最难五个重建任务、948 个 SWE-sweep 缺陷及 56 个 Terminal-Bench 4.1 任务。ProgramBench 使用 Copilot 中 high 强度 GPT-6.2-sol，SMAT、固定团队及独立运行各三小时，另设更长的单智能体及负责人基线。"
+      },
+      "outcome": {
+        "en": "On the five ProgramBench programs, the authors report a mean hidden-test pass rate of 73.05% for three-hour SMAT versus 64.14% for 32-agent Agensh, a gain of 8.91 points. Total listed token cost is $1,731 versus $3,051, or 43.3% lower. In a separate per-task cost-capped comparison, SMAT reaches 71.40% versus the 63.04% union of 16 independent runs; that union pools test successes and is not one deployable program.",
+        "zh": "在五个 ProgramBench 程序上，作者报告三小时 SMAT 的平均隐藏测试通过率为 73.05%，32 智能体 Agensh 为 64.14%，相差 8.91 个百分点。所列总 token 费用为 1,731 与 3,051 美元，减少 43.3%。在另一个逐题费用封顶对照中，SMAT 为 71.40%，16 次独立运行的测试成功并集为 63.04%；该并集合并测试成功，并非一个可部署程序。"
+      },
+      "caveat": {
+        "en": "The main reconstruction evidence covers five selected difficult programs, and the GROMACS specification contains a reported flaw. Team management and shared-context management change together, so the headline comparison alone cannot isolate either mechanism. Editorially, repeated equal-resource evaluations on broader repositories and separate interventions would strengthen causal and cost claims.",
+        "zh": "主要重建证据覆盖五个筛选出的困难程序，GROMACS 规范存在作者报告的问题。团队管理与共享上下文管理同时变化，单靠主对照不能分离两者机制。编辑判断是，应在更广仓库上重复等资源评测，并分别干预各机制，以增强因果与费用结论。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "autose-v1",
+      "work_id": "arxiv:2612.41927",
+      "version": "v1",
+      "published": "2026-12-25",
+      "type": "paper",
+      "title": {
+        "en": "AutoSE: A Local-First Software Engineering Agent for Small Open-Weight Models",
+        "zh": "AutoSE: A Local-First Software Engineering Agent for Small Open-Weight Models"
+      },
+      "byline": "Aviral Gupta; Arihant Tripathy; Ch Pavan Harshit; Aneesh Sambu; Karthik Vaidhyanathan",
+      "topics": [
+        "harnesses",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "International Institute of Information Technology Hyderabad",
+            "zh": "海得拉巴国际信息技术学院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41927v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41927v1#S3.T1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41927v1#S2.F1",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41927v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41927",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41927v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Local runtime and completion checks",
+            "zh": "图 1 · 本地运行时与完成检查"
+          },
+          "caption": {
+            "en": "Follow interface A into request routing B, ordered workflow stages C and the local inference runtime D.",
+            "zh": "沿接口 A 查看请求路由 B、按序执行的流程阶段 C，以及本地推理运行时 D。"
+          },
+          "alt": {
+            "en": "Follow interface A into request routing B, ordered workflow stages C and the local inference runtime D.",
+            "zh": "沿接口 A 查看请求路由 B、按序执行的流程阶段 C，以及本地推理运行时 D。"
+          },
+          "credit": {
+            "en": "Gupta et al., v1 Figure 1 · unmodified author SVG · CC BY 4.0",
+            "zh": "Gupta 等，v1 图 1 · 未修改作者 SVG · CC BY 4.0"
+          },
+          "asset": "autose-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Complete repairs versus partial test progress",
+            "zh": "完整修复与部分测试进展"
+          },
+          "caption": {
+            "en": "SWE-rebench column uses 84 runs per agent. DeepSWE uses 20 tasks and none is fully resolved.",
+            "zh": "SWE-rebench 列为每框架 84 次。DeepSWE 含 20 题，均未完整解决。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "SWE-rebench resolved runs",
+              "zh": "SWE-rebench 解决次数"
+            },
+            {
+              "en": "DeepSWE F2P tests",
+              "zh": "DeepSWE F2P 测试"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "AutoSE",
+                "zh": "AutoSE"
+              },
+              "values": [
+                "4/84",
+                "297/1,020 (29.1%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "mini-swe-agent",
+                "zh": "mini-swe-agent"
+              },
+              "values": [
+                "6/84",
+                "0/1,020 (0.0%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "OpenHands",
+                "zh": "OpenHands"
+              },
+              "values": [
+                "3/84",
+                "19/1,020 (1.9%)"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "SWE-rebench June 2026 has 42 tasks from 31 repositories. Gemma 4 12B and Qwen3.5 9B are 4-bit, served by llama.cpp with 128K context and thinking off on the same 48 GB GPU. AutoSE 0.2.1, mini-swe-agent 2.4.6 and OpenHands SDK 1.55.1 produce 252 total runs. DeepSWE uses AutoSE 0.2.5 and Qwen3.8 27B, grades committed work and has 20 tasks with 1,020 F2P tests.",
+            "zh": "2026 年 6 月 SWE-rebench 含 31 个仓库的 42 题。Gemma 4 12B 与 Qwen3.5 9B 均为 4-bit，由 llama.cpp 提供 128K 窗口、关闭 thinking，使用同一 48 GB GPU。AutoSE 0.2.1、mini-swe-agent 2.4.6、OpenHands SDK 1.55.1 共形成 252 次运行。DeepSWE 使用 AutoSE 0.2.5 与 Qwen3.8 27B，评测提交的工作，20 题共 1,020 项 F2P 测试。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A local-first harness improves partial long-horizon test coverage, while complete task resolution remains low.",
+        "zh": "本地优先框架改善长程任务的部分测试覆盖，但完整任务解决率仍低。"
+      },
+      "problem": {
+        "en": "Small local models may produce malformed tool calls, overstate completion or lose history when a runtime serves a smaller context window. Those failures can make a hosted-model harness unreliable on a developer’s own machine. AutoSE tests a workflow that measures runtime limits and checks completion outside the model.",
+        "zh": "小型本地模型可能生成错误工具调用、夸大完成情况，或因运行时实际上下文窗口较小而丢失历史。这些失败可能使面向托管模型的框架在开发者本机上不可靠。AutoSE 检验测量运行时限制、在模型外检查完成情况的流程。"
+      },
+      "method": {
+        "en": "AutoSE discovers local runtimes, budgets the served context, routes tasks to workflows of different depth and uses an externally parsed requirements ledger. A 42-task SWE-rebench comparison holds models, hardware, instructions and a three-hour limit fixed across three agents. A separate 20-task DeepSWE subset uses Qwen3.8 27B, and 21 course participants try local models on their own computers.",
+        "zh": "AutoSE 发现本地运行时、按实际窗口分配上下文、按任务选择不同深度流程，并使用外部解析的需求账本。42 题 SWE-rebench 对照在三个框架间固定模型、硬件、指令及三小时限制。另一组 20 题 DeepSWE 子集使用 Qwen3.8 27B；21 位课程参与者另在本机试用本地模型。"
+      },
+      "outcome": {
+        "en": "On 84 SWE-rebench model-task runs, the authors report 4 resolved runs for AutoSE, 6 for mini-swe-agent and 3 for OpenHands. On DeepSWE, AutoSE passes 297/1,020 target tests (29.1%), versus 0 and 19/1,020 (1.9%), but no agent fully resolves a task. The second finding is partial test progress, not a 29.1% task success rate or an established overall ranking.",
+        "zh": "在 84 个 SWE-rebench 模型与任务组合中，作者报告 AutoSE 解决四次，mini-swe-agent 六次，OpenHands 三次。在 DeepSWE 上，AutoSE 通过 1,020 项目标测试中的 297 项，即 29.1%，两基线为零及 19/1,020，即 1.9%，但三个框架均未完整解决任务。后一结果是部分测试进展，并非 29.1% 的任务成功率，也未确立总体排名。"
+      },
+      "caveat": {
+        "en": "Each task is run once, only one local runtime is tested and resolution depends on the task tests. DeepSWE uses a small subset, and the user study recruits students from the authors’ course, which can bias perceived usefulness. Editorially, repeated runs across runtimes and independent professional users would test reliability and developer benefit.",
+        "zh": "每题仅运行一次，只测试一种本地运行时，解决标准依赖任务测试。DeepSWE 仅用小子集，用户研究招募作者课程学生，可能影响感知有用性。编辑判断是，应跨运行时重复运行，并招募独立专业用户，检验可靠性与开发者收益。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 74,
+        "rationale": {
+          "en": "Matched local models and explicit target-test counts support partial-progress findings. Few resolved tasks, one run per task and student recruitment restrict rankings and user conclusions.",
+          "zh": "匹配本地模型及明确目标测试计数支持部分进展结论。已解决任务少、每题一次运行及学生招募限制排名和用户结论。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "intent-debt-v1",
+      "work_id": "arxiv:2612.41683",
+      "version": "v1",
+      "published": "2026-12-25",
+      "type": "paper",
+      "title": {
+        "en": "Intent Debt Paid, Cognitive Debt Remains: An Empirical Study of Developer Understanding and Intent Traceability in Pre-Coding Review for LLM Coding Agents",
+        "zh": "Intent Debt Paid, Cognitive Debt Remains: An Empirical Study of Developer Understanding and Intent Traceability in Pre-Coding Review for LLM Coding Agents"
+      },
+      "byline": "Haotian Liu; Mingyue Zhang; Nianyu Li; Jialong Li",
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Xiamen University",
+            "zh": "厦门大学"
+          },
+          {
+            "en": "Southwest University",
+            "zh": "西南大学"
+          },
+          {
+            "en": "Zhongguancun Lab",
+            "zh": "中关村实验室"
+          },
+          {
+            "en": "Waseda University",
+            "zh": "早稻田大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41683v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41683v1#S4",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41683v1#S3.F1",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41683v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41683",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41683v1",
+          "label": {
+            "en": "Covered v1 PDF",
+            "zh": "所采用 v1 PDF"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Review and evidence chain",
+            "zh": "图 1 · 审查与证据链"
+          },
+          "caption": {
+            "en": "Follow the Records-2 loop, then distinguish the human-review study from the coding-attempt analysis. The code excerpt is schematic.",
+            "zh": "沿 Records-2 循环阅读，再区分人工审查研究与编程尝试分析；代码片段为示意。"
+          },
+          "alt": {
+            "en": "Follow the Records-2 loop, then distinguish the human-review study from the coding-attempt analysis. The code excerpt is schematic.",
+            "zh": "沿 Records-2 循环阅读，再区分人工审查研究与编程尝试分析；代码片段为示意。"
+          },
+          "credit": {
+            "en": "Liu et al., v1 Figure 1 · original author-hosted PNG",
+            "zh": "Liu 等，v1 图 1 · 作者托管原始 PNG"
+          },
+          "preview_url": "https://arxiv.org/html/2612.41683v1/Fig1.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Understanding before and after review",
+            "zh": "审查前后的理解"
+          },
+          "caption": {
+            "en": "Eight participants per group; unadjusted means.",
+            "zh": "每组八人，未调整均值。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "PRE accuracy",
+              "zh": "前测准确率"
+            },
+            {
+              "en": "POST accuracy",
+              "zh": "后测准确率"
+            },
+            {
+              "en": "Difference",
+              "zh": "差值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "FreeChat-2",
+                "zh": "FreeChat-2"
+              },
+              "values": [
+                "62.5%",
+                "72.2%",
+                "+9.7 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "Records-1",
+                "zh": "Records-1"
+              },
+              "values": [
+                "54.2%",
+                "62.5%",
+                "+8.3 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "Records-2",
+                "zh": "Records-2"
+              },
+              "values": [
+                "51.4%",
+                "83.3%",
+                "+31.9 pp"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Records-2 is two source-linked rounds, Records-1 one, and FreeChat-2 two prose rounds. Each group has eight participants. PRE/POST means and persistent-error confidence use different subsets; 504 coding attempts are not 504 human participants. The 17.2-point contrast uses HC3 uncertainty and adjusts for PRE accuracy and schedule.",
+            "zh": "Records-2 为两轮源码关联，Records-1 为一轮，FreeChat-2 为两轮文本，每组八人。前后测均值与持续错误信心使用不同子集；504 次编程尝试不等于 504 位参与者。17.2 个百分点对照采用 HC3 不确定性，并调整前测及时间安排。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A nearly complete written account can coexist with persistent developer misunderstanding and rising confidence.",
+        "zh": "近乎完整的书面说明，仍可能与持续的开发者误解及上升的信心并存。"
+      },
+      "problem": {
+        "en": "Before code is written, a developer can review an agent’s interpretation and add missing constraints. A better document need not mean the developer can correctly predict behavior. This study separates explicit intent in the account from understanding, then traces requests into patches and tests.",
+        "zh": "编写代码前，开发者可审查智能体的理解并补充约束。但文档改善不等于开发者能正确预测行为。研究区分说明中的明确意图与人的理解，并跟踪请求如何进入补丁和测试。"
+      },
+      "method": {
+        "en": "Twenty-four participants each review three tasks in one of three eight-person workflows: two prose rounds, one source-linked round, or two source-linked rounds. PRE and POST questions measure understanding, while saved revisions measure which rules are stated. A separate analysis follows 504 coding attempts across ten tasks and three models; workflow assignment is deterministic rather than randomized.",
+        "zh": "24 位参与者各审查三题，分入三个各八人的流程：两轮文本、一轮源码关联说明、两轮源码关联说明。前后测问题衡量理解，保存的修订衡量规则是否写明。另一分析跟踪十题及三模型的 504 次编程尝试；流程为确定性分配而非随机分组。"
+      },
+      "outcome": {
+        "en": "In the two-round source-linked group, the authors report accuracy rising from 51.4% to 83.3%, while final accounts fully state 70/72 assessed constraints. Eleven answer pairs remain wrong twice, including ten whose rule is fully stated; confidence on those eleven rises from 31.2% to 55.6%. The adjusted accuracy contrast against two prose rounds is 17.2 points with a 95% interval of [−6.0, 40.5], so a causal superiority claim is not established.",
+        "zh": "在两轮源码关联组，作者报告准确率从 51.4% 升至 83.3%，最终说明完整写出 72 项受测约束中的 70 项。11 对答案两次均错误，其中十对对应规则已完整写出；这 11 对答案的信心从 31.2% 升至 55.6%。相对两轮文本组，调整后的准确率差为 17.2 个百分点，95% 区间 [−6.0, 40.5]，尚未确立因果优越性。"
+      },
+      "caveat": {
+        "en": "There are eight participants per workflow, baseline abilities differ, and the adjusted interval includes zero. The within-session questions do not measure later maintenance or rework; constraint-to-test mappings also lack independent human validation. Editorially, randomized replication with delayed understanding tests and observed patch decisions would test whether better accounts reduce practical errors.",
+        "zh": "每流程仅八人，基线能力不同，调整后区间包含零。会话内问题未衡量后续维护或返工，约束到测试的映射也缺独立人工验证。编辑判断是，应随机重复实验，加入延迟理解测试及实际补丁决策，检验更好说明能否减少实践错误。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 74,
+        "rationale": {
+          "en": "Saved revisions, paired answers and patch tracing distinguish written intent from understanding. Small nonrandom groups and imprecise adjusted effects limit intervention claims.",
+          "zh": "保存修订、配对答案及补丁跟踪区分书面意图与理解。小规模非随机组及不精确调整效应限制干预结论。"
+        }
+      },
+      "backfill": "discovery"
+    }
+  ]
+}

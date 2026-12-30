@@ -2,8 +2,8 @@
   "date": "2026-12-24",
   "window_start": "2026-12-22",
   "intro": {
-    "en": "Two studies ask where a passing patch stops telling the whole story. Compare strict task acceptance with partial functional credit, then see how stale documentation changes the path to a passing solution.",
-    "zh": "两项研究考察通过测试还有哪些信息看不见。先对照严格任务验收与部分功能分，再看过期文档如何改变做出通过补丁的过程。"
+    "en": "Research edition for 2026-12-24 with 7 studies on programming agents and software engineering. Read each result with its evaluation setting, original publication date and evidence limits.",
+    "zh": "2026-12-24 编程智能体研究日报，收录 7 项研究。请结合每项结果的评测设置、原始发表日期与证据局限阅读。"
   },
   "briefing": [
     {
@@ -43,6 +43,72 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "What counts as completed work",
+        "zh": "什么算完成工作"
+      },
+      "summary": {
+        "en": "Compare interdependent requirements, jointly functional and secure patches, and observed review processes.",
+        "zh": "对照相互依赖的需求、功能与安全共同通过的补丁，以及观察到的审阅流程。"
+      },
+      "links": [
+        {
+          "id": "deepswe-pro-v1",
+          "label": {
+            "en": "Complete requirements",
+            "zh": "完整需求"
+          }
+        },
+        {
+          "id": "purpagent-v1",
+          "label": {
+            "en": "Integrated security review",
+            "zh": "纳入安全审查"
+          }
+        },
+        {
+          "id": "review-generations-v2",
+          "label": {
+            "en": "Review collaboration",
+            "zh": "审阅协作"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Reducing the cost of evaluation",
+        "zh": "降低评测开销"
+      },
+      "summary": {
+        "en": "Follow indexed file finding, shared task environments and filtering before expensive verification.",
+        "zh": "查看索引查找文件、共享任务环境及昂贵验证之前的筛选。"
+      },
+      "links": [
+        {
+          "id": "codenib-v3",
+          "label": {
+            "en": "File finding",
+            "zh": "查找文件"
+          }
+        },
+        {
+          "id": "change2task-v4",
+          "label": {
+            "en": "Shared task builds",
+            "zh": "共享任务构建"
+          }
+        },
+        {
+          "id": "latentsift-v2",
+          "label": {
+            "en": "Verification tokens",
+            "zh": "验证 token"
+          }
+        }
+      ]
     }
   ],
   "items": [
@@ -55,7 +121,7 @@
         "en": "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?",
         "zh": "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?"
       },
-      "published": "2026-12-23",
+      "published": "2026-12-22",
       "byline": "Yuanyi Wang et al.",
       "topics": [
         "benchmarks",
@@ -112,6 +178,20 @@
           "label": {
             "en": "Figure 3 · Task structure",
             "zh": "图 3 · 任务结构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.37611",
+          "label": {
+            "en": "First submission and version history",
+            "zh": "首次提交与版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.37611v1",
+          "label": {
+            "en": "Covered submission history",
+            "zh": "采用版本提交历史"
           }
         }
       ],
@@ -217,6 +297,26 @@
             "en": "Table 2 defines a qualifying submission as passing all regression checks and at least 90% of functional checks. The 130 jointly qualifying tasks are a selected subset of the 227 official tasks.",
             "zh": "表 2 将通过所有回归测试且功能测试通过率至少为 90% 的提交定义为达到门槛。四个模型均达标的 130 道题是 227 道官方任务的子集。"
           }
+        },
+        {
+          "label": {
+            "en": "Publication dates",
+            "zh": "发表日期"
+          },
+          "detail": {
+            "en": "arXiv records first submission on December 22, 2026. The listing announcement is December 23. The card records the first-submission date.",
+            "zh": "arXiv 首次提交为 2026 年 12 月 22 日，列表公告为 12 月 23 日。卡片记录首次提交日期。"
+          }
+        },
+        {
+          "label": {
+            "en": "Publication chronology",
+            "zh": "发表时间线"
+          },
+          "detail": {
+            "en": "The covered v1 was first submitted to arXiv at 2026-12-22T18:06:18Z (UTC). The original submission date is distinct from the Shanghai calendar date and announcement date.",
+            "zh": "所采用 v1 首次提交 arXiv 的时刻为 2026-12-22T18:06:18Z（UTC）。原始提交日期与上海日历日期及公告日期区分。"
+          }
         }
       ],
       "summary": {
@@ -238,6 +338,202 @@
       "caveat": {
         "en": "Results depend on this scaffold, attempt budget and task-specific verifiers. Scope-matched comparisons do not isolate how changing a dependency would affect the very same task. Cross-model coverage pools nine separate attempts per task and cannot be read as the success rate of one agent.",
         "zh": "结果取决于该框架、运行预算和各任务的验证器。按功能范围配平的对照无法单独识别修改同一道题的依赖关系会产生什么影响。跨模型覆盖率汇总了每题九次独立尝试，不能当成单个智能体的成功率。"
+      }
+    },
+    {
+      "id": "purpagent-v1",
+      "work_id": "arxiv:2612.37651",
+      "version": "v1",
+      "published": "2026-12-22",
+      "type": "paper",
+      "title": {
+        "en": "PurpAgent: Integrating Security Reasoning into Coding Agents",
+        "zh": "PurpAgent: Integrating Security Reasoning into Coding Agents"
+      },
+      "byline": "Yifeng Ding et al.",
+      "topics": [
+        "harnesses",
+        "code-quality",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Illinois Urbana-Champaign",
+            "zh": "伊利诺伊大学厄巴纳香槟分校"
+          }
+        ]
+      },
+      "summary": {
+        "en": "A security-aware harness improves joint functional and security test outcomes, with tradeoffs for some backbones.",
+        "zh": "重视安全的框架改善功能与安全测试同时通过的结果，但部分基础模型存在取舍。"
+      },
+      "problem": {
+        "en": "A feature may pass functional tests while introducing an insecure behavior. A coding agent therefore needs review feedback early enough to repair it within the same budget. PurpAgent tests whether integrating review into development improves the joint outcome.",
+        "zh": "功能通过测试后，代码仍可能引入不安全行为。编程智能体需要尽早得到审查反馈，才能在同一预算内修复。PurpAgent 检验把审查纳入开发过程能否改善联合结果。"
+      },
+      "method": {
+        "en": "The harness adds repository security context and patch review to mini-SWE-agent, feeding findings into subsequent repairs. Seven backbones run the same 186 SusVibes tasks with the base or enhanced harness. A separately trained model is evaluated inside the enhanced harness.",
+        "zh": "框架为 mini-SWE-agent 加入仓库安全上下文与补丁审查，将发现用于后续修复。七个基础模型在相同的 186 项 SusVibes 任务上对照基础和增强框架。另训练的模型在增强框架中独立评估。"
+      },
+      "outcome": {
+        "en": "With Opus 4.6, the joint pass count rises from 18/186 to 45/186 while functional passes remain 86/186. GPT-5.6 Sol improves joint passes from 37 to 43, but functional passes fall from 99 to 87. The authors thus report improved joint outcomes alongside model-dependent functional costs.",
+        "zh": "搭配 Opus 4.6 时，联合通过数从 18/186 升至 45/186，功能通过数保持 86/186。GPT-5.6 Sol 的联合通过从 37 增至 43，但功能通过从 99 降至 87。作者结果显示联合指标改善，同时存在因模型而异的功能代价。"
+      },
+      "caveat": {
+        "en": "The main comparison uses one benchmark, and passing its security checks cannot establish security for arbitrary deployments. Additional review also consumes resources. Editorially, held-out project tests and cost-matched evaluation would clarify the practical tradeoff.",
+        "zh": "主对照使用一个基准，通过其中的安全检查无法证明任意部署的安全。额外审查也消耗资源。编辑判断是，应在留出项目上测试，并用匹配成本的对照明确实际取舍。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "SecPass requires both functional and security checks to pass. Table 1 uses 186 tasks for each model-harness pair.",
+            "zh": "SecPass 要求功能与安全检查都通过。表 1 每个模型框架配对均使用 186 项任务。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.37651v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37651v1#S4.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37651v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37651v1#Sx1",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.37651",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Coding with integrated review",
+            "zh": "图 1 · 纳入审查的编程流程"
+          },
+          "caption": {
+            "en": "Follow the review feedback into the implementation and final-patch checks.",
+            "zh": "沿审查反馈查看实现与最终补丁检查如何衔接。"
+          },
+          "alt": {
+            "en": "Author overview of the PurpAgent development and review harness.",
+            "zh": "作者原图展示 PurpAgent 开发与审查框架。"
+          },
+          "credit": {
+            "en": "Ding et al., v1, Figure 1",
+            "zh": "Ding 等，v1 图 1"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.37651v1/purpagent_pipeline.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Pass counts on SusVibes",
+            "zh": "SusVibes 上的通过数"
+          },
+          "caption": {
+            "en": "All counts are out of 186 tasks.",
+            "zh": "每个计数的分母均为 186。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Functional",
+              "zh": "功能通过"
+            },
+            {
+              "en": "Functional and security",
+              "zh": "功能与安全均通过"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Opus 4.6 · base",
+                "zh": "Opus 4.6 · 基础"
+              },
+              "values": [
+                "86",
+                "18"
+              ]
+            },
+            {
+              "label": {
+                "en": "Opus 4.6 · PurpAgent",
+                "zh": "Opus 4.6 · PurpAgent"
+              },
+              "values": [
+                "86",
+                "45"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-5.6 Sol · base",
+                "zh": "GPT-5.6 Sol · 基础"
+              },
+              "values": [
+                "99",
+                "37"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-5.6 Sol · PurpAgent",
+                "zh": "GPT-5.6 Sol · PurpAgent"
+              },
+              "values": [
+                "87",
+                "43"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired harness comparisons report both functional and joint security outcomes. Gains and regressions vary by backbone on one main benchmark.",
+          "zh": "配对框架对照同时报告功能与功能安全联合结果。主要基准只有一个，各模型的收益与退步不同。"
+        },
+        "total": 84
       }
     },
     {
@@ -456,6 +752,783 @@
         "zh": "作者选入稳定解决的任务并搜索有代表性的文档变体，因此百分比描述所选压力测试场景，不能用来估计日常项目中过期文档造成偏差的频率。轨迹归因是代理指标，统一后端也无法验证结论是否跨模型成立。"
       },
       "backfill": "discovery"
+    },
+    {
+      "id": "latentsift-v2",
+      "work_id": "arxiv:2609.36371",
+      "version": "v2",
+      "published": "2026-09-28",
+      "type": "paper",
+      "title": {
+        "en": "LatentSift: Policy-State Filtering for Token-Efficient Verification of Software Engineering Agents",
+        "zh": "LatentSift: Policy-State Filtering for Token-Efficient Verification of Software Engineering Agents"
+      },
+      "byline": "Yuning Han et al.",
+      "topics": [
+        "harnesses",
+        "cost",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Florida",
+            "zh": "佛罗里达大学"
+          },
+          {
+            "en": "Aeronix",
+            "zh": "Aeronix"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Policy hidden states filter candidate trajectories before expensive language-model verification.",
+        "zh": "策略模型隐藏状态先筛选候选轨迹，再进行更昂贵的语言模型验证。"
+      },
+      "problem": {
+        "en": "Generating many patches can increase success, but rereading every trajectory for verification adds substantial tokens. LatentSift tests whether information already computed by the policy can cheaply remove weaker candidates before the usual verification stages.",
+        "zh": "生成更多补丁可能提高成功率，但为验证而重读全部轨迹会增加大量 token。LatentSift 检验策略模型已有计算信息能否先廉价筛掉较弱候选，再进入常规验证。"
+      },
+      "method": {
+        "en": "The filter uses reasoning, observation and function-call states against labeled reference banks and a learned scorer. It retains part of the same candidate pool before downstream execution-based selection. The comparison fixes sixteen generated candidates and evaluates three agent families on SWE-bench Verified.",
+        "zh": "筛选器使用推理、观察及函数调用状态，结合带标签参考库与学习型评分器。从相同候选池保留一部分，再交给下游基于执行的选择。对照固定每题十六个候选，在 SWE-bench Verified 上评估三类智能体。"
+      },
+      "outcome": {
+        "en": "For DeepSWE-Preview, Best@16 rises from 59.26% to 60.06%. Execution-free verifier tokens fall from 826.7K to 181.0K per task, while total verification tokens fall from 1,035.1K to 391.9K, a 62.1% reduction. The token budget covers the verification stage.",
+        "zh": "DeepSWE-Preview 的 Best@16 从 59.26% 升至 60.06%。每题免执行验证器的 token 从 826.7K 降至 181.0K，总验证 token 从 1,035.1K 降至 391.9K，减少 62.1%。这些计数覆盖验证过程。"
+      },
+      "caveat": {
+        "en": "The method requires accessible policy hidden states and labeled reference trajectories. Evaluation is limited to Python tasks and candidate budgets up to sixteen. Editorially, cross-repository bank splits and full wall-time measurement would test deployment savings.",
+        "zh": "方法需要访问策略模型隐藏状态及带标签参考轨迹。评测限于 Python 任务，候选预算最多十六个。编辑判断是，应按仓库划分参考库并测量完整耗时，检验部署收益。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 1 reports thousands of tokens per task for execution-free verification and total verification, including test generation. Best@16 is final task resolution after selecting from sixteen candidates.",
+            "zh": "表 1 以每题千 token 报告免执行及总验证成本，总成本包含生成测试。Best@16 为从十六个候选选择后的最终解决率。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2609.36371v2",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2609.36371v2#S4.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2609.36371v2#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2609.36371v2#S5",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.36371",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Candidate filtering and verification tokens",
+            "zh": "图 1 · 候选筛选与验证 token"
+          },
+          "caption": {
+            "en": "Compare the original hybrid verifier with the pipeline that filters using policy states first.",
+            "zh": "对照原混合验证器与先按策略状态筛选的流程。"
+          },
+          "alt": {
+            "en": "Author pipeline and token comparison for LatentSift.",
+            "zh": "作者原图展示 LatentSift 流程及 token 比较。"
+          },
+          "credit": {
+            "en": "Han et al., v2, Figure 1 · CC BY 4.0",
+            "zh": "Han 等，v2 图 1 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "latentsift-v2-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "DeepSWE-Preview · Sixteen candidates",
+            "zh": "DeepSWE-Preview · 十六个候选"
+          },
+          "caption": {
+            "en": "Verification tokens per task, in thousands.",
+            "zh": "验证 token 为每题千 token。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Best@16",
+              "zh": "Best@16"
+            },
+            {
+              "en": "EF tokens K",
+              "zh": "免执行 token K"
+            },
+            {
+              "en": "All verification K",
+              "zh": "总验证 token K"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Reference verifier",
+                "zh": "参考验证器"
+              },
+              "values": [
+                "59.26%",
+                "826.7",
+                "1,035.1"
+              ]
+            },
+            {
+              "label": {
+                "en": "LatentSift",
+                "zh": "LatentSift"
+              },
+              "values": [
+                "60.06%",
+                "181.0",
+                "391.9"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched candidate pools and cross-agent comparisons measure verifier token savings. Hidden-state access and one benchmark constrain deployment.",
+          "zh": "匹配候选池及跨框架对照测量验证 token 节省。隐藏状态访问与单一基准限制部署。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-22",
+        "summary": {
+          "en": "This card covers the v2 policy-state filtering evaluation.",
+          "zh": "本卡采用 v2 策略状态筛选评测。"
+        }
+      }
+    },
+    {
+      "id": "change2task-v4",
+      "work_id": "arxiv:2607.28591",
+      "version": "v4",
+      "published": "2026-07-30",
+      "type": "paper",
+      "title": {
+        "en": "Change2Task: From Repository Changes to Executable Coding Agent Tasks and Environments",
+        "zh": "Change2Task: From Repository Changes to Executable Coding Agent Tasks and Environments"
+      },
+      "byline": "Haomin Qi et al.",
+      "topics": [
+        "benchmarks",
+        "training",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Reconstructing old requests on maintained revisions lets executable tasks share builds.",
+        "zh": "在持续维护的版本上重建旧需求，让可执行任务共享构建。"
+      },
+      "problem": {
+        "en": "Old task snapshots can fail to build as dependencies change. Current code builds more readily but already contains the requested feature or fix. Change2Task asks whether selectively undoing that behavior can preserve a useful evaluation while sharing environments.",
+        "zh": "旧任务快照可能因依赖变化而无法构建。当前代码较易构建，却已包含所需功能或修复。Change2Task 检验有选择地撤回行为能否保留有效评测，同时复用环境。"
+      },
+      "method": {
+        "en": "The pipeline first reverses a patch, then uses code mapping or agent reconstruction when needed. Checks must pass on the maintained code, fail in the task state and pass after restoration, with regression checks preserved. Four agents evaluate 900 paired public tasks on original and reconstructed revisions.",
+        "zh": "流程先尝试反转补丁，必要时采用代码映射或智能体重建。检查须在维护版本上通过、任务状态下失败、恢复后再次通过，同时保留回归检查。四种智能体在原始及重建版本上评测 900 项配对公开任务。"
+      },
+      "outcome": {
+        "en": "Both branches average 41.1% solved, while outcomes agree in 89.7% of 3,600 paired evaluations. Sharing 388 builds reduces setup from 2,207 to 1,349 hours and storage from 3,962 to 1,607 GB versus cached per-task builds. The savings are 38.9% and 59.4%, respectively.",
+        "zh": "两边平均解决率均为 41.1%，但 3,600 次配对评测的结果匹配率为 89.7%。相对逐题缓存构建，共享 388 个构建将准备时间从 2,207 小时降至 1,349 小时，存储从 3,962 GB 降至 1,607 GB，分别节省 38.9% 和 59.4%。"
+      },
+      "caveat": {
+        "en": "A maintained revision can expose different clues and dependencies from the original task. Some reconstructed requests and checks required manual repair in the industrial deployment. Editorially, release-to-release audits and blinded task review would clarify fidelity over time.",
+        "zh": "维护版本可能提供与原任务不同的线索和依赖。工业部署中部分重建需求和检查需要人工修正。编辑判断是，可跨发行版本审计并盲审任务，以明确长期保真度。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The public comparison contains 900 task pairs and four agents. Table 5 also models 30-day cost; its setup and storage savings use cached builds as the baseline.",
+            "zh": "公开对照包含 900 项任务对与四种智能体。表 5 还估算 30 天费用，其中准备及存储节省采用缓存构建为基线。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2607.28591v4",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.28591v4#S4.T5",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.28591v4#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.28591v4#S5",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2607.28591",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.28591v4#S4.T3",
+          "label": {
+            "en": "Paired solve rates",
+            "zh": "配对解决率"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Reconstructing an executable task",
+            "zh": "图 2 · 重建可执行任务"
+          },
+          "caption": {
+            "en": "Read the three reconstruction routes alongside the validation of task and restoration states.",
+            "zh": "结合任务状态与恢复状态的验证，查看三条重建路径。"
+          },
+          "alt": {
+            "en": "Author workflow for Change2Task task construction.",
+            "zh": "作者原图展示 Change2Task 任务构建流程。"
+          },
+          "credit": {
+            "en": "Qi et al., v4, Figure 2 · CC BY 4.0",
+            "zh": "Qi 等，v4 图 2 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "change2task-v4-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Environment costs for 900 tasks",
+            "zh": "900 项任务的环境成本"
+          },
+          "caption": {
+            "en": "Savings compare shared builds with cached per-task builds.",
+            "zh": "节省比例对照共享构建与逐题缓存构建。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Cached",
+              "zh": "逐题缓存"
+            },
+            {
+              "en": "Shared",
+              "zh": "共享"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Setup hours",
+                "zh": "准备小时"
+              },
+              "values": [
+                "2,207",
+                "1,349"
+              ]
+            },
+            {
+              "label": {
+                "en": "Storage GB",
+                "zh": "存储 GB"
+              },
+              "values": [
+                "3,962",
+                "1,607"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired tasks and measured build costs support reuse. Equal aggregate solve rates conceal per-task disagreements and reconstruction limits.",
+          "zh": "配对任务及构建成本测量支持复用。平均解决率相等仍掩盖逐题差异和重建限制。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-22",
+        "summary": {
+          "en": "This card covers v4 reconstruction, paired task outcomes and environment costs.",
+          "zh": "本卡采用 v4 的重建、配对任务结果及环境成本。"
+        }
+      }
+    },
+    {
+      "id": "codenib-v3",
+      "work_id": "arxiv:2607.25431",
+      "version": "v3",
+      "published": "2026-07-28",
+      "type": "paper",
+      "title": {
+        "en": "CodeNib: An Incremental Multi-View Code Index for Efficient Coding Agents",
+        "zh": "CodeNib: An Incremental Multi-View Code Index for Efficient Coding Agents"
+      },
+      "byline": "Zhongming Yu et al.",
+      "topics": [
+        "harnesses",
+        "cost",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "UC San Diego",
+            "zh": "加利福尼亚大学圣迭戈分校"
+          },
+          {
+            "en": "Stanford University",
+            "zh": "斯坦福大学"
+          },
+          {
+            "en": "UC Riverside",
+            "zh": "加利福尼亚大学里弗赛德分校"
+          },
+          {
+            "en": "University of Southern California",
+            "zh": "南加利福尼亚大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "CodeNib replaces some file searches with an index-based answer when independent ranking views agree.",
+        "zh": "当独立排序视图一致时，CodeNib 用基于索引的答案替代部分文件搜索。"
+      },
+      "problem": {
+        "en": "Searching for files can be delegated to a cheaper agent, yet repeated browsing still costs tokens and time. An index also needs to stay current after edits. CodeNib tests when stored evidence is reliable enough to replace exploration.",
+        "zh": "查找文件可交给较便宜的智能体，但重复浏览仍消耗 token 和时间。索引在改动后也需要保持更新。CodeNib 检验存储证据何时足够可靠，能够替代探索。"
+      },
+      "method": {
+        "en": "The index maintains lexical, embedding, history and structural views keyed by file. Agreement among three ranking views triggers a one-call answer; otherwise the ranked list guides normal search. The authors compare the rule, hints and view ablations on new-repository issues and SWE-bench Pro.",
+        "zh": "索引按文件维护词法、嵌入、历史和结构视图。三个排序视图一致时用一次模型调用作答，否则以列表辅助正常搜索。作者在新仓库问题与 SWE-bench Pro 上比较规则、提示及视图消融。"
+      },
+      "outcome": {
+        "en": "With Haiku 5.5 in pi, the conservative rule plus hints cuts model cost by 39.9% on 633 new-repository issues and 26.9% on 412 Pro tasks. Recall@5 changes by −0.9 and −0.3 points, respectively. The confidence intervals on those recall differences include zero.",
+        "zh": "Haiku 5.5 搭配 pi 时，保守规则加提示在 633 项新仓库问题上降低模型成本 39.9%，在 412 项 Pro 任务上降低 26.9%。Recall@5 分别变化 −0.9 和 −0.3 个百分点，这些召回差异的置信区间均包含零。"
+      },
+      "caveat": {
+        "en": "Localization recall does not establish complete patch correctness. Savings also vary with the backbone and index delivery rule. Editorially, sustained repair sequences that include indexing and validation costs would test the end-to-end benefit.",
+        "zh": "定位召回无法证明完整补丁正确。节省幅度也随基础模型和索引交付规则变化。编辑判断是，可在连续修复中计入建索引与验证成本，检验端到端收益。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The reported comparison uses agreement within each view’s top three and retains search elsewhere. New-repository results use CodeNib-Repo-633; Pro uses 412 tasks.",
+            "zh": "报告对照要求文件位于每个视图的前三名，其余情况保留搜索。新仓库结果采用 CodeNib-Repo-633，Pro 采用 412 项任务。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2607.25431v3",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.25431v3#S6.T5",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.25431v3#S3.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.25431v3#S8",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2607.25431",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · File-keyed views and ranking",
+            "zh": "图 3 · 按文件组织的视图与排序"
+          },
+          "caption": {
+            "en": "Compare the four file-keyed views, their combined ranking, and the structural links for same-named functions.",
+            "zh": "对照按文件组织的四类视图、融合排序，以及同名函数对应的结构链接。"
+          },
+          "alt": {
+            "en": "Author architecture of the multi-view index.",
+            "zh": "作者原图展示多视图索引架构。"
+          },
+          "credit": {
+            "en": "Yu et al., v3, Figure 3",
+            "zh": "Yu 等，v3 图 3"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2607.25431v3/overview-v11.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Conservative rule plus hints",
+            "zh": "保守规则加提示"
+          },
+          "caption": {
+            "en": "Relative cost saving and absolute Recall@5 change versus pi alone.",
+            "zh": "相对仅使用 pi 的成本降幅与 Recall@5 绝对变化。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Cost saving",
+              "zh": "成本降幅"
+            },
+            {
+              "en": "Recall change",
+              "zh": "召回变化"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "CodeNib-Repo-633",
+                "zh": "CodeNib-Repo-633"
+              },
+              "values": [
+                "39.9%",
+                "−0.9 pp"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWE-bench Pro · 412",
+                "zh": "SWE-bench Pro · 412"
+              },
+              "values": [
+                "26.9%",
+                "−0.3 pp"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Cross-view controls, update checks and multiple datasets support file-finding savings. The main endpoint is localization recall.",
+          "zh": "跨视图对照、更新检查和多个数据集支持查找文件的成本结果。主要终点为定位召回。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-21",
+        "summary": {
+          "en": "This card covers v3 file-finding and incremental-update evaluations.",
+          "zh": "本卡采用 v3 文件查找与增量更新评测。"
+        }
+      }
+    },
+    {
+      "id": "review-generations-v2",
+      "work_id": "arxiv:2607.13196",
+      "version": "v2",
+      "published": "2026-07-14",
+      "type": "paper",
+      "title": {
+        "en": "From Human-Centric to Agentic Code Review: The Impact of Different Generations of Generative AI Technology on Review Quality",
+        "zh": "From Human-Centric to Agentic Code Review: The Impact of Different Generations of Generative AI Technology on Review Quality"
+      },
+      "byline": "Suzhen Zhong et al.",
+      "topics": [
+        "review",
+        "code-quality",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Queen’s University",
+            "zh": "女王大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "AI-involved review can rank as faster while showing more review-process smells in the observed projects.",
+        "zh": "在受观察项目中，含 AI 的审阅可能效率排名更高，同时出现更多审阅流程异味。"
+      },
+      "problem": {
+        "en": "As agents open and review more pull requests, merge speed alone may miss weaknesses in review participation. The study asks how adoption and human-AI collaboration relate to efficiency and review-process risks over time.",
+        "zh": "智能体提交和审查更多拉取请求后，只看合并速度可能漏掉审阅参与中的问题。研究检验采用方式和人机协作怎样与长期效率及流程风险相关。"
+      },
+      "method": {
+        "en": "The authors analyze 1.02 million pull requests from 207 projects across pre-LLM, LLM and agent eras. Projects are grouped by adoption trajectories, and review interactions define collaboration patterns. Explanatory models include pull-request and process factors alongside those patterns.",
+        "zh": "作者分析 207 个项目的 102 万个拉取请求，覆盖前大模型、大模型和智能体三个时期。按采用轨迹分组，并以审阅互动定义协作模式。解释模型将拉取请求及流程因素与协作模式共同纳入。"
+      },
+      "outcome": {
+        "en": "Within the gradual-adoption group’s agent era, human-only reviews have 75% smell prevalence and efficiency rank R3. Agent-initiated reviews show 78% and R2; multi-agent reviews show 83% and R1, the fastest rank. The observed smell metric describes the review process within that adoption group.",
+        "zh": "在逐步采用组的智能体时期，纯人工审阅的异味比例为 75%、效率排名 R3。智能体发起的审阅为 78% 和 R2，多智能体审阅为 83% 和最快的 R1。这些是该组内观察到的流程对照，衡量的是审阅流程。"
+      },
+      "caveat": {
+        "en": "Adoption was not randomized, and an agent-era record can still involve an earlier LLM reviewer. Review smells proxy review-process risk. Editorially, prospective comparisons with independently checked review findings would strengthen interpretation.",
+        "zh": "采用方式并非随机分配，智能体时期的记录仍可能包含较早的大模型审阅者。审阅异味属于风险代理指标。编辑判断是，可用前瞻对照并独立核查审阅发现来加强解释。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The corpus spans May 2022 to February 2026. R1 denotes the most efficient Scott-Knott ESD rank. Smell prevalence counts PRs with at least one identified review smell.",
+            "zh": "样本覆盖 2022 年 5 月至 2026 年 2 月。R1 表示 Scott-Knott ESD 中最高效率排名。异味比例统计至少有一种已识别审阅异味的请求。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2607.13196v2",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.13196v2#S3.T5",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.13196v2#S2.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.13196v2#S5",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2607.13196",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Longitudinal review study",
+            "zh": "图 1 · 纵向审阅研究"
+          },
+          "caption": {
+            "en": "Read project selection, adoption grouping and collaboration analysis before interpreting the associations.",
+            "zh": "先看项目筛选、采用分组及协作分析，再解读相关性。"
+          },
+          "alt": {
+            "en": "Author overview of the review-era and collaboration analysis.",
+            "zh": "作者原图展示审阅时期与协作分析。"
+          },
+          "credit": {
+            "en": "Zhong et al., v2, Figure 1",
+            "zh": "Zhong 等，v2 图 1"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2607.13196v2/1_Elvolution_Approach_preprint.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Gradual adoption · Agent era",
+            "zh": "逐步采用组 · 智能体时期"
+          },
+          "caption": {
+            "en": "Process smell percentages and efficiency ranks within one adoption group.",
+            "zh": "同一采用组中的流程异味比例及效率排名。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Smell prevalence",
+              "zh": "异味比例"
+            },
+            {
+              "en": "Efficiency rank",
+              "zh": "效率排名"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Human only",
+                "zh": "纯人工"
+              },
+              "values": [
+                "75%",
+                "R3"
+              ]
+            },
+            {
+              "label": {
+                "en": "Agent initiated",
+                "zh": "智能体发起"
+              },
+              "values": [
+                "78%",
+                "R2"
+              ]
+            },
+            {
+              "label": {
+                "en": "Multiple agents",
+                "zh": "多智能体"
+              },
+              "values": [
+                "83%",
+                "R1"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A large longitudinal corpus supports associations across adoption patterns. Process proxies and non-random adoption prevent causal attribution.",
+          "zh": "较大的纵向样本支持不同采用模式的相关性分析。流程代理指标和非随机采用限制因果归因。"
+        },
+        "total": 74
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-22",
+        "summary": {
+          "en": "This card covers the v2 longitudinal review analysis.",
+          "zh": "本卡采用 v2 的纵向审阅分析。"
+        }
+      }
     }
   ]
 }

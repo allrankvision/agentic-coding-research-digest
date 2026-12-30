@@ -73,20 +73,20 @@
         "zh": "Search-Engine Bench 评测完整检索系统的开发。"
       },
       "problem": {
-        "en": "Can agents meet quality and resource constraints together?",
-        "zh": "智能体能否同时满足质量和资源约束？"
+        "en": "Building search software requires balancing relevance, latency and memory while adapting to unfamiliar queries. The study asks whether coding agents can deliver such systems within a fixed development budget.",
+        "zh": "搜索软件开发需要同时兼顾相关性、延迟和内存占用，还要适应未见过的查询。这项研究检验编程智能体能否在限定开发时间内交付满足这些约束的系统。"
       },
       "method": {
-        "en": "47 tasks separate public development data from private held-out evaluation.",
-        "zh": "47 项任务将公开开发数据与私有留出评测分开。"
+        "en": "Agents develop on public validation data. A fresh container then evaluates private queries and audits compliance. Fourteen configurations attempt the same 47 tasks with task-specific limits and reference anchors, each receiving 1–6 hours.",
+        "zh": "智能体使用公开验证数据开发，随后由全新容器在私有查询上评估交付物并审查合规性。14 种配置分别尝试同一组 47 项任务，每项提供 1–6 小时开发时间，并按该任务规定的资源约束和参考基线计分。"
       },
       "outcome": {
-        "en": "541 of 658 trials score above zero; 15 earn full credit.",
-        "zh": "658 次试验中 541 次得分大于零，15 次取得满分。"
+        "en": "The authors report positive scores in 541/658 trials (82.2%), but full credit in 15 (2.3%). Open-weight configurations score zero in 25.8% of trials versus 7.1% for proprietary configurations, an 18.7-percentage-point gap. This indicates substantial remaining delivery difficulty under the benchmark’s combined requirements.",
+        "zh": "作者报告，658 次试验中 541 次得分大于零（82.2%），15 次取得满分（2.3%）。开源权重配置的零分比例为 25.8%，闭源配置为 7.1%，相差 18.7 个百分点。这表明，在该基准的综合要求下，智能体交付仍存在明显困难。"
       },
       "caveat": {
-        "en": "Scores aggregate task-specific metrics. One run per task and configuration limits certainty.",
-        "zh": "总分汇总不同任务的指标；每任务、每配置单次运行限制了统计确定性。"
+        "en": "Each configuration attempts each task once. Task-resampling intervals leave within-task run variability unresolved. Scores combine heterogeneous utility measures, and models use different harnesses. Editorially, repeated runs with crossed model–harness conditions would help isolate the causes of the observed gap.",
+        "zh": "每个配置对每项任务仅尝试一次，按任务重采样得到的区间仍无法确定同一任务多次运行的波动。总分汇总了不同效用指标，模型采用的运行框架也有差异。编辑判断是，还需重复运行并交叉组合模型与框架，才能更清楚地解释观察到的差距。"
       },
       "method_details": [
         {
@@ -120,6 +120,20 @@
           "label": {
             "en": "Table 2",
             "zh": "表 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16984v1#S2.SS3",
+          "label": {
+            "en": "Scoring and held-out protocol",
+            "zh": "计分与留出评测流程"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16984v1#S3.SS2",
+          "label": {
+            "en": "Configurations and single-run protocol",
+            "zh": "配置与单次运行方案"
           }
         }
       ],
@@ -256,20 +270,20 @@
         "zh": "观察研究比较人类与智能体拉取请求中的重构行为。"
       },
       "problem": {
-        "en": "How do their refactoring operations differ?",
-        "zh": "两组采用的重构操作有何差异？"
+        "en": "Refactoring changes internal structure while aiming to preserve behavior, so reviewers need to connect stated intent with actual transformations. The study asks how agent and human PRs differ in documentation, detected operations and review activity.",
+        "zh": "重构旨在调整内部结构并保持外部行为，因此评审者需要把声明的意图与实际变换联系起来。这项研究比较智能体与人类 PR 的说明文字、检出的重构操作以及可见评审活动，为理解协作过程提供依据。"
       },
       "method": {
-        "en": "The authors mine AIDev and detect operations with RefactoringMiner.",
-        "zh": "作者挖掘 AIDev 数据，用 RefactoringMiner 检测重构。"
+        "en": "The authors classify authorship in AIDev, mine changes with RefactoringMiner and compare groups within programming languages. Operation counts include only PRs with detected refactoring; the Python comparison contains 2,891 agent PRs and 391 human PRs.",
+        "zh": "作者在 AIDev 中核对主要作者身份，使用 RefactoringMiner 挖掘代码变换，并按编程语言比较两组。操作数量统计仅包含检出重构的 PR，其中 Python 对照包含 2,891 个智能体 PR 和 391 个人类 PR。"
       },
       "outcome": {
-        "en": "Python PRs have median counts of 3 for agents and 5 for humans.",
-        "zh": "Python PR 的重构数中位数分别为智能体 3 次、人类 5 次。"
+        "en": "Table 9 reports Python medians of 3 operations per agent PR versus 5 per human PR, two fewer. Means are 9.29 versus 41.83. The authors attribute the mean–median divergence to skewed distributions, with a small number of PRs contributing many operations.",
+        "zh": "表 9 报告，Python 智能体 PR 的重构数中位数为 3 次，人类为 5 次，相差 2 次。均值分别为 9.29 和 41.83；作者指出，均值与中位数的差距反映了偏斜分布，少量 PR 贡献了大量操作。"
       },
       "caveat": {
-        "en": "Counts include only PRs with detected refactoring and establish no causal quality effect.",
-        "zh": "计数仅包含检出重构的 PR，无法据此确定代码质量的因果变化。"
+        "en": "The observational cohorts differ in composition, and the miner can miss transformations. Counts alone establish no quality improvement. The authors call for before-and-after quality assessment; editorially, matched repositories and tasks would also strengthen attribution.",
+        "zh": "两组观察样本的构成有差异，检测工具也可能漏掉部分变换，因此操作数量本身无法确立质量改善。作者提出还需比较重构前后的质量。编辑判断是，在匹配的仓库和任务上进行对照，也有助于确定差异来自哪些因素。"
       },
       "method_details": [
         {
@@ -303,6 +317,20 @@
           "label": {
             "en": "Figure 2",
             "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17282v1#S3",
+          "label": {
+            "en": "Cohorts and detection method",
+            "zh": "样本分组与检测方法"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17282v1#S6",
+          "label": {
+            "en": "Threats to validity",
+            "zh": "有效性限制"
           }
         }
       ],

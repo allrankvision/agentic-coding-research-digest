@@ -2,8 +2,8 @@
   "date": "2026-12-25",
   "window_start": "2026-12-23",
   "intro": {
-    "en": "Two studies examine what happens after an agent submits a patch. EditRL tests complementary code checks. PEB scores what a release leaves behind after the system continues to run.",
-    "zh": "两项研究关注智能体交付补丁之后。EditRL 检验两种代码检查如何互补，PEB 则在系统继续运行后给发布结果评分。"
+    "en": "Studies of task wording, code deletion, proprietary adaptation and the cost of context and continued work.",
+    "zh": "本期关注任务措辞、代码删除、私有代码适配，以及上下文与继续工作的成本。"
   },
   "briefing": [
     {
@@ -43,6 +43,58 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "Improving the task and the patch",
+        "zh": "改善任务与补丁"
+      },
+      "summary": {
+        "en": "Compare task wording, proprietary-code adaptation and decisions about deletion.",
+        "zh": "对照任务措辞、私有代码适配及删除决策。"
+      },
+      "links": [
+        {
+          "id": "statement-portfolios-v1",
+          "label": {
+            "en": "Statement portfolios",
+            "zh": "表述组合"
+          }
+        },
+        {
+          "id": "repodiet-v1",
+          "label": {
+            "en": "Code deletion",
+            "zh": "代码删除"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "When less work costs more",
+        "zh": "减少工作如何影响成本"
+      },
+      "summary": {
+        "en": "Read cache-aware context management alongside the measured quality risk of earlier stopping.",
+        "zh": "结合缓存感知上下文管理与更早停止的质量风险阅读。"
+      },
+      "links": [
+        {
+          "id": "prefix-cache-context-v2",
+          "label": {
+            "en": "Cache pricing",
+            "zh": "缓存计价"
+          }
+        },
+        {
+          "id": "anytime-stopping-v2",
+          "label": {
+            "en": "Stopping rules",
+            "zh": "停止规则"
+          }
+        }
+      ]
     }
   ],
   "items": [
@@ -55,7 +107,7 @@
         "en": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
         "zh": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback"
       },
-      "published": "2026-12-24",
+      "published": "2026-12-23",
       "byline": "Vijayaraghavan Murali et al.",
       "topics": [
         "training",
@@ -68,6 +120,10 @@
           {
             "en": "Meta DevInfra",
             "zh": "Meta 开发者基础设施团队"
+          },
+          {
+            "en": "Meta TBD",
+            "zh": "Meta TBD"
           }
         ]
       },
@@ -87,7 +143,7 @@
           }
         },
         {
-          "url": "https://arxiv.org/html/2612.39703v1",
+          "url": "https://arxiv.org/pdf/2612.39703v1#page=1",
           "label": {
             "en": "v1 byline and affiliations",
             "zh": "v1 作者与机构署名"
@@ -112,6 +168,13 @@
           "label": {
             "en": "Limitations",
             "zh": "局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.39703v1",
+          "label": {
+            "en": "Covered submission history",
+            "zh": "采用版本提交历史"
           }
         }
       ],
@@ -227,6 +290,16 @@
             "en": "Figure 3 weights each task equally across graded rollouts. The paths show type-check actions recorded in transcripts. Final outcomes come from independent graders.",
             "zh": "图 3 对任务等权，并在各题获有效评分的运行间均分权重。路径显示日志里的类型检查动作，最终结果由独立评分器产生。"
           }
+        },
+        {
+          "label": {
+            "en": "Publication chronology",
+            "zh": "发表时间线"
+          },
+          "detail": {
+            "en": "The covered v1 was first submitted to arXiv at 2026-12-23T18:36:21Z (UTC). The original submission date is distinct from the Shanghai calendar date and announcement date.",
+            "zh": "所采用 v1 首次提交 arXiv 的时刻为 2026-12-23T18:36:21Z（UTC）。原始提交日期与上海日历日期及公告日期区分。"
+          }
         }
       ],
       "summary": {
@@ -259,7 +332,7 @@
         "en": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
         "zh": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems"
       },
-      "published": "2026-12-23",
+      "published": "2026-12-22",
       "byline": "Shrey Dubey et al.",
       "topics": [
         "benchmarks",
@@ -316,6 +389,13 @@
           "label": {
             "en": "Harness and model registry",
             "zh": "框架与模型清单"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.37838v1",
+          "label": {
+            "en": "Covered submission history",
+            "zh": "采用版本提交历史"
           }
         }
       ],
@@ -431,6 +511,16 @@
             "en": "Table 6 uses shared-verifier runs with a recorded resolution and a trusted-success cutoff of 0.9. The aggregate row uses the 39-model roster excluding the later GPT-6.3 Astra addition.",
             "zh": "表 6 只纳入记录了结案状态的共享验证器运行，可信成功的分数门槛为 0.9。汇总使用较早的 39 模型名单，排除后来加测的 GPT-6.3 Astra。"
           }
+        },
+        {
+          "label": {
+            "en": "Publication chronology",
+            "zh": "发表时间线"
+          },
+          "detail": {
+            "en": "The covered v1 was first submitted to arXiv at 2026-12-22T19:19:02Z (UTC). The original submission date is distinct from the Shanghai calendar date and announcement date.",
+            "zh": "所采用 v1 首次提交 arXiv 的时刻为 2026-12-22T19:19:02Z（UTC）。原始提交日期与上海日历日期及公告日期区分。"
+          }
         }
       ],
       "summary": {
@@ -452,6 +542,747 @@
       "caveat": {
         "en": "Tasks replay selected production behaviors in isolated environments. Only 10 of 41 tasks are public. Models are compared in their assigned harnesses, so the results combine model and tool effects. Self-report results use a narrower subset than the overall leaderboard.",
         "zh": "任务在隔离环境中回放选定的生产行为，41 道题只有 10 道公开。模型在各自分配的框架中比较，结果同时反映模型和工具。自报结论的样本范围比总榜更窄。"
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "repodiet-v1",
+      "work_id": "arxiv:2612.39207",
+      "version": "v1",
+      "published": "2026-12-23",
+      "type": "paper",
+      "title": {
+        "en": "Coding Agents Can Write Code. Can They Delete It?",
+        "zh": "Coding Agents Can Write Code. Can They Delete It?"
+      },
+      "byline": "Bowen Qin and Yi Xie",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "RepoDiet evaluates whether an agent can discover cleanup targets and avoid unsupported extra deletions.",
+        "zh": "RepoDiet 衡量智能体能否发现清理目标，并控制缺少依据的额外删除。"
+      },
+      "problem": {
+        "en": "Obsolete code can remain useful to callers outside a repository. A broad cleanup request therefore requires judgment about both what to remove and what to preserve. RepoDiet tests this choice without specifying each deletion target.",
+        "zh": "看似过时的代码可能仍服务于仓库外的调用方。宽泛的清理请求要求判断删除与保留范围。RepoDiet 在未逐项指定目标时检验这种选择。"
+      },
+      "method": {
+        "en": "Tasks come from historical Python cleanups. Agents receive a general request, and the scorer checks required deletions, regressions and repository-supported additional changes. The first-round comparison covers 164 tasks per system.",
+        "zh": "任务来自历史 Python 清理。智能体收到一般请求，评分检查必需删除、回归及有仓库依据的额外改动。首轮每种系统比较 164 项任务。"
+      },
+      "outcome": {
+        "en": "The authors report that 56.8% of first-round patches remove all required targets. Among such patches that also pass the gate, 81.6% have scorer-flagged excess deletions. An independent audit finds both legitimate cleanups and public-API breakage, so a flagged deletion requires further interpretation.",
+        "zh": "作者报告，56.8% 的首轮补丁删除全部必需目标。在同时通过检查门槛的此类补丁中，81.6% 存在评分器标记的额外删除。独立审计同时发现合理清理和公开 API 破坏，因此标记需要进一步解读。"
+      },
+      "caveat": {
+        "en": "Python-only cleanup tasks and incomplete downstream tests limit transfer. The reference labels can miss legitimate removals. Editorially, maintainer review and downstream compatibility tests would help distinguish useful cleanup from harmful deletion.",
+        "zh": "任务仅覆盖 Python 清理，下游测试不完整，限制迁移。参考标签也可能漏掉合理删除。编辑判断是，可由维护者审查并运行下游兼容测试，区分有益清理与有害删除。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Gated F1 combines target precision and recall with a safety gate. Table 2 averages 164 first-round tasks; full credit requires all required hits and no scorer-flagged excess.",
+            "zh": "带门槛 F1 结合目标精确率、召回率和安全门槛。表 2 对 164 项首轮任务求平均，满分要求命中全部必需目标且无评分器标记的多删。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.39207v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39207v1#S5.T2",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39207v1#S2.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39207v1#S7",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.39207",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · One cleanup target and its boundary",
+            "zh": "图 2 · 一个清理目标及其边界"
+          },
+          "caption": {
+            "en": "Read which deletion is counted toward the task, alongside the project’s Python version requirement.",
+            "zh": "结合项目 Python 版本要求，查看哪些删除计入任务目标。"
+          },
+          "alt": {
+            "en": "Author Typeguard case showing the deletion scope used by the scorer.",
+            "zh": "作者 Typeguard 案例展示评分器采用的删除范围。"
+          },
+          "credit": {
+            "en": "Qin and Xie, v1, Figure 2 · CC BY 4.0",
+            "zh": "Qin 与 Xie，v1 图 2 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "repodiet-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "First-round cleanup results",
+            "zh": "首轮清理结果"
+          },
+          "caption": {
+            "en": "Mean gated F1 and full-credit count across 164 tasks.",
+            "zh": "164 项任务的平均带门槛 F1 与满分数。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Gated F1",
+              "zh": "带门槛 F1"
+            },
+            {
+              "en": "Full credit",
+              "zh": "满分数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Opus 5.5",
+                "zh": "Opus 5.5"
+              },
+              "values": [
+                "0.494",
+                "16/164"
+              ]
+            },
+            {
+              "label": {
+                "en": "Sonnet 5.5",
+                "zh": "Sonnet 5.5"
+              },
+              "values": [
+                "0.410",
+                "32/164"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Historical cleanup tasks combine required targets, regression checks and audits of extra deletions. Labels and gates remain incomplete.",
+          "zh": "历史清理任务结合必删目标、回归检查和额外删除审计。标签及检查门槛仍不完整。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "statement-portfolios-v1",
+      "work_id": "arxiv:2612.38031",
+      "version": "v1",
+      "published": "2026-12-22",
+      "type": "paper",
+      "title": {
+        "en": "Vary the Statement, Not the Attempt: Maximizing Software Engineering Agent Distillation via Statement Portfolios",
+        "zh": "Vary the Statement, Not the Attempt: Maximizing Software Engineering Agent Distillation via Statement Portfolios"
+      },
+      "byline": "Youssef Esseddiq Ouatiti et al.",
+      "topics": [
+        "training",
+        "benchmarks",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Huawei Canada",
+            "zh": "华为加拿大"
+          },
+          {
+            "en": "Queen’s University",
+            "zh": "女王大学"
+          },
+          {
+            "en": "University of Manitoba",
+            "zh": "曼尼托巴大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Three complementary task statements produced more solved training instances than three attempts at one baseline statement.",
+        "zh": "三种互补任务表述比同一基线说明上的三次尝试产生更多已解决训练实例。"
+      },
+      "problem": {
+        "en": "Repeated attempts cannot reliably recover a requirement absent from the task statement. A teacher may therefore spend its budget repeating the same misunderstanding. The study tests whether redrafting task statements improves the supply of successful training trajectories.",
+        "zh": "反复尝试未必能找回任务说明中缺失的需求。教师模型可能用全部预算重复相同误解。研究检验重写任务说明能否改善成功训练轨迹的供给。"
+      },
+      "method": {
+        "en": "Statements are redrafted from pull-request context without exposing the patch. With GLM-5.2, each task receives three attempts either on one baseline statement or across three variants. Hidden execution tests grade both conditions, and the resulting data trains comparable student models.",
+        "zh": "重写依据拉取请求上下文，并不展示补丁。GLM-5.2 对每题运行三次，分别采用同一基线说明或三种变体。隐藏执行测试评判两种条件，所得数据用于训练可比的学生模型。"
+      },
+      "outcome": {
+        "en": "Across 2,094 tasks, portfolios solve 574 at least once versus 445 for baseline repetition, or 27.41% versus 21.25%. Repeating the narrative redraft alone solves 564, close to the portfolio. The 92B student trained on redrafted data reaches 31.46% on Pro versus 26.27% with baseline data.",
+        "zh": "2,094 题中，表述组合至少解决一次的任务为 574，基线重复为 445，即 27.41% 对 21.25%。只重复叙事重写版也解决 564 题，接近表述组合。重写数据训练的 92B 学生模型在 Pro 上为 31.46%，基线数据为 26.27%。"
+      },
+      "caveat": {
+        "en": "The main teacher is one model, and richer statements supply information that the baseline may lack. The narrative control shows that statement quality explains much of the gain. Editorially, more teachers and independently audited requirements would test generality.",
+        "zh": "主要教师只有一种模型，更丰富的说明也提供了基线可能缺少的信息。叙事对照显示，说明质量解释了大部分提升。编辑判断是，可用更多教师和独立审核的需求检验泛化。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table II fixes three rollouts per task for the key comparison. Resolution counts tasks with at least one passing rollout, rather than individual successful attempts.",
+            "zh": "表 II 的关键比较固定每题三次运行。解决数统计至少一次通过的任务。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.38031v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38031v1#S5.T2",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38031v1#S3.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38031v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.38031",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Repetition and statement variants",
+            "zh": "图 1 · 重复尝试与说明变体"
+          },
+          "caption": {
+            "en": "Compare how the same rollout budget is allocated across task statements.",
+            "zh": "比较同样的运行预算如何分配到任务说明。"
+          },
+          "alt": {
+            "en": "Author comparison of repeated and portfolio statements.",
+            "zh": "作者原图比较重复说明与表述组合。"
+          },
+          "credit": {
+            "en": "Ouatiti et al., v1, Figure 1 · CC BY 4.0",
+            "zh": "Ouatiti 等，v1 图 1 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "statement-portfolios-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Three attempts per task",
+            "zh": "每题三次尝试"
+          },
+          "caption": {
+            "en": "All rows cover 2,094 tasks.",
+            "zh": "每行覆盖 2,094 项任务。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Tasks resolved",
+              "zh": "已解决任务"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Baseline repetition",
+                "zh": "基线重复"
+              },
+              "values": [
+                "445 (21.25%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Narrative repetition",
+                "zh": "叙事说明重复"
+              },
+              "values": [
+                "564 (26.93%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Statement portfolio",
+                "zh": "表述组合"
+              },
+              "values": [
+                "574 (27.41%)"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Equal-rollout comparisons isolate statement changes and include student evaluation. Rewritten requirements can change task information.",
+          "zh": "相同运行次数的对照检验表述变化，并包含学生模型评测。重写需求会改变任务信息。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "anytime-stopping-v2",
+      "work_id": "arxiv:2611.22901",
+      "version": "v2",
+      "published": "2026-11-17",
+      "type": "paper",
+      "title": {
+        "en": "Done, But Still Working: Anytime Evaluation of When Coding Agents Should Stop",
+        "zh": "Done, But Still Working: Anytime Evaluation of When Coding Agents Should Stop"
+      },
+      "byline": "Zerui Yang et al.",
+      "topics": [
+        "cost",
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Huawei Technologies Ltd.",
+            "zh": "华为技术有限公司"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Stopping after a patch passes twice can save tokens, with unresolved uncertainty about final quality.",
+        "zh": "补丁连续两次通过后停止可以节省 token，但最终质量仍有不确定性。"
+      },
+      "problem": {
+        "en": "An agent may continue after its own tests pass, either fixing hidden problems or introducing new ones. A final patch score hides this sequence. Anytime evaluation asks when a useful patch already existed and what stopping at that point would cost.",
+        "zh": "智能体在自己的测试通过后仍可能继续，既可能修复隐藏问题，也可能引入新问题。最终补丁分数掩盖了过程。随时评估检验有用补丁何时已出现，以及当时停止的代价。"
+      },
+      "method": {
+        "en": "The authors reconstruct intermediate patches from recorded runs and score them with hidden tests. Rules that stop or select earlier patches are compared within the same trajectories. A fresh-run replication evaluates rules fixed in advance, alongside a separate stop-imitation training study.",
+        "zh": "作者从记录运行中重建中间补丁，用隐藏测试评分。在相同轨迹内比较停止或选择早期补丁的规则。新运行复核采用事先固定的规则，另有模仿停止的训练实验。"
+      },
+      "outcome": {
+        "en": "In the corrected-convention replication column of Table 3, the twice-passed rule cuts cost by 22.8% and local resolution by 1.0 percentage point relative to continuing. The preregistered quality test does not establish non-inferiority. The saving is therefore accompanied by an unresolved quality tradeoff.",
+        "zh": "表 3 修正口径后的复核列中，连续两次通过规则相对继续运行降低成本 22.8%，本地解决率下降 1.0 个百分点。预注册质量检验未能确立非劣性。因此，节省伴随尚未解决的质量取舍。"
+      },
+      "caveat": {
+        "en": "Replay assumes relevant program states are recovered faithfully and cannot evaluate arbitrary new actions. Local and official grading conventions can disagree. Editorially, live stopping trials with larger quality samples would test whether the savings preserve outcomes.",
+        "zh": "回放假设相关程序状态能忠实恢复，无法评测任意新动作。本地与官方评分口径也可能不同。编辑判断是，应开展实时停止试验并扩大质量样本，检验节省是否保持结果。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 3 uses Qwen3.6-27B in mini-swe-agent with cache price ratio 0.1. The replication column has 386 recorded runs and follows the corrected D-prime convention.",
+            "zh": "表 3 使用 mini-swe-agent 中的 Qwen3.6-27B，缓存价格比为 0.1。复核列有 386 条记录运行，采用修正后的 D-prime 口径。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.22901v2",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22901v2#S4.T3",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22901v2#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22901v2#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.22901",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Saving cost and preserving patches",
+            "zh": "图 1 · 成本节省与补丁保持"
+          },
+          "caption": {
+            "en": "Compare stopping-rule cost changes with the paired quality changes.",
+            "zh": "对照停止规则的成本变化与配对质量变化。"
+          },
+          "alt": {
+            "en": "Author overview of early-stop costs and patch outcomes.",
+            "zh": "作者原图展示早停成本与补丁结果。"
+          },
+          "credit": {
+            "en": "Yang et al., v2, Figure 1 · CC BY 4.0",
+            "zh": "Yang 等，v2 图 1 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "anytime-stopping-v2-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Replication on 386 recorded runs",
+            "zh": "386 条记录运行上的复核"
+          },
+          "caption": {
+            "en": "Changes relative to running to the end, under corrected grading.",
+            "zh": "修正评分下相对运行至结束的变化。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Local resolution",
+              "zh": "本地解决率"
+            },
+            {
+              "en": "Cost",
+              "zh": "成本"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "First self-test pass",
+                "zh": "首次自测通过"
+              },
+              "values": [
+                "−1.8 pp",
+                "−30.5%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Same patch passes twice",
+                "zh": "同一补丁两次通过"
+              },
+              "values": [
+                "−1.0 pp",
+                "−22.8%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Recorded-patch replay and preregistered replication quantify stopping tradeoffs. Quality non-inferiority remains unestablished.",
+          "zh": "补丁回放和预注册复核量化停止时机的取舍，质量非劣性尚未确立。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-23",
+        "summary": {
+          "en": "This card covers the v2 anytime-evaluation and corrected replay results.",
+          "zh": "本卡采用 v2 随时评估与修正回放结果。"
+        }
+      }
+    },
+    {
+      "id": "prefix-cache-context-v2",
+      "work_id": "arxiv:2611.22238",
+      "version": "v2",
+      "published": "2026-11-17",
+      "type": "paper",
+      "title": {
+        "en": "Context Has a Price: Adding and Removing Context for LLM Coding Agents under Prefix Caching",
+        "zh": "Context Has a Price: Adding and Removing Context for LLM Coding Agents under Prefix Caching"
+      },
+      "byline": "Zerui Yang et al.",
+      "topics": [
+        "cost",
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Huawei Technologies Ltd.",
+            "zh": "华为技术有限公司"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Removing old observations can increase effective token cost when it invalidates cheap cached prefixes.",
+        "zh": "删除旧观察会破坏低价缓存前缀，因此可能提高有效 token 成本。"
+      },
+      "problem": {
+        "en": "A shorter prompt may contain more expensive uncached tokens. Measuring context reduction therefore requires pricing cache hits as well as counting text. The study compares context additions and removals under explicit cache assumptions.",
+        "zh": "更短提示可能包含更多昂贵的未缓存 token。衡量上下文压缩需要同时计算缓存命中价格。研究在明确缓存假设下比较增添与移除上下文。"
+      },
+      "method": {
+        "en": "The authors replay and run open models across repair and localization benchmarks, accounting for input, cache hits and output separately. The main removal comparison evaluates five strategies against no management on 201 fresh Verified tasks. Cache prices are varied while each run’s eligible hits remain constrained by its own history.",
+        "zh": "作者在修复和定位基准上回放及运行开源模型，分别统计输入、缓存命中和输出。主要移除实验在 201 项新 Verified 任务上比较五种策略与不管理基线。改变缓存价格时，合格命中仍受每条运行自身历史约束。"
+      },
+      "outcome": {
+        "en": "For Qwen3.6-27B, rolling masking costs 19% less with no cache discount, but 116% more when cached input costs one tenth. For Qwen3-Coder the corresponding changes are −25% and +87%. These are paired price-weighted estimates on the same 201-task comparison.",
+        "zh": "Qwen3.6-27B 的滚动遮蔽在缓存无折扣时成本降低 19%，缓存输入为十分之一价格时却增加 116%。Qwen3-Coder 相应变化为 −25% 和 +87%。这些是同一 201 题对照中的配对、按价格加权估计。"
+      },
+      "caveat": {
+        "en": "Most condition cells have a single run, and real provider billing may differ from the modeled cache. Cost savings also depend on preserved task success. Editorially, provider-billed repetitions would test whether the estimated changes carry over.",
+        "zh": "多数条件格只有一次运行，真实厂商计费也可能不同于缓存模型。成本收益还依赖任务成功是否保持。编辑判断是，应按真实账单重复评测，检验估计能否迁移。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The table uses mini-swe-agent on 201 fresh Verified tasks, with output priced at four times uncached input. Cache ratios compare cached with uncached input.",
+            "zh": "表格使用 mini-swe-agent 与 201 项新 Verified 任务，输出价格设为未缓存输入的四倍。缓存比例比较缓存与未缓存输入。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.22238v2",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22238v2#S6.T3",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22238v2#S5.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.22238v2#S8",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.22238",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · Cost under different cache prices",
+            "zh": "图 3 · 不同缓存价格下的成本"
+          },
+          "caption": {
+            "en": "Follow each masking policy as the cached-input price changes.",
+            "zh": "沿每条遮蔽策略曲线查看缓存输入价格变化的影响。"
+          },
+          "alt": {
+            "en": "Author plot relating masking cost to the cached-token price.",
+            "zh": "作者原图展示遮蔽成本与缓存 token 价格的关系。"
+          },
+          "credit": {
+            "en": "Yang et al., v2, Figure 3 · CC BY 4.0",
+            "zh": "Yang 等，v2 图 3 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "prefix-cache-context-v2-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Rolling masking relative to no management",
+            "zh": "滚动遮蔽相对不管理的成本变化"
+          },
+          "caption": {
+            "en": "The same 201-task comparisons are repriced.",
+            "zh": "对同一 201 题对照重新计价。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "No cache discount",
+              "zh": "缓存无折扣"
+            },
+            {
+              "en": "One-tenth cache price",
+              "zh": "缓存十分之一价"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Qwen3.6-27B",
+                "zh": "Qwen3.6-27B"
+              },
+              "values": [
+                "−19%",
+                "+116%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Qwen3-Coder",
+                "zh": "Qwen3-Coder"
+              },
+              "values": [
+                "−25%",
+                "+87%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired trajectory accounting separates cached and uncached input prices. Simulated prices and limited repetitions restrict deployment estimates.",
+          "zh": "配对轨迹核算区分缓存与未缓存输入价格。模拟定价及有限重复限制部署估算。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-23",
+        "summary": {
+          "en": "This card covers the current v2 cache-accounting evaluation.",
+          "zh": "本卡采用当前 v2 缓存核算评测。"
+        }
       }
     }
   ]

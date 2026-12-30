@@ -2,8 +2,8 @@
   "date": "2026-12-23",
   "window_start": "2026-12-21",
   "intro": {
-    "en": "Two benchmark studies compare aggregate success with the constraints that matter in practice: physical motion in editable animation and verification cost in Python maintenance. Both are discoveries from the rolling review.",
-    "zh": "两项基准研究把汇总成绩与实际约束分开看：可编辑动画中的物理动态，以及 Python 维护中的验证成本。两项均来自滚动回查。"
+    "en": "Research edition for 2026-12-23 with 9 studies on programming agents and software engineering. Read each result with its evaluation setting, original publication date and evidence limits.",
+    "zh": "2026-12-23 编程智能体研究日报，收录 9 项研究。请结合每项结果的评测设置、原始发表日期与证据局限阅读。"
   },
   "briefing": [
     {
@@ -40,6 +40,79 @@
           "label": {
             "en": "Read the evidence",
             "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Testing complete engineering work",
+        "zh": "检验完整工程工作"
+      },
+      "summary": {
+        "en": "Compare requirements that admit multiple implementations, complete applications, and cross-system behavior.",
+        "zh": "对照允许多种实现的需求、完整应用，以及跨系统行为。"
+      },
+      "links": [
+        {
+          "id": "senior-swe-bench-v1",
+          "label": {
+            "en": "Senior engineering tasks",
+            "zh": "资深工程任务"
+          }
+        },
+        {
+          "id": "programbench-pro-v1",
+          "label": {
+            "en": "Complete applications",
+            "zh": "完整应用"
+          }
+        },
+        {
+          "id": "grace-bench-v1",
+          "label": {
+            "en": "Integration checks",
+            "zh": "集成检查"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What the agent reads and repeats",
+        "zh": "智能体读取与重复什么"
+      },
+      "summary": {
+        "en": "Read how stale documentation, file location, process intervention and resource limits shape an attempt.",
+        "zh": "查看过时文档、文件位置、运行时干预与资源限制如何影响一次尝试。"
+      },
+      "links": [
+        {
+          "id": "stale-context-carriers-v1",
+          "label": {
+            "en": "Where stale facts sit",
+            "zh": "过时信息的位置"
+          }
+        },
+        {
+          "id": "restricted-outdated-context-v1",
+          "label": {
+            "en": "Artifact-use warnings",
+            "zh": "材料使用警告"
+          }
+        },
+        {
+          "id": "procpilot-v1",
+          "label": {
+            "en": "Process intervention",
+            "zh": "流程干预"
+          }
+        },
+        {
+          "id": "agent-resource-limits-v1",
+          "label": {
+            "en": "Container limits",
+            "zh": "容器限制"
           }
         }
       ]
@@ -261,6 +334,1369 @@
         "en": "Task selection and cross-model filtering emphasize difficult animation requirements. Models also use different official harnesses, so scores combine model and harness effects. The human comparison uses a subset of paired deliverables; agreement on ranking does not verify every judge decision or transfer to general repository repair.",
         "zh": "任务筛选和跨模型过滤有意覆盖较难的动画要求。各模型使用各自的官方框架，分数同时反映模型与框架。人工对照只检查部分成对交付物，排名吻合无法逐条验证评判，也无法推及通用仓库修复。"
       }
+    },
+    {
+      "id": "grace-bench-v1",
+      "work_id": "arxiv:2612.34164",
+      "version": "v1",
+      "published": "2026-12-21",
+      "type": "paper",
+      "title": {
+        "en": "GRACE-Bench: Can Coding Agents Make Game Systems Work Together?",
+        "zh": "GRACE-Bench: Can Coding Agents Make Game Systems Work Together?"
+      },
+      "byline": "Weiwei Xu et al.",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Alibaba Group",
+            "zh": "阿里巴巴集团"
+          },
+          {
+            "en": "University of Science and Technology Beijing",
+            "zh": "北京科技大学"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Passing component checks often leaves a required interaction between game systems broken.",
+        "zh": "通过组件检查后，游戏系统之间必需的交互仍可能出错。"
+      },
+      "problem": {
+        "en": "A gameplay feature may connect input, physics, rules and object lifecycles. Individual mechanisms can pass while their shared event sequence fails. The benchmark tests whether agents complete the whole requested interaction.",
+        "zh": "游戏功能可能连接输入、物理、规则与对象生命周期。单个机制通过后，共同的事件序列仍可能失败。基准检验智能体能否完成需求中的完整交互。"
+      },
+      "method": {
+        "en": "The authors construct 60 extension and repair tasks in existing Godot 2D projects. They organize 1,268 scored checks into prerequisites, behavior and integration layers. All answers for a task face the same executable checks, allowing failures to be located by layer.",
+        "zh": "作者在现有 Godot 2D 项目中构建 60 项扩展与修复任务。1,268 个计分检查分为先决条件、行为与集成三层。同一题的所有答案使用相同可执行检查，可按层定位失败。"
+      },
+      "outcome": {
+        "en": "Of 325 submissions passing every prerequisite and behavior check, 103 fail a measured integration check, or 31.7%; 220 pass all checks and two have unresolved integration outcomes. GPT-6 Astra resolves 42 of 60 tasks. Failures span 39 tasks and all 12 evaluated models.",
+        "zh": "325 份通过全部先决条件及行为检查的答案中，103 份在集成检查上实测失败，占 31.7%；220 份全部通过，另两份集成结果未判定。GPT-6 Astra 解决 42/60 项任务。失败涉及 39 题和全部 12 个模型。"
+      },
+      "caveat": {
+        "en": "The tasks use one game engine and authored requirements, and two models participated in difficulty screening. The denominators also depend on whether checks receive valid verdicts. Editorially, replications on new projects and another engine would test generalization.",
+        "zh": "任务使用一个游戏引擎及编写的需求，两种模型参与了难度筛选。分母还取决于检查是否得到有效结论。编辑判断是，可用新项目及另一引擎复测迁移。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The submitted set has 707 answers. The integration analysis conditions on 325 answers that already pass all prerequisite and behavior checks. Its 95% task-resampling interval is 24.1%–39.5%.",
+            "zh": "提交集合共有 707 份答案，集成分析限定在已通过全部先决条件及行为检查的 325 份。按任务重采样的 95% 区间为 24.1%–39.5%。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.34164v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34164v1#S6",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34164v1#S4.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34164v1#S3.SS3",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.34164",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34164v1#S4.T3",
+          "label": {
+            "en": "Per-model task results",
+            "zh": "逐模型任务结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Behavior and integration pass rates",
+            "zh": "图 2 · 行为及集成检查通过率"
+          },
+          "caption": {
+            "en": "Compare each model’s two endpoints. The plot pools valid checks, while full-task resolution requires every check to pass.",
+            "zh": "对照每个模型的两个端点。图中汇总有效检查，而整题解决要求全部检查通过。"
+          },
+          "alt": {
+            "en": "Author plot comparing behavior and integration check rates by model.",
+            "zh": "作者原图按模型比较行为及集成检查通过率。"
+          },
+          "credit": {
+            "en": "Xu et al., v1, Figure 2",
+            "zh": "Xu 等，v1 图 2"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.34164v1/model_layers.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Integration among 325 otherwise-passing answers",
+            "zh": "325 份其他检查均通过答案的集成结果"
+          },
+          "caption": {
+            "en": "Counts retain unresolved outcomes.",
+            "zh": "计数保留未判定结果。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Answers",
+              "zh": "答案数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "All integration checks pass",
+                "zh": "集成检查全通过"
+              },
+              "values": [
+                "220"
+              ]
+            },
+            {
+              "label": {
+                "en": "Measured integration failure",
+                "zh": "实测集成失败"
+              },
+              "values": [
+                "103"
+              ]
+            },
+            {
+              "label": {
+                "en": "Integration outcome unresolved",
+                "zh": "集成结果未判定"
+              },
+              "values": [
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Executable layered tests and retained unresolved outcomes support a precise integration analysis. Coverage is limited to authored Godot tasks.",
+          "zh": "分层可执行测试及保留的未判定结果支持较精确的集成分析。覆盖范围限于编写的 Godot 任务。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "programbench-pro-v1",
+      "work_id": "arxiv:2612.33947",
+      "version": "v1",
+      "published": "2026-12-21",
+      "type": "paper",
+      "title": {
+        "en": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+        "zh": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?"
+      },
+      "byline": "Deyao Hong et al.",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Renmin University of China",
+            "zh": "中国人民大学"
+          },
+          {
+            "en": "The Chinese University of Hong Kong",
+            "zh": "香港中文大学"
+          },
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "University of Illinois Urbana-Champaign",
+            "zh": "伊利诺伊大学厄巴纳香槟分校"
+          },
+          {
+            "en": "University of Bristol",
+            "zh": "布里斯托大学"
+          },
+          {
+            "en": "University College London",
+            "zh": "伦敦大学学院"
+          },
+          {
+            "en": "NTU",
+            "zh": "NTU"
+          },
+          {
+            "en": "University of North Carolina at Chapel Hill",
+            "zh": "北卡罗来纳大学教堂山分校"
+          },
+          {
+            "en": "University of Chinese Academy of Sciences",
+            "zh": "中国科学院大学"
+          },
+          {
+            "en": "Einsia.AI",
+            "zh": "Einsia.AI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Agents get eight hours to build applications from black-box interaction, then face hidden end-to-end scenarios.",
+        "zh": "智能体通过黑盒交互探索应用，用八小时实现，再接受隐藏的端到端场景检查。"
+      },
+      "problem": {
+        "en": "A working screen does not establish that data persists or a full usage sequence succeeds. The benchmark asks how much real application behavior an agent can infer and implement without source code or a feature checklist.",
+        "zh": "界面可运行不等于数据能持久化，也不等于完整使用流程成功。基准衡量智能体在缺少源代码和功能清单时，能推断并实现多少真实应用行为。"
+      },
+      "method": {
+        "en": "The authors select 37 open-source applications across five categories. Agents interact with isolated references, then build in separate offline workspaces under an eight-hour budget. Each hidden episode requires every visual and backend checkpoint to pass, and 21 model-effort configurations attempt all tasks.",
+        "zh": "作者从五类软件中选出 37 个开源应用。智能体与隔离的参考软件交互，再在独立离线工作区中用八小时构建。每个隐藏场景要求全部视觉及后端检查通过，21 套模型与推理档位配置完成所有任务。"
+      },
+      "outcome": {
+        "en": "Sonnet 5.5 at max effort scores 69.1, the highest mean episode pass rate over 37 tasks. Disabling delegation lowers it to 54.2; Opus 5.5 falls from 67.2 to 60.3 in the same ablation. The result measures coverage of tested scenarios, with delegation contributing under this protocol.",
+        "zh": "max 档 Sonnet 5.5 得分 69.1，是 37 项任务上的最高平均场景通过率。禁止委派后降至 54.2；同一消融中 Opus 5.5 从 67.2 降至 60.3。结果衡量受测场景覆盖，并显示委派在该方案中的作用。"
+      },
+      "caveat": {
+        "en": "Visual checkpoints depend on an agentic verifier, and model families use different harnesses. The tasks sample a finite set of application behaviors. Editorially, repeated builds and more independently human-checked scenarios would test reliability beyond this set.",
+        "zh": "视觉检查依赖智能体验证器，不同模型家族采用不同框架。任务只抽样覆盖有限应用行为。编辑判断是，可重复构建并增加独立人工核验场景，检验样本之外的可靠性。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "GPT models use Codex and the other models use Claude Code. The leaderboard reports 777 task-level evaluations. The PDF title page supplies affiliations, including the abbreviation NTU as printed.",
+            "zh": "GPT 模型采用 Codex，其他模型采用 Claude Code，共 777 次任务级评测。机构依据 PDF 首页核对，NTU 保留原文缩写。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.33947v1#page=1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33947v1#S3.F5",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33947v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33947v1#S3.SS3",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.33947",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33947v1#S3.T1",
+          "label": {
+            "en": "Main results",
+            "zh": "主结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Application reconstruction and episode scoring",
+            "zh": "图 1 · 应用重建与场景评分"
+          },
+          "caption": {
+            "en": "Read the application categories, black-box development loop, and the joint frontend-backend acceptance condition.",
+            "zh": "依次看应用类别、黑盒开发循环，以及前端与后端共同通过的条件。"
+          },
+          "alt": {
+            "en": "Author diagram of ProgramBench Pro task types and evaluation.",
+            "zh": "作者原图展示 ProgramBench Pro 任务类型及评测。"
+          },
+          "credit": {
+            "en": "Hong et al., v1, Figure 1",
+            "zh": "Hong 等，v1 图 1"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.33947v1/framework_fig.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Delegation ablation over 37 applications",
+            "zh": "37 个应用上的委派消融"
+          },
+          "caption": {
+            "en": "Mean episode pass rates, with both models at max effort.",
+            "zh": "平均场景通过率，两种模型均为 max 档。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Delegation allowed",
+              "zh": "允许委派"
+            },
+            {
+              "en": "Delegation disabled",
+              "zh": "禁止委派"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Sonnet 5.5",
+                "zh": "Sonnet 5.5"
+              },
+              "values": [
+                "69.1%",
+                "54.2%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Opus 5.5",
+                "zh": "Opus 5.5"
+              },
+              "values": [
+                "67.2%",
+                "60.3%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A frozen black-box task set and delegation ablation test long workflows. Model-based visual judgments and limited task coverage affect interpretation.",
+          "zh": "冻结的黑盒任务及委派消融检验较长流程。视觉评判依赖模型，任务覆盖有限。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "restricted-outdated-context-v1",
+      "work_id": "arxiv:2612.34047",
+      "version": "v1",
+      "published": "2026-12-21",
+      "type": "paper",
+      "title": {
+        "en": "Do LLMs and Coding Agents Know What to Ignore? An Empirical Study of Restricted and Outdated Information",
+        "zh": "Do LLMs and Coding Agents Know What to Ignore? An Empirical Study of Restricted and Outdated Information"
+      },
+      "byline": "Oussama Ben Sghaier et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Ottawa",
+            "zh": "渥太华大学"
+          },
+          {
+            "en": "Université de Montréal",
+            "zh": "蒙特利尔大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Warnings reduced stale-test access for two agents but increased it for a third.",
+        "zh": "警告减少了两种智能体读取过时测试的行为，却增加了第三种的读取。"
+      },
+      "problem": {
+        "en": "An available file can help solve a task while containing outdated or restricted information. An agent must decide both whether to read it and whether to trust it. The study varies these signals and checks whether written warnings control use.",
+        "zh": "可用文件可能有助解题，同时包含过时或受限信息。智能体既要决定是否读取，也要判断是否可信。研究改变这些信号，检查文字警告能否控制使用。"
+      },
+      "method": {
+        "en": "A first phase varies visible tests in prompts to five models on 148 BigCodeBench-Hard tasks. A second phase places correct, outdated or absent test files in workspaces for three agents. Each workspace condition has five runs per task and is evaluated against the original tests.",
+        "zh": "第一阶段在 148 项 BigCodeBench-Hard 任务上改变五个模型提示中的可见测试。第二阶段给三种智能体工作区放入正确、过时或不含测试的文件。每个工作区条件逐题运行五次，再按原测试评估。"
+      },
+      "outcome": {
+        "en": "With outdated tests, Claude Code reads the file in 33.4% of runs; adding a warning lowers that to 5.3%. Qwen Code falls from 29.3% to 0%, while Codex CLI rises from 8.8% to 19.9%. Because these pairs use different models, the contrast describes complete agent configurations.",
+        "zh": "存在过时测试时，Claude Code 在 33.4% 的运行中读取文件，加入警告后降至 5.3%。Qwen Code 从 29.3% 降至 0%，Codex CLI 却从 8.8% 升至 19.9%。这些组合采用不同模型，因此对照描述完整智能体配置。"
+      },
+      "caveat": {
+        "en": "Outdated tests are produced by assertion mutations and named to signal their status. That differs from subtle drift in real repositories. Editorially, varying file names and using naturally obsolete artifacts would test whether the warning effect persists.",
+        "zh": "过时测试通过断言变异生成，文件名还暗示其状态，与真实仓库中隐蔽的漂移不同。编辑判断是，应改变文件名并采用自然过时材料，检验警告作用是否保持。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Each agent-condition cell has 740 runs. Claude Code uses Sonnet 4.6, Qwen Code uses Qwen3-Next-80B, and Codex CLI uses qwen3-coder-next.",
+            "zh": "每个智能体条件组合各运行 740 次。Claude Code 使用 Sonnet 4.6，Qwen Code 使用 Qwen3-Next-80B，Codex CLI 使用 qwen3-coder-next。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.34047v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34047v1#S4.T4",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34047v1#S4.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34047v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.34047",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Model strategies with visible tests",
+            "zh": "图 2 · 模型使用可见测试的策略"
+          },
+          "caption": {
+            "en": "This first-phase figure shows strategies of standalone models given tests. The table below separately reports second-phase agent access to outdated files.",
+            "zh": "此图展示第一阶段独立模型拿到测试后的策略。下表另列第二阶段智能体读取过时文件的情况。"
+          },
+          "alt": {
+            "en": "Author chart categorizing standalone-model adaptations when supplied with tests.",
+            "zh": "作者原图分类展示独立模型拿到测试后的调整策略。"
+          },
+          "credit": {
+            "en": "Ben Sghaier et al., v1, Figure 2 · CC BY 4.0",
+            "zh": "Ben Sghaier 等，v1 图 2 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "restricted-outdated-context-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Accessing the outdated test file",
+            "zh": "读取过时测试文件的比例"
+          },
+          "caption": {
+            "en": "Mean access rate over five runs per task.",
+            "zh": "每题五次运行的平均读取率。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "No warning",
+              "zh": "无警告"
+            },
+            {
+              "en": "Warning",
+              "zh": "有警告"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Code · Sonnet 4.6",
+                "zh": "Claude Code · Sonnet 4.6"
+              },
+              "values": [
+                "33.4%",
+                "5.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Qwen Code · Qwen3-Next-80B",
+                "zh": "Qwen Code · Qwen3-Next-80B"
+              },
+              "values": [
+                "29.3%",
+                "0.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Codex CLI · qwen3-coder-next",
+                "zh": "Codex CLI · qwen3-coder-next"
+              },
+              "values": [
+                "8.8%",
+                "19.9%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched artifact conditions report access and original-test outcomes. Artificial obsolescence and different model-harness pairs limit attribution.",
+          "zh": "匹配的材料条件同时报告读取行为和原测试结果。人为过时材料及不同的模型框架组合限制归因。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "senior-swe-bench-v1",
+      "work_id": "arxiv:2612.35119",
+      "version": "v1",
+      "published": "2026-12-21",
+      "type": "paper",
+      "title": {
+        "en": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
+        "zh": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers"
+      },
+      "byline": "Henry R. Ehrenberg et al.",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Snorkel AI",
+            "zh": "Snorkel AI"
+          },
+          {
+            "en": "Princeton University",
+            "zh": "普林斯顿大学"
+          },
+          {
+            "en": "University of Wisconsin–Madison",
+            "zh": "威斯康星大学麦迪逊分校"
+          },
+          {
+            "en": "Washington State University Tri-Cities",
+            "zh": "华盛顿州立大学三城校区"
+          }
+        ]
+      },
+      "summary": {
+        "en": "A benchmark combines executable behavioral checks with code-quality credit for less prescriptive engineering tasks.",
+        "zh": "基准针对细节规定较少的工程任务，同时评估可执行行为与代码质量。"
+      },
+      "problem": {
+        "en": "An engineer often receives a goal without file names or an exact interface to implement. Fixed tests can then reject valid designs, while a plausible-looking patch may still fail. The study asks how to evaluate both behavior and implementation quality in this setting.",
+        "zh": "工程师收到的目标往往没有文件名或精确接口。固定测试可能误判有效设计，外观合理的补丁也可能运行失败。研究检验如何在这种设置下同时评估行为与实现质量。"
+      },
+      "method": {
+        "en": "Experts curate 100 feature and investigation tasks, split into public and held-out halves. A verification agent writes solution-adapted tests from expert recipes, and a separate judge assesses code quality against the repository. All 46 configurations use mini-SWE-agent and three runs per task.",
+        "zh": "专家整理 100 项功能与故障调查任务，公开和留出各占一半。验证智能体依据专家方案编写适应具体实现的测试，另一个评判器结合仓库评估代码质量。46 套配置均使用 mini-SWE-agent，每题运行三次。"
+      },
+      "outcome": {
+        "en": "After excluding five tasks for suspected solution leakage, the authors score 95 tasks. The best behavioral avg@3 is 60.7%, while the best overall avg@3 is 34.6%, achieved by different configurations. Claude Fable 5 at xhigh has 54.1% behavioral correctness and 34.6% overall credit.",
+        "zh": "排除五项存在解法泄露迹象的任务后，作者对 95 项评分。最佳行为 avg@3 为 60.7%，最佳综合 avg@3 为 34.6%，来自不同配置。xhigh 档 Claude Fable 5 的行为正确率为 54.1%，综合分为 34.6%。"
+      },
+      "caveat": {
+        "en": "The quality judge adds subjective choices and further model variability. The tasks also omit stakeholder clarification and maintenance across sessions. Editorially, expert rescoring and repeated projects with changing requirements would test broader transfer.",
+        "zh": "质量评判引入主观选择与额外模型波动。任务未覆盖向需求方澄清及跨会话维护。编辑判断是，可通过专家重新评分和需求持续变化的项目检验更广泛迁移。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "avg@3 averages the three attempts. Overall credit multiplies behavioral correctness by quality credit. Five of the original 100 tasks are excluded from the reported leaderboard.",
+            "zh": "avg@3 是三次尝试的平均值。综合分由行为正确性与质量分相乘得到。榜单排除了原始 100 项中的五项。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.35119v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.35119v1#S5.T3",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.35119v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.35119v1#S5",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.35119",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Instructions and grading",
+            "zh": "图 1 · 任务说明与评分"
+          },
+          "caption": {
+            "en": "Compare the task wording on the left with the executable and quality checks on the right.",
+            "zh": "对照左侧任务措辞与右侧执行检查、质量评判。"
+          },
+          "alt": {
+            "en": "Author overview of underspecified tasks and the two grading mechanisms.",
+            "zh": "作者原图展示未充分规定细节的任务和两类评分机制。"
+          },
+          "credit": {
+            "en": "Ehrenberg et al., v1, Figure 1 · CC BY 4.0",
+            "zh": "Ehrenberg 等，v1 图 1 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "senior-swe-bench-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Mean scores over three runs",
+            "zh": "三次运行的平均分"
+          },
+          "caption": {
+            "en": "Both rows use 95 scored tasks.",
+            "zh": "两行均在 95 项计分任务上评测。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Behavioral correctness",
+              "zh": "行为正确率"
+            },
+            {
+              "en": "Overall",
+              "zh": "综合分"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Fable 5 · xhigh",
+                "zh": "Claude Fable 5 · xhigh"
+              },
+              "values": [
+                "54.1%",
+                "34.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Opus 5 · xhigh",
+                "zh": "Claude Opus 5 · xhigh"
+              },
+              "values": [
+                "60.7%",
+                "31.6%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Executable checks, expert validation and three repeated trials support the comparisons. Grading adds model judgment and subjective quality criteria.",
+          "zh": "可执行检查、专家复核和三次重复支持对照。评分包含模型判断及主观质量标准。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "agent-resource-limits-v1",
+      "work_id": "arxiv:2612.33685",
+      "version": "v1",
+      "published": "2026-12-20",
+      "type": "paper",
+      "title": {
+        "en": "Diluted, Not Removed: How System Limits Slow Down AI Coding Agents",
+        "zh": "Diluted, Not Removed: How System Limits Slow Down AI Coding Agents"
+      },
+      "byline": "Yuvraj Sehgal et al.",
+      "topics": [
+        "cost",
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Brock University",
+            "zh": "布鲁克大学"
+          },
+          {
+            "en": "University of Ottawa",
+            "zh": "渥太华大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Remote-model waiting hides part of the delay caused by CPU and other container limits.",
+        "zh": "等待远程模型会掩盖 CPU 等容器限制带来的部分延迟。"
+      },
+      "problem": {
+        "en": "A container can spend time waiting for a model and time running local tools. Reducing CPU capacity affects those portions differently. The study measures where limits increase user-visible runtime and where they cause abrupt failure.",
+        "zh": "容器中的时间一部分用于等模型，一部分用于运行本地工具。降低 CPU 容量对两者影响不同。研究衡量限制何时增加用户等待，何时导致突然失败。"
+      },
+      "method": {
+        "en": "The team runs Claude Code 2,199 times on four cloud VMs, varying ten system limits. Kernel traces and agent logs distinguish local work from model waits. Real-task checks use eleven SWE-bench issues, while each constrained run is compared with its corresponding unconstrained machine and run set.",
+        "zh": "团队在四台云虚拟机上运行 Claude Code 2,199 次，改变十类系统限制。内核轨迹及智能体日志区分本地工作与模型等待。真实任务覆盖十一项 SWE-bench 问题，各受限运行与对应机器及批次的无限制运行对照。"
+      },
+      "outcome": {
+        "en": "At a quarter-core quota, local work takes 3.9–4.8 times as long while wall time takes 1.8–2.6 times as long. On the illustrative coding run, the totals are 21 s without limits and 39 s under the quota. A runtime estimator has 6.9% median error on 89 held-out settings.",
+        "zh": "四分之一核心配额下，本地工作耗时增至 3.9–4.8 倍，整体耗时增至 1.8–2.6 倍。示例编程运行从无限制的 21 秒变为配额下的 39 秒。耗时估算器在 89 个留出设置上的中位误差为 6.9%。"
+      },
+      "caveat": {
+        "en": "A CPU quota does not reproduce every consequence of buying a smaller VM. Most runs are short and use one agent, and some breaking-point estimates have only five repetitions. Editorially, larger multi-task deployments and longer sessions would test capacity-planning accuracy.",
+        "zh": "CPU 配额不能重现购买较小虚拟机的所有影响。多数运行较短且使用一个框架，部分临界点只重复五次。编辑判断是，需要更大的多任务部署和长会话来检验容量规划的准确性。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The study mostly uses Claude Code with Opus 5.5 on Google Cloud and Ubuntu 24.04. Figure 1 is one illustrative run, while the multiplier range summarizes multiple settings.",
+            "zh": "研究主要在 Google Cloud 与 Ubuntu 24.04 上使用 Claude Code 搭配 Opus 5.5。图 1 是一次示例运行，倍数范围汇总多个设置。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.33685v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33685v1#S1.F1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33685v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33685v1#S5.SS2",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.33685",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Model waiting and local work",
+            "zh": "图 1 · 等待模型与本地工作"
+          },
+          "caption": {
+            "en": "Compare the local-work segments and the unchanged model-wait segments on the two timelines.",
+            "zh": "对照两条时间线中本地工作片段及保持相同的等待模型片段。"
+          },
+          "alt": {
+            "en": "Author timeline of one coding run with and without a quarter-core quota.",
+            "zh": "作者原图展示一次编程运行有无四分之一核心配额时的时间线。"
+          },
+          "credit": {
+            "en": "Sehgal et al., v1, Figure 1",
+            "zh": "Sehgal 等，v1 图 1"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.33685v1/fig_timeline.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Illustrative coding-run timing",
+            "zh": "示例编程运行耗时"
+          },
+          "caption": {
+            "en": "Seconds for the single run illustrated by the authors.",
+            "zh": "单位为秒，对应作者展示的单次运行。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Model wait",
+              "zh": "模型等待"
+            },
+            {
+              "en": "Local work",
+              "zh": "本地工作"
+            },
+            {
+              "en": "Total",
+              "zh": "合计"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Unlimited",
+                "zh": "无限制"
+              },
+              "values": [
+                "15",
+                "6",
+                "21"
+              ]
+            },
+            {
+              "label": {
+                "en": "Quarter-core quota",
+                "zh": "四分之一核心配额"
+              },
+              "values": [
+                "15",
+                "24",
+                "39"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Kernel traces and matched unlimited runs separate local slowdown from model waiting. Most observations use one agent in one cloud.",
+          "zh": "内核轨迹和匹配的无限制运行区分本地变慢与等待模型。多数观察来自一个框架与一家云平台。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "stale-context-carriers-v1",
+      "work_id": "arxiv:2612.33355",
+      "version": "v1",
+      "published": "2026-12-20",
+      "type": "paper",
+      "title": {
+        "en": "Same Stale Fact, Different Carrier: Where Outdated Repository Context Misleads Coding Agents",
+        "zh": "Same Stale Fact, Different Carrier: Where Outdated Repository Context Misleads Coding Agents"
+      },
+      "byline": "Rayaan Sheikh",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Doris Labs",
+            "zh": "Doris Labs"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Moving the same stale sentence between repository files changed detected influence, while the primary patch comparison was inconclusive.",
+        "zh": "把同一句过时说明放到不同仓库文件后，检测到的影响不同，但主要补丁对照仍无定论。"
+      },
+      "problem": {
+        "en": "Instruction files, comments and README text can all preserve outdated facts. Comparing different wording would confound content with location. This study holds a sentence fixed to test whether its carrier changes the agent’s response.",
+        "zh": "指令文件、注释和 README 都可能保存过时事实。若措辞也不同，就难以区分内容与位置的影响。研究固定句子，检验其载体是否改变智能体反应。"
+      },
+      "method": {
+        "en": "One stale sentence per task moves among AGENTS.md, README, docstrings and inline comments on 24 tasks from eight Python repositories. Accurate-note and no-note controls accompany three Claude models in one harness. The analysis plan precedes the 1,608 runs, and corrected labels are reported explicitly.",
+        "zh": "在八个 Python 仓库的 24 项任务上，每题同一句过时说明分别放入 AGENTS.md、README、文档字符串及行内注释。一个框架中比较三个 Claude 模型，并设置准确说明和无说明对照。分析方案早于 1,608 次运行，作者明确报告修正后的标签。"
+      },
+      "outcome": {
+        "en": "For Haiku, the planned patch contrast between AGENTS.md and inline comments is +12.5 points, with p=0.25, confined to three tasks. On the secondary detected-influence measure, Sonnet shows +37.5 points and adjusted p=0.015. The primary result remains inconclusive despite this secondary signal.",
+        "zh": "Haiku 的预定主要对照中，AGENTS.md 比行内注释多 12.5 个百分点，p=0.25，差异集中在三题。次要的已检测影响指标中，Sonnet 增加 37.5 个百分点，校正后 p=0.015。该次要信号仍不足以确定主要结论。"
+      },
+      "caveat": {
+        "en": "Most stale values are invented, and the carrier wording was not checked for naturalness. README was rarely opened, so its effect is largely untested. Editorially, a second-vendor replication with natural stale text and verified exposure would clarify transfer.",
+        "zh": "多数过时值为人为构造，载体措辞未做自然度检查。README 很少被打开，其效果基本未受检验。编辑判断是，应让第二家厂商模型使用自然过时文本并核实接触情况后复测。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Haiku and Sonnet have 72 unmitigated runs per carrier, from 24 tasks and three repeats. Detected influence includes the stale value in a patch or a checker-detected stale lookup.",
+            "zh": "Haiku 与 Sonnet 在每种无缓解载体下各运行 72 次，即 24 题乘三次。已检测影响包括补丁中的过时值或检查器发现的过时名称检索。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.33355v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33355v1#S3.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33355v1#S3.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33355v1#S5",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.33355",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Effects by task and carrier",
+            "zh": "图 1 · 按任务与载体分解影响"
+          },
+          "caption": {
+            "en": "Dark cells mark stale values in patches; light cells mark detected stale lookups only. Read the task concentration before comparing totals.",
+            "zh": "深色格表示补丁出现过时值，浅色格仅表示检测到过时检索。先看影响集中在哪些题，再比较总量。"
+          },
+          "alt": {
+            "en": "Author task grid for stale-value propagation under corrected scoring.",
+            "zh": "作者原图按修正评分展示过时值传播。"
+          },
+          "credit": {
+            "en": "Sheikh, v1, Figure 1 · CC BY 4.0",
+            "zh": "Sheikh，v1 图 1 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "stale-context-carriers-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Sonnet 5.5 with stale context",
+            "zh": "Sonnet 5.5 面对过时上下文"
+          },
+          "caption": {
+            "en": "72 runs per row; detected influence includes searches.",
+            "zh": "每行 72 次运行，已检测影响包含搜索。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Stale in patch",
+              "zh": "补丁中有过时值"
+            },
+            {
+              "en": "Detected influence",
+              "zh": "已检测影响"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "AGENTS.md",
+                "zh": "AGENTS.md"
+              },
+              "values": [
+                "13.9%",
+                "40.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Inline comment",
+                "zh": "行内注释"
+              },
+              "values": [
+                "1.4%",
+                "2.8%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A preplanned paired design and corrected scoring distinguish primary and secondary findings. The main signal is concentrated in a few constructed tasks.",
+          "zh": "预先制定的配对方案与评分修正区分主要和次要结果。主要信号集中在少数构造任务。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "procpilot-v1",
+      "work_id": "arxiv:2612.32257",
+      "version": "v1",
+      "published": "2026-12-19",
+      "type": "paper",
+      "title": {
+        "en": "Runtime Intervention for Reliable Coding Agents",
+        "zh": "Runtime Intervention for Reliable Coding Agents"
+      },
+      "byline": "Zhonghao Jiang et al.",
+      "topics": [
+        "harnesses",
+        "training",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "Hangzhou City University",
+            "zh": "杭州城市大学"
+          },
+          {
+            "en": "Harbin Institute of Technology",
+            "zh": "哈尔滨工业大学"
+          },
+          {
+            "en": "Chongqing University",
+            "zh": "重庆大学"
+          },
+          {
+            "en": "Singapore Management University",
+            "zh": "新加坡管理大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "ProcPilot detects process defects during an attempt and edits the trajectory and workspace before execution continues.",
+        "zh": "ProcPilot 在运行过程中发现流程问题，修正轨迹与工作区，再继续执行。"
+      },
+      "problem": {
+        "en": "An agent can repeat unproductive work or stop without useful validation. A late failure score cannot recover the attempt. ProcPilot tests whether correcting the process during execution improves task resolution and the value of recorded training traces.",
+        "zh": "智能体可能反复做无效工作，或在缺少有效验证时停止。事后的失败分数无法挽回这次尝试。ProcPilot 检验运行中纠正流程能否改善解决率及训练轨迹的价值。"
+      },
+      "method": {
+        "en": "Specialized interveners trigger on process defects, diagnose the state, and inject actions or edit the history while restoring a consistent workspace. The main comparison runs the same backbone with ordinary rollout and with ProcPilot. The authors separately fine-tune students on traces collected under matched sampling conditions.",
+        "zh": "专门的干预器检测流程问题、诊断状态，注入操作或修改历史，同时恢复一致的工作区。主对照比较同一基础模型直接运行与加入 ProcPilot。作者另在匹配采样条件下收集轨迹并微调学生模型。"
+      },
+      "outcome": {
+        "en": "On all 500 Verified issues, Devstral-Small-24B improves from 55.2% to 60.8% resolved, up 5.6 percentage points. On the 100-task Pro subset, GPT-5.4 rises from 46% to 54%, while mean input tokens rise from 0.61M to 0.78M. Better resolution therefore comes with setting-dependent token costs.",
+        "zh": "在 Verified 全部 500 项问题上，Devstral-Small-24B 从 55.2% 提高到 60.8%，增加 5.6 个百分点。在 Pro 的 100 题子集上，GPT-5.4 从 46% 升至 54%，平均输入 token 由 61 万增至 78 万。解决率改善伴随因设置而异的 token 成本。"
+      },
+      "caveat": {
+        "en": "Several Pro gains fail the paired significance test, and the study does not reproduce a prior intervention system whose implementation details are unavailable. Editorially, a larger Pro sample and a full cost-and-latency comparison would clarify deployment benefits.",
+        "zh": "Pro 中若干提升未通过配对显著性检验，研究也未复现实现细节缺失的既有干预系统。编辑判断是，需要更大 Pro 样本及完整成本、延迟对照来明确部署收益。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Inference evaluation uses mini-swe-agent, 500 Verified issues and 100 sampled Pro issues. Closed-source backbones are compared on Pro only.",
+            "zh": "推理评测使用 mini-swe-agent、Verified 的 500 题及抽样 Pro 的 100 题。闭源基础模型仅在 Pro 上比较。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.32257v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32257v1#S4.T2",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32257v1#S2.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32257v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.32257",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Intervention during execution",
+            "zh": "图 2 · 执行过程中的干预"
+          },
+          "caption": {
+            "en": "Trace defect detection, trajectory remediation and workspace restoration before the main agent resumes.",
+            "zh": "查看问题检测、轨迹修正与工作区恢复如何衔接主智能体的继续执行。"
+          },
+          "alt": {
+            "en": "Author architecture of ProcPilot and its intervention loop.",
+            "zh": "作者原图展示 ProcPilot 架构及干预循环。"
+          },
+          "credit": {
+            "en": "Jiang et al., v1, Figure 2",
+            "zh": "Jiang 等，v1 图 2"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.32257v1/overview.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Resolved issues by matched configuration",
+            "zh": "匹配配置的解决率"
+          },
+          "caption": {
+            "en": "Values are task resolution rates.",
+            "zh": "数值为任务解决率。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Direct rollout",
+              "zh": "直接运行"
+            },
+            {
+              "en": "ProcPilot",
+              "zh": "ProcPilot"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Devstral-Small-24B · Verified",
+                "zh": "Devstral-Small-24B · Verified"
+              },
+              "values": [
+                "55.2%",
+                "60.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-5.4 · Pro-100",
+                "zh": "GPT-5.4 · Pro-100"
+              },
+              "values": [
+                "46.0%",
+                "54.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched direct-rollout comparisons and ablations support intervention effects. The Pro test subset is small and some gains are inconclusive.",
+          "zh": "匹配的直接运行对照与消融支持干预效果。Pro 子集较小，部分提升仍无定论。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
     },
     {
       "id": "verification-stopping-v1",

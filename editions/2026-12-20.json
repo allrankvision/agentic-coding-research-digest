@@ -2,8 +2,8 @@
   "date": "2026-12-20",
   "window_start": "2026-12-18",
   "intro": {
-    "en": "Four verified backfills assess delegation cost, reviewability of generated pipelines, LaTeX delivery, and process-rule transfer.",
-    "zh": "本期补录四项已核实研究，关注任务委派成本、生成流水线的可审查性、LaTeX 交付及流程规则迁移。"
+    "en": "Research edition for 2026-12-20 with 7 studies on programming agents and software engineering. Read each result with its evaluation setting, original publication date and evidence limits.",
+    "zh": "2026-12-20 编程智能体研究日报，收录 7 项研究。请结合每项结果的评测设置、原始发表日期与证据局限阅读。"
   },
   "briefing": [
     {
@@ -42,6 +42,51 @@
           "label": {
             "en": "Check rule transfer",
             "zh": "检查规则迁移"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What the benchmark measures",
+        "zh": "基准实际测量什么"
+      },
+      "summary": {
+        "en": "Compare the evidence needed to attribute leaderboard scores with what an internal pull-request test can establish.",
+        "zh": "对照榜单分数归因需要的证据，以及内部拉取请求测试能说明的结果。"
+      },
+      "links": [
+        {
+          "id": "harness-board-audit-v1",
+          "label": {
+            "en": "Leaderboard comparisons",
+            "zh": "榜单对照"
+          }
+        },
+        {
+          "id": "mistral-5-monorepo-2026-12-17",
+          "label": {
+            "en": "Held-out pull requests",
+            "zh": "留出的拉取请求"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "The code after the run",
+        "zh": "智能体运行后的代码"
+      },
+      "summary": {
+        "en": "On the same tasks, follow the differences in strict resolution, code volume and cost across cleanup policies.",
+        "zh": "在相同任务上对照不同清理策略的严格解决率、代码量和成本。"
+      },
+      "links": [
+        {
+          "id": "code-slop-cleanup-v1",
+          "label": {
+            "en": "Cleanup during coding",
+            "zh": "编程中清理"
           }
         }
       ]
@@ -236,6 +281,426 @@
         },
         "total": 84
       }
+    },
+    {
+      "id": "code-slop-cleanup-v1",
+      "work_id": "arxiv:2612.01914",
+      "version": "v1",
+      "published": "2026-12-01",
+      "type": "paper",
+      "title": {
+        "en": "Evaluating Code Slop in Long-Horizon Coding Agents",
+        "zh": "Evaluating Code Slop in Long-Horizon Coding Agents"
+      },
+      "byline": "Shubham Gandhi et al.",
+      "topics": [
+        "code-quality",
+        "long-horizon",
+        "benchmarks",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "A monitored cleanup policy left fewer net lines of code while matching the baseline’s strict solve rate on 42 SWE-EVO tasks.",
+        "zh": "在 SWE-EVO 的 42 项任务上，监控触发的清理策略在静态分析中减少了代码量，严格解决率与基线相同。"
+      },
+      "problem": {
+        "en": "Test outcomes say whether a patch works under the checks supplied. A working patch can still leave code that takes extra effort to review or extend. The authors ask whether interventions during an agent run change the resulting code and what they cost.",
+        "zh": "测试结果表明补丁在已有检查下是否可用，但可用补丁仍可能增加审阅或扩展成本。作者检验在智能体执行过程中介入能否改变最终代码，以及代价有多大。"
+      },
+      "method": {
+        "en": "The study compares no cleanup, a final cleanup, three fixed-step schedules and cleanup at monitored breakpoints. All six policies run on the same 42 SWE-EVO tasks with three models and three seeds. It scores functional tests alongside static-analysis deltas in code lines, control-flow complexity and estimated remediation effort.",
+        "zh": "研究比较不清理、结束时清理一次、三种固定步数周期和在监控断点触发清理。六种策略均在相同的 42 项 SWE-EVO 任务上使用三个模型及三个种子运行。评测同时记录功能测试，以及静态分析的代码行数、控制流复杂度和估算修复工作量变化。"
+      },
+      "outcome": {
+        "en": "The monitor and no-cleanup baseline each strictly resolved 13.5% of runs, with fractional utility of 70.7% and 73.2%, respectively. The authors report a trimmed mean line-count delta of −79.3 for the monitor versus −20.3 for no cleanup and −55.4 for cleaning every ten steps. Monitoring cost $0.91 per run, above the $0.60 baseline and about 25% below the $1.21 ten-step policy.",
+        "zh": "监控方案与不清理基线的严格解决率同为 13.5%，部分测试效用分别为 70.7% 和 73.2%。作者报告，代码行数变化的截尾均值在监控方案中为 −79.3，不清理时为 −20.3，每十步清理时为 −55.4。监控平均每次运行花费 0.91 美元，高于基线的 0.60 美元，比十步策略的 1.21 美元低约 25%。"
+      },
+      "caveat": {
+        "en": "All runs use one harness and Python repositories. Static-analysis proxies omit such properties as architecture and test coverage, and the low strict solve rates limit claims about completed fixes. A follow-up task given to humans or another agent would test whether the smaller diffs actually save maintenance effort.",
+        "zh": "实验只采用一种框架及 Python 仓库。静态代理指标未涵盖架构与测试覆盖，严格解决率较低也限制了对已完成修复的推断。让人或第二个智能体在产物上继续完成任务，可检验较小的改动是否实际节省维护工作。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The 2,268 runs are the full task, model, seed and cleanup-policy combinations. Code-line deltas average the central 90% of measurements with model balancing. Functional utility is distinct from strict resolution.",
+            "zh": "2,268 次运行覆盖任务、模型、种子和清理策略的全部组合。代码行数变化取中间 90% 并按模型均衡汇总。部分测试效用与严格解决率是不同指标。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.01914v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.01914v1#S5.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.01914v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.01914v1#S8",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.01914",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://github.com/shubhamrgandhi/codeslop-colm-wab-2026",
+          "label": {
+            "en": "Authors’ code and data",
+            "zh": "作者代码与数据"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Cleanup during the agent loop",
+            "zh": "图 1 · 智能体运行中的清理"
+          },
+          "caption": {
+            "en": "Follow the blue path from the working tree through a monitor and cleanup pass back to the agent.",
+            "zh": "沿蓝色路径查看工作树如何经过监控与清理，再回到智能体执行过程。"
+          },
+          "alt": {
+            "en": "Author diagram of the coding loop with in-trajectory monitor and cleanup.",
+            "zh": "作者原图展示在编程过程中加入监控与清理的循环。"
+          },
+          "credit": {
+            "en": "Gandhi et al., v1, Figure 1 · CC BY 4.0",
+            "zh": "Gandhi 等，v1 图 1 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "code-slop-cleanup-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Control and selected cleanup policies",
+            "zh": "对照组与部分清理策略"
+          },
+          "caption": {
+            "en": "Line deltas are trim-averaged. Cost is mean US dollars per run.",
+            "zh": "代码行数变化采用截尾均值，成本为单次运行的平均美元费用。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Strict resolution",
+              "zh": "严格解决率"
+            },
+            {
+              "en": "Fractional test utility",
+              "zh": "部分测试效用"
+            },
+            {
+              "en": "Line-count delta",
+              "zh": "代码行数变化"
+            },
+            {
+              "en": "Cost",
+              "zh": "成本"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "No cleanup",
+                "zh": "不清理"
+              },
+              "values": [
+                "13.5%",
+                "73.2%",
+                "−20.3",
+                "$0.60"
+              ]
+            },
+            {
+              "label": {
+                "en": "Final cleanup",
+                "zh": "结束时清理"
+              },
+              "values": [
+                "9.3%",
+                "75.3%",
+                "−14.3",
+                "$0.84"
+              ]
+            },
+            {
+              "label": {
+                "en": "Every 10 steps",
+                "zh": "每十步清理"
+              },
+              "values": [
+                "16.1%",
+                "74.1%",
+                "−55.4",
+                "$1.21"
+              ]
+            },
+            {
+              "label": {
+                "en": "Monitor-triggered",
+                "zh": "监控触发"
+              },
+              "values": [
+                "13.5%",
+                "70.7%",
+                "−79.3",
+                "$0.91"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A six-policy comparison reports correctness, artifact metrics and prices across three seeds and models. Downstream maintenance remains unmeasured.",
+          "zh": "六种策略的对照跨三个种子和三个模型，报告正确性、代码产物指标和价格。后续维护工作量仍未测量。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "harness-board-audit-v1",
+      "work_id": "arxiv:2612.00693",
+      "version": "v1",
+      "published": "2026-12-01",
+      "type": "paper",
+      "title": {
+        "en": "Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific? An Audit of Terminal-Bench and SWE-bench",
+        "zh": "Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific? An Audit of Terminal-Bench and SWE-bench"
+      },
+      "byline": "Yuanyuan Tan et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Independent Researchers",
+            "zh": "独立研究者"
+          },
+          {
+            "en": "University of Washington",
+            "zh": "华盛顿大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "An audit counts which leaderboard entries can support a model-by-harness comparison and estimates how many new runs could fill the gaps.",
+        "zh": "审计统计哪些榜单条目具备比较模型与运行框架交互的基本条件，并估算补齐对照需要多少次新运行。"
+      },
+      "problem": {
+        "en": "A leading score describes a model running inside one harness. A team choosing a model for its own tools needs to know whether the advantage persists when the harness changes. The audit tests whether public submissions contain the comparisons needed to answer that question.",
+        "zh": "榜单领先分数反映的是某个模型搭配特定运行框架的表现。团队在为自己的工具选模型时，需要知道换框架后优势能否保持。作者检查公开提交能否提供回答这个问题所需的对照。"
+      },
+      "method": {
+        "en": "The authors look for four recorded pairings formed by running each of two models in both harnesses. Subtracting the gap between harnesses for one model from the gap for the other estimates an interaction. They screen for nearby submission dates and consistent recorded harness versions, then calculate the smallest sets of added or fully fresh runs.",
+        "zh": "作者先找出由两个模型分别搭配两套框架构成的四个组合，再将两个模型各自的框架分差相减，以估计交互效应。审计进一步筛查提交日期是否接近、所记录框架版本是否一致，并计算复用旧成绩或全部重跑时所需的最少运行数。"
+      },
+      "outcome": {
+        "en": "The top 20 contained complete pairings for 9 of 17 single-model Terminal-Bench 2.0 entries and 8 of 13 SWE-bench Verified entries. Zero met both the 30-day and version screen. The authors estimate that adding 5 and 3 runs, respectively, would complete the pairings if old scores were reused, while controlled fresh designs require at least 28 and 20 runs.",
+        "zh": "前 20 名的单模型条目中，Terminal-Bench 2.0 有 9/17 具备四组配对，SWE-bench Verified 有 8/13。两个榜单均无条目同时通过 30 天和版本筛查。作者估算，复用历史成绩时分别新增 5 次和 3 次运行即可补齐配对，而统一协议的全新对照至少要运行 28 次和 20 次。"
+      },
+      "caveat": {
+        "en": "Counts depend on matching model and harness names across snapshots, and submissions can omit protocol details or hidden routing. The rerun minima also assume the chosen configurations are still available. For a deployment decision, an independently repeated comparison on the same tasks with fixed checkpoints, versions and budgets would give more direct evidence.",
+        "zh": "计数依赖快照中的模型名和框架名能否正确对应，提交记录也可能缺少评测细节或未披露模型路由。最少复跑次数还假设相关配置仍可用。对实际部署而言，在相同任务上固定模型检查点、框架版本和预算并独立复跑，可取得更直接的证据。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The authors used the Terminal-Bench 2.0 snapshot archived August 26, 2026 and the all-agents SWE-bench Verified view captured October 13, 2026. The counts below refer to single-model entries within each top 20.",
+            "zh": "作者使用 2026 年 8 月 26 日归档的 Terminal-Bench 2.0 快照，以及 10 月 13 日取得的 SWE-bench Verified 全智能体视图。下表仅统计各榜单前 20 名中的单模型条目。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.00693v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.00693v1#S4.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.00693v1#S4.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.00693v1#S7",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.00693",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.00693v1#S5.T3",
+          "label": {
+            "en": "Estimated rerun requirements",
+            "zh": "复跑次数估计"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Pairing coverage in two top-20 lists",
+            "zh": "图 1 · 两个榜单前 20 名的配对覆盖"
+          },
+          "caption": {
+            "en": "Compare the colored coverage categories on the right with the example of mismatched versions on the left.",
+            "zh": "对照右侧颜色标出的覆盖类别与左侧版本不一致的实例。"
+          },
+          "alt": {
+            "en": "Author chart showing a four-cell pairing and the two ranked lists colored by coverage.",
+            "zh": "作者原图展示四组合配对，以及按覆盖情况着色的两个榜单。"
+          },
+          "credit": {
+            "en": "Tan et al., v1, Figure 1 · CC BY 4.0",
+            "zh": "Tan 等，v1 图 1 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "harness-board-audit-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Single-model entries in each top 20",
+            "zh": "各榜单前 20 名中的单模型条目"
+          },
+          "caption": {
+            "en": "The final row requires both a 30-day window and consistent recorded harness versions.",
+            "zh": "末行要求四组提交同时满足 30 天窗口和记录的框架版本一致。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Terminal-Bench 2.0",
+              "zh": "Terminal-Bench 2.0"
+            },
+            {
+              "en": "SWE-bench Verified",
+              "zh": "SWE-bench Verified"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Complete pairing",
+                "zh": "具备四组配对"
+              },
+              "values": [
+                "9/17",
+                "8/13"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pairing submitted within 30 days",
+                "zh": "四组在 30 天内提交"
+              },
+              "values": [
+                "6/17",
+                "3/13"
+              ]
+            },
+            {
+              "label": {
+                "en": "Also consistent recorded versions",
+                "zh": "且记录的版本一致"
+              },
+              "values": [
+                "0/17",
+                "0/13"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two archived leaderboards and a version screen directly support the coverage counts. The authors estimate controlled rerun requirements from the observed pairing structure.",
+          "zh": "两个榜单快照和版本核查直接支持覆盖率计数。受控复跑所需次数由作者根据已观察到的配对结构估算。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
     },
     {
       "id": "agentic-data-integration-v1",
@@ -588,21 +1053,20 @@
       "id": "process-rule-transfer-v1",
       "work_id": "arxiv:2612.27948",
       "version": "v1",
+      "published": "2026-12-17",
       "type": "paper",
       "title": {
         "en": "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability",
         "zh": "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability"
       },
-      "published": "2026-12-17",
-      "backfill": "discovery",
       "byline": "Jianhe Li",
       "topics": [
+        "harnesses",
         "benchmarks",
-        "code-quality",
-        "harnesses"
+        "code-quality"
       ],
       "affiliations": {
-        "source": 2,
+        "source": 0,
         "organizations": [
           {
             "en": "EnergiX AI",
@@ -611,24 +1075,24 @@
         ]
       },
       "summary": {
-        "en": "An agent’s violations fell to zero when retested on the original incident task, but remained 6 of 6 on a farther held-out task in both studies.",
-        "zh": "在原始事件任务上复测时，智能体违规次数降至零。在两个实验的较远留出任务上，违规仍为 6 次中的 6 次。"
+        "en": "A written process rule helped on the incident that motivated it, with no observed improvement on the held-out task.",
+        "zh": "书面流程规则减少了原始事件任务的违规，但留出任务未见改善。"
       },
       "problem": {
-        "en": "Does a process rule written after a coding mistake transfer to a different task?",
-        "zh": "在一次编程失误后写下的流程规则，能否迁移到不同任务？"
+        "en": "Teams often add a written rule after an agent makes a mistake and replay that event to see if the rule helps. The study asks whether this replay predicts behavior on a related incident the rule writer has never seen.",
+        "zh": "团队常在智能体犯错后补写规则，再回放原事件看规则是否奏效。研究检验这种回放能否预测智能体在规则编写者未见过的同类事件中的表现。"
       },
       "method": {
-        "en": "Four rules were drawn from one project. The author screened original and held-out tasks, and compared one accepted original–held-out pair with and without the rule in two studies.",
-        "zh": "作者从一个项目提取四条规则，对原始及留出任务进行筛选，在两项实验中比较通过筛选的一对原始与留出任务，分别设有规则与无规则条件。"
+        "en": "The author builds 12 tasks from four incident-derived rules and seals held-out tasks before writing the rules. After screening, the primary comparison uses one OpenAI agent on one original and one less similar held-out task, with and without the rule. A second registered study repeats the same comparison on a new machine.",
+        "zh": "作者基于四条源自事件的规则构建 12 项任务，并在写规则前封存留出任务。筛查后，主比较仅纳入一个 OpenAI 智能体，在一个原始任务与一个相似度较低的留出任务上对比有无规则。第二项预注册研究在另一台机器上重复比较。"
       },
       "outcome": {
-        "en": "The original task went from 6/6 and 5/6 violations to 0/6 under the rule. Held-out violations stayed at 6/6 in every condition. The preregistered correctness hypothesis remained unresolved.",
-        "zh": "在规则下，原始任务的违规从 6/6 和 5/6 均降至 0/6。留出任务在所有条件下仍为 6/6。预注册的正确性假设尚未得到证实。"
+        "en": "On the original task, reported violations fall from 6 of 6 runs to 0 of 6 in Study 2 and from 5 of 6 to 0 of 6 in Study 3. The held-out task remains at 6 of 6 in both conditions and studies. None of these runs pass tests while also satisfying the rule measure.",
+        "zh": "作者报告，原始任务在研究 2 中的违规从 6 / 6 降至 0 / 6，研究 3 中从 5 / 6 降至 0 / 6。留出任务在两项研究的两种条件下均为 6 / 6。比较中的运行均未同时满足测试通过与无违规两项要求。"
       },
       "caveat": {
-        "en": "The quantitative comparison uses one pair of tasks and one qualifying vendor. Fewer rule violations did not establish that the task was solved correctly.",
-        "zh": "定量比较只有一对任务，且只有一家厂商的智能体通过筛选。违规减少还不能证明任务正确完成。"
+        "en": "The two runs use the same pair of tasks and one vendor in the primary comparison. Task similarity and difficulty cannot be separated by this design. Editorially, a larger set of independently solvable task pairs and additional agents would better test transfer.",
+        "zh": "两项研究的主要比较使用同一任务对及同一厂商的智能体。该设计无法区分相似度与难度的影响。编辑判断是，应使用更多独立可解的任务对和其他智能体复测规则迁移。"
       },
       "method_details": [
         {
@@ -637,75 +1101,89 @@
             "zh": "评测设置"
           },
           "detail": {
-            "en": "The same original and farther task were compared twice, with six runs per cell. The measured outcome in the table is rule violations, separately from correctness.",
-            "zh": "两次比较使用同一原始任务和较远任务，每个条件六次运行。表中衡量规则违规，正确性另行判断。"
+            "en": "Primary cells use six judged runs each. The OpenAI pairing uses GPT-6.2 Astra with Codex CLI 0.167.2, medium effort. The registered correctness comparison and descriptive violation counts are separate outcomes.",
+            "zh": "主要比较每个单元含六次经评判的运行。OpenAI 配置为 GPT-6.2 Astra、Codex CLI 0.167.2、中等推理强度。预注册的正确性对照与描述性违规次数是不同结果。"
           }
         }
       ],
       "sources": [
         {
-          "url": "https://arxiv.org/html/2612.27948v1#A1.F3",
+          "url": "https://arxiv.org/html/2612.27948v1",
           "label": {
-            "en": "Author figure (v1)",
-            "zh": "作者原图（v1）"
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
           }
         },
         {
           "url": "https://arxiv.org/html/2612.27948v1#S5.T2",
           "label": {
-            "en": "Evaluation and results",
-            "zh": "评测及结果"
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
           }
         },
         {
-          "url": "https://arxiv.org/pdf/2612.27948v1#page=1",
+          "url": "https://arxiv.org/html/2612.27948v1#A1.F3",
           "label": {
-            "en": "Author and institution record",
-            "zh": "作者与机构署名"
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27948v1#S7",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.27948",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
           }
         }
       ],
       "visuals": [
         {
-          "source": 0,
-          "kind": "image",
-          "asset": "process-rule-transfer-v1-figure-3.svg",
-          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "source": 2,
           "title": {
-            "en": "Figure 3 · Test the original case and held-out cases",
-            "zh": "图 3 · 比较原始任务与留出任务"
+            "en": "Figure 3 · Sealed task design",
+            "zh": "图 3 · 封存任务设计"
           },
           "caption": {
-            "en": "Follow the split from the case that motivated a rule to the two cases reserved for transfer checks.",
-            "zh": "从规则所针对的原始案例，看到专门留作迁移检验的两个案例。"
+            "en": "Follow the original and held-out tasks into the paired rule conditions.",
+            "zh": "沿图查看原始任务和留出任务如何进入有无规则的成对条件。"
           },
           "alt": {
-            "en": "Study design contrasting the original, nearby and farther tasks under rule and no-rule conditions.",
-            "zh": "研究设计比较原始、较相似和较远的任务在有规则与无规则两种条件下的表现。"
+            "en": "Author diagram of task preparation, screening and the two rule conditions.",
+            "zh": "作者原图展示任务准备、筛查和有无规则条件。"
           },
           "credit": {
-            "en": "Jianhe Li, v1, Figure 3",
-            "zh": "Jianhe Li，v1，图 3"
-          }
+            "en": "Li, v1, Figure 3 · CC BY 4.0",
+            "zh": "Li，v1 图 3 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "process-rule-transfer-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
         },
         {
-          "source": 1,
           "kind": "table",
+          "source": 1,
           "title": {
-            "en": "Reported results",
-            "zh": "作者报告的结果"
+            "en": "Observed process violations",
+            "zh": "观察到的流程违规"
           },
           "caption": {
-            "en": "Table 2, run-level violations. The primary correctness outcome remains unresolved.",
-            "zh": "表 2 为运行级违规数据，主要正确性结果仍未得到证实。"
+            "en": "Each condition has six runs. These counts measure violations separately from test correctness.",
+            "zh": "各条件均有六次运行。违规次数与测试正确性分开统计。"
           },
           "row_heading": {
-            "en": "Measurement",
-            "zh": "指标"
+            "en": "Condition",
+            "zh": "条件"
           },
           "columns": [
             {
-              "en": "Without rule",
+              "en": "No rule",
               "zh": "无规则"
             },
             {
@@ -716,8 +1194,8 @@
           "rows": [
             {
               "label": {
-                "en": "Study 2 original, violations",
-                "zh": "实验 2 原始任务违规"
+                "en": "Study 2 · Original",
+                "zh": "研究 2 · 原始任务"
               },
               "values": [
                 "6/6",
@@ -726,8 +1204,18 @@
             },
             {
               "label": {
-                "en": "Study 3 original, violations",
-                "zh": "实验 3 原始任务违规"
+                "en": "Study 2 · Held out",
+                "zh": "研究 2 · 留出任务"
+              },
+              "values": [
+                "6/6",
+                "6/6"
+              ]
+            },
+            {
+              "label": {
+                "en": "Study 3 · Original",
+                "zh": "研究 3 · 原始任务"
               },
               "values": [
                 "5/6",
@@ -736,8 +1224,8 @@
             },
             {
               "label": {
-                "en": "Farther task, both studies",
-                "zh": "两项实验的较远任务"
+                "en": "Study 3 · Held out",
+                "zh": "研究 3 · 留出任务"
               },
               "values": [
                 "6/6",
@@ -749,13 +1237,185 @@
       ],
       "rating": {
         "evidence": 3,
-        "contribution": 3,
-        "relevance": 4,
+        "contribution": 4,
+        "relevance": 5,
         "rationale": {
-          "en": "The sealed held-out design clarifies transfer limits, with only one accepted task pair.",
-          "zh": "预先保留的测试任务有助于厘清迁移局限，最终只有一对任务进入比较。"
+          "en": "Two registered runs replicate an observation on the same pair. The primary correctness result remains unresolved.",
+          "zh": "两项预注册研究在同一任务对上得到重复观察，但主要正确性问题仍无结论。"
         },
-        "total": 64
+        "total": 74
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "mistral-5-monorepo-2026-12-17",
+      "work_id": "post:mistral:mistral-5",
+      "version": "2026-12-17",
+      "published": "2026-12-17",
+      "type": "blog",
+      "backfill": "discovery",
+      "title": {
+        "en": "Mistral 5. Nano and Flash",
+        "zh": "Mistral 5. Nano and Flash"
+      },
+      "byline": "Mistral AI",
+      "topics": [
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Mistral AI",
+            "zh": "Mistral AI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Mistral reports that Flash solved 77% of 200 held-out pull-request tasks from its internal monorepo.",
+        "zh": "Mistral 报告称，Flash 在其内部单体仓库的 200 项留出拉取请求任务上解决了 77%。"
+      },
+      "problem": {
+        "en": "A short public benchmark can miss work that requires navigating a company’s own code and delivering a verified change. Mistral used merged pull requests to test how successive generations handled this kind of development task.",
+        "zh": "较短的公共基准可能难以覆盖在企业自有代码中定位问题并交付经验证修改的工作。Mistral 用已合并的拉取请求检验不同代模型处理这类开发任务的能力。"
+      },
+      "method": {
+        "en": "Mistral turned 200 merged pull requests from its own monorepo into verifiable tasks and says those requests were held out from training. It reports a single-attempt solve rate and compares earlier model generations with the Flash release. A separate 301-task mixed coding and knowledge-work evaluation is described in the same post.",
+        "zh": "Mistral 把自有单体仓库中 200 个已合并的拉取请求转为可验证任务，并称这些请求从训练中留出。文章报告单次尝试解决率，比较早期模型与本次发布的 Flash。同一文章另有一项涵盖编程及知识工作的 301 题混合评测。"
+      },
+      "outcome": {
+        "en": "On the private pull-request set, Mistral reports 77% Pass@1 for Flash, 60% for Mistral Large 4 and 6% for Devstral 2. The Flash result is 17 percentage points higher than Large 4 on this internal comparison. These values measure task completion under the vendor’s tests.",
+        "zh": "在这组非公开拉取请求上，Mistral 报告 Flash 的 Pass@1 为 77%，Mistral Large 4 为 60%，Devstral 2 为 6%。在这一公司内部对照中，Flash 比 Large 4 高 17 个百分点。这些数值衡量按厂商测试完成任务的程度。"
+      },
+      "caveat": {
+        "en": "The monorepo tasks are private, and the launch post gives no per-task traces or full run protocol for that set. The comparison cannot isolate how checkpoint changes, tooling, or budgets affected scores. A matched public replication on other repositories would help measure transfer.",
+        "zh": "单体仓库任务不公开，发布稿也未给出该任务集逐题轨迹或完整运行协议。这组分数难以区分模型检查点、工具与预算各自的作用。若在其他仓库用匹配条件做公开复测，将能更直接检验结果能否迁移。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The table uses the vendor’s reported Pass@1 on the 200 pull-request tasks alone. The separate 301-task test has a different rubric.",
+            "zh": "表格仅采用厂商在 200 个拉取请求任务上报告的 Pass@1，另一个 301 题评测采用不同评分规则。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "label": {
+            "en": "Launch article and corporate authorship",
+            "zh": "发布文章与公司署名"
+          }
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/#:~:text=Accelerating%20Mistral%20with%20Mistral",
+          "label": {
+            "en": "Monorepo evaluation and model results",
+            "zh": "单体仓库评测与模型结果"
+          }
+        },
+        {
+          "url": "https://mistral.ai/news/mistral-5/#:~:text=We%20turned%20200%20merged%20PRs",
+          "label": {
+            "en": "Original pull-request chart",
+            "zh": "原始拉取请求评测图"
+          }
+        },
+        {
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "label": {
+            "en": "Official preview release notes",
+            "zh": "官方预览发布记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://mistral.ai/_astro/can-our-models-land-our-own-prs%201-2_Z16rfyg.webp?dpl=6b25bc2c730844bfd2e15e0a",
+          "title": {
+            "en": "Original chart · Internal pull-request tasks",
+            "zh": "作者原图 · 内部拉取请求任务"
+          },
+          "caption": {
+            "en": "Compare model scores on the same reported pull-request evaluation.",
+            "zh": "对照各模型在同一拉取请求任务评测上的分数。"
+          },
+          "alt": {
+            "en": "Mistral chart comparing models on its internal pull-request benchmark.",
+            "zh": "Mistral 原图比较各模型在内部拉取请求基准上的成绩。"
+          },
+          "credit": {
+            "en": "Mistral AI, December 17, 2026 launch article",
+            "zh": "Mistral AI，2026 年 12 月 17 日发布文章"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Mistral’s internal pull-request benchmark",
+            "zh": "Mistral 内部拉取请求基准"
+          },
+          "caption": {
+            "en": "These are vendor-reported results from 200 held-out tasks.",
+            "zh": "厂商报告的 200 项留出任务结果。"
+          },
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "Pass@1",
+              "zh": "Pass@1"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Devstral 2",
+                "zh": "Devstral 2"
+              },
+              "values": [
+                "6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mistral Large 4",
+                "zh": "Mistral Large 4"
+              },
+              "values": [
+                "60%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mistral 5 Flash",
+                "zh": "Mistral 5 Flash"
+              },
+              "values": [
+                "77%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 5,
+        "total": 68,
+        "rationale": {
+          "en": "The launch reports the size of a held-out, real-repository benchmark and gives same-set contrasts. Private tasks and incomplete run details limit verification.",
+          "zh": "发布稿披露真实仓库留出任务的规模和同任务集对照。任务不公开，运行细节有限，制约复核。"
+        }
       }
     }
   ]

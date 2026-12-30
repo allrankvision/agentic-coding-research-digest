@@ -2,8 +2,8 @@
   "date": "2026-12-21",
   "window_start": "2026-12-19",
   "intro": {
-    "en": "Four verified backfills cover internal repository comparisons, reusable skills, code-state feedback and migration context costs.",
-    "zh": "本期补录四项已核实研究，涵盖内部仓库对照、技能复用、代码状态反馈与迁移上下文成本。"
+    "en": "Research edition for 2026-12-21 with 8 studies on programming agents and software engineering. Read each result with its evaluation setting, original publication date and evidence limits.",
+    "zh": "2026-12-21 编程智能体研究日报，收录 8 项研究。请结合每项结果的评测设置、原始发表日期与证据局限阅读。"
   },
   "briefing": [
     {
@@ -42,6 +42,65 @@
           "label": {
             "en": "Context cost in migrations",
             "zh": "迁移中的上下文成本"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where an agent loses time",
+        "zh": "智能体在哪里耗费时间"
+      },
+      "summary": {
+        "en": "Follow issue localization, early passing patches and the cost of extra reasoning.",
+        "zh": "对照问题定位、较早通过的补丁，以及增加推理的开销。"
+      },
+      "links": [
+        {
+          "id": "inframaint-v1",
+          "label": {
+            "en": "Edit-location hints",
+            "zh": "编辑位置提示"
+          }
+        },
+        {
+          "id": "short-branching-v1",
+          "label": {
+            "en": "Earlier passing patches",
+            "zh": "更早通过的补丁"
+          }
+        },
+        {
+          "id": "uber-swe-benchmark-2026-12",
+          "label": {
+            "en": "Reasoning-effort sweeps",
+            "zh": "推理档位对照"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Review across many pull requests",
+        "zh": "如何审阅成批拉取请求"
+      },
+      "summary": {
+        "en": "Compare how an orchestrator groups migration edits with how a tool flags overlapping contributions.",
+        "zh": "对照编排系统如何归组迁移修改，以及工具怎样提示重叠贡献。"
+      },
+      "links": [
+        {
+          "id": "compose-migrations-v1",
+          "label": {
+            "en": "Migration review",
+            "zh": "迁移审阅"
+          }
+        },
+        {
+          "id": "jinx-duplicate-pr-v1",
+          "label": {
+            "en": "Duplicate warnings",
+            "zh": "重复提交警告"
           }
         }
       ]
@@ -438,6 +497,752 @@
         },
         "total": 84
       }
+    },
+    {
+      "id": "inframaint-v1",
+      "work_id": "arxiv:2612.20437",
+      "version": "v1",
+      "published": "2026-12-13",
+      "type": "paper",
+      "title": {
+        "en": "InfraMaint: Can Coding Agents Maintain Low-Resource AI Infrastructure?",
+        "zh": "InfraMaint: Can Coding Agents Maintain Low-Resource AI Infrastructure?"
+      },
+      "byline": "Jiawei Liu et al.",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "Shanghai Innovation Institute",
+            "zh": "上海创智学院"
+          },
+          {
+            "en": "MemTensor (Shanghai) Technology Co., Ltd",
+            "zh": "MemTensor（上海）科技有限公司"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Providing reference edit locations improves repository repair, yet most reported attempts still fail.",
+        "zh": "提供参考编辑位置可改善仓库修复，但大多数尝试仍未解决任务。"
+      },
+      "problem": {
+        "en": "A reported failure can appear in an application while the change belongs in another layer of the software stack. In a less familiar repository, an agent must locate that change and produce a patch that works in the target environment. This study estimates how much of the repair gap can be recovered when locations are supplied.",
+        "zh": "故障可能在应用层显现，而修复点位于软件栈的另一层。面对较不熟悉的仓库，智能体既要定位，又要生成可在目标环境运行的补丁。研究通过提供编辑位置来估计定位能弥补多少修复差距。"
+      },
+      "method": {
+        "en": "The authors construct 157 maintenance tasks from nine repositories across four software layers and evaluate candidate patches with regression checks. Eight model-and-harness configurations are each tested without location hints and with reference implementation files and symbols provided. The reference condition provides locations, while the agent still writes the patch.",
+        "zh": "作者从跨四层软件的九个仓库构建 157 项维护任务，用回归测试评估候选补丁。八套模型与框架配置分别在无位置提示及提供参考实现文件与符号时测试。参考条件给出位置，仍由智能体编写补丁。"
+      },
+      "outcome": {
+        "en": "Across the eight configurations, the authors report a 29.0% mean resolution rate without hints and 37.8% with reference locations, up 8.8 percentage points. The best unguided result reaches 34.4%. The mean rise was 14.3 points for runs that initially missed the right files, yet 62.2% of all attempts with reference locations remained unresolved.",
+        "zh": "作者报告，八套配置的平均解决率从无提示的 29.0% 升至提供参考位置后的 37.8%，增加 8.8 个百分点。无提示的最高结果为 34.4%。起初未找到正确文件的运行提升 14.3 个百分点，但有参考位置的全部尝试仍有 62.2% 未解决。"
+      },
+      "caveat": {
+        "en": "Tasks come from the Ascend software ecosystem, and scoring relies on repository-specific regression checks. Reference locations are taken from known fixes and are seldom available in real maintenance work. A comparison with realistic localization tools across other software stacks would test whether the gains transfer.",
+        "zh": "任务来自昇腾软件生态，评分依赖各仓库的回归检查。参考位置取自已知修复，实际维护中通常无法取得。编辑判断是，应在其他软件栈上对照可实际使用的定位工具，检验收益能否迁移。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The paired experiment compares 1,256 attempts per condition. The raw setting uses the issue and repository alone as task inputs. The oracle setting adds implementation files and symbols from the reference fix.",
+            "zh": "配对实验每种条件各比较 1,256 次尝试。基础设置的任务输入为问题与仓库，参考位置设置另加入参考修复中的实现文件与符号。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.20437v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20437v1#A4.T10",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20437v1#S4.F7",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20437v1#S5",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.20437",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20437v1#S4.T3",
+          "label": {
+            "en": "Unguided runs by configuration",
+            "zh": "各配置无提示结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 7 · Repair with reference edit locations",
+            "zh": "图 7 · 提供参考编辑位置后的修复"
+          },
+          "caption": {
+            "en": "Compare the paired settings per configuration, then see how gains differ between attempts that initially found or missed the correct files.",
+            "zh": "先对照各配置的两种设置，再查看起初定位正确或错误的尝试分别提升了多少。"
+          },
+          "alt": {
+            "en": "Author chart comparing unguided and reference-location runs by configuration and initial localization.",
+            "zh": "作者原图按配置及初次定位表现比较无提示与提供参考位置的运行。"
+          },
+          "credit": {
+            "en": "Liu et al., v1, Figure 7 · CC BY 4.0",
+            "zh": "Liu 等，v1 图 7 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "inframaint-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Resolution across eight configurations",
+            "zh": "八种配置的解决率"
+          },
+          "caption": {
+            "en": "Mean over configurations on the same 157 tasks. Both rows use the same evaluation pipeline.",
+            "zh": "按配置在同一批 157 项任务上求平均，两行使用同一评测流程。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Mean resolved",
+              "zh": "平均解决率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Raw",
+                "zh": "无位置提示"
+              },
+              "values": [
+                "29.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Reference locations",
+                "zh": "提供参考位置"
+              },
+              "values": [
+                "37.8%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The authors verify maintenance tasks on devices and compare eight configurations with and without reference locations. The estimates reflect one software ecosystem and one run per setting.",
+          "zh": "作者在设备上验证维护任务，对照八种配置在有无参考位置时的表现。估计覆盖一个软件生态，每设置运行一次。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "short-branching-v1",
+      "work_id": "arxiv:2612.08921",
+      "version": "v1",
+      "published": "2026-12-05",
+      "type": "paper",
+      "title": {
+        "en": "Short Branching: Revealing Early Resolvability in Software Engineering Agents",
+        "zh": "Short Branching: Revealing Early Resolvability in Software Engineering Agents"
+      },
+      "byline": "Minjae Gwon et al.",
+      "topics": [
+        "harnesses",
+        "cost",
+        "benchmarks",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Pohang University of Science and Technology",
+            "zh": "浦项科技大学"
+          },
+          {
+            "en": "Georgia Institute of Technology",
+            "zh": "佐治亚理工学院"
+          },
+          {
+            "en": "Microsoft",
+            "zh": "微软"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Short branches expose points where recorded agents could already write a passing patch.",
+        "zh": "短分支揭示已有运行轨迹中，智能体本可生成通过测试的补丁的较早节点。"
+      },
+      "problem": {
+        "en": "Agents can keep reading, editing or testing after they already have enough information to solve an issue. They can also overwrite a working intermediate patch. A final score obscures both cases, so the authors ask how early a passing patch was reachable.",
+        "zh": "智能体有了足够信息后，仍可能继续读取、编辑或测试，也可能覆盖已能通过测试的中间补丁。只看最终分数会掩盖这两种情况，作者因此检验通过测试的补丁最早何时可能出现。"
+      },
+      "method": {
+        "en": "The authors replay intermediate states from 444 rollouts over 111 SWE-rebench issues. At each branching point they sample four short continuations limited to editing, with up to four turns per branch. An independent evaluation checks resulting patches and compares their paths with the original rollout.",
+        "zh": "作者回放覆盖 111 项 SWE-rebench 问题的 444 条轨迹中的中间状态。每个分支点采样四条仅可编辑的短路径，每条最多四轮。独立评测检查产出的补丁，并与原轨迹比较。"
+      },
+      "outcome": {
+        "en": "In 137 of the 251 rollouts that ended with a passing patch, a branch reached one earlier than the original rollout first did. Of 193 runs that ended unresolved, 13 had previously produced a passing patch, and branching found one in 19 additional runs that had never produced one. These counts distinguish lost fixes from fixes found only by an alternative continuation.",
+        "zh": "251 条最终产生通过补丁的轨迹中，有 137 条的短分支比原轨迹更早得到通过补丁。193 条最终未解决的轨迹中，有 13 条原先曾产出通过补丁，另有 19 条从未在原轨迹产出，但短分支找到了补丁。这一区分说明，有些修复在后续被改坏，有些仅出现在替代路径中。"
+      },
+      "caveat": {
+        "en": "The study selects successful branches retrospectively after executing 136,220 branches. Selected path lengths exclude the search and evaluation needed to discover those paths. An online experiment with a fixed total budget would test whether branch selection saves time or improves resolution in practice.",
+        "zh": "研究执行了 136,220 条分支，再事后选出成功分支。报告的路径长度未计寻找和检验这些分支的开销。编辑判断是，要判断分支选择能否实际省时或提高解决率，需在固定总预算下做在线对照。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The four combinations are mini-SWE-agent with GPT-5.6 Sol, Gemini 3.8 Flash or DeepSeek V4 Flash, and Codex with GPT-5.6 Sol. Branch scores use the benchmark tests.",
+            "zh": "四种组合为 Mini-SWE-Agent 分别搭配 GPT-5.6 Sol、Gemini 3.8 Flash 或 DeepSeek V4 Flash，以及 Codex 搭配 GPT-5.6 Sol。分支分数采用基准测试。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.08921v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08921v1#S4",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08921v1#S1.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08921v1#S4.SS3",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.08921",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Recorded rollouts and shortest passing branches",
+            "zh": "图 2 · 原轨迹与最短通过分支"
+          },
+          "caption": {
+            "en": "Compare the reported path length and resolution points. The branch marker is chosen using outcomes after the run.",
+            "zh": "对照路径长度和解决率，分支标记使用运行结束后得到的评测结果选定。"
+          },
+          "alt": {
+            "en": "Author scatter plot comparing original rollouts with shortest resolving paths from sampled branches.",
+            "zh": "作者原始散点图比较原轨迹与采样分支中的最短可解决路径。"
+          },
+          "credit": {
+            "en": "Gwon et al., v1, Figure 2 · CC BY 4.0",
+            "zh": "Gwon 等，v1 图 2 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "short-branching-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Earlier or missed passing patches",
+            "zh": "更早可通过或被错过的补丁"
+          },
+          "caption": {
+            "en": "The two findings for unresolved rollouts refer to distinct runs.",
+            "zh": "最终未解决的两项结果来自互不重叠的运行。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Count",
+              "zh": "数量"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Earlier branch among resolved rollouts",
+                "zh": "已解决轨迹中分支更早通过"
+              },
+              "values": [
+                "137/251"
+              ]
+            },
+            {
+              "label": {
+                "en": "Previously passed among unresolved rollouts",
+                "zh": "未解决轨迹中曾经通过"
+              },
+              "values": [
+                "13/193"
+              ]
+            },
+            {
+              "label": {
+                "en": "Passed only via branch among unresolved rollouts",
+                "zh": "未解决轨迹中仅分支通过"
+              },
+              "values": [
+                "19/193"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Step-level replays distinguish early correct patches from late regressions. Choosing the shortest successful path after evaluation overstates what a live policy can recover.",
+          "zh": "逐步回放区分早期正确补丁与后续回退。事后选最短成功路径会高估实时策略能实现的收益。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "jinx-duplicate-pr-v1",
+      "work_id": "arxiv:2612.07624",
+      "version": "v1",
+      "published": "2026-12-04",
+      "type": "paper",
+      "title": {
+        "en": "Jinx: Explainable Duplicate Warnings for Pull Requests from Coding Agents",
+        "zh": "Jinx: Explainable Duplicate Warnings for Pull Requests from Coding Agents"
+      },
+      "byline": "Harshul Jain et al.",
+      "topics": [
+        "review",
+        "benchmarks",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Independent researchers",
+            "zh": "独立研究者"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Jinx ranks open pull requests that might duplicate a new contribution and gives reasons for warnings that clear its threshold.",
+        "zh": "Jinx 对可能重复的开放拉取请求排序，并说明超过阈值的警告依据。"
+      },
+      "problem": {
+        "en": "A new pull request can redo a fix that is already open, creating duplicate review work. PR titles and shared issue links each miss some overlaps. The study asks whether combining multiple signals improves ranking without flooding maintainers with warnings.",
+        "zh": "新的拉取请求可能重做仍在审查中的修复，让维护者重复审阅。标题和共享议题链接各会漏掉一些重合。研究检验结合多种信号能否改善排序，并控制发出的警告。"
+      },
+      "method": {
+        "en": "Jinx combines text, patch overlap, shared references and contextual features to score open candidates. The team replays historical PR arrivals with only candidates open at the time. It tests an eight-repository cohort of maintainer-labelled duplicates and a distinct AIDev cohort of historical agent PRs.",
+        "zh": "Jinx 综合文本、补丁重合、共享引用和上下文特征为开放候选项打分。团队回放历史拉取请求到达的时点，仅比较当时公开待审的候选请求。评测包括八个仓库中由维护者标注的重复请求，以及独立的 AIDev 历史智能体请求样本。"
+      },
+      "outcome": {
+        "en": "Across 341 labelled duplicates in eight busy repositories, the authors report 72% first-place recall versus 65% for a link rule, and 92% top-five recall for Jinx. At the default threshold only 29% of known duplicates trigger a warning. On AIDev the link rule ranks slightly better, so the large-repository result does not establish an advantage in the agent-only sample.",
+        "zh": "在八个活跃仓库的 341 条标注重复请求上，作者报告 Jinx 首位召回率为 72%，链接规则为 65%，Jinx 前五召回率为 92%。默认阈值只对 29% 的已知重复项发出警告。在 AIDev 中链接规则的排序略占优，大型仓库结果无法证明在纯智能体样本中同样领先。"
+      },
+      "caveat": {
+        "en": "The busy-repository sample is mostly human-authored pull requests. Negative examples are weakly labelled, and the paper has no maintainer study of review time or explanation quality in practice. A prospective deployment with manual verification could measure missed duplicates and actual review savings.",
+        "zh": "活跃仓库样本主要是人工撰写的拉取请求。负例使用弱标签，论文也未现场测量维护者用时或解释的实际帮助。前瞻部署配合人工复核可测量漏报与真实节省的审阅时间。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 3 tests v0.1.3 on 341 maintainer-labelled cross-author pairs and 200 weakly labelled negatives across eight repositories. Figure 4 instead uses 313 AIDev duplicates, an agent-only cohort.",
+            "zh": "表 3 在八个仓库的 341 对维护者标注跨作者重复请求及 200 条弱标签负例上测试 v0.1.3。图 4 另用 AIDev 的 313 条重复请求，属于纯智能体样本。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.07624v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07624v1#S5.T3",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07624v1#S5.F4",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07624v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.07624",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07624v1#S5.T2",
+          "label": {
+            "en": "Agent-only AIDev comparison",
+            "zh": "AIDev 纯智能体对照"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 4 · Warning coverage on AIDev",
+            "zh": "图 4 · AIDev 中的警告覆盖"
+          },
+          "caption": {
+            "en": "The star marks the default threshold. Compare coverage at the same false-alarm budget in this separate agent-only cohort.",
+            "zh": "星号标记默认阈值。此图来自独立的纯智能体样本，可在相同误报水平下比较覆盖率。"
+          },
+          "alt": {
+            "en": "Author chart of duplicate-warning coverage against false alarms for approaches tested on AIDev.",
+            "zh": "作者原图展示各方法在 AIDev 上的重复项警告覆盖与误报。"
+          },
+          "credit": {
+            "en": "Jain et al., v1, Figure 4 · CC BY 4.0",
+            "zh": "Jain 等，v1 图 4 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "jinx-duplicate-pr-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Ranking on 341 large-repository duplicate pairs",
+            "zh": "341 对大型仓库重复请求的排序"
+          },
+          "caption": {
+            "en": "Table 3 reports rounded recall. A dash marks a comparator value omitted from the original table.",
+            "zh": "表 3 的召回率经舍入，破折号表示原表未列该对照数值。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Recall at rank 1",
+              "zh": "首位召回率"
+            },
+            {
+              "en": "Recall in top 5",
+              "zh": "前五召回率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Shared-link rule",
+                "zh": "共享链接规则"
+              },
+              "values": [
+                "65%",
+                "—"
+              ]
+            },
+            {
+              "label": {
+                "en": "Jinx v0.1.3",
+                "zh": "Jinx v0.1.3"
+              },
+              "values": [
+                "72%",
+                "92%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The paper benchmarks a shipped implementation, reports baselines and distinguishes ranking from emitted warnings. Retrospective labels and test populations limit generalization.",
+          "zh": "论文评估已发布实现并报告基线，区分排序与实际警告。回顾性标签和试验样本限制泛化。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "compose-migrations-v1",
+      "work_id": "arxiv:2612.06202",
+      "version": "v1",
+      "published": "2026-12-03",
+      "type": "paper",
+      "title": {
+        "en": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
+        "zh": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations"
+      },
+      "byline": "Pantazis Deligiannis et al.",
+      "topics": [
+        "harnesses",
+        "long-horizon",
+        "review"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Microsoft CoreAI",
+            "zh": "微软 CoreAI"
+          }
+        ]
+      },
+      "summary": {
+        "en": "A shared migration contract steers repository-specific agents, then groups recurring edits for cross-repository review.",
+        "zh": "共享迁移契约指导各仓库的智能体，再把重复改动分组，供跨仓库审阅。"
+      },
+      "problem": {
+        "en": "A single SDK change can require different edits across hundreds of repositories. Separate agents can adapt a change locally, while leaving a maintainer to reconstruct progress and validate repeated changes. Compose investigates how to coordinate the edits and bring validation evidence into one review.",
+        "zh": "一次 SDK 更新可能要求数百个仓库各自进行不同的修改。各智能体能适应本地代码，但维护者仍需汇总进度并核查成批改动。Compose 探索如何协调修改，并在一次跨仓库审阅中汇总验证证据。"
+      },
+      "method": {
+        "en": "A shared contract sets required changes, files that must stay untouched, and validation commands. Repository-specific agents make edits, record check results and group recurring changes for inspection. The authors replay ten open-source migrations and study an internal parser SDK update using build and corpus regression tests.",
+        "zh": "共享契约规定必做改动、须保持原样的文件及验证命令。各仓库的智能体实施修改并记录检查结果，系统把重复改动归组。作者回放十项开源迁移，并用构建与语料回归测试评估一次内部解析器 SDK 更新。"
+      },
+      "outcome": {
+        "en": "On the parser SDK update, 285 of 350 repositories passed both checks in the first iteration. The system grouped 4,036 edit occurrences into 11 groups. The authors report that two further iterations after domain-expert feedback completed the migration. Six of the ten historical migrations met core requirements on their first iteration.",
+        "zh": "解析器 SDK 更新首轮有 285/350 个仓库同时通过两项检查。系统将 4,036 处编辑归为 11 组。作者报告，团队给出领域反馈后又运行两轮，最终完成迁移。十项历史迁移中有六项首轮满足核心要求。"
+      },
+      "caveat": {
+        "en": "The deployment covers one SDK family, and the reported first-iteration runtime excludes preparation and human review. The study cannot quantify how much total effort the workflow saved. A matched comparison measuring expert time, follow-up fixes and revert rates would help establish the benefit.",
+        "zh": "部署只覆盖一个 SDK 系列，报告的首轮耗时未计准备与人工审阅。研究尚无法量化流程节省的总工作量。编辑判断是，可通过匹配对照测量专家用时、后续修复次数及回退率。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The 350-repository case used GPT-6.1 Sol at high reasoning effort. Authors report 4 h 45 min for first-iteration automation, including 1 h 55 min for automated review. The open-source cases have different requirements and checks.",
+            "zh": "350 个仓库案例使用高推理档位的 GPT-6.1 Sol。作者报告首轮自动化用时 4 小时 45 分钟，其中自动审阅占 1 小时 55 分钟。开源案例采用各自的要求与检查。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.06202v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06202v1#S5",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06202v1#S3.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06202v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.06202",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06202v1#S5.SS2",
+          "label": {
+            "en": "Internal SDK case and Figure 7",
+            "zh": "内部 SDK 案例及图 7"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · Migration orchestration and review",
+            "zh": "图 3 · 迁移编排与审阅"
+          },
+          "caption": {
+            "en": "Follow the coordinator into target-specific editing and then across repositories into grouped review.",
+            "zh": "沿协调器进入各目标仓库的编辑流程，再查看系统如何跨仓库归组以便审阅。"
+          },
+          "alt": {
+            "en": "Author diagram of parallel targets, editing passes, evidence assessment and review grouping.",
+            "zh": "作者原图展示并行目标、编辑轮次、证据评估及审阅分组。"
+          },
+          "credit": {
+            "en": "Deligiannis et al., v1, Figure 3",
+            "zh": "Deligiannis 等，v1 图 3"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.06202v1/figure3.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Migration completion by case",
+            "zh": "两类迁移的完成情况"
+          },
+          "caption": {
+            "en": "Open-source counts are migrations with core requirements met. SDK counts are repositories that cleared validation.",
+            "zh": "开源案例统计满足核心要求的迁移项，SDK 案例统计通过验证的仓库。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "First iteration",
+              "zh": "首轮"
+            },
+            {
+              "en": "After follow-up",
+              "zh": "后续完成后"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Historical open-source migrations",
+                "zh": "历史开源迁移"
+              },
+              "values": [
+                "6/10",
+                "10/10"
+              ]
+            },
+            {
+              "label": {
+                "en": "Internal parser SDK",
+                "zh": "内部解析器 SDK"
+              },
+              "values": [
+                "285/350",
+                "350/350"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A 350-repository deployment and ten historical cases report test outcomes. Neither setting supplies a matched human or tool baseline.",
+          "zh": "350 个仓库的部署与十个历史案例提供了测试结果。两种环境均缺少匹配的人工作业或工具基线。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
     },
     {
       "id": "codeverifier-v1",

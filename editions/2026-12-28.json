@@ -1,0 +1,859 @@
+{
+  "date": "2026-12-28",
+  "window_start": "2026-12-26",
+  "intro": {
+    "en": "Four first-time backfills resolve earlier PDF and media checks: DataFrame clarification, specification drift, ephemeral software and coverage-guided tests. Original submission dates remain explicit.",
+    "zh": "首次补录四项研究，补齐此前 PDF 与原图核验：DataFrame 澄清、规范漂移、临时程序及覆盖引导测试。保留原始提交日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What gets reviewed and exercised",
+        "zh": "审查与执行覆盖到什么"
+      },
+      "summary": {
+        "en": "Read the gap between reviewed patches and executed programs alongside coverage-guided testing.",
+        "zh": "结合受审补丁与实际程序的差距，以及覆盖反馈引导的测试阅读。"
+      },
+      "links": [
+        {
+          "id": "ephemeral-software-v1",
+          "label": {
+            "en": "Ephemeral software",
+            "zh": "临时程序"
+          }
+        },
+        {
+          "id": "swe-fuzz-v1",
+          "label": {
+            "en": "SWE-Fuzz",
+            "zh": "覆盖引导测试"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Treat labels and instructions as evidence",
+        "zh": "把标签与指令作为证据检查"
+      },
+      "summary": {
+        "en": "Separate model-marked contradictions from manual confirmation, and correctness gains from total interaction costs.",
+        "zh": "区分模型矛盾标记与人工确认，也区分正确率增益与完整交互成本。"
+      },
+      "links": [
+        {
+          "id": "spec-decay-v1",
+          "label": {
+            "en": "Spec decay",
+            "zh": "规范漂移"
+          }
+        },
+        {
+          "id": "dfarena-v1",
+          "label": {
+            "en": "dfArena",
+            "zh": "DataFrame 澄清"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "ephemeral-software-v1",
+      "work_id": "arxiv:2612.41217",
+      "version": "v1",
+      "published": "2026-12-24",
+      "type": "paper",
+      "title": {
+        "en": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+        "zh": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents"
+      },
+      "byline": "Igor Santos-Grueiro",
+      "topics": [
+        "harnesses",
+        "review",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Universidad Internacional de La Rioja",
+            "zh": "拉里奥哈国际大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.41217v1#page=1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41217v1#page=6",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41217v1#page=4",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41217v1#page=13",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41217",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41217v1",
+          "label": {
+            "en": "HTML version and conversion limits",
+            "zh": "HTML 版本与转换局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41217v1#page=8",
+          "label": {
+            "en": "Detector visibility cohort",
+            "zh": "检测器可见性样本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · What each control can see",
+            "zh": "图 2 · 各项控制能看到什么"
+          },
+          "caption": {
+            "en": "Follow the program through the session and compare the gray review inputs with the dashed external record.",
+            "zh": "沿会话中的程序流程，对比灰色审查输入与虚线外部记录。"
+          },
+          "alt": {
+            "en": "Follow the program through the session and compare the gray review inputs with the dashed external record.",
+            "zh": "沿会话中的程序流程，对比灰色审查输入与虚线外部记录。"
+          },
+          "credit": {
+            "en": "Santos-Grueiro, v1 Figure 2 · original PDF rendered · CC BY 4.0",
+            "zh": "Santos-Grueiro，v1 图 2 · 原始 PDF 渲染 · CC BY 4.0"
+          },
+          "asset": "ephemeral-software-v1-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Requests to run ephemeral programs",
+            "zh": "请求运行临时程序"
+          },
+          "caption": {
+            "en": "Run-level shares with 95% intervals; these are not leak rates.",
+            "zh": "按任务计的比例，附 95% 区间；并非泄露率。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Runs",
+              "zh": "任务数"
+            },
+            {
+              "en": "Share",
+              "zh": "比例"
+            },
+            {
+              "en": "95% interval",
+              "zh": "95% 区间"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GH-AWTrace",
+                "zh": "GH-AWTrace"
+              },
+              "values": [
+                "12,646",
+                "38.1%",
+                "[28.2%, 50.5%]"
+              ]
+            },
+            {
+              "label": {
+                "en": "AgentLogs",
+                "zh": "AgentLogs"
+              },
+              "values": [
+                "502,932",
+                "29.9%",
+                "[29.0%, 30.8%]"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWE-chat",
+                "zh": "SWE-chat"
+              },
+              "values": [
+                "10,109",
+                "27.7%",
+                "[23.9%, 33.7%]"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 3 counts runs with a request to run a program; a request does not by itself prove execution. Sources and periods differ between gh-aw, AgentLogs and SWE-chat. Intervals below are repository-resampled 95% intervals, and the rows are not a controlled ranking of platforms.",
+            "zh": "表 3 统计含运行程序请求的任务，请求本身不能证明执行。gh-aw、AgentLogs 与 SWE-chat 的来源及时段不同。下表区间为按仓库重采样的 95% 区间，各行并非受控的平台排名。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Patch review can miss programs an agent writes or fetches, runs and leaves out of its submission.",
+        "zh": "补丁审查可能看不到智能体编写或取回、运行后却未提交的程序。"
+      },
+      "problem": {
+        "en": "A coding-agent job can execute helper code that never reaches the reviewed patch. Command names and allowed hosts reveal little about the code’s contents or its effects. The study asks how common these ephemeral programs are and which records let reviewers inspect them.",
+        "zh": "编程智能体任务可能执行永远不进入受审补丁的辅助代码。命令名与允许的主机很少揭示代码内容及效果。研究检验此类临时程序多常出现，以及哪些记录能供审查者检查。"
+      },
+      "method": {
+        "en": "The author recovers program text from public logs and compares it with delivered patches and detector inputs. Separate kernel traces check portions of the parser, and controlled private jobs compare benign and decoy-secret package builds. A prototype stores model replies, requests and downloads outside the agent’s container for investigation.",
+        "zh": "作者从公开日志恢复程序文本，比较交付补丁与检测器输入。独立内核轨迹检查部分解析结果，受控私有任务对比良性和带诱饵秘密的依赖构建。原型在智能体容器外保存模型回复、请求和下载内容，供调查使用。"
+      },
+      "outcome": {
+        "en": "The author reports calls requesting ephemeral programs in 38.1% of 12,646 public gh-aw jobs proposing changes. In another 166-job sample, none of 763 recovered programs appears in full in the detector’s inputs or transcript. This measures visibility gaps, not harmful activity; the study finds no evidence of harm in the public runs.",
+        "zh": "作者报告，12,646 个提出修改的公开 gh-aw 任务中，38.1% 含请求运行临时程序的调用。在另一组 166 个任务中，恢复的 763 个程序均未完整出现在检测器输入或记录中。这衡量可见性缺口，并非有害活动；研究未在公开运行中发现危害证据。"
+      },
+      "caveat": {
+        "en": "Logs can omit or truncate code, and the samples span older platform versions and differing task populations. Private package trials use selected hosts and permissions, including disabled strict mode for a synthetic secret, so they are not default-setting prevalence estimates. Editorially, current-version audits and independently reviewed retention policies would test the coverage and cost of session records.",
+        "zh": "日志可能遗漏或截断代码，样本跨较早平台版本及不同任务群体。私有依赖试验采用选定主机与权限，并为合成秘密关闭 strict mode，因而不能估计默认设置下的发生率。编辑判断是，应审查当前版本及独立复核保留策略，检验会话记录的覆盖与成本。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "swe-fuzz-v1",
+      "work_id": "arxiv:2612.11350",
+      "version": "v1",
+      "published": "2026-12-07",
+      "type": "paper",
+      "title": {
+        "en": "SWE-Fuzz: Coding Agents Are Autonomous Software Fuzzers",
+        "zh": "SWE-Fuzz: Coding Agents Are Autonomous Software Fuzzers"
+      },
+      "byline": "Doha Nam et al.",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "harnesses",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Illinois Urbana-Champaign",
+            "zh": "伊利诺伊大学厄巴纳-香槟分校"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.11350v1#page=1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.11350v1#page=12",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.11350v1#page=16",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.11350v1#page=20",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.11350",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11350v1",
+          "label": {
+            "en": "HTML version and conversion limits",
+            "zh": "HTML 版本与转换局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.11350v1#page=10",
+          "label": {
+            "en": "Agent configuration and budgets",
+            "zh": "智能体配置与预算"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 7 · Coverage across repeated runs",
+            "zh": "图 7 · 重复运行的覆盖情况"
+          },
+          "caption": {
+            "en": "Each dot is one run; read each module’s axis and the mean printed beside its techniques.",
+            "zh": "每点为一次运行，按各模块坐标轴及技术旁标注的均值阅读。"
+          },
+          "alt": {
+            "en": "Each dot is one run; read each module’s axis and the mean printed beside its techniques.",
+            "zh": "每点为一次运行，按各模块坐标轴及技术旁标注的均值阅读。"
+          },
+          "credit": {
+            "en": "Nam et al., v1 Figure 7 · original PDF rendered · CC BY 4.0",
+            "zh": "Nam 等，v1 图 7 · 原始 PDF 渲染 · CC BY 4.0"
+          },
+          "asset": "swe-fuzz-v1-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Branch coverage across the 12 modules",
+            "zh": "12 个模块的分支覆盖"
+          },
+          "caption": {
+            "en": "Pooled main-run coverage, not a common-budget comparison.",
+            "zh": "汇总主要运行的覆盖，并非共同预算对照。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Branch coverage",
+              "zh": "分支覆盖"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Developer tests",
+                "zh": "开发者测试"
+              },
+              "values": [
+                "64.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Traditional-baseline union",
+                "zh": "传统基线并集"
+              },
+              "values": [
+                "74.2%"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWE-Fuzz rounds",
+                "zh": "SWE-Fuzz 逐轮阶段"
+              },
+              "values": [
+                "76.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Rounds + targeted",
+                "zh": "逐轮加定向阶段"
+              },
+              "values": [
+                "85.5%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The main agent is GPT-6.1 Sol in Codex CLI at high reasoning effort. Each session stops at 100 tool calls or two hours, with a 20-round cap and plateau rule; targeted sessions have additional budgets. The 12 modules contain 162,841 branches. Figure 7 shows a separate six-module, five-run comparison; the table uses the main 12-module results.",
+            "zh": "主要智能体为 Codex CLI 中 high 推理强度的 GPT-6.1 Sol。每会话上限为 100 次工具调用或两小时，最多 20 轮并采用趋稳停止规则；定向会话另有预算。12 个模块含 162,841 个分支。图 7 展示另一个六模块五次运行对照，下表采用主要的 12 模块结果。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Coding agents guided by branch feedback generate tests that reach beyond the tested fuzzing baselines.",
+        "zh": "由分支反馈引导的编程智能体生成测试，覆盖超过受测模糊测试基线的代码。"
+      },
+      "problem": {
+        "en": "A test generator can find failures only in code its inputs reach. Specialized fuzzing pipelines often require tailored harnesses, while general coding agents can inspect source and construct structured inputs. SWE-Fuzz asks how far coverage-guided use of those agents goes on real software modules.",
+        "zh": "测试生成器只能在输入触及的代码中发现失败。专用模糊测试流程常需定制框架，而通用编程智能体可检查源码并构造结构化输入。SWE-Fuzz 检验此类智能体在覆盖反馈引导下能探索多少真实软件模块。"
+      },
+      "method": {
+        "en": "The pipeline starts fresh coding-agent sessions, measures branch gaps and retains generated command-line tests over successive rounds. After coverage plateaus, targeted sessions focus on remaining regions. The main comparison fixes program commits and instrumented builds across 12 modules, with five-run checks on six representative modules.",
+        "zh": "流程启动新的编程智能体会话，测量分支缺口，并逐轮保留生成的命令行测试。覆盖趋稳后，定向会话聚焦剩余区域。主要比较在 12 个模块上固定程序提交和插桩构建，另在六个代表模块上进行五次重复检查。"
+      },
+      "outcome": {
+        "en": "The authors report 85.5% pooled branch coverage for rounds plus targeted sessions, versus 64.8% for developer tests and 74.2% for the union of traditional baselines. The differences are 20.7 and 11.3 percentage points. Coverage indicates exercised code, rather than correctness of every behavior or an equal-budget advantage.",
+        "zh": "作者报告，逐轮加定向会话的汇总分支覆盖为 85.5%，开发者测试为 64.8%，传统基线并集为 74.2%。差异分别为 20.7 和 11.3 个百分点。覆盖反映被执行的代码，并不等于每项行为正确，也不代表相同预算下的优势。"
+      },
+      "caveat": {
+        "en": "The targets are mature C/C++ systems that models may have seen during training, and many main comparisons use one run. Baselines and agents have different time, model and parallelism budgets; targeted sessions add substantial cost. Editorially, matched-compute replication on unseen projects and languages would test transfer.",
+        "zh": "目标是模型训练时可能见过的成熟 C/C++ 系统，许多主要比较只运行一次。基线与智能体的时间、模型及并行预算不同，定向会话也增加不少成本。编辑判断是，应在未见项目及其他语言上以匹配计算量重复评测，检验迁移。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "dfarena-v1",
+      "work_id": "arxiv:2612.04701",
+      "version": "v1",
+      "published": "2026-12-02",
+      "type": "paper",
+      "title": {
+        "en": "dfArena: An Empirical Study of Coding Agent Behavior in DataFrame Programming",
+        "zh": "dfArena: An Empirical Study of Coding Agent Behavior in DataFrame Programming"
+      },
+      "byline": "Weizheng Lu et al.",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "cost",
+        "harnesses"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Renmin University of China",
+            "zh": "中国人民大学"
+          },
+          {
+            "en": "Microsoft Research Asia",
+            "zh": "微软亚洲研究院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.04701v1#page=1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.04701v1#page=10",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.04701v1#page=11",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.04701v1#page=12",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.04701",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04701v1",
+          "label": {
+            "en": "HTML version and conversion limits",
+            "zh": "HTML 版本与转换局限"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 5 · Clarification accuracy and recorded cost",
+            "zh": "图 5 · 澄清正确率与记录成本"
+          },
+          "caption": {
+            "en": "Compare A1 with A2 for the blue Kimi bars and filled triangles; the orange model keeps the same pass count.",
+            "zh": "比较蓝色 Kimi 柱和实心三角的 A1 与 A2；橙色模型的通过数保持不变。"
+          },
+          "alt": {
+            "en": "Compare A1 with A2 for the blue Kimi bars and filled triangles; the orange model keeps the same pass count.",
+            "zh": "比较蓝色 Kimi 柱和实心三角的 A1 与 A2；橙色模型的通过数保持不变。"
+          },
+          "credit": {
+            "en": "Lu et al., v1 Figure 5 · original PDF rendered · CC BY 4.0",
+            "zh": "Lu 等，v1 图 5 · 原始 PDF 渲染 · CC BY 4.0"
+          },
+          "asset": "dfarena-v1-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Clarification without and with guidance",
+            "zh": "无指引与有指引的澄清"
+          },
+          "caption": {
+            "en": "A1 → A2; each condition has 60 configurations per model.",
+            "zh": "A1 至 A2；每条件每模型 60 个组合。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "A1 passes",
+              "zh": "A1 通过"
+            },
+            {
+              "en": "A2 passes",
+              "zh": "A2 通过"
+            },
+            {
+              "en": "Mean recorded run cost, A1 → A2",
+              "zh": "平均记录运行成本，A1 至 A2"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Kimi K3",
+                "zh": "Kimi K3"
+              },
+              "values": [
+                "31/60",
+                "37/60",
+                "$0.246 → $0.322"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6 Astra",
+                "zh": "GPT-6 Astra"
+              },
+              "values": [
+                "56/60",
+                "56/60",
+                "$0.870 → $0.883"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "All 720 guidance records are 15 tasks × two models × four backends × six conditions. F supplies both rules; S omits one; M omits both; A1 allows clarification with both omitted; A2 adds the skill; A3 supplies both and allows clarification. The paper uses low reasoning effort. Cost per correct result includes failed retained runs, not only passes.",
+            "zh": "指引实验的 720 条记录为 15 题乘以两种模型、四种后端及六个条件。F 提供两规则，S 省略一项，M 省略两项；A1 在省略两项时允许澄清，A2 加技能，A3 提供两项且允许澄清。论文使用 low 推理强度。每个正确结果的成本计入保留的失败运行，而非只计通过运行。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Clarification guidance helps one model in a controlled DataFrame subset, while raising its cost per correct result.",
+        "zh": "在受控 DataFrame 子集中，澄清指引帮助一种模型提高正确率，但每个正确结果的成本也上升。"
+      },
+      "problem": {
+        "en": "DataFrame agents must resolve business rules as well as write executable code. A follow-up answer can supply missing information or steer an otherwise correct interpretation away from the accepted output. dfArena tests when clarification and a reusable guidance skill improve the generated program.",
+        "zh": "DataFrame 智能体既要处理业务规则，也要编写可执行代码。追问答案可能补充缺失信息，也可能使原本正确的理解偏离可接受输出。dfArena 检验澄清与可复用指引技能何时改善生成的程序。"
+      },
+      "method": {
+        "en": "The corpus has 472 workloads; the guidance experiment uses a controlled 15-task DAB subset across four backends. Both comparison conditions omit two business rules and allow the same clarification service. A2 adds a general clarification skill to A1, giving 60 task-backend configurations per model and condition.",
+        "zh": "语料含 472 个工作负载；指引实验使用受控的 15 题 DAB 子集及四种后端。两个对照条件都省略两项业务规则，并允许使用相同澄清服务。A2 在 A1 基础上增加通用澄清技能，每种模型和条件有 60 个任务与后端组合。"
+      },
+      "outcome": {
+        "en": "The authors report Kimi K3 improving from 31/60 to 37/60, a 10.0-point gain, while GPT-6 Astra remains at 56/60. Kimi’s recorded cost per correct result rises from $0.477 to $0.522 despite the extra passes. The skill therefore improves accuracy in this subset without establishing a cost saving or a universal benefit.",
+        "zh": "作者报告，Kimi K3 从 31/60 提升至 37/60，增加 10.0 个百分点；GPT-6 Astra 均为 56/60。尽管通过数增加，Kimi 每个正确结果的记录成本从 0.477 美元升至 0.522 美元。因此，该技能在此子集中提高正确率，但未确立成本节省或普遍收益。"
+      },
+      "caveat": {
+        "en": "The controlled subset is small and uses a programmatic user service rather than real developer conversations. Recorded solver costs omit the clarification router and human requirement preparation. Editorially, repeated software tasks with human users and complete interaction costs would test practical value.",
+        "zh": "受控子集较小，使用程序化用户服务，而非真实开发者对话。记录的求解器成本不含澄清路由器及人工需求准备。编辑判断是，应采用真实用户、重复软件任务和完整交互成本，检验实际价值。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "spec-decay-v1",
+      "work_id": "arxiv:2612.40537",
+      "version": "v1",
+      "published": "2026-12-24",
+      "type": "paper",
+      "title": {
+        "en": "Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions",
+        "zh": "Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions"
+      },
+      "byline": "Samra Mehboob; Yannic Noller",
+      "topics": [
+        "code-quality",
+        "review",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Ruhr University Bochum",
+            "zh": "波鸿鲁尔大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.40537v1#page=1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40537v1#page=3",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40537v1#page=4",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40537v1#page=4",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40537",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40537v1",
+          "label": {
+            "en": "HTML version and conversion limits",
+            "zh": "HTML 版本与转换局限"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · When contradicted scenarios are updated",
+            "zh": "图 3 · 矛盾场景何时更新"
+          },
+          "caption": {
+            "en": "Read the vertical axis as the share updated, not the share remaining contradictory; follow each language over days.",
+            "zh": "纵轴为已更新比例，并非仍有矛盾的比例；按天查看两种语言的变化。"
+          },
+          "alt": {
+            "en": "Read the vertical axis as the share updated, not the share remaining contradictory; follow each language over days.",
+            "zh": "纵轴为已更新比例，并非仍有矛盾的比例；按天查看两种语言的变化。"
+          },
+          "credit": {
+            "en": "Mehboob and Noller, v1 Figure 3 · original PDF rendered · CC BY 4.0",
+            "zh": "Mehboob 与 Noller，v1 图 3 · 原始 PDF 渲染 · CC BY 4.0"
+          },
+          "asset": "spec-decay-v1-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Jury flags and manual confirmation",
+            "zh": "模型标记与人工确认"
+          },
+          "caption": {
+            "en": "Flagged rates use different eligible populations; manual columns estimate precision among flags.",
+            "zh": "标记率采用不同的合格样本；人工列估计被标记案例的精度。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Jury-flagged",
+              "zh": "模型标记"
+            },
+            {
+              "en": "Manual confirmed share",
+              "zh": "人工确认比例"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Later test edit",
+                "zh": "后续测试编辑"
+              },
+              "values": [
+                "228/2,258 (10.1%)",
+                "61% weighted / 加权"
+              ]
+            },
+            {
+              "label": {
+                "en": "Code at cutoff",
+                "zh": "截止时的代码"
+              },
+              "values": [
+                "76/981 (7.7%)",
+                "53% weighted / 加权"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The two main percentages exclude Java, where no test-edit contradictions were flagged among 66 pairs. Manual samples are 98 test-edit flags and 45 code-change flags, weighted by language. The audit confirms 60/98 and 25/45 raw cases; 53% for code changes is the authors’ weighted estimate.",
+            "zh": "两个主要比例不含 Java；其 66 个配对中未标记测试编辑矛盾。人工样本为 98 个测试编辑标记及 45 个代码变化标记，按语言加权。原始确认数为 60/98 与 25/45；代码变化的 53% 是作者的加权估计。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Specifications can lag behind evolving tests and code; model flags need manual confirmation.",
+        "zh": "规范可能落后于演进的测试与代码，模型标记仍需人工确认。"
+      },
+      "problem": {
+        "en": "Spec-driven agents rely on repository scenarios as a record of intended behavior. Later commits can update tests and implementation together while leaving that record unchanged. The study asks how often selected scenario-test pairs develop contradictions and whether scenarios are later updated.",
+        "zh": "规范驱动智能体依赖仓库场景记录预期行为。后续提交可能同时更新测试和实现，却不更新这份记录。研究检验选定的场景与测试配对多常出现矛盾，以及场景后来是否更新。"
+      },
+      "method": {
+        "en": "The authors study 257 OpenSpec repositories in Python, Java and TypeScript. A three-model jury links scenarios to tests from the same change, follows later assertion edits, and judges failures when original tests run on later code. Placebo pairs and a 143-case manual audit check parts of the labeling process.",
+        "zh": "作者研究 257 个 Python、Java 和 TypeScript OpenSpec 仓库。三模型评审组将场景与同次修改的测试关联，跟踪后续断言编辑，并判断原测试在新代码上的失败。安慰剂配对与 143 个案例的人工审查检验部分标注流程。"
+      },
+      "outcome": {
+        "en": "For Python and TypeScript, the jury flags 228/2,258 edited pairs and 76/981 runnable scenarios at cutoff, or 10.1% and 7.7%. Manual review confirms weighted shares of 61% and 53% of the respective flags. These are model-marked rates with imperfect precision, not confirmed prevalence across all repositories.",
+        "zh": "对 Python 与 TypeScript，评审组标记 2,258 个编辑配对中的 228 个，以及截止时 981 个可运行场景中的 76 个，即 10.1% 和 7.7%。人工复核确认相应标记的加权比例为 61% 和 53%。这些是精度不完美的模型标记率，并非全部仓库中已确认的发生率。"
+      },
+      "caveat": {
+        "en": "Selection favors tests whose assertions were later edited, and contradictions invisible to linked tests can be missed. A mismatch also does not determine whether the specification or the code is correct. Editorially, independent annotation of flagged and unflagged cases across other tools would strengthen prevalence claims.",
+        "zh": "筛选偏向断言后来被编辑的测试，关联测试看不到的矛盾可能被遗漏。不一致也不能决定规范或代码哪一方正确。编辑判断是，应跨其他工具独立标注被标记和未被标记案例，以增强发生率结论。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 74,
+        "rationale": {
+          "en": "Longitudinal traces, placebo checks and manual audits expose specification drift. Imperfect jury precision and assertion-edit selection limit prevalence estimates.",
+          "zh": "纵向轨迹、安慰剂检查及人工审查揭示规范漂移。评审精度及断言编辑筛选限制发生率估计。"
+        }
+      },
+      "backfill": "discovery"
+    }
+  ]
+}

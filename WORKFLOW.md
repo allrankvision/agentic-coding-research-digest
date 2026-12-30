@@ -1,6 +1,6 @@
 # Daily research and publishing
 
-Run daily at 09:00 Asia/Shanghai. Read this file and WATCHLIST.md at the start of each run. The daily deliverable is one standard edition in the existing bilingual reader, generated from source JSON. Open index.html without query parameters to read the latest edition. The date selector lists YYYY-MM-DD. Earlier editions remain available in that same file.
+Run daily at 09:00 Asia/Shanghai. Read this file and WATCHLIST.md at the start of each run. The daily deliverable is one standard edition in the existing bilingual reader, generated from source JSON, validated and automatically published to GitHub Pages. The user gave standing authorization on December 30, 2026 for daily verified commits and fast-forward pushes to main; no per-edition confirmation is required. Open index.html without query parameters to read the latest edition. The date selector lists YYYY-MM-DD. Earlier editions remain available in that same file.
 
 ## Research and selection
 
@@ -13,15 +13,6 @@ Run daily at 09:00 Asia/Shanghai. Read this file and WATCHLIST.md at the start o
 
 Each new card includes a bilingual summary, problem, method, outcome, caveat, method_details, primary sources, topics and rating. Use editions/2026-12-17.json as the current format example. Preserve this project's work_id, version, update and results-table fields.
 
-Use the December 21 cards as examples of the expected research depth. Start each section with the essential finding so readers can scan it. Include enough verified context to explain how the finding was obtained.
-
-- Research question states the comparison, what the work measures, and why the answer matters for coding agents.
-- Method identifies the actual tasks or observations, model and harness, baseline, budget or repetitions, and scoring procedure wherever the source discloses them. Use named method details for definitions or protocol decisions that affect interpretation.
-- Results & evidence report the main measurements with units and denominators, identify the exact figure, table or section, and explain at least one informative comparison when supported. Identify author-reported estimates, observational findings and projected values where they appear.
-- Evidence limits explain which conclusions the evaluation supports and which remain untested. Prefer concrete boundaries such as a restricted sample, a proxy metric, uncontrolled variables, or lack of replication.
-
-Link the primary source locations for the main comparison and any important secondary result. Keep the short summary and the full author figure in their existing reading order.
-
 Check author affiliations on the covered version's author block or PDF title page. For posts and releases, use the original byline, official bio or team page. Record affiliations.organizations as distinct bilingual credited organizations, with affiliations.source pointing to the supporting source index. Use an empty organizations list when the checked source supplies no verifiable affiliation. Hosting platforms, hardware vendors and funders establish no authorship by themselves. Earlier cards may omit this field until verified.
 
 Lead every new card with one to four author figures or official demos, followed by a sourced results table. Inspect the original paper or project before selecting media. Preserve the full composition, axes, legends, panels, precision and units. Include bilingual title, caption, alt text and author credit, the covered version and a source index to the exact figure or demo. Captions tell the reader where to look.
@@ -29,6 +20,17 @@ Lead every new card with one to four author figures or official demos, followed 
 Use image with a local asset in figures/ when reuse terms allow it, retaining the license. Use hosted_image with a direct HTTPS preview_url for an author-hosted asset, or demo with the official poster and a source link to the actual demonstration. Keep the original source accessible when online media fails. Defer new candidates whose representative media cannot be verified and log the missing source. Older records with documented visual_gap remain readable. Images fill the card's available width at their original aspect ratio.
 
 Score evidence, contribution and software-engineering relevance from 0 to 5, weighted 50%, 30% and 20%. Explain the strength and limitation supporting the score. Use registered topics from topics.json. Add today's briefing with links to entries from the same edition.
+
+## Reading guidance for each research card
+
+Use the expanded December 12 cards as examples. Keep the summary short. Write two to four connected sentences per field in English and Simplified Chinese, with equivalent facts, letting the available evidence determine length. Each field should explain its point independently and avoid repeating the results table.
+
+- **Problem** describes the concrete software-engineering difficulty or tradeoff, why it matters for programming agents, and the question tested.
+- **Method** explains the mechanism and comparison design, including what varies between conditions, what is held fixed and which cohort or subset is measured.
+- **Outcome** ties the main result to its setting, baseline, units and denominator. Check arithmetic, distinguish percentage points from relative differences and explain the finding in plain language. Attribute reported results to the authors.
+- **Caveat** identifies a specific limitation, the conclusion it restricts and the additional measurement needed to resolve it. Label editorial interpretations or proposed validation explicitly and keep them distinct from the authors' findings.
+
+Verify each added factual claim at the covered primary-source version and link the relevant section or table. Keep functional correctness, benchmark utility, code-quality measures and repository activity distinct. Review the four fields in both languages at desktop and phone widths, along with date selection and archive search. The daily 09:00 run reads this workflow before drafting and applies this standard to new entries and same-day editorial revisions.
 
 ## Daily records and reader
 
@@ -48,12 +50,16 @@ Use the current Beijing edition date. The existing renderer validates data and a
 
 Full-library search runs offline across all editions, guides and unselected discovery candidates. Searchable text includes titles, authors, organizations, methods, results and bilingual topics. Check a cross-edition result, an unselected candidate, result navigation and the clear button. Verify local assets offline and original source links when hosted previews fail.
 
+Every daily completion reply includes both the local reader and the [online reader](https://allrankvision.github.io/agentic-coding-research-digest/). Check the served online edition date and state it explicitly when it differs from today's local edition. If the online reader cannot be verified, report that status instead of implying today's draft is online. After successful publishing, include the commit SHA and verify that the online reader serves the same validated archive as the local reader. If publishing or deployment fails, name the last verified online edition and the concrete blocker.
+
 ## Reconcile before publishing
 
-The 09:00 Shanghai run writes a local edition. Check [main](https://github.com/allrankvision/agentic-coding-research-digest) in a separate reference directory, preserving uncommitted local work. A remote outage should be recorded in discovery. Keep the latest validated local history and any pending nominations. Publish to GitHub only when requested for a specific run.
+The 09:00 Shanghai run generates, validates, commits and publishes automatically under the user’s standing December 30, 2026 authorization. Check [main](https://github.com/allrankvision/agentic-coding-research-digest) in a separate reference directory, preserving unrelated uncommitted local work. Reconcile the union of local and main editions, including older local-only dates, before publication. Keep an existing published entry ID and archive date when duplicate versions are reconciled, preserve verified editorial improvements and substantive updates, and keep unresolved nominations. Record remote outages in discovery.
+
+Use [PUBLISHING.md](PUBLISHING.md) for the connected GitHub fallback when local Git credentials are unavailable or the embedded reader exceeds the connector's upload size. Build large readers on a temporary branch, verify the exact object, and publish only the complete validated tree.
 
 1. Run `python3 scripts/daily_review.py START END --peer /path/to/reference` with ISO dates covering the overlapping editions. Include additional validated draft checkouts with repeated `--peer` options. Start with the union, reconcile earlier hits, inspect normalized title collisions and companion releases, and keep an existing published ID and date when the evidence agrees. Preserve newer evaluations when an old draft reappears. Every genuine update needs its own version, ID and dated bilingual change summary.
 2. Run `python3 scripts/track_labs.py /tmp/coding-links-DATE.json` and inspect the links, including the official release or paper behind a post. Check labs, benchmark teams and engineering blogs independently of arXiv. Compare task versions, model checkpoints, tool budgets, test harnesses, cost and developer outcomes. Distinguish code changes from proxy tasks such as tool memory. Record unanswered leads. A lab match only aids discovery and carries zero score.
 3. From December 18 onward, record every channel in `scan_sources.json` in coverage. Under `review.scans[channel]` record both `daily` and `rolling` with actual `urls`, deduplicated canonical work `ids`, `total` and `flagged`. Include listing pagination and all flagged IDs for each window. A known count must match the retrieved set. Use null for unknown totals, explain incomplete searches and retry them. Every flagged work needs a candidate decision with that channel. Do not claim full coverage for a partial feed.
 4. Use December 17 discovery as the example for `lab-watch`, `review.labs` and `review.shortlists`. Store each lab ID, URL, status and matching link count, with failures visible. Track verified organizations using `matching_labs` from `scripts/track_labs.py`. Never infer the author's affiliation from hosting or link discovery. Each eligible candidate gets its source lists in `origins`, a rating, bilingual rationale and total. Preserve the same resolved ID across source lists. Keep reasons for other decisions. Select up to 20 by evidence (50%), contribution (30%) and relevance (20%), then newer publication date and stable ID. Mark overflow lower_priority. Rebuild links and verify both languages and candidate search.
-5. For an authorized release, fetch main again before pushing. Reconcile new remote additions, run the reader checks above, push a fast-forward update and compare the served [Pages reader](https://allrankvision.github.io/agentic-coding-research-digest/) with the validated HTML. Retain the previous reader on failure. Report the two SHAs, coverage gaps and counts.
+5. Fetch main again before every push and reconcile any new remote additions in an isolated checkout. Run the reader checks above and commit only the related archive, assets, renderer output and workflow changes. Push a fast-forward update to main; never force-push or discard unrelated changes. Wait for deployment and actually retrieve the served [Pages reader](https://allrankvision.github.io/agentic-coding-research-digest/). Compare its bytes with the validated HTML and compare its complete date set, entry IDs and latest edition with the source archive; a matching latest date alone is insufficient. Synchronize the same validated archive into the local reader while preserving unrelated work. If a scan, build, push or deployment fails, retain the last valid reader and report the exact blocker; do not create empty issues to disguise failed runs. Report the before/after main SHAs, local and online links, coverage gaps and counts.

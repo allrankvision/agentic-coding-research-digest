@@ -1,0 +1,842 @@
+{
+  "date": "2026-12-27",
+  "window_start": "2026-12-25",
+  "intro": {
+    "en": "Four first-time backfills examine repository rewriting, teacher-guided self-play, skill-search baselines and handoff decisions. Publication and revision dates remain explicit; these are not December 27 announcements.",
+    "zh": "本期首次补录四项研究，关注仓库重写、教师引导自博弈、技能搜索基线与交接决策。明确保留发表和修订日期，这些并非 12 月 27 日新公告。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Where improvement comes from",
+        "zh": "提升来自哪里"
+      },
+      "summary": {
+        "en": "Compare the controlled training gain with separately checked repository rewrites.",
+        "zh": "对照受控训练增益与独立检查的仓库重写。"
+      },
+      "links": [
+        {
+          "id": "swe-growth-v2",
+          "label": {
+            "en": "SWE-Growth v2",
+            "zh": "教师引导自博弈"
+          }
+        },
+        {
+          "id": "nanolize-v1",
+          "label": {
+            "en": "Nanolize",
+            "zh": "仓库重写"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What instructions carry forward",
+        "zh": "指令如何延续"
+      },
+      "summary": {
+        "en": "Read skill-search baselines alongside decision changes after a handoff.",
+        "zh": "结合技能搜索基线与交接后的决策变化阅读。"
+      },
+      "links": [
+        {
+          "id": "skill-rewriting-v1",
+          "label": {
+            "en": "Skill rewriting",
+            "zh": "技能改写"
+          }
+        },
+        {
+          "id": "handoff-state-v1",
+          "label": {
+            "en": "Handoff state",
+            "zh": "交接状态"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "nanolize-v1",
+      "work_id": "arxiv:2612.10354",
+      "version": "v1",
+      "published": "2026-12-07",
+      "type": "paper",
+      "title": {
+        "en": "Nanolize Code with Agents",
+        "zh": "Nanolize Code with Agents"
+      },
+      "byline": "Yukang Chen et al.",
+      "topics": [
+        "harnesses",
+        "code-quality",
+        "cost",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "NVIDIA Research",
+            "zh": "NVIDIA Research"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.10354v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.10354v1#S3.T1",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.10354v1#S2.F3",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.10354v1#S3",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.10354",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.10354v1#S3.T2",
+          "label": {
+            "en": "Feature-selected and multilingual results",
+            "zh": "功能子集与多语言结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 3 · Separating rewriting and verification",
+            "zh": "图 3 · 分离重写与验证"
+          },
+          "caption": {
+            "en": "Follow which side sees the original, the tests and the new implementation before the verifier compares behavior.",
+            "zh": "沿流程查看在验证器比较行为前，哪一侧能看到原代码、测试及新实现。"
+          },
+          "alt": {
+            "en": "Follow which side sees the original, the tests and the new implementation before the verifier compares behavior.",
+            "zh": "沿流程查看在验证器比较行为前，哪一侧能看到原代码、测试及新实现。"
+          },
+          "credit": {
+            "en": "Chen et al., v1 Figure 3 · CC BY-SA 4.0",
+            "zh": "Chen 等，v1 图 3 · CC BY-SA 4.0"
+          },
+          "asset": "nanolize-v1-figure.png",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Nine full-repository Python rewrites",
+            "zh": "九个完整 Python 仓库的重写"
+          },
+          "caption": {
+            "en": "Per-repository means; each arm uses its own check suite.",
+            "zh": "按仓库取均值；各条件采用自己的检查套件。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Token reduction",
+              "zh": "token 减少"
+            },
+            {
+              "en": "Checks passed",
+              "zh": "检查通过"
+            },
+            {
+              "en": "Mean cost",
+              "zh": "平均成本"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Nanolize",
+                "zh": "Nanolize"
+              },
+              "values": [
+                "45.3%",
+                "715/715",
+                "$126.86"
+              ]
+            },
+            {
+              "label": {
+                "en": "Native Goal mode",
+                "zh": "原生 Goal mode"
+              },
+              "values": [
+                "38.5%",
+                "703/722",
+                "$233.52"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 1 averages code-size change, cost and time equally over nine repositories, while pooling check counts. Both arms target full features; tests and whitelisted/non-code files are excluded from size. The downstream Detectron2 token comparison separately aggregates only passed runs and is not a complete-run cost estimate.",
+            "zh": "表 1 对九个仓库的代码大小变化、成本及耗时等权平均，检查数量则汇总。两种条件均以完整功能为目标；大小计算排除测试、白名单及非代码文件。下游 Detectron2 的 token 对照另行仅汇总通过的运行，并非全部尝试的成本估计。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Repository rewrites reduce source tokens while preserving the behaviors covered by frozen checks.",
+        "zh": "仓库重写减少源代码 token，同时保留冻结检查所覆盖的行为。"
+      },
+      "problem": {
+        "en": "Accumulated compatibility layers and abstractions make repositories costly for agents to read and change. Reducing line counts alone may preserve that structure or silently remove behavior. Nanolize asks whether rebuilding from a behavioral specification can produce smaller implementations with separately designed checks.",
+        "zh": "积累的兼容层和抽象使智能体阅读、修改仓库的成本上升。仅减少行数可能保留原有结构，也可能悄然删除行为。Nanolize 检验从行为规范重建，能否在独立设计的检查下得到更小实现。"
+      },
+      "method": {
+        "en": "The user selects retained capabilities, and an author writes a fresh implementation from their specification. A separate test designer works on the original code, freezes checks before testing new code, and does not inspect the rewrite. On nine full-repository Python tasks, both nanolize and native Goal mode use Claude Fable 5.2 with the same full-feature target, while their verification workflows differ.",
+        "zh": "用户选择要保留的能力，作者智能体依据规范编写新实现。独立测试设计者在原代码上工作，在测试新代码前冻结检查，并不查看重写版本。在九项完整 Python 仓库任务上，nanolize 与原生 Goal mode 都使用 Claude Fable 5.2，目标均为保留完整功能，但验证流程不同。"
+      },
+      "outcome": {
+        "en": "The authors report mean source/configuration-token reductions of 45.3% for nanolize and 38.5% for Goal mode across nine repositories. Nanolize passes 715/715 of its frozen checks; Goal mode passes 703/722 of a different suite. A separate 14-repository result averages 58.8% reduction, but includes feature-selected rewrites, so it should not be read as the same full-feature comparison.",
+        "zh": "作者报告，在九个仓库上，nanolize 的源代码及配置 token 平均减少 45.3%，Goal mode 减少 38.5%。Nanolize 通过自己冻结的 715/715 项检查；Goal mode 在另一套检查中通过 703/722。另一个 14 仓库结果平均减少 58.8%，但包含功能子集重写，不能当作相同的完整功能对照。"
+      },
+      "caveat": {
+        "en": "Passing finite checks does not establish equivalence for every input, and the methods do not share a single test suite. Some larger reductions also remove unselected capabilities, with whitelisted files excluded from token counts. Editorially, independent common-suite audits and maintenance follow-ups would test preserved behavior and practical cost.",
+        "zh": "通过有限检查不能确立所有输入上的等价，两种方法也未使用同一套测试。部分更大压缩还删除未选能力，token 计数排除了白名单文件。编辑判断是，应开展独立共同测试审查及后续维护研究，检验保留行为和实际成本。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "swe-growth-v2",
+      "work_id": "arxiv:2611.23876",
+      "version": "v2",
+      "published": "2026-11-18",
+      "type": "paper",
+      "title": {
+        "en": "SWE-Growth: Teacher-Guided Adaptive Self-Play for Software Engineering Agents",
+        "zh": "SWE-Growth: Teacher-Guided Adaptive Self-Play for Software Engineering Agents"
+      },
+      "byline": "Songshi Liang et al.",
+      "topics": [
+        "training",
+        "benchmarks",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Renmin University of China",
+            "zh": "中国人民大学"
+          },
+          {
+            "en": "Ant Group",
+            "zh": "蚂蚁集团"
+          },
+          {
+            "en": "Beihang University",
+            "zh": "北京航空航天大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "Wuhan University",
+            "zh": "武汉大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.23876v2",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23876v2#A3.T11",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23876v2#S3.F2",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23876v2#Sx1",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.23876",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.23876v2#A2.T4",
+          "label": {
+            "en": "Harness, budgets and exclusions",
+            "zh": "框架、预算与排除规则"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · How teacher gaps become training data",
+            "zh": "图 2 · 教师差距如何变成训练数据"
+          },
+          "caption": {
+            "en": "Follow the teacher-verified supervision and the refreshed student task selection as separate steps.",
+            "zh": "分别查看经教师验证的监督与更新后的学生任务筛选步骤。"
+          },
+          "alt": {
+            "en": "Follow the teacher-verified supervision and the refreshed student task selection as separate steps.",
+            "zh": "分别查看经教师验证的监督与更新后的学生任务筛选步骤。"
+          },
+          "credit": {
+            "en": "Liang et al., v2 Figure 2 · CC BY 4.0",
+            "zh": "Liang 等，v2 图 2 · CC BY 4.0"
+          },
+          "asset": "swe-growth-v2-figure.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Round 2 from the same starting checkpoint",
+            "zh": "相同起点下的第二轮结果"
+          },
+          "caption": {
+            "en": "Mean ± standard deviation, three evaluation seeds; different benchmark metrics remain separate.",
+            "zh": "均值及标准差，三个评估种子；两个基准的指标分开列示。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "SWE-bench Pro",
+              "zh": "SWE-bench Pro"
+            },
+            {
+              "en": "TerminalBench 2.1",
+              "zh": "TerminalBench 2.1"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Self-Play SWE-RL",
+                "zh": "Self-Play SWE-RL"
+              },
+              "values": [
+                "29.1 ± 1.3%",
+                "13.1 ± 2.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWE-Growth",
+                "zh": "SWE-Growth"
+              },
+              "values": [
+                "31.2 ± 1.0%",
+                "15.5 ± 1.9%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Covered version: v2, revised December 23. The controlled table fixes the same Round-0 checkpoint and per-round rollout/training budgets. Pro Public has 731 tasks; scores are means ± standard deviations across three evaluation seeds. OpenHands and Terminus use separate benchmark-specific harnesses; failed harness instances are excluded.",
+            "zh": "采用 12 月 23 日修订的 v2。受控表固定同一第零轮检查点与每轮运行、训练预算。Pro Public 含 731 题，分数为三个评估种子的均值及标准差。OpenHands 与 Terminus 分别用于对应基准，排除框架故障实例。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Teacher-guided self-play uses repair tasks that a student cannot yet solve.",
+        "zh": "教师引导自博弈利用学生尚无法解决的修复任务。"
+      },
+      "problem": {
+        "en": "Binary execution rewards provide little learning signal when every student attempt fails. Student-only filtering can therefore discard solvable tasks and concentrate training in a few repositories. SWE-Growth asks whether a frozen teacher can expose those gaps and guide the next curriculum.",
+        "zh": "当学生的所有尝试都失败时，二元执行奖励提供的学习信号很弱。只按学生结果筛选，可能丢弃可解任务并使训练集中于少数仓库。SWE-Growth 检验冻结教师能否揭示这些差距，并指导下一轮课程。"
+      },
+      "method": {
+        "en": "From 101 seed issues, a bug generator produces executable repair tasks. Verified teacher solutions supervise all-fail student tasks; the updated student then receives GRPO on mixed-outcome tasks where the teacher remains more reliable. The paper compares this loop with self-play and teacher-guided adaptations, including a control starting from an identical post-warmup checkpoint.",
+        "zh": "故障生成器从 101 个种子问题产生可执行修复任务。经验证的教师解用于监督学生全失败的任务；更新后的学生再在结果有成有败、且教师更可靠的任务上接受 GRPO。论文将该循环与自博弈及教师引导变体比较，并包含从相同热身后检查点出发的对照。"
+      },
+      "outcome": {
+        "en": "In the shared-start control, the authors report Round-2 SWE-bench Pro scores of 31.2% versus 29.1% for self-play, and TerminalBench 2.1 scores of 15.5% versus 13.1%. These are gains of 2.1 and 2.4 percentage points. The headline comparison reaches 31.7% and 17.2%, but uses branch-specific warmups, so the smaller controlled contrast is the cleaner comparison.",
+        "zh": "在共同起点对照中，作者报告第二轮 SWE-bench Pro 为 31.2%，自博弈为 29.1%；TerminalBench 2.1 为 15.5% 对 13.1%。增益分别为 2.1 和 2.4 个百分点。主表最高为 31.7% 和 17.2%，但各分支采用自己的热身，因此较小的受控差异更便于比较。"
+      },
+      "caveat": {
+        "en": "Task eligibility relies on four or eight rollout samples per agent and can change with one outcome. The teacher configurations and domains are limited, and executable tests do not establish general patch correctness. Editorially, repeated task selection under matched total compute would test stability and scaling.",
+        "zh": "任务资格依赖每个智能体四次或八次运行样本，单次结果就可能改变筛选。教师配置与领域有限，可执行测试也不能确立普遍补丁正确性。编辑判断是，应在匹配总计算量下重复任务筛选，检验稳定性及扩展效果。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Primary experiments include explicit controls and original evidence. Limited samples and settings restrict transfer.",
+          "zh": "一手实验包含明确对照与原始证据，有限样本及设置限制迁移。"
+        }
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-23",
+        "summary": {
+          "en": "First digest coverage uses v2 and distinguishes the shared-start control from branch-specific warmups.",
+          "zh": "本报首次采用 v2，并区分共同起点对照与分支各自热身的比较。"
+        }
+      }
+    },
+    {
+      "id": "handoff-state-v1",
+      "work_id": "arxiv:2612.40097",
+      "version": "v1",
+      "published": "2026-12-24",
+      "type": "paper",
+      "title": {
+        "en": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+        "zh": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs"
+      },
+      "byline": "Yiheng Sun et al.",
+      "topics": [
+        "harnesses",
+        "long-horizon",
+        "review"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Shenzhen University",
+            "zh": "深圳大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40097v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40097v1#A7.T7",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40097v1#S4.F4",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40097v1#Sx1",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40097",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 4 · Topics, claims and decisions",
+            "zh": "图 4 · 主题、断言与决策"
+          },
+          "caption": {
+            "en": "Read corpus-specific changes separately from the full-topic-recall decision reversals.",
+            "zh": "将各语料的变化与完整主题恢复条件下的决策翻转分开阅读。"
+          },
+          "alt": {
+            "en": "Read corpus-specific changes separately from the full-topic-recall decision reversals.",
+            "zh": "将各语料的变化与完整主题恢复条件下的决策翻转分开阅读。"
+          },
+          "credit": {
+            "en": "Sun et al., v1 Figure 4 · CC BY 4.0",
+            "zh": "Sun 等，v1 图 4 · CC BY 4.0"
+          },
+          "asset": "handoff-state-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Full records versus handoffs",
+            "zh": "完整记录与交接摘要"
+          },
+          "caption": {
+            "en": "Accuracy across mixed-domain paired decisions; the second row is a subset.",
+            "zh": "跨领域配对决策的准确率；第二行为子集。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Pairs",
+              "zh": "决策对数"
+            },
+            {
+              "en": "Full record",
+              "zh": "完整记录"
+            },
+            {
+              "en": "Handoff",
+              "zh": "交接摘要"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "All tasks",
+                "zh": "全部任务"
+              },
+              "values": [
+                "1,440",
+                "77.4%",
+                "72.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "All topics recoverable",
+                "zh": "所有主题可恢复"
+              },
+              "values": [
+                "358",
+                "70.4%",
+                "75.1%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The software cohort uses SWE-PRBench, SWE-bench Lite and MAST-Data. The table below aggregates all six corpora; each pair is one task/model combination. Full topic recall uses predefined term groups and does not guarantee full factual or claim-status preservation.",
+            "zh": "软件工程样本来自 SWE-PRBench、SWE-bench Lite 与 MAST-Data。下表汇总全部六种语料，每对为一个任务与模型组合。完整主题恢复按预定义词组衡量，不保证事实或断言状态完整保留。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A handoff can retain recognizable topics while changing the decision a later agent makes.",
+        "zh": "交接摘要可能保留可识别主题，却改变后续智能体的决策。"
+      },
+      "problem": {
+        "en": "A programming agent that takes over work often sees a summary instead of the original discussion. That summary can turn an open check into a conclusion or a suggestion into a requirement. The study asks which parts of working state survive handoffs and how they affect subsequent decisions.",
+        "zh": "接手工作的编程智能体常看到摘要，而不是原始讨论。摘要可能将待查事项变为结论，或将建议变为要求。研究检验工作状态中的哪些部分在交接后保留，以及它们如何影响后续决策。"
+      },
+      "method": {
+        "en": "The study constructs 360 decision tasks, including 120 software-engineering tasks and 240 peer-review or policy tasks. Four model configurations separately choose from the full record and from a new handoff, yielding 1,440 paired decisions. Additional interventions hold text fixed to separate reader framing effects from changes made by the writer.",
+        "zh": "研究构造 360 个决策任务，其中 120 个属于软件工程，240 个属于同行评审或政策任务。四种模型配置分别依据完整记录和新交接摘要作选择，得到 1,440 对决策。其他干预固定文本，以区分读者受到的框架影响和作者改写造成的变化。"
+      },
+      "outcome": {
+        "en": "The authors report that 117/358 decision pairs reverse when all three queried topics are recoverable, or 32.7%. Those reversals include 60 corrections, 43 new errors and 14 switches between wrong answers. Across all 1,440 pairs, accuracy changes from 77.4% to 72.8%; these mixed-domain figures are not coding-task success rates.",
+        "zh": "作者报告，当三个被询问主题均可恢复时，358 对决策中有 117 对翻转，即 32.7%。翻转包含 60 次纠错、43 次新增错误，以及 14 次错误答案间的切换。全部 1,440 对的准确率从 77.4% 变为 72.8%；这些跨领域结果并非编程任务成功率。"
+      },
+      "caveat": {
+        "en": "Reference actions can be debatable, drift labels come from LLM judges without independent human validation, and the four primary model configurations were selected after seeing results. The study records choices without executing patches or releases. Editorially, human-audited software-only cohorts with executed outcomes would test transfer to development teams.",
+        "zh": "参考动作可能存在争议，漂移标签由 LLM 评判，缺少独立人工验证，四种主要模型配置还在查看结果后选定。研究只记录选择，没有执行补丁或发布。编辑判断是，应在人审的软件工程专属样本中执行实际结果，检验向开发团队的迁移。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "total": 70,
+        "rationale": {
+          "en": "Paired and fixed-text controls distinguish writing and reading effects. Mixed-domain proxy decisions, model selection and unaudited judge labels limit direct software-engineering conclusions.",
+          "zh": "配对及固定文本对照区分写作与阅读影响。跨领域代理决策、模型选择及未经人工审查的评判标签限制直接软件工程结论。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "skill-rewriting-v1",
+      "work_id": "arxiv:2612.08318",
+      "version": "v1",
+      "published": "2026-12-04",
+      "type": "paper",
+      "title": {
+        "en": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+        "zh": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents"
+      },
+      "byline": "Akhil Kasturi et al.",
+      "topics": [
+        "harnesses",
+        "cost",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "PricewaterhouseCoopers U.S.",
+            "zh": "普华永道美国"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.08318v1",
+          "label": {
+            "en": "Paper and credited affiliations",
+            "zh": "论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08318v1#S5.T2",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测与结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08318v1#S5.F1",
+          "label": {
+            "en": "Original author figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08318v1#Sx1",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.08318",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交历史"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Time spent optimizing skills",
+            "zh": "图 1 · 技能优化耗时"
+          },
+          "caption": {
+            "en": "Compare each arm within one panel; red bars show means and the panels have different vertical scales.",
+            "zh": "在同一面板内比较各条件；红条为均值，两个面板使用不同纵轴尺度。"
+          },
+          "alt": {
+            "en": "Compare each arm within one panel; red bars show means and the panels have different vertical scales.",
+            "zh": "在同一面板内比较各条件；红条为均值，两个面板使用不同纵轴尺度。"
+          },
+          "credit": {
+            "en": "Kasturi et al., v1 Figure 1 · CC BY 4.0",
+            "zh": "Kasturi 等，v1 图 1 · CC BY 4.0"
+          },
+          "asset": "skill-rewriting-v1-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Held-out tests of final skills",
+            "zh": "最终技能的留出测试"
+          },
+          "caption": {
+            "en": "Counts use the same 30 held-out tests per condition.",
+            "zh": "各条件使用相同的 30 项留出测试。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Passes",
+              "zh": "通过数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "PromptChain",
+                "zh": "PromptChain"
+              },
+              "values": [
+                "28/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "SkillOpt",
+                "zh": "SkillOpt"
+              },
+              "values": [
+                "25/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "pi search / OPSD / causal-Q (each)",
+                "zh": "pi search / OPSD / causal-Q（各自）"
+              },
+              "values": [
+                "16/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "No skill",
+                "zh": "无技能"
+              },
+              "values": [
+                "29/30"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The four tasks are citation, PDF, powerlifting and offer-letter artifacts, rather than production program repair. Of 375 total runs, the table covers split-run held-out tests only: 15 final skills per arm × two items = 30 tests. Figure 1 also has a separate original-task panel with a different scale and cohort.",
+            "zh": "四项任务为引用、PDF、力量举及录用信产物，并非生产程序修复。总计 375 次运行中，下表只覆盖划分实验的留出测试：每条件 15 个最终技能乘以两个样例，共 30 项测试。图 1 另含原始任务面板，尺度与样本不同。"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Simple rewriting outperforms the tested skill-search methods, while the no-skill baseline remains strongest on this small task set.",
+        "zh": "在这个小任务集中，简单改写优于所测技能搜索方法，无技能基线仍然最强。"
+      },
+      "problem": {
+        "en": "A final pass can come from the initial skill or the model’s existing ability rather than a useful optimizer edit. Without those baselines, a costly search can appear helpful even when it adds little. The study tests whether agentic skill search repairs deliberately weak starting skills better than one-pass rewriting.",
+        "zh": "最终通过可能来自初始技能或模型已有能力，而非优化器的有效修改。缺少这些基线时，即使昂贵搜索贡献很小，也可能显得有用。研究检验智能体技能搜索能否比单次改写更好地修复有意弱化的初始技能。"
+      },
+      "method": {
+        "en": "GPT-5.5 drives three agentic optimizers, two simple rewriters and a no-skill condition across four SkillsBench tasks. Three tasks include constructed train/held-out items and an inserted wrong rule; each final skill is tested on two unseen items per task. Original-task runs separately compare empty and broken starts, with five replicates per configuration.",
+        "zh": "GPT-5.5 在四个 SkillsBench 任务上运行三种智能体优化器、两种简单改写器及无技能条件。三个任务含构造的训练、留出样例和错误规则，每个最终技能在每题两个未见样例上测试。原始任务的运行另行比较空白与损坏初始技能，每个配置重复五次。"
+      },
+      "outcome": {
+        "en": "The authors report 28/30 held-out passes for PromptChain and 25/30 for SkillOpt, versus 16/30 for each agentic optimizer. The same GPT-5.5 agent without a skill passes 29/30. This supports testing a no-skill baseline here; it does not show that skills are generally unnecessary.",
+        "zh": "作者报告，PromptChain 在留出测试中通过 28/30，SkillOpt 为 25/30，三种智能体优化器各为 16/30。同一个 GPT-5.5 智能体不加载技能时通过 29/30。这支持在此设置中先检查无技能基线，并不能说明技能通常没有必要。"
+      },
+      "caveat": {
+        "en": "There are only four tasks, one main model and unequal search budgets. Held-out items share a final skill within a run, making the reported independence-based tests optimistic. Editorially, broader tasks that fail without curated skills and matched optimization budgets would better test the value of search.",
+        "zh": "研究只有四个任务、一种主要模型，搜索预算也不相等。同次运行的留出样例共用最终技能，使基于独立性假设的统计检验偏乐观。编辑判断是，应增加没有人工技能就失败的任务，并匹配优化预算，以更好检验搜索价值。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "total": 70,
+        "rationale": {
+          "en": "No-skill and damaged-start controls expose optimizer attribution in a coding-agent skill workflow. Office-task proxies, four tasks, correlated held-out items and unmatched budgets constrain direct software-engineering conclusions.",
+          "zh": "无技能及损坏初始技能对照揭示编程智能体技能流程的优化器归因问题。办公代理任务、四项任务、相关留出样例及不匹配预算限制直接软件工程结论。"
+        }
+      },
+      "backfill": "discovery"
+    }
+  ]
+}

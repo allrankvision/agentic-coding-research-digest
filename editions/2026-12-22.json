@@ -2,8 +2,8 @@
   "date": "2026-12-22",
   "window_start": "2026-12-20",
   "intro": {
-    "en": "Three preprints first posted December 18 surfaced in the rolling check. Read the authors’ figures for task construction, failed-patch attribution and migration effort, then compare the measurements and validation limits.",
-    "zh": "滚动回查收录三篇 12 月 18 日首发的预印本。先看作者图解如何构造难题、归因补丁失败、记录迁移投入，再对照指标与验证边界。"
+    "en": "Seven studies cover repair benchmarks, code dependencies, diagnosis, agent costs and a production Fortran-to-C++ migration.",
+    "zh": "本期七项研究关注修复基准、代码依赖、诊断、智能体成本，以及一次生产级 Fortran 到 C++ 的迁移。"
   },
   "briefing": [
     {
@@ -59,6 +59,72 @@
           "label": {
             "en": "Read the evidence",
             "zh": "查看证据"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where working patches fall short",
+        "zh": "补丁在哪些环节失效"
+      },
+      "summary": {
+        "en": "Compare failures to write a passing edit, to propagate a change, and to pick a probe that can verify a diagnosis.",
+        "zh": "对照未能写出可通过的改动、未同步下游变更，以及未选到能核实诊断的探针。"
+      },
+      "links": [
+        {
+          "id": "gemma-edit-error-budget-v1",
+          "label": {
+            "en": "Small-model error budget",
+            "zh": "小模型错误分解"
+          }
+        },
+        {
+          "id": "dependency-propagation-v2",
+          "label": {
+            "en": "Downstream compatibility",
+            "zh": "下游兼容性"
+          }
+        },
+        {
+          "id": "diagnosis-probes-v2",
+          "label": {
+            "en": "Diagnostic probes",
+            "zh": "诊断探针"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Task depth and agent cost",
+        "zh": "任务深度与智能体成本"
+      },
+      "summary": {
+        "en": "Read how deeper starting states, repository context and reusable rules change benchmark outcomes and operating cost.",
+        "zh": "查看更深的任务起点、仓库上下文和复用规则如何影响评测结果与运行成本。"
+      },
+      "links": [
+        {
+          "id": "deeper-swe-v1",
+          "label": {
+            "en": "Deeper repository tasks",
+            "zh": "更深的仓库任务"
+          }
+        },
+        {
+          "id": "ortg-repository-context-v2",
+          "label": {
+            "en": "Repository context",
+            "zh": "仓库上下文"
+          }
+        },
+        {
+          "id": "coding-inefficiency-v4",
+          "label": {
+            "en": "Cost of repeated actions",
+            "zh": "重复行为成本"
           }
         }
       ]
@@ -484,6 +550,574 @@
       }
     },
     {
+      "id": "dependency-propagation-v2",
+      "work_id": "arxiv:2611.29242",
+      "version": "v2",
+      "published": "2026-11-22",
+      "type": "paper",
+      "title": {
+        "en": "Edit-Induced Dependency Mismatch: Propagation Omissions, Recovery, and Evaluation Blind Spots in Coding Agents",
+        "zh": "Edit-Induced Dependency Mismatch: Propagation Omissions, Recovery, and Evaluation Blind Spots in Coding Agents"
+      },
+      "byline": "Fei Ding",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Alibaba Group",
+            "zh": "阿里巴巴集团"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Execution-backed review found that some patches passed benchmark tests while leaving existing consumers inconsistent.",
+        "zh": "执行复核发现，部分补丁虽通过基准测试，却没有同步更新既有调用方。"
+      },
+      "problem": {
+        "en": "A changed function or data field can create an obligation for downstream code that existing tests never exercise. A benchmark pass then leaves uncertainty about compatibility. The study checks how often retained patches in one corpus show this pattern and which cases can be confirmed by execution.",
+        "zh": "函数或数据字段的改动可能要求同步更新既有下游代码，而原测试从未覆盖相关路径。基准通过后，兼容性仍可能存在疑问。研究检查固定样本中的补丁出现这种情况的频率，以及哪些案例有执行证据。"
+      },
+      "method": {
+        "en": "Reviewers audit DeepSWE runs with original outcome summaries and prior labels hidden. They identify a changed contract and its consumers, mark scope disagreements separately, and add execution checks. The paper reports targeted replays from other benchmarks separately from the main corpus.",
+        "zh": "评审在看不到原结果摘要与先前标签的条件下审查 DeepSWE 轨迹。评审定位变化的行为契约及其调用方，单独标记范围争议，并补充执行检查。其他基准的定向回放与主样本分开报告。"
+      },
+      "outcome": {
+        "en": "The author reports 473 terminal diagnoses among 2,879 runs, including 290 runs whose diagnosed events all had undisputed scope. Among 1,286 originally passing runs, the corresponding counts are 146 and 75. Supplementary tests support all retained diagnoses and show how passed benchmark tests can miss behavior on an existing path.",
+        "zh": "作者报告，2,879 次运行中有 473 次被判定在结束时仍存在遗漏，其中 290 次的所有事件均无范围争议。在原评测通过的 1,286 次运行中，相应计数为 146 次与 75 次。补充测试支持所有保留诊断，说明基准测试通过时仍可能漏掉既有路径上的行为问题。"
+      },
+      "caveat": {
+        "en": "The run shares describe the audited corpus and should not be generalized to all agents. Several cases are disputed because the original task may not require the downstream change. A prospective study with task scope adjudicated in advance would test rates under other harnesses and test suites.",
+        "zh": "运行比例描述本次审计样本，不能推广到所有智能体。部分案例存在争议，因为原任务可能未要求下游修改。编辑判断是，应预先判定任务范围，再在其他框架与测试套件中前瞻复测。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "The main cohort uses DeepSeek-V4-Flash on DeepSWE. Counts are runs, and the stricter column requires every terminal event in the run to have undisputed scope.",
+            "zh": "主样本使用 DeepSeek-V4-Flash 运行 DeepSWE。计数单位是运行，更严格的一列要求该次运行中的所有终止态事件均无范围争议。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.29242v2",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.29242v2#S4.T2",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.29242v2#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.29242v2#S7",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.29242",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Blinded auditing and execution checks",
+            "zh": "图 2 · 盲审与执行检查"
+          },
+          "caption": {
+            "en": "Follow the path from the original trace to the scope decision and separate confirmation from execution.",
+            "zh": "从原轨迹依次查看范围判定与独立的执行确认。"
+          },
+          "alt": {
+            "en": "Author diagram of trace audit, scope adjudication, and local execution validation.",
+            "zh": "作者原图展示轨迹审计、范围裁定与局部执行验证。"
+          },
+          "credit": {
+            "en": "Ding, v2, Figure 2",
+            "zh": "Ding，v2 图 2"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2611.29242v2/figures/en/redesign/method.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Terminal diagnoses in the audited DeepSWE runs",
+            "zh": "审计的 DeepSWE 运行中的终止态诊断"
+          },
+          "caption": {
+            "en": "Counts by original benchmark status. The last column is a subset of diagnoses.",
+            "zh": "按原基准结果分组。最后一列是已诊断运行的子集。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "All runs",
+              "zh": "全部运行"
+            },
+            {
+              "en": "Diagnosed",
+              "zh": "有诊断"
+            },
+            {
+              "en": "All events undisputed",
+              "zh": "所有事件无争议"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Passed original tests",
+                "zh": "通过原测试"
+              },
+              "values": [
+                "1,286",
+                "146",
+                "75"
+              ]
+            },
+            {
+              "label": {
+                "en": "Failed original tests",
+                "zh": "未通过原测试"
+              },
+              "values": [
+                "1,593",
+                "327",
+                "215"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A blinded audit, disclosed scope disputes and execution-backed examples support the observed counts. The audit describes one fixed corpus.",
+          "zh": "盲审、披露的范围争议与有执行证据的案例支持计数。审计结论描述的是一组固定样本。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-18",
+        "summary": {
+          "en": "The covered v2 reports the blinded audit and the supplementary execution support.",
+          "zh": "本卡采用报告盲审及补充执行证据的 v2。"
+        }
+      }
+    },
+    {
+      "id": "coding-inefficiency-v4",
+      "work_id": "arxiv:2609.30725",
+      "version": "v4",
+      "published": "2026-09-25",
+      "type": "paper",
+      "title": {
+        "en": "Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents",
+        "zh": "Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents"
+      },
+      "byline": "Yiran Hu et al.",
+      "topics": [
+        "cost",
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Purdue University",
+            "zh": "普渡大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Rules derived from traces reduced cost in some configurations. The same generated rules increased cost for another backbone.",
+        "zh": "从轨迹提炼的规则在部分配置中降低成本，同一套生成规则搭配另一基础模型却增加开销。"
+      },
+      "problem": {
+        "en": "Reading overlapping code, generating similar scripts, and rerunning unchanged tests can repeat token spending. A retrieval tool or written skill might help, but it can also create overhead. The authors measure when those interventions reduce the full cost of an issue attempt.",
+        "zh": "反复读取重叠代码、生成相似脚本和重复运行未受改动影响的测试，都可能增加 token 开销。检索工具和书面技能可能有帮助，也可能带来额外成本。作者衡量这些干预何时能降低整次修复的开销。"
+      },
+      "method": {
+        "en": "The researchers label costly behaviors in 1,200 Claude Code and Mini-SWE-Agent trajectories on SWE-bench Verified. They compare structure-aware retrieval, trace-synthesized skills and seven developer-written principles on held-out Verified and Pro tasks. The December revision adds two shared skill sets generated by Sonnet 5.5 with high reasoning effort.",
+        "zh": "研究者在 SWE-bench Verified 的 1,200 条 Claude Code 与 Mini-SWE-Agent 轨迹中标记耗费成本的行为。在留出的 Verified 和 Pro 任务上，对照结构化检索、从轨迹生成的技能及七条开发者编写原则。12 月修订新增两套由高推理档位 Sonnet 5.5 生成的共享技能。"
+      },
+      "outcome": {
+        "en": "In Mini-SWE-Agent with Sonnet 4.6 on Verified-200, developer rules reduced mean cost by 41.11% with a Pass@1 change of +0.17 percentage points. The 10-rule generated set reduced cost by 39.59% with the same backbone. With Qwen3.5-Plus, its cost rose by 10.65%, while developer rules reduced it by 11.34%.",
+        "zh": "在 Verified-200 上，Mini-SWE-Agent 搭配 Sonnet 4.6 时，开发者规则将平均成本降低 41.11%，Pass@1 变化为 +0.17 个百分点。同一基础模型使用 10 条生成规则时，成本降低 39.59%。换成 Qwen3.5-Plus 后，生成规则使成本升高 10.65%，开发者规则则使其降低 11.34%。"
+      },
+      "caveat": {
+        "en": "The reported cost uses inference prices and excludes tool execution time and hardware. The rules are evaluated on SWE-bench subsets with several specific backbones. A deployment comparison measuring latency, hardware cost and behavior when models change would test whether the savings hold.",
+        "zh": "成本按推理价格计算，未计工具执行时间和硬件。规则仅在 SWE-bench 子集与几种指定的基础模型上评估。编辑判断是，应在部署中比较延迟、硬件开销和模型变更后的行为，以检验节省幅度。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 5 isolates selected intervention comparisons. Costs are per attempt on Verified-200. The developer set has seven principles, and the compact generated set has ten rules.",
+            "zh": "表 5 列出部分干预对照，采用 Verified-200 的每次尝试成本。开发者规则有七条，精简生成规则有十条。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2609.30725v4",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2609.30725v4#S4.T5",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2609.30725v4#S4.F6",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2609.30725v4#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.30725",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 6 · Behavior savings and total task cost",
+            "zh": "图 6 · 行为开销减少与任务总成本"
+          },
+          "caption": {
+            "en": "Compare movement in flagged behavior costs with the overall task-cost change. Figure 6 covers the main interventions, with the stronger synthesizer comparisons separately in Table 5.",
+            "zh": "对照被标记行为的成本变化与任务总成本。图 6 展示主要干预，使用更强生成模型的对照另见表 5。"
+          },
+          "alt": {
+            "en": "Author plot linking changes in flagged behavior cost to total cost across evaluated interventions.",
+            "zh": "作者原图比较各干预对标记行为成本和总成本的影响。"
+          },
+          "credit": {
+            "en": "Hu et al., v4, Figure 6",
+            "zh": "Hu 等，v4 图 6"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2609.30725v4/waste_vs_cost.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Cost change versus no-skill baseline on Verified-200",
+            "zh": "Verified-200 相对无技能基线的成本变化"
+          },
+          "caption": {
+            "en": "Both models run in Mini-SWE-Agent. Negative values mean lower costs.",
+            "zh": "两种模型均运行于 Mini-SWE-Agent，负值表示成本下降。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Sonnet 4.6",
+              "zh": "Sonnet 4.6"
+            },
+            {
+              "en": "Qwen3.5-Plus",
+              "zh": "Qwen3.5-Plus"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Generated rules, 10",
+                "zh": "生成规则，10 条"
+              },
+              "values": [
+                "−39.59%",
+                "+10.65%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Developer principles, 7",
+                "zh": "开发者原则，7 条"
+              },
+              "values": [
+                "−41.11%",
+                "−11.34%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The revision measures task-level cost and accuracy in matched settings, with repeated comparisons. API prices and a limited workload constrain the result.",
+          "zh": "修订版在匹配设置中多次对照任务成本与准确性。API 定价和有限的任务样本限制结论。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-17",
+        "summary": {
+          "en": "v4 adds comparisons using Sonnet 5.5 to synthesize shared rules.",
+          "zh": "v4 增加使用 Sonnet 5.5 生成共享规则的对照。"
+        }
+      }
+    },
+    {
+      "id": "ortg-repository-context-v2",
+      "work_id": "arxiv:2608.26602",
+      "version": "v2",
+      "published": "2026-08-27",
+      "type": "paper",
+      "title": {
+        "en": "One Repository, a Thousand Graphs: A Repository Context Interface for Coding Agents",
+        "zh": "One Repository, a Thousand Graphs: A Repository Context Interface for Coding Agents"
+      },
+      "byline": "Fei Ding",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "long-horizon"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Alibaba Group",
+            "zh": "阿里巴巴集团"
+          }
+        ]
+      },
+      "summary": {
+        "en": "ORTG gives agents a task-specific view of repository entities and refreshes selected context after edits.",
+        "zh": "ORTG 按任务提供仓库实体视图，并在编辑后刷新选定的上下文。"
+      },
+      "problem": {
+        "en": "Local search may miss related code, while a large external graph can be hard to keep synchronized during edits. ORTG tests whether a compact catalog with targeted relationship fields gives the agent sufficient context at lower navigation effort.",
+        "zh": "本地搜索可能漏掉相关代码，大型外部图又可能难以在编辑中保持同步。ORTG 检验简明目录及有针对性的关系字段能否帮助智能体减少导航开销并取得足够上下文。"
+      },
+      "method": {
+        "en": "The interface separates file and entity summaries from code that is fetched when needed. Agents can read selected relations and update entries after edits. The author compares the full interface with the original harness, graph-based alternatives, and versions with individual interface components removed.",
+        "zh": "接口把文件和实体摘要与按需取回的代码分开。智能体可读取选定关系，并在编辑后更新条目。作者对照完整接口、原有框架、基于代码图的替代方案和移除单个接口组件的版本。"
+      },
+      "outcome": {
+        "en": "On FeatureBench, Codex with GPT-5.6 Sol rose from 25.2% resolved without ORTG to 41.0% with it, a 15.8-point increase. Removing explicit relation fields yielded 36.4%. On Deep-SWE, a different Mini-SWE-Agent setting rose from 46.1% to 52.3%, so each comparison needs its own harness and model conditions.",
+        "zh": "在 FeatureBench 中，GPT-5.6 Sol 搭配 Codex 的解决率从无 ORTG 的 25.2% 升至加入后的 41.0%，增加 15.8 个百分点。移除显式关系字段后为 36.4%。Deep-SWE 采用另一套 Mini-SWE-Agent 设置，解决率由 46.1% 提高到 52.3%，各项对照需结合相应框架与模型解读。"
+      },
+      "caveat": {
+        "en": "Coding tasks are evaluated independently, so they do not test keeping the index current over a sequence of real changes. Models and harnesses also differ across benchmarks. A longitudinal test that measures index correction effort, regressions and reliability would help establish transfer.",
+        "zh": "编程任务独立评估，未检验在连续真实改动中保持索引更新的效果。模型与框架也随基准而变。编辑判断是，应在长期连续任务中测量维护索引的工作量、回归与可靠性，以检验迁移性。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "FeatureBench Codex runs use GPT-5.6 Sol at high reasoning effort, with five runs per reported condition. The error values below are 95% confidence-interval half-widths.",
+            "zh": "FeatureBench 的 Codex 使用高推理档位 GPT-5.6 Sol，每个报告条件运行五次。下表误差为 95% 置信区间的半宽。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2608.26602v2",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2608.26602v2#S5.T3",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2608.26602v2#S4.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2608.26602v2#A3",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2608.26602",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2608.26602v2#S5.T2",
+          "label": {
+            "en": "Cross-benchmark results",
+            "zh": "跨基准结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 2 · Context delivery and updates",
+            "zh": "图 2 · 上下文交付与更新"
+          },
+          "caption": {
+            "en": "Follow the path from the module outline to entity context, then trace the update after editing.",
+            "zh": "从模块目录沿图查看实体上下文的取得过程，以及编辑后的更新。"
+          },
+          "alt": {
+            "en": "Author diagram of hierarchical repository summaries, relations and post-edit updates.",
+            "zh": "作者原图展示分层仓库摘要、关系与编辑后更新。"
+          },
+          "credit": {
+            "en": "Ding, v2, Figure 2",
+            "zh": "Ding，v2 图 2"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2608.26602v2/figures/en/method/method.png"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Resolved rates on FeatureBench with Codex",
+            "zh": "Codex 在 FeatureBench 上的解决率"
+          },
+          "caption": {
+            "en": "The three rows share the evaluated Codex and model setting.",
+            "zh": "三行使用相同的 Codex 与模型设置。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Resolved",
+              "zh": "解决率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Codex",
+                "zh": "Codex"
+              },
+              "values": [
+                "25.2 ± 2.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "ORTG without explicit relation fields",
+                "zh": "ORTG 移除显式关系字段"
+              },
+              "values": [
+                "36.4 ± 2.4%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Full ORTG",
+                "zh": "完整 ORTG"
+              },
+              "values": [
+                "41.0 ± 3.1%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched harness comparisons and component ablations report confidence intervals. Independent tasks give limited evidence about repository state over time.",
+          "zh": "匹配框架的比较与组件消融报告置信区间。独立任务对仓库长期状态的证据有限。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-18",
+        "summary": {
+          "en": "This card covers the v2 evaluations and repository-context ablations.",
+          "zh": "本卡采用 v2 评测及仓库上下文消融实验。"
+        }
+      }
+    },
+    {
       "id": "fortran-cfd-port-v1",
       "work_id": "arxiv:2612.30539",
       "version": "v1",
@@ -696,6 +1330,205 @@
       "caveat": {
         "en": "The evidence covers one codebase, one agent setup and selected outputs and execution paths. Human work included strategy and validation, and there was no manual-port baseline from which to infer time saved. Cached tokens are included in the reported budget.",
         "zh": "证据覆盖一个代码库、一套智能体配置，以及选定的执行路径和输出。人工承担了策略和验证工作，研究没有人工迁移对照供估算节省时间。报告的预算包含缓存 token。"
+      }
+    },
+    {
+      "id": "diagnosis-probes-v2",
+      "work_id": "arxiv:2612.09483",
+      "version": "v2",
+      "published": "2026-12-06",
+      "type": "paper",
+      "title": {
+        "en": "Can Coding Agents Verify Their Own Diagnoses?",
+        "zh": "Can Coding Agents Verify Their Own Diagnoses?"
+      },
+      "byline": "Junyi Yang",
+      "topics": [
+        "benchmarks",
+        "harnesses",
+        "code-quality"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Independent Researcher",
+            "zh": "独立研究者"
+          },
+          {
+            "en": "LeapTech, LLC",
+            "zh": "LeapTech, LLC"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Agent-chosen debugging inputs matched a non-discriminating control in a 24-task patch-selection study.",
+        "zh": "在 24 项补丁选择任务中，智能体自选的调试输入与无法区分候选补丁的对照得到相同结果。"
+      },
+      "problem": {
+        "en": "Two patches can both fix a reported symptom while implying different behavior on other inputs. To check its diagnosis, an agent needs an observation on which those candidates disagree. The study measures whether agents choose such a probe and use it to select the correct patch.",
+        "zh": "两个补丁可能都消除已报告的症状，却在其他输入下表现不同。智能体要检验诊断，就需要观察两种补丁分歧时的结果。研究衡量智能体能否选到这样的探针，并据此选择正确补丁。"
+      },
+      "method": {
+        "en": "The study uses 24 synthetic Python tasks from 12 mirrored families, with two fixed edits per case. Four review conditions share the same provisional diagnosis, including model-chosen execution, format-matched non-distinguishing execution and a preselected distinguishing input. Patch choices are graded against an independent behavior contract.",
+        "zh": "研究使用来自 12 组镜像案例的 24 项合成 Python 任务，每题提供两个固定改动。四种审阅条件共用同一初步诊断，其中包括模型自选执行、同格式且不能区分候选的执行、以及预选的可区分输入。补丁选择按独立行为契约验证。"
+      },
+      "outcome": {
+        "en": "Both checkpoints chose informative probes for 11 of 24 tasks. The model-selected and non-distinguishing conditions each verified 15/24 patches for Qwen3-1.7B and 23/24 for Qwen3.5-9B. Preselected distinguishing inputs raised the counts to 18/24 and 24/24, respectively.",
+        "zh": "两个检查点都在 24 项任务中选到 11 个有信息量的探针。模型自选与不可区分对照下，Qwen3-1.7B 均选对 15/24 个补丁，Qwen3.5-9B 均为 23/24。预选可区分输入后分别达到 18/24 与 24/24。"
+      },
+      "caveat": {
+        "en": "The agent chooses from a small menu, and the expected behavior is available for each test. The larger model initially selects the verified patch in all 24 cases, limiting headroom. Testing budget-matched agents that generate repairs and tests freely on held-out repositories would give stronger evidence.",
+        "zh": "智能体从少量选项中选择，每个测试均有预先定义的期望行为。较大模型的初始选择已在 24 项上全部正确，提升空间有限。编辑判断是，应让预算匹配的智能体在留出的真实仓库上自由生成修复与测试，再做对照。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Table 1 reports one paired run per case, condition and checkpoint. The verifier uses the public trigger plus 39 additional contract inputs.",
+            "zh": "表 1 对每个案例、条件和检查点各报告一次配对运行。验证程序采用公开触发输入及 39 个补充契约输入。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09483v2",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09483v2#S4.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09483v2#S3.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09483v2#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.09483",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 1 · Designing a useful diagnostic probe",
+            "zh": "图 1 · 设计有用的诊断探针"
+          },
+          "caption": {
+            "en": "The PySnooper example shows two probes with different ability to separate candidate fixes. The second panel shows the paired study design.",
+            "zh": "PySnooper 案例展示两个探针对候选修复的区分能力，第二个面板给出配对研究设计。"
+          },
+          "alt": {
+            "en": "Author illustration of a repository replay and matched diagnostic reviews.",
+            "zh": "作者原图展示仓库回放和匹配的诊断审阅。"
+          },
+          "credit": {
+            "en": "Yang, v2, Figure 1 · CC BY 4.0",
+            "zh": "Yang，v2 图 1 · CC BY 4.0"
+          },
+          "kind": "image",
+          "asset": "diagnosis-probes-v2-figure.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Independently verified patch choices",
+            "zh": "通过独立验证的补丁选择"
+          },
+          "caption": {
+            "en": "Each column has 24 synthetic tasks.",
+            "zh": "每列覆盖 24 项合成任务。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Qwen3-1.7B",
+              "zh": "Qwen3-1.7B"
+            },
+            {
+              "en": "Qwen3.5-9B",
+              "zh": "Qwen3.5-9B"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Model-selected input",
+                "zh": "模型自选输入"
+              },
+              "values": [
+                "15/24",
+                "23/24"
+              ]
+            },
+            {
+              "label": {
+                "en": "Non-distinguishing input",
+                "zh": "不能区分候选的输入"
+              },
+              "values": [
+                "15/24",
+                "23/24"
+              ]
+            },
+            {
+              "label": {
+                "en": "Preselected distinguishing input",
+                "zh": "预选可区分输入"
+              },
+              "values": [
+                "18/24",
+                "24/24"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired controls isolate displayed evidence, but the experiment is exploratory and the repository examples are narrow.",
+          "zh": "配对对照隔离所呈现证据的作用，但实验属于探索性质，真实仓库案例范围较窄。"
+        },
+        "total": 74
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-11",
+        "summary": {
+          "en": "This card covers the December 11 v2 revision and repository cases.",
+          "zh": "本卡采用 12 月 11 日 v2 修订及其中的真实仓库案例。"
+        }
       }
     }
   ]

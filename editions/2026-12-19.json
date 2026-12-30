@@ -2,8 +2,8 @@
   "date": "2026-12-19",
   "window_start": "2026-12-17",
   "intro": {
-    "en": "Five studies and engineering reports cover symbolic navigation, evolving game requirements, edit-first repair, skill libraries and matched-model harness evaluation.",
-    "zh": "本期五项研究和工程报告涵盖符号导航、变化中的游戏需求、优先编辑的修复、技能库和同模型框架评测。"
+    "en": "Research edition for 2026-12-19 with 7 studies on programming agents and software engineering. Read each result with its evaluation setting, original publication date and evidence limits.",
+    "zh": "2026-12-19 编程智能体研究日报，收录 7 项研究。请结合每项结果的评测设置、原始发表日期与证据局限阅读。"
   },
   "briefing": [
     {
@@ -52,6 +52,58 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "Keeping changes correct over time",
+        "zh": "让改动在后续阶段保持正确"
+      },
+      "summary": {
+        "en": "Compare success across evolving requirements with success on the final project stage.",
+        "zh": "对比持续变化需求下的全程成功与项目最终阶段成功。"
+      },
+      "links": [
+        {
+          "id": "gameevobench-v1",
+          "label": {
+            "en": "Changing requirements",
+            "zh": "变化的需求"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What coding agents spend",
+        "zh": "编程智能体的开销"
+      },
+      "summary": {
+        "en": "Read how symbol navigation and repository history affect API spending, then distinguish those costs from modeled electricity use.",
+        "zh": "了解符号导航和仓库历史怎样影响 API 成本，再区分账单成本与建模用电量。"
+      },
+      "links": [
+        {
+          "id": "swelsp-v1",
+          "label": {
+            "en": "Symbol navigation",
+            "zh": "符号导航"
+          }
+        },
+        {
+          "id": "tokeneconomizer-v1",
+          "label": {
+            "en": "Costs across sessions",
+            "zh": "跨会话成本"
+          }
+        },
+        {
+          "id": "copilot-fusion-energy-2026-12-15",
+          "label": {
+            "en": "Modeled energy",
+            "zh": "建模能耗"
+          }
+        }
+      ]
     }
   ],
   "items": [
@@ -59,12 +111,12 @@
       "id": "gameevobench-v1",
       "work_id": "arxiv:2612.28293",
       "version": "v1",
+      "published": "2026-12-17",
       "type": "paper",
       "title": {
         "en": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements",
         "zh": "GameEvoBench: Evaluating Multimodal Coding Agents under Evolving Game Requirements"
       },
-      "published": "2026-12-17",
       "byline": "Xinyi Zhou et al.",
       "topics": [
         "benchmarks",
@@ -72,7 +124,7 @@
         "code-quality"
       ],
       "affiliations": {
-        "source": 2,
+        "source": 0,
         "organizations": [
           {
             "en": "Beihang University",
@@ -97,24 +149,24 @@
         ]
       },
       "summary": {
-        "en": "On 360 evolving Godot tasks, GPT-6 Sol passed every stage in 51.4% of tasks and the final stage in 62.5%, under behavioral scoring.",
-        "zh": "在 360 项逐步变化的 Godot 任务中，按行为评分，GPT-6 Sol 在 51.4% 的任务中通过全部阶段，最终阶段通过率为 62.5%。"
+        "en": "The benchmark scores whether a game keeps working through successive changes.",
+        "zh": "基准衡量游戏在连续修改中能否保持正确。"
       },
       "problem": {
-        "en": "How much does testing only the final version miss when requirements change during development?",
-        "zh": "需求在开发途中变化时，只测试最终版本会漏掉多少问题？"
+        "en": "A final build can work even if earlier updates broke existing features. GameEvoBench asks whether coding agents keep behavior correct as requirements are added, changed or withdrawn.",
+        "zh": "最终版本可能可以运行，但过程中仍可能破坏既有功能。GameEvoBench 检验编程智能体能否在需求增加、修改或撤销时保持行为正确。"
       },
       "method": {
-        "en": "Agents modify the same project through three to nine stages. Validators check new behavior, retained behavior and removal of withdrawn requirements. A multimodal judge separately checks visible feedback.",
-        "zh": "智能体在三至九个阶段修改同一项目。验证器检查新增行为、保留行为及已撤回要求的移除，多模态评审另行检查可见反馈。"
+        "en": "Each of 360 Godot tasks has three to nine stages and the agent edits the same project throughout. Executable checks test active requirements at every stage, with separate screenshot-based checks. The authors compare the standard prompt history with an explicit list of still-active requirements for two models.",
+        "zh": "360 项 Godot 任务各有三至九个阶段，智能体始终修改同一个项目。可执行测试逐阶段检查有效需求，另有截图评判。作者在两个模型上比较标准提示历史与明确列出仍有效需求的设置。"
       },
       "outcome": {
-        "en": "Active Specification Memory raised GPT-6 Sol’s all-stage behavioral success from 51.4% to 55.0% and DeepSeek-V4.1’s from 46.7% to 50.3%.",
-        "zh": "显式记录当前生效需求后，GPT-6 Sol 的全阶段行为通过率从 51.4% 升至 55.0%，DeepSeek-V4.1 从 46.7% 升至 50.3%。"
+        "en": "For GPT-6-Sol in Kimi Code, the authors report 51.4% full-task behavioral success versus 62.5% final-stage success in the standard setting. Active Specification Memory raises full-task success to 55.0%. DeepSeek-V4.1 rises from 46.7% to 50.3% in the same scaffold.",
+        "zh": "在 Kimi Code 的 GPT-6-Sol 设置下，作者报告标准条件中的全任务行为成功率为 51.4%，最终阶段成功率为 62.5%。显式保留当前需求后，全任务成功率升至 55.0%。同一框架下 DeepSeek-V4.1 由 46.7% 升至 50.3%。"
       },
       "caveat": {
-        "en": "The study uses Godot projects. The table reports executable behavioral outcomes, and screenshot judgments add a separate criterion.",
-        "zh": "研究基于 Godot 项目。表中是可执行的行为检查结果，截图评审属于另一项标准。"
+        "en": "The benchmark uses Godot and authored requirements, and the explicit-memory comparison covers two configurations. Screenshot judgments are a separate imperfect signal. Editorially, attempting the same protocol on other engines and real change requests would test its transfer.",
+        "zh": "基准使用 Godot 与编写的需求，显式记忆比较只覆盖两个配置。截图判断是另一类有误差的信号。编辑判断是，应在其他引擎和真实变更请求上复测，以检验迁移。"
       },
       "method_details": [
         {
@@ -123,12 +175,26 @@
             "zh": "评测设置"
           },
           "detail": {
-            "en": "360 tasks, three to nine stages each. Table 4 uses the authors’ KC configurations and compares the standard setup with Active Specification Memory.",
-            "zh": "共 360 项任务，每项三至九个阶段。表 4 使用作者标记为 KC 的配置，对比标准设置与显式需求记忆。"
+            "en": "360 tasks from 271 open-source Godot projects and 1,979 stages. Table 4 reports behavioral success on all tasks. Table 5 separately applies visual vetoes.",
+            "zh": "360 项任务源于 271 个开源 Godot 项目，共 1,979 个阶段。表 4 是全部任务的行为成功率，表 5 单独应用视觉否决。"
           }
         }
       ],
       "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28293v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28293v1#S4.T4",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
         {
           "url": "https://arxiv.org/html/2612.28293v1#S3.F2",
           "label": {
@@ -137,73 +203,79 @@
           }
         },
         {
-          "url": "https://arxiv.org/html/2612.28293v1#S4.T4",
+          "url": "https://arxiv.org/html/2612.28293v1#S5",
           "label": {
-            "en": "Reported results",
-            "zh": "报告结果"
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
           }
         },
         {
-          "url": "https://arxiv.org/pdf/2612.28293v1#page=1",
+          "url": "https://arxiv.org/abs/2612.28293",
           "label": {
-            "en": "Author and affiliation record",
-            "zh": "作者与机构署名"
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28293v1#S4.T5",
+          "label": {
+            "en": "Separate visual evaluation",
+            "zh": "单独的视觉评测"
           }
         }
       ],
       "visuals": [
         {
-          "source": 0,
-          "kind": "image",
-          "asset": "gameevobench-v1-figure-2.png",
-          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "source": 2,
           "title": {
-            "en": "Figure 2 · Check the requirements active at each stage",
-            "zh": "图 2 · 逐阶段核验仍然生效的需求"
+            "en": "Figure 2 · One project across changing requirements",
+            "zh": "图 2 · 同一项目随需求变化"
           },
           "caption": {
-            "en": "Follow the same Godot project through requirement changes. Each stage is checked against the current requirements.",
-            "zh": "沿同一个 Godot 项目的需求变化阅读，每个阶段都按当时生效的需求检查。"
+            "en": "Read across stages and compare executable checks with screenshot verification.",
+            "zh": "沿各阶段阅读，对照可执行检查及截图验证。"
           },
           "alt": {
-            "en": "Overview of staged Godot project edits with executable behavior checks and screenshot-based feedback checks.",
-            "zh": "概览展示分阶段的 Godot 项目修改、可执行行为检查和基于截图的可见反馈检查。"
+            "en": "Author overview of staged editing and behavioral and visual evaluation.",
+            "zh": "作者原图展示分阶段编辑以及行为与视觉评测。"
           },
           "credit": {
-            "en": "Xinyi Zhou et al., v1, Figure 2",
-            "zh": "Xinyi Zhou 等，v1，图 2"
-          }
+            "en": "Zhou et al., v1, Figure 2",
+            "zh": "Zhou 等，v1 图 2"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.28293v1/game-overview.png"
         },
         {
           "kind": "table",
           "source": 1,
           "title": {
-            "en": "Reported results",
-            "zh": "作者报告的结果"
+            "en": "Behavioral success with explicit active requirements",
+            "zh": "显式列出有效需求后的行为成功率"
           },
           "caption": {
-            "en": "Table 4, executable behavioral scoring. Figure 2 also shows the separate visual check.",
-            "zh": "表 4 采用可执行行为评分。图 2 也展示了独立的视觉检查。"
+            "en": "Full-task success requires every stage to pass. Both configurations here use Kimi Code.",
+            "zh": "全任务成功要求每个阶段通过，两种配置均使用 Kimi Code。"
           },
           "row_heading": {
-            "en": "Measurement",
-            "zh": "指标"
+            "en": "Condition",
+            "zh": "条件"
           },
           "columns": [
             {
-              "en": "Standard",
-              "zh": "标准设置"
+              "en": "Standard full task",
+              "zh": "标准全任务"
             },
             {
-              "en": "With requirement memory",
-              "zh": "加入需求记忆"
+              "en": "With explicit memory",
+              "zh": "加入显式需求记忆"
             }
           ],
           "rows": [
             {
               "label": {
-                "en": "GPT-6 Sol, all stages",
-                "zh": "GPT-6 Sol，全部阶段"
+                "en": "GPT-6-Sol",
+                "zh": "GPT-6-Sol"
               },
               "values": [
                 "51.4%",
@@ -212,18 +284,8 @@
             },
             {
               "label": {
-                "en": "GPT-6 Sol, final stage",
-                "zh": "GPT-6 Sol，最终阶段"
-              },
-              "values": [
-                "62.5%",
-                "64.7%"
-              ]
-            },
-            {
-              "label": {
-                "en": "DeepSeek-V4.1, all stages",
-                "zh": "DeepSeek-V4.1，全部阶段"
+                "en": "DeepSeek-V4.1",
+                "zh": "DeepSeek-V4.1"
               },
               "values": [
                 "46.7%",
@@ -235,13 +297,13 @@
       ],
       "rating": {
         "evidence": 4,
-        "contribution": 5,
+        "contribution": 4,
         "relevance": 5,
         "rationale": {
-          "en": "Stage-by-stage executable validation measures behavior under changing requirements within a well-defined development environment.",
-          "zh": "逐阶段的可执行验证衡量特定开发环境下、需求变化时的实际行为。"
+          "en": "Stage-by-stage behavioral grading gives direct evidence of retention. Visual judgment and the domain limit transfer.",
+          "zh": "逐阶段行为测试提供了保留既有行为的直接证据，视觉评判和任务领域限制迁移。"
         },
-        "total": 90
+        "total": 84
       }
     },
     {
@@ -253,7 +315,7 @@
         "en": "SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents",
         "zh": "SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents"
       },
-      "published": "2026-12-18",
+      "published": "2026-12-17",
       "byline": "Gwihwan Go et al.",
       "topics": [
         "harnesses",
@@ -303,6 +365,16 @@
             "en": "Table 1 uses Mini-SWE-Agent, comparing vanilla with SWELSP on the same SWE-bench Multilingual task set for V4-Flash, V4-Pro and GPT-5.5. Table 2 uses OpenHands on SWE-QA. The study uses 300 SWE-bench Multilingual instances and 144 SWE-QA questions.",
             "zh": "表 1 使用 Mini-SWE-Agent，在同一套 SWE-bench Multilingual 任务上，对 V4-Flash、V4-Pro 和 GPT-5.5 分别比较原版和 SWELSP。表 2 在 SWE-QA 上使用 OpenHands。 研究使用 300 项 SWE-bench Multilingual 任务及 144 道 SWE-QA 问题。"
           }
+        },
+        {
+          "label": {
+            "en": "Publication chronology",
+            "zh": "发表时间线"
+          },
+          "detail": {
+            "en": "The covered v1 was first submitted to arXiv at 2026-12-17T16:50:53Z (UTC). The original submission date is distinct from the Shanghai calendar date and announcement date.",
+            "zh": "所采用 v1 首次提交 arXiv 的时刻为 2026-12-17T16:50:53Z（UTC）。原始提交日期与上海日历日期及公告日期区分。"
+          }
         }
       ],
       "sources": [
@@ -325,6 +397,13 @@
           "label": {
             "en": "Author and affiliation record",
             "zh": "作者与机构署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29124v1",
+          "label": {
+            "en": "Covered submission history",
+            "zh": "采用版本提交历史"
           }
         }
       ],
@@ -420,6 +499,222 @@
         },
         "total": 84
       }
+    },
+    {
+      "id": "tokeneconomizer-v1",
+      "work_id": "arxiv:2610.22732",
+      "version": "v1",
+      "published": "2026-10-15",
+      "type": "paper",
+      "title": {
+        "en": "TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents",
+        "zh": "TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents"
+      },
+      "byline": "Aaron J. Li et al.",
+      "topics": [
+        "cost",
+        "harnesses",
+        "benchmarks"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of California, Berkeley",
+            "zh": "加州大学伯克利分校"
+          },
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          },
+          {
+            "en": "Microsoft Security",
+            "zh": "微软安全"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Repository-specific lessons and tool settings can reduce repeated spending across coding sessions.",
+        "zh": "仓库特定的经验与工具设置可减少多次编程会话里的重复开销。"
+      },
+      "problem": {
+        "en": "Agents working in the same repository repeatedly discover commands, load unused tools and revisit dead ends. TokenEconomizer tests whether learning from completed sessions can cut costs while retaining successful fixes.",
+        "zh": "在同一仓库重复工作的智能体可能一再发现相同命令、加载未使用的工具并重试无效路径。TokenEconomizer 检验利用已完成会话能否降成本，同时保持修复效果。"
+      },
+      "method": {
+        "en": "An external controller learns short repository-specific instructions, prunes persistently unused tools and intervenes when progress repeatedly stalls. The authors compare it against the original agents at high reasoning effort using 277 SWE-Bench tasks across six repositories and three seeds.",
+        "zh": "外部控制器学习简短的仓库特定指令，裁剪长期未使用的工具，并在进展反复停滞时介入。作者在六个仓库的 277 项 SWE-Bench 任务和三个随机种子上，与高推理强度的原始智能体对照。"
+      },
+      "outcome": {
+        "en": "The reported average cache-aware cost reductions are 18.4%–30.9% across five agent and model settings, including overhead. For Claude Code with Opus 4.8, the largest saving accompanies a Pass@1 decrease from 74.0% to 73.0%. Four other settings have higher Pass@1 point estimates.",
+        "zh": "作者报告五种智能体与模型配置的缓存计费成本平均下降 18.4%–30.9%，已计入控制器开销。Claude Code 搭配 Opus 4.8 的降幅最大，其 Pass@1 也由 74.0% 降至 73.0%。其他四种设置的 Pass@1 点估计均上升。"
+      },
+      "caveat": {
+        "en": "The method depends on a recurring task stream and observable interfaces. The reported savings depend on repository mix, cache billing and the way completed runs are graded. Editorially, new-repository tests should track early costs separately from savings after repeated use.",
+        "zh": "该方法依赖反复出现的任务流和可观测接口。节省幅度受仓库组合、缓存计费和已完成运行的评分方式影响。编辑判断是，应在新仓库中分别跟踪起步开销与反复使用后的节省。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Five model–agent pairs cover Claude Code, Codex and Copilot CLI. All five use the six-repository task set and three seeds. Table 1 compares with the high-effort default.",
+            "zh": "五种模型／智能体组合涵盖 Claude Code、Codex 和 Copilot CLI，全部使用六个仓库的任务集和三个随机种子。表 1 以高推理强度默认运行作对照。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2610.22732#page=1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2610.22732v1#S4.T1",
+          "label": {
+            "en": "Reported results and evaluation",
+            "zh": "原文结果与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2610.22732v1#S3.F4",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2610.22732v1#S6",
+          "label": {
+            "en": "Scope and limitations",
+            "zh": "范围与局限"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.22732",
+          "label": {
+            "en": "Submission history and version",
+            "zh": "提交历史与版本"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+          "label": {
+            "en": "Companion engineering article",
+            "zh": "配套工程文章"
+          }
+        },
+        {
+          "url": "https://github.com/microsoft/TokenEconomizer",
+          "label": {
+            "en": "Official implementation",
+            "zh": "官方实现"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "source": 2,
+          "title": {
+            "en": "Figure 4 · Policies learned across repository sessions",
+            "zh": "图 4 · 跨仓库会话积累策略"
+          },
+          "caption": {
+            "en": "Follow how completed traces inform subsequent instructions, tool availability and intervention policies.",
+            "zh": "沿图看已完成的轨迹如何影响后续指令、可用工具及介入策略。"
+          },
+          "alt": {
+            "en": "Author overview of the external controller and its three sources of savings.",
+            "zh": "作者原图展示外部控制器及三种节省路径。"
+          },
+          "credit": {
+            "en": "Li et al., v1, Figure 4",
+            "zh": "Li 等，v1 图 4"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2610.22732v1/fig_framework_overview.svg"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Selected SWE-Bench cost and resolution outcomes",
+            "zh": "SWE-Bench 部分成本与解决结果"
+          },
+          "caption": {
+            "en": "Cost changes include controller overhead. Each pair is compared with its own high-effort default.",
+            "zh": "成本变化含控制器开销，每组均与自身高推理强度默认设置比较。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Cost change",
+              "zh": "成本变化"
+            },
+            {
+              "en": "Default Pass@1",
+              "zh": "默认 Pass@1"
+            },
+            {
+              "en": "TokenEconomizer Pass@1",
+              "zh": "TokenEconomizer Pass@1"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Code · Opus 4.8",
+                "zh": "Claude Code · Opus 4.8"
+              },
+              "values": [
+                "−30.9%",
+                "74.0%",
+                "73.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Codex · GPT-5.6 Sol",
+                "zh": "Codex · GPT-5.6 Sol"
+              },
+              "values": [
+                "−26.1%",
+                "80.1%",
+                "81.7%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Copilot CLI · Sonnet 5",
+                "zh": "Copilot CLI · Sonnet 5"
+              },
+              "values": [
+                "−18.4%",
+                "75.0%",
+                "77.6%"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched runs include controller overhead and test multiple harnesses. Repository history and accounting assumptions shape the estimates.",
+          "zh": "配对实验计入控制器成本并覆盖多个框架。仓库历史与计费假设会影响估计。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
     },
     {
       "id": "relai-skills-merge-ready-2026-12",
@@ -920,6 +1215,192 @@
           "zh": "同模型对照有助于分析厂商基准组合中的框架差异。"
         },
         "total": 74
+      }
+    },
+    {
+      "id": "copilot-fusion-energy-2026-12-15",
+      "work_id": "post:github:copilot-fusion-energy",
+      "version": "2026-12-15",
+      "published": "2026-12-15",
+      "type": "blog",
+      "backfill": "discovery",
+      "title": {
+        "en": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+        "zh": "How GitHub Copilot Fusion can save energy on coding agent tasks"
+      },
+      "byline": "Paull Young and Felipe Oviedo",
+      "topics": [
+        "benchmarks",
+        "cost"
+      ],
+      "affiliations": {
+        "source": 3,
+        "organizations": [
+          {
+            "en": "Microsoft AI for Good Lab",
+            "zh": "微软 AI for Good 实验室"
+          }
+        ]
+      },
+      "summary": {
+        "en": "GitHub compares model routing with other coding-agent configurations using modeled electricity per attempt.",
+        "zh": "GitHub 用每次尝试的建模用电量比较模型路由与其他编程智能体配置。"
+      },
+      "problem": {
+        "en": "An agent can route work among models with different runtime needs. Resolution and billed cost alone leave the electricity trade-off unclear. The report estimates how much model inference energy each benchmark attempt uses.",
+        "zh": "智能体可在资源需求不同的模型间分配工作。解决率与账单本身无法解释用电权衡。报告估算每次基准尝试的模型推理能耗。"
+      },
+      "method": {
+        "en": "The authors compare three listed agent configurations on the same 66 Terminal-Bench 4.1 tasks, each repeated five times. They combine fresh, cached and output token counts with energy rates calibrated from serving measurements. Closed-model rates use matching open-weight references.",
+        "zh": "作者在相同的 66 项 Terminal-Bench 4.1 任务上比较三种配置，每项重复五次。计算结合新输入、缓存输入和输出 token 数，以及用服务测量校准的能耗系数。闭源模型的系数参考匹配的开源权重模型。"
+      },
+      "outcome": {
+        "en": "Fusion Max resolves 235 of 330 attempts, compared with 217 for Claude Code using Opus 5.5 Max. The estimated electricity per attempt is 471 Wh and 800 Wh respectively. The Kimi K3.1 Pro configuration resolves 197 attempts with a lower estimate of 258 Wh.",
+        "zh": "Fusion Max 完成 235 / 330 次，搭配 Opus 5.5 Max 的 Claude Code 完成 217 次。两者每次尝试估计用电量分别为 471 Wh 和 800 Wh。Kimi K3.1 Pro 的配置完成 197 次，估计值更低，为 258 Wh。"
+      },
+      "caveat": {
+        "en": "The Wh values are modeled and depend on hardware, serving settings and a mapping to proxy models. Logging coverage for summarization calls can differ by configuration. Editorially, matched electricity telemetry on comparable deployments would help establish the energy comparison.",
+        "zh": "Wh 数值来自模型估算，依赖硬件、服务配置与代理模型映射。各配置记录摘要调用的范围也可能不同。编辑判断是，应在可比部署中获取配对的实际用电遥测，以检验能耗比较。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Terminal-Bench 4.1 leaderboard snapshot on November 19, 2026. Each configuration has 330 attempts, and cost and modeled energy averages include failures.",
+            "zh": "使用 2026 年 11 月 19 日的 Terminal-Bench 4.1 榜单快照。各配置共 330 次尝试，成本和建模用电量的平均值均包含失败。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+          "label": {
+            "en": "Official engineering report and byline",
+            "zh": "官方工程报告与署名"
+          }
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#the-results-lower-estimated-energy-and-the-best-performance",
+          "label": {
+            "en": "Reported results and original Figure 1",
+            "zh": "报告结果及原图 1"
+          }
+        },
+        {
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/#methodology",
+          "label": {
+            "en": "Energy assumptions and methods",
+            "zh": "能耗假设与方法"
+          }
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/people/juoviedo/",
+          "label": {
+            "en": "Author’s official research profile",
+            "zh": "作者官方研究主页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/cost-and-energy-per-attempt.png",
+          "title": {
+            "en": "Figure 1 · Cost and estimated energy per attempt",
+            "zh": "图 1 · 每次尝试的成本与估计能耗"
+          },
+          "caption": {
+            "en": "Compare resolution, billed cost and estimated Wh for the two configurations shown.",
+            "zh": "对照图中两种配置的解决率、账单成本及估计用电量。"
+          },
+          "alt": {
+            "en": "Author chart showing cost and modeled watt-hours per attempt.",
+            "zh": "作者图表展示每次尝试的成本和建模用电量。"
+          },
+          "credit": {
+            "en": "Young and Oviedo, December 15, 2026, Figure 1",
+            "zh": "Young 与 Oviedo，2026 年 12 月 15 日，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Terminal-Bench 4.1 outcomes",
+            "zh": "Terminal-Bench 4.1 结果"
+          },
+          "caption": {
+            "en": "Each configuration has 330 attempts on the same tasks. Energy figures are modeled.",
+            "zh": "各配置在相同任务上各运行 330 次，能耗为建模估计。"
+          },
+          "row_heading": {
+            "en": "Configuration",
+            "zh": "配置"
+          },
+          "columns": [
+            {
+              "en": "Resolved",
+              "zh": "解决数"
+            },
+            {
+              "en": "Cost per attempt",
+              "zh": "单次成本"
+            },
+            {
+              "en": "Estimated Wh per attempt",
+              "zh": "单次估计 Wh"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Copilot Fusion Max",
+                "zh": "Copilot Fusion Max"
+              },
+              "values": [
+                "235/330",
+                "$6.02",
+                "471 Wh"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Code · Opus 5.5 Max",
+                "zh": "Claude Code · Opus 5.5 Max"
+              },
+              "values": [
+                "217/330",
+                "$14.30",
+                "800 Wh"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Code · Kimi K3.1 Pro",
+                "zh": "Claude Code · Kimi K3.1 Pro"
+              },
+              "values": [
+                "197/330",
+                "$3.29",
+                "258 Wh"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 4,
+        "total": 64,
+        "rationale": {
+          "en": "Controlled benchmark attempts support resolution and cost comparisons. Electricity is estimated from model proxies.",
+          "zh": "基准尝试支持解决率与成本比较，用电量通过代理模型估算。"
+        }
       }
     }
   ]
