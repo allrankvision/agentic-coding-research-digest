@@ -1,6 +1,6 @@
 # Publishing the validated archive
 
-The user has authorized daily publication after verification. Use the latest remote main as the base, preserve unrelated local work, reconcile all archive dates and work/version pairs, and keep published IDs and archive dates stable. Record the expected Git object ID of the validated reader before publishing.
+The user has authorized scheduled publication under WORKFLOW.md after verification. Use the latest remote main as the base, preserve unrelated local work, reconcile all archive dates and work/version pairs, and keep published IDs and archive dates stable. Record the expected Git object ID of the validated reader before publishing.
 
 ## Normal Git publication
 
