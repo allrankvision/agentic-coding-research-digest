@@ -1,6 +1,6 @@
 # Agentic Coding Research Digest
 
-[打开在线双语阅读器](https://allrankvision.github.io/agentic-coding-research-digest/)
+[打开在线双语阅读器](https://mancomao.github.io/agentic-coding-research-digest/)
 
 A bilingual research digest on software-engineering agents, their runtimes, and the evidence behind reported results.
 
