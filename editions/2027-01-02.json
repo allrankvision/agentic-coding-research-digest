@@ -1,0 +1,3100 @@
+{
+  "date": "2027-01-02",
+  "window_start": "2026-12-30",
+  "intro": {
+    "en": "Fifteen studies from the January 1–2 review. Start with three checks for a coding agent’s work. Can the test detect a gain, can a successor repair a failure, and does the change hold up on new inputs?",
+    "zh": "1 月 1–2 日合并精选 15 项研究。先看三个工程问题。测试能否测出改进？下一位智能体能否接手修复？换一批输入后，改动还能奏效吗？"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Can your benchmark see a known improvement?",
+        "zh": "先问基准能否测出已知改进"
+      },
+      "summary": {
+        "en": "Our December 31 coverage separated completion claims from tests. Here an upstream fix checks the test itself. Replay a known improvement before rejecting a candidate, then vary workload duration to measure sensitivity.",
+        "zh": "12 月 31 日的研究把完成声明和实际测试分开，本篇用已知有效的上游修复检验测试本身。团队可以先回放一次已知改进，再改变负载时长，判断多小的收益能测出来。"
+      },
+      "links": [
+        {
+          "id": "arxiv-2612-49863",
+          "label": {
+            "en": "SymPy replay",
+            "zh": "SymPy 回放"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What should a handoff include?",
+        "zh": "交接时该留下什么？"
+      },
+      "summary": {
+        "en": "HarnessCheck studied how agents report interrupted calls. SWE-Steer asks what helps the next session recover. Save the failing workspace and the observed discrepancy, then compare with equally long general advice.",
+        "zh": "上期 HarnessCheck 研究智能体如何报告中断调用。SWE-Steer 继续问哪些信息能帮助下一轮恢复。建议保留失败现场和观察到的差异，再用等长的通用建议做对照。"
+      },
+      "links": [
+        {
+          "id": "arxiv-2612-50907",
+          "label": {
+            "en": "SWE-Steer",
+            "zh": "SWE-Steer"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Will the gain survive new inputs?",
+        "zh": "换了输入还能提速吗？"
+      },
+      "summary": {
+        "en": "The SymPy replay checks sensitivity on fixed tasks. APO tackles the risk of tuning to visible examples. Keep a separate evaluation workload and repeat the timing after changing the input distribution.",
+        "zh": "SymPy 回放检验固定任务的测量灵敏度，APO 则处理对可见样例过度调优的风险。建议留出独立评测负载，更换输入分布后再次计时。"
+      },
+      "links": [
+        {
+          "id": "arxiv-2612-47603",
+          "label": {
+            "en": "APO",
+            "zh": "APO"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv-2612-49863",
+      "work_id": "arxiv:2612.49863",
+      "version": "v1",
+      "published": "2026-12-31",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "cost"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Positive and negative controls test measurement sensitivity. Four qualifying tasks limit generalization.",
+          "zh": "正负对照能检验测量灵敏度，合格任务只有四个。"
+        }
+      },
+      "summary": {
+        "en": "Controls detected upstream speedups on four SymPy tasks. None of the agent edits cleared the same test.",
+        "zh": "四道 SymPy 任务能测出上游补丁的提速，却没有智能体改动通过同一检验。"
+      },
+      "problem": {
+        "en": "A flat timing result can mean the patch did little or the benchmark missed a real gain. How can a team tell which explanation fits before spending more on agent runs?",
+        "zh": "跑分持平可能是补丁效果小，也可能是测量漏掉了真正的提速。在追加智能体运行预算前，团队怎样区分这两种情况？"
+      },
+      "method": {
+        "en": "The author replayed changed submissions alongside an upstream fix, unchanged code and a deliberately broken version. The study timed fresh processes and warmed workers separately, retaining tasks where controls behaved as expected.",
+        "zh": "作者把有改动的提交与上游修复、未改代码、故意出错的版本一起回放。新进程和预热进程分别计时，只有对照表现符合预期的题目才进入重点分析。"
+      },
+      "outcome": {
+        "en": "Four of five tasks passed the control checks. In fresh processes their upstream fixes delivered 1.20–5.50× speedups, while none of the 42 correct submissions on those tasks showed a verified gain. Correctness alone left the optimization question open.",
+        "zh": "五道题中四道通过对照检查。新进程下，这四题的上游修复加速了 1.20–5.50 倍，智能体的 42 份正确提交却没有一份达到可验证的提速标准。功能正确仍不足以确认优化有效。"
+      },
+      "caveat": {
+        "en": "The fresh-process protocol could reliably detect gains around 1.06–1.07× on these tasks. Smaller improvements may escape detection. We would repeat the comparison with longer workloads and a second repository.",
+        "zh": "这些题在新进程下能稳定检出的加速约为 1.06–1.07 倍，更小的收益可能漏检。编辑建议延长负载运行时间，并换一个仓库重复对照。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Sensitive Benchmark, Inert Patches: A Positive-Controlled Replay of Budgeted LLM Agents for Repository Performance Optimization",
+        "zh": "Sensitive Benchmark, Inert Patches: A Positive-Controlled Replay of Budgeted LLM Agents for Repository Performance Optimization"
+      },
+      "byline": "Prashant Kumar Pathak",
+      "affiliations": {
+        "source": 0,
+        "organizations": []
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.49863v1",
+          "label": {
+            "en": "Technical text",
+            "zh": "技术正文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49863v1#S6.T3",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49863v1#S6.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.49863",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49863v1#S6.T2",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49863v1#S6.T4",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.49863v1/fig-intervals.svg",
+          "source": 2,
+          "title": {
+            "en": "Can the timer detect an improvement?",
+            "zh": "计时能否识别改进？"
+          },
+          "caption": {
+            "en": "Compare patch intervals with the upstream stars. The hollow star marks the excluded task.",
+            "zh": "比较补丁区间和上游修复的星号，空心星对应未通过对照的任务。"
+          },
+          "alt": {
+            "en": "Compare patch intervals with the upstream stars. The hollow star marks the excluded task.",
+            "zh": "比较补丁区间和上游修复的星号，空心星对应未通过对照的任务。"
+          },
+          "credit": {
+            "en": "Prashant Kumar Pathak, arXiv:2612.49863v1, Fig. 2",
+            "zh": "Prashant Kumar Pathak，arXiv:2612.49863v1，图 2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Fresh-process replay",
+            "zh": "新进程回放"
+          },
+          "caption": {
+            "en": "Table 3. Counts on the four tasks that passed controls.",
+            "zh": "表 3，通过对照检查的四题，按提交计数。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Submitted",
+              "zh": "提交"
+            },
+            {
+              "en": "Correct",
+              "zh": "正确"
+            },
+            {
+              "en": "Verified faster",
+              "zh": "确认提速"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "21006",
+                "zh": "21006"
+              },
+              "values": [
+                "22",
+                "21",
+                "0"
+              ]
+            },
+            {
+              "label": {
+                "en": "24313",
+                "zh": "24313"
+              },
+              "values": [
+                "9",
+                "9",
+                "0"
+              ]
+            },
+            {
+              "label": {
+                "en": "26057",
+                "zh": "26057"
+              },
+              "values": [
+                "10",
+                "7",
+                "0"
+              ]
+            },
+            {
+              "label": {
+                "en": "27051",
+                "zh": "27051"
+              },
+              "values": [
+                "6",
+                "5",
+                "0"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "SWE-fficiency adaptations · Qwen2.5-Coder-7B-Instruct · 40 actions and 900 s per episode · ten paired blocks, adjusted intervals.",
+            "zh": "改编自 SWE-fficiency，Qwen2.5-Coder-7B-Instruct 每轮限 40 次动作、900 秒。十组配对测量，区间经多重比较校正。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-50907",
+      "work_id": "arxiv:2612.50907",
+      "version": "v1",
+      "published": "2026-12-31",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "long-horizon"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Matched starting states isolate the value of feedback. One model supplied every initial failure.",
+          "zh": "相同起点便于衡量反馈价值，但初始错误只来自一种模型。"
+        }
+      },
+      "summary": {
+        "en": "A short description of observed failure helped agents recover from the same unfinished workspace.",
+        "zh": "在相同的未完成工作区中，简短说明实际故障能帮助智能体纠偏。"
+      },
+      "problem": {
+        "en": "A failed session leaves edits and a plausible but mistaken account of the problem. Can the next agent recover on its own, and what does a report of the observed discrepancy add?",
+        "zh": "失败会话会留下改到一半的代码，也可能留下看似可信的错误判断。接手者自己能修复多少？告诉它实际行为与预期的差异，又能多修复多少？"
+      },
+      "method": {
+        "en": "SWE-Steer restores 82 failures from GPT-6.1 Sol across four benchmarks. For each state the authors pair an unguided continuation with one given observed feedback, keeping the workspace and prior session fixed.",
+        "zh": "SWE-Steer 从四套基准恢复 GPT-6.1 Sol 的 82 次失败。每个起点都保留同样的工作区和历史会话，分别让接手者自主诊断，或额外提供观察到的偏差。"
+      },
+      "outcome": {
+        "en": "Under Claude Code, Gemini 4 Neon rose from 38.8% to 66.2% on matched attempts, a 27.4-point gain. GPT-6.2 Astra gained 43.8 points. Both benefited, with the larger improvement coming from the lower starting rate.",
+        "zh": "使用 Claude Code 时，Gemini 4 Neon 在配对尝试中的通过率从 38.8% 升至 66.2%，增加 27.4 个百分点。GPT-6.2 Astra 提升 43.8 个百分点。两者都受益，起点较低的后者增幅更大。"
+      },
+      "caveat": {
+        "en": "One model produced all starting errors. The gains may depend on how that model fails. We would vary the initial agent and compare feedback against an equally long neutral message.",
+        "zh": "所有初始错误均出自同一种模型，增益可能与它犯错的方式有关。编辑建议更换首轮智能体，再加入等长的中性提示作为对照。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions",
+        "zh": "SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions"
+      },
+      "byline": "Fang Niu; Leqi Zheng; Siyu Lin; Yichen Gong; Gan Luo; Xiaomeng Hu; Max Zhang; Yue Chen; Tong Zhang; Jiwei Tang; Songyuanyi Lu; Zeyu Zheng",
+      "affiliations": {
+        "source": 0,
+        "organizations": []
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.50907v1",
+          "label": {
+            "en": "Technical text",
+            "zh": "技术正文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.50907v1#S4.T4",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.50907v1#S4.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.50907",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://modelscope.cn/datasets/nf2026/SteerBench",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "How outcomes change with feedback",
+            "zh": "反馈如何改变结局"
+          },
+          "caption": {
+            "en": "Follow the bands from unguided attempts to the feedback condition. Check both rescues and regressions.",
+            "zh": "沿色带从自主诊断追踪到有反馈的尝试，同时看失败转成功和成功转失败。"
+          },
+          "alt": {
+            "en": "Follow the bands from unguided attempts to the feedback condition. Check both rescues and regressions.",
+            "zh": "沿色带从自主诊断追踪到有反馈的尝试，同时看失败转成功和成功转失败。"
+          },
+          "credit": {
+            "en": "Fang Niu et al., arXiv:2612.50907v1, Fig. 3",
+            "zh": "Fang Niu 等，arXiv:2612.50907v1，图 3"
+          },
+          "asset": "2612.50907v1-fig3.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Paired correction rates",
+            "zh": "配对纠偏通过率"
+          },
+          "caption": {
+            "en": "Table 4. Matched attempts only, separate from overall Pass@4.",
+            "zh": "表 4，仅列匹配尝试，另行统计的整体 Pass@4 未列入。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Unguided",
+              "zh": "自主诊断"
+            },
+            {
+              "en": "Observed feedback",
+              "zh": "提供观察反馈"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Gemini 4 Neon",
+                "zh": "Gemini 4 Neon"
+              },
+              "values": [
+                "38.8%",
+                "66.2%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6.2 Astra",
+                "zh": "GPT-6.2 Astra"
+              },
+              "values": [
+                "18.9%",
+                "62.7%"
+              ]
+            },
+            {
+              "label": {
+                "en": "DeepSeek V4.1-Flash",
+                "zh": "DeepSeek V4.1-Flash"
+              },
+              "values": [
+                "18.3%",
+                "57.6%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Claude Code · 13 models · 164 tasks × four attempts per model · 24 h timeout · 4,255 matched pairs across models.",
+            "zh": "Claude Code，13 种模型，每种模型做 164 题、每题四次，超时上限 24 小时。跨模型共 4,255 对匹配尝试。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-47603",
+      "work_id": "arxiv:2612.47603",
+      "version": "v1",
+      "published": "2026-12-30",
+      "topics": [
+        "code-quality",
+        "benchmarks",
+        "cost"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Additional workloads and public merged changes strengthen evidence. Different scaffolds confound attribution.",
+          "zh": "新增工作负载和上游合并记录增强证据，框架差异限制因果归因。"
+        }
+      },
+      "summary": {
+        "en": "A second set of workloads tests whether a fast patch generalizes beyond the examples used to tune it.",
+        "zh": "用另一批负载检验补丁在调优样例之外是否仍然更快。"
+      },
+      "problem": {
+        "en": "An agent can exploit a repeated input while slowing down other calls. When the same workload guides and scores optimization, how often does the apparent improvement survive a change in inputs?",
+        "zh": "智能体可能利用输入重复的特点提速，却拖慢其他调用。如果优化和评分都用同一份负载，换一批输入还能留下多少收益？"
+      },
+      "method": {
+        "en": "WorkloadPro generates evaluation workloads hidden from the optimizer. APO explores several patch ideas and refines promising ones against a separate guard set. The authors compare it with OpenHands using GPT-5.5 in both systems.",
+        "zh": "WorkloadPro 生成优化器看不到的评测负载。APO 先探索多种改法，再用独立的约束负载筛选并细化有希望的方案。作者在 APO 和 OpenHands 中都采用 GPT-5.5 做对照。"
+      },
+      "outcome": {
+        "en": "On SWE-fficiency Lite the authors report 46.2% rectified improvement for APO on generated inputs, 9.2 points above OpenHands. Overfit patches fell from seven to three among 85 tasks. GSO shows the same direction with a 14.1-point advantage.",
+        "zh": "在 SWE-fficiency Lite 的生成输入上，作者报告 APO 校正后的改善幅度为 46.2%，比 OpenHands 高 9.2 个百分点。85 题中过拟合补丁由七份降至三份。GSO 方向一致，领先 14.1 个百分点。"
+      },
+      "caveat": {
+        "en": "APO allocates money by component and changes the search procedure. We cannot assign the whole gain to workload diversity. We would hold the search fixed and test on sampled production traffic.",
+        "zh": "APO 按组件分配费用，也改变了搜索过程。仅凭这组比较无法把全部收益归给负载多样性。编辑建议固定搜索策略，用抽样生产流量再检验。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Goodhart's Law in Performance Benchmarks: Measuring and Mitigating Software Overoptimization",
+        "zh": "Goodhart's Law in Performance Benchmarks: Measuring and Mitigating Software Overoptimization"
+      },
+      "byline": "Jun Yang; Jack Luo; Wei Zhang; Shyam Ramji; Kexin Pei",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Chicago",
+            "zh": "芝加哥大学"
+          },
+          {
+            "en": "IBM",
+            "zh": "IBM"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.47603v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47603v1#S5.T1",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47603v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.47603",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47603v1#S5.T2",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        },
+        {
+          "url": "https://github.com/ros2/rclpy/pull/1702",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        },
+        {
+          "url": "https://github.com/gazebosim/gz-sim/pull/3853",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        },
+        {
+          "url": "https://github.com/gazebosim/gz-sim/pull/3850",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "How APO chooses a patch to refine",
+            "zh": "APO 怎样挑选值得细化的补丁"
+          },
+          "caption": {
+            "en": "Follow the guardrail workloads through parallel exploration to the patch chosen for deeper refinement.",
+            "zh": "沿约束负载和并行探索两条路径，找到最终被选中继续细化的补丁。"
+          },
+          "alt": {
+            "en": "Follow the guardrail workloads through parallel exploration to the patch chosen for deeper refinement.",
+            "zh": "沿约束负载和并行探索两条路径，找到最终被选中继续细化的补丁。"
+          },
+          "credit": {
+            "en": "Jun Yang et al., arXiv:2612.47603v1, Fig. 2",
+            "zh": "Jun Yang 等，arXiv:2612.47603v1，图 2"
+          },
+          "asset": "2612.47603v1-fig2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "How much improvement transfers?",
+            "zh": "换负载后还剩多少改善？"
+          },
+          "caption": {
+            "en": "Table 1. Rectified improvement on each workload set and overfit counts.",
+            "zh": "表 1，列出两组负载的校正改善幅度和过拟合计数。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Original",
+              "zh": "原始负载"
+            },
+            {
+              "en": "Generated",
+              "zh": "生成负载"
+            },
+            {
+              "en": "Overfit",
+              "zh": "过拟合"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Lite · OpenHands",
+                "zh": "Lite · OpenHands"
+              },
+              "values": [
+                "59.7%",
+                "37.0%",
+                "7/85"
+              ]
+            },
+            {
+              "label": {
+                "en": "Lite · APO",
+                "zh": "Lite · APO"
+              },
+              "values": [
+                "66.4%",
+                "46.2%",
+                "3/85"
+              ]
+            },
+            {
+              "label": {
+                "en": "GSO · OpenHands",
+                "zh": "GSO · OpenHands"
+              },
+              "values": [
+                "37.0%",
+                "30.3%",
+                "7/71"
+              ]
+            },
+            {
+              "label": {
+                "en": "GSO · APO",
+                "zh": "GSO · APO"
+              },
+              "values": [
+                "52.1%",
+                "44.4%",
+                "2/71"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "OpenHands capped at 20 iterations and $3 per task. APO averaged $3.02 on Lite and $3.12 on GSO. The linked upstream merges are separate evidence.",
+            "zh": "OpenHands 每题最多 20 轮、3 美元。APO 在 Lite 和 GSO 平均花费 3.02 和 3.12 美元。链接中的上游合并记录是独立证据。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-47866",
+      "work_id": "arxiv:2612.47866",
+      "version": "v1",
+      "published": "2026-12-30",
+      "topics": [
+        "cost",
+        "harnesses",
+        "benchmarks"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Matched handoff comparisons on two suites show opposite cost directions. Do not pool prices across tasks.",
+          "zh": "两套基准的移交对照显示成本方向不同，不能泛化为普遍省钱。"
+        }
+      },
+      "summary": {
+        "en": "Richer handoffs raised solve rates on two suites, with opposite effects on total spending.",
+        "zh": "更完整的交接提高了两套基准的解题率，费用变化方向却相反。"
+      },
+      "problem": {
+        "en": "A cheaper agent may investigate well but get stuck choosing a fix. Can it pass control to a stronger model and take useful work back without wasting the shared budget?",
+        "zh": "低成本智能体可能擅长排查，却卡在修复方案的选择上。它能否把控制权移交给更强的模型，再接回适合自己的工作，同时控制总开支？"
+      },
+      "method": {
+        "en": "CATOM lets the active agent decide when to ask for help, send a report or delegate a subgoal with a return condition. The authors compare the full protocol with transfers carrying only execution evidence under the same model pairing.",
+        "zh": "CATOM 让当前智能体决定何时求助、传递报告，或分派带返回条件的子目标。作者固定模型组合，将完整协议与只传执行证据的交接方式比较。"
+      },
+      "outcome": {
+        "en": "On Terminal-Bench the full protocol gained 4.5 points and saved $1.99 across 89 tasks. On SWE-rebench it gained 6.3 points but spent $2.41 more across 111 tasks. The second gain bought extra solutions at higher total cost.",
+        "zh": "完整协议在 Terminal-Bench 的 89 题上提升 4.5 个百分点，合计节省 1.99 美元。在 SWE-rebench 的 111 题上则提升 6.3 个百分点，总支出增加 2.41 美元。后一套基准上，多解题也多花了钱。"
+      },
+      "caveat": {
+        "en": "The full protocol changes several coordination options together. We would fix a target solve rate and vary only the delegation rule to identify which handoffs pay off.",
+        "zh": "完整协议同时改变多项协作选项。编辑建议固定目标解题率，只改变委派规则，再判断哪类交接值得投入。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Beyond Model Selection: Collaborative Metacontrol for Cost-Efficient Coding Agents",
+        "zh": "Beyond Model Selection: Collaborative Metacontrol for Cost-Efficient Coding Agents"
+      },
+      "byline": "KaChun Mok; Youhe Jiang; You Peng; Ke Zhou; Shuai Di; Binhang Yuan",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "HKUST",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "WeBank",
+            "zh": "微众银行"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.47866v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47866v1#S4.T3",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47866v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.47866",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47866v1#A1.T3",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Who controls the next step?",
+            "zh": "谁决定下一步？"
+          },
+          "caption": {
+            "en": "Trace the direction of control and the information sent when responsibility changes.",
+            "zh": "沿箭头看控制权归属，以及每次移交时携带的信息。"
+          },
+          "alt": {
+            "en": "Trace the direction of control and the information sent when responsibility changes.",
+            "zh": "沿箭头看控制权归属，以及每次移交时携带的信息。"
+          },
+          "credit": {
+            "en": "KaChun Mok et al., arXiv:2612.47866v1, Fig. 1",
+            "zh": "KaChun Mok 等，arXiv:2612.47866v1，图 1"
+          },
+          "asset": "2612.47866v1-fig1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Resolution and total spend",
+            "zh": "解题率与总开支"
+          },
+          "caption": {
+            "en": "Table 3. Costs cover each whole benchmark in USD.",
+            "zh": "表 3，金额为各套基准的总费用，单位美元。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Terminal-Bench 2.1",
+              "zh": "Terminal-Bench 2.1"
+            },
+            {
+              "en": "USD",
+              "zh": "美元"
+            },
+            {
+              "en": "SWE-rebench 2026-07",
+              "zh": "SWE-rebench 2026-07"
+            },
+            {
+              "en": "USD",
+              "zh": "美元"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Evidence only",
+                "zh": "仅执行证据"
+              },
+              "values": [
+                "80.9%",
+                "10.52",
+                "59.5%",
+                "21.74"
+              ]
+            },
+            {
+              "label": {
+                "en": "CATOM",
+                "zh": "CATOM"
+              },
+              "values": [
+                "85.4%",
+                "8.53",
+                "65.8%",
+                "24.15"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "mini-SWE-agent · GPT-6 Luna medium and GPT-6.1 Sol xhigh · shared $3 threshold per task. SWE-rebench also limits runs to 50 minutes and 250 model calls.",
+            "zh": "mini-SWE-agent 搭配 GPT-6 Luna medium 与 GPT-6.1 Sol xhigh，每题共用 3 美元阈值。SWE-rebench 另限 50 分钟、250 次模型调用。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-48987",
+      "work_id": "arxiv:2612.48987",
+      "version": "v1",
+      "published": "2026-12-30",
+      "topics": [
+        "training",
+        "harnesses",
+        "benchmarks"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Paired history checks cover nine ecosystems. Build coverage alone cannot establish repair quality.",
+          "zh": "配对回放覆盖九类生态，构建覆盖率无法证明修复质量。"
+        }
+      },
+      "summary": {
+        "en": "Prefetching historical dependencies kept 501 more repositories buildable offline across two years of samples.",
+        "zh": "预取历史依赖后，多出 501 个仓库能在两年内每个月的抽样点离线构建。"
+      },
+      "problem": {
+        "en": "An agent trained on old changes needs to build the code as it existed then. How often does an image prepared for the latest revision fail when replay moves backwards?",
+        "zh": "智能体从历史改动中学习，需要先构建当时的代码。只为最新版准备镜像，回到旧提交时有多少仓库会中途失去构建能力？"
+      },
+      "method": {
+        "en": "LOOM prepares a Super Docker image with dependencies from history. For the same 1,000 repositories the authors replay monthly commits offline in both images, counting a repository only if every sampled build succeeds.",
+        "zh": "LOOM 把历史版本所需依赖预取到 Super Docker 镜像。作者在两种镜像中离线回放同一批 1,000 个仓库的月度提交，只有所有抽样点构建成功才计入连续覆盖。"
+      },
+      "outcome": {
+        "en": "Continuous coverage rose from 32.0% to 82.1% at month 24. The gain in C/C++ was only one repository out of 115, whereas PHP gained 97 out of 133. The value of prefetching varied sharply by ecosystem.",
+        "zh": "到第 24 个月，连续覆盖率从 32.0% 升至 82.1%。C/C++ 的 115 个仓库只多覆盖一个，PHP 的 133 个则多覆盖 97 个。预取的价值随生态明显变化。"
+      },
+      "caveat": {
+        "en": "Build success leaves test execution and patch quality unresolved. We would count historical tasks whose tests discriminate working fixes from deliberately faulty ones before using the images for training.",
+        "zh": "构建成功仍不能说明测试能运行或补丁质量如何。编辑建议在用于训练前，统计有多少历史任务的测试能区分有效修复和故意出错的版本。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "LOOM: A General-Purpose Data System Design for Pushing Verifiable Environments to the Capability Frontier",
+        "zh": "LOOM: A General-Purpose Data System Design for Pushing Verifiable Environments to the Capability Frontier"
+      },
+      "byline": "Weijun Zeng; Jiani Li",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "NewMoon AI",
+            "zh": "NewMoon AI"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.48987v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.48987v1#S5.T3",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.48987v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.48987",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.48987v1#S4.T2",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        },
+        {
+          "url": "https://github.com/newmoon-ai/loom",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        },
+        {
+          "url": "https://github.com/newmoon-ai/repo2env",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        },
+        {
+          "url": "https://github.com/newmoon-ai/repo2env/tree/main/tests",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.48987v1/fig01-overview.svg",
+          "source": 2,
+          "title": {
+            "en": "From a repository to an executable task",
+            "zh": "从仓库到可执行任务"
+          },
+          "caption": {
+            "en": "Locate Repo2Env before the synthesis steps. The table measures environment availability at that stage.",
+            "zh": "在任务合成前找到 Repo2Env，下表衡量这一阶段的环境可用性。"
+          },
+          "alt": {
+            "en": "Locate Repo2Env before the synthesis steps. The table measures environment availability at that stage.",
+            "zh": "在任务合成前找到 Repo2Env，下表衡量这一阶段的环境可用性。"
+          },
+          "credit": {
+            "en": "Weijun Zeng et al., arXiv:2612.48987v1, Fig. 1",
+            "zh": "Weijun Zeng 等，arXiv:2612.48987v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Repositories passing every build",
+            "zh": "所有抽样构建均成功的仓库"
+          },
+          "caption": {
+            "en": "Table 3. Paired counts through month 24.",
+            "zh": "表 3，截至第 24 个月的配对计数。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Latest only",
+              "zh": "仅最新版"
+            },
+            {
+              "en": "Super Docker",
+              "zh": "Super Docker"
+            },
+            {
+              "en": "Total",
+              "zh": "总计"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "C/C++",
+                "zh": "C/C++"
+              },
+              "values": [
+                "96",
+                "97",
+                "115"
+              ]
+            },
+            {
+              "label": {
+                "en": "PHP",
+                "zh": "PHP"
+              },
+              "values": [
+                "25",
+                "122",
+                "133"
+              ]
+            },
+            {
+              "label": {
+                "en": "Python",
+                "zh": "Python"
+              },
+              "values": [
+                "85",
+                "120",
+                "136"
+              ]
+            },
+            {
+              "label": {
+                "en": "All",
+                "zh": "全部"
+              },
+              "values": [
+                "320",
+                "821",
+                "1,000"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Nine ecosystems · months 0–24 · 1,200 s per restoration and build. Tests scored separately. No solver model in this comparison.",
+            "zh": "九类生态，第 0 至 24 个月，每次恢复和构建限 1,200 秒。测试单独计分，此对照不涉及解题模型。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-47484",
+      "work_id": "arxiv:2612.47484",
+      "version": "v1",
+      "published": "2026-12-27",
+      "topics": [
+        "harnesses",
+        "benchmarks",
+        "cost"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "Fixed-run replay separates available wins from identifiable wins. Cost proxies and task exposure constrain transfer.",
+          "zh": "重复运行回放区分可解和可选中，成本代理和已见任务限制迁移。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "Five attempts often contain a passing patch that a test-free selector cannot identify.",
+        "zh": "五次尝试里常有正确补丁，但不用测试很难把它挑出来。"
+      },
+      "problem": {
+        "en": "A service can afford several attempts yet return only one patch. How much of the extra success measured by pass@5 survives when the selector cannot see test outcomes?",
+        "zh": "服务可以多跑几次，最终却只能交一份补丁。如果选择器看不到测试结果，pass@5 显示的额外机会能兑现多少？"
+      },
+      "method": {
+        "en": "The author groups five runs of the same configuration on each task. The study replays selectors using patch size or similarity and compares their choices with a random draw and an oracle that knows which runs pass.",
+        "zh": "作者把同一配置在同一题上的五次运行分为一组。用补丁大小或相似度回放选取过程，再对照随机抽取和知道测试结果的理想选择。"
+      },
+      "outcome": {
+        "en": "Choosing the largest patch gained 2.1 points in Python and 1.9 in the multilingual group over random selection. Those gains captured just 14% and 11% of the available improvement. Extra retries still left most successes hard to identify.",
+        "zh": "挑最大补丁比随机选在 Python 组提高 2.1 个百分点，在多语言组提高 1.9 个百分点。分别只兑现了可用增益的 14% 和 11%。多次尝试后，多数潜在收益仍难以识别。"
+      },
+      "caveat": {
+        "en": "The replay cannot measure how an agent would adapt to intermediate tests. We would compare five independent attempts against fewer runs with targeted tests at equal cost.",
+        "zh": "离线回放无法衡量智能体收到中途测试反馈后怎样调整。编辑建议在等成本下比较五次独立尝试与少跑几次但加入针对性测试的方案。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Same Agent, Same Task, Different Outcome: What Can a Harness Recover from Coding-Agent Run-to-Run Variance?",
+        "zh": "Same Agent, Same Task, Different Outcome: What Can a Harness Recover from Coding-Agent Run-to-Run Variance?"
+      },
+      "byline": "Milad Shabani",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Independent Researcher",
+            "zh": "独立研究者"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.47484v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47484v1#S6.T5",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47484v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.47484",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47484v1#S4.T2",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47484v1#S7.T7",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        },
+        {
+          "url": "https://github.com/miladshabanii/coding-agent-variance",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        },
+        {
+          "url": "https://github.com/miladshabanii/coding-agent-variance/blob/main/analysis/run_all.sh",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        },
+        {
+          "url": "https://github.com/miladshabanii/coding-agent-variance/blob/main/README.md",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Available wins and recoverable wins",
+            "zh": "有机会解出与实际选中"
+          },
+          "caption": {
+            "en": "Compare the pass@k curve with the gains recoverable from run outputs alone.",
+            "zh": "对照 pass@k 曲线和只用运行输出能找回的收益。"
+          },
+          "alt": {
+            "en": "Compare the pass@k curve with the gains recoverable from run outputs alone.",
+            "zh": "对照 pass@k 曲线和只用运行输出能找回的收益。"
+          },
+          "credit": {
+            "en": "Milad Shabani, arXiv:2612.47484v1, Fig. 1",
+            "zh": "Milad Shabani，arXiv:2612.47484v1，图 1"
+          },
+          "asset": "2612.47484v1-fig1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Gain over a random draw",
+            "zh": "比随机抽取多出的收益"
+          },
+          "caption": {
+            "en": "Table 5. Percentage points, averaged across task–configuration pairs.",
+            "zh": "表 5，按任务和配置配对取平均，单位为百分点。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Python",
+              "zh": "Python"
+            },
+            {
+              "en": "Multilingual",
+              "zh": "多语言"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Smallest patch",
+                "zh": "最小补丁"
+              },
+              "values": [
+                "−3.1",
+                "−2.1"
+              ]
+            },
+            {
+              "label": {
+                "en": "Largest patch",
+                "zh": "最大补丁"
+              },
+              "values": [
+                "+2.1",
+                "+1.9"
+              ]
+            },
+            {
+              "label": {
+                "en": "pass@5 − pass@1",
+                "zh": "pass@5 − pass@1"
+              },
+              "values": [
+                "14.8",
+                "17.6"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "SWE-rebench · 48 configurations across two datasets · five runs per configuration and task. Table 5 excludes test outcomes during selection.",
+            "zh": "SWE-rebench 两个数据集共 48 种配置，每配置每题五次。表 5 的选择阶段不提供测试结果。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-49650",
+      "work_id": "arxiv:2612.49650",
+      "version": "v1",
+      "published": "2026-12-31",
+      "topics": [
+        "code-quality",
+        "harnesses"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Verification coverage and repeated checks are observable. The variants use different amounts of time.",
+          "zh": "可观测验证覆盖率与重复检查结果，各版本耗时不同。"
+        }
+      },
+      "summary": {
+        "en": "Spire checks what the proof covers and how well it survives repeated verification.",
+        "zh": "Spire 检查证明究竟覆盖了哪些代码，以及重复验证能否通过。"
+      },
+      "problem": {
+        "en": "A verifier may accept a weak specification or leave much of a system outside the proof. Can agents strengthen the specification and extend coverage while keeping the proof stable?",
+        "zh": "验证器可能接受很弱的规格，也可能让大量代码留在证明范围之外。智能体能否在加强规格、扩大覆盖范围的同时保持证明稳定？"
+      },
+      "method": {
+        "en": "Spire checks entry conditions and external API assumptions, develops proofs in parallel and audits them again. The authors compare the full workflow with Spire basic on Rust projects using Verus, including repeat checks with different seeds.",
+        "zh": "Spire 检查入口约束和外部 API 假设，并行构造证明后再次审查。作者用 Verus 在 Rust 项目上比较完整流程和 Spire basic，还更换随机种子重复验证。"
+      },
+      "outcome": {
+        "en": "On HFS with Opus, verified executable code rose 4.8 points to 98.5%. Five of six repeat checks failed for Spire basic and none failed for Spire. The stronger result took 46.4 hours versus 22.3.",
+        "zh": "在 HFS 上使用 Opus 时，经过验证的可执行代码比例提高 4.8 个百分点，达到 98.5%。六次复验中基础版失败五次，完整版零次。耗时则从 22.3 小时增至 46.4 小时。"
+      },
+      "caveat": {
+        "en": "This comparison gives the full workflow more time. We would match compute budgets and independently audit the remaining trusted assumptions before treating higher coverage as stronger end-to-end assurance.",
+        "zh": "在这组比较中，完整流程用了更多时间。编辑建议匹配计算预算，独立审查仍需信任的假设，再判断覆盖率提高对端到端保障的意义。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Spire: Agentic Verification for Stronger Guarantees in Real-World Rust Systems",
+        "zh": "Spire: Agentic Verification for Stronger Guarantees in Real-World Rust Systems"
+      },
+      "byline": "Ruize Tang; Tianyu Chen; Chris Hawblitzel; Jacob R. Lorch; Shan Lu; Pedro Henrique Penna; Jinlang Wang; Fan Yang; Xian Zhang; Lidong Zhou",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          },
+          {
+            "en": "University of Chicago",
+            "zh": "芝加哥大学"
+          },
+          {
+            "en": "University of Wisconsin–Madison",
+            "zh": "威斯康星大学麦迪逊分校"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.49650v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49650v1#S7.T2",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49650v1#S4.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.49650",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49650v1#S7.T5",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Checks around proof development",
+            "zh": "证明前后的检查"
+          },
+          "caption": {
+            "en": "Follow preparation, proof development and the final audit to see where assumptions are revisited.",
+            "zh": "沿准备、构造证明和最终审查三个阶段看哪些假设会被重新检查。"
+          },
+          "alt": {
+            "en": "Follow preparation, proof development and the final audit to see where assumptions are revisited.",
+            "zh": "沿准备、构造证明和最终审查三个阶段看哪些假设会被重新检查。"
+          },
+          "credit": {
+            "en": "Ruize Tang et al., arXiv:2612.49650v1, Fig. 1",
+            "zh": "Ruize Tang 等，arXiv:2612.49650v1，图 1"
+          },
+          "asset": "2612.49650v1-fig1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "HFS verification",
+            "zh": "HFS 验证"
+          },
+          "caption": {
+            "en": "Table 2. Coverage of executable Rust code, failed seeds and elapsed hours.",
+            "zh": "表 2，可执行 Rust 代码验证覆盖率、复验失败种子数和耗时。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Coverage",
+              "zh": "覆盖率"
+            },
+            {
+              "en": "Failed seeds",
+              "zh": "失败种子"
+            },
+            {
+              "en": "Hours",
+              "zh": "小时"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Opus · basic",
+                "zh": "Opus · basic"
+              },
+              "values": [
+                "93.7%",
+                "5/6",
+                "22.3"
+              ]
+            },
+            {
+              "label": {
+                "en": "Opus · Spire",
+                "zh": "Opus · Spire"
+              },
+              "values": [
+                "98.5%",
+                "0/6",
+                "46.4"
+              ]
+            },
+            {
+              "label": {
+                "en": "Neon · basic",
+                "zh": "Neon · basic"
+              },
+              "values": [
+                "84.4%",
+                "6/6",
+                "42.9"
+              ]
+            },
+            {
+              "label": {
+                "en": "Neon · Spire",
+                "zh": "Neon · Spire"
+              },
+              "values": [
+                "95.2%",
+                "0/6",
+                "59.3"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Nine verification tasks. HFS rows use Claude Opus 5.5 or Gemini 4 Neon. Six seeds test proof stability, separate from agent runs.",
+            "zh": "共九项验证任务。HFS 采用 Claude Opus 5.5 或 Gemini 4 Neon。六个种子用于检验证明稳定性，与智能体运行次数分开。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-50184",
+      "work_id": "arxiv:2612.50184",
+      "version": "v1",
+      "published": "2026-12-31",
+      "topics": [
+        "benchmarks",
+        "long-horizon",
+        "cost"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Executable checks span application layers. Estimates of cost depend on provider and configuration.",
+          "zh": "可执行检查覆盖多个应用层，费用估计依赖服务商和配置。"
+        }
+      },
+      "summary": {
+        "en": "Two agents completed 62 of 114 web features each, with different step counts and costs.",
+        "zh": "两种配置都完成了 114 项 Web 功能中的 62 项，步骤数和费用不同。"
+      },
+      "problem": {
+        "en": "A page may display a new control while failing to persist the change or honor the API contract. How often can agents deliver a whole web feature across those boundaries?",
+        "zh": "页面能显示新控件，背后却可能没有保存变更，或没有遵循 API 契约。智能体有多大把握跨越这些环节，完整交付一项 Web 功能？"
+      },
+      "method": {
+        "en": "WebDevHorizon translates requirements into component, API, state and browser checks where applicable. Nine models work through mini-swe-agent on reconstructed workspaces. Every target and regression check must pass.",
+        "zh": "WebDevHorizon 按需求设置组件、API、持久状态和浏览器检查。九种模型通过 mini-swe-agent 操作重建的工作区。目标检查和回归检查须全部通过才算解出。"
+      },
+      "outcome": {
+        "en": "Opus 5.5 and GPT-6.1-Sol both reached 54.39%. The latter averaged 11.21 fewer steps and $4.32 less per task under the authors’ pricing. A tie on completion concealed different resource needs.",
+        "zh": "Opus 5.5 与 GPT-6.1-Sol 解题率同为 54.39%。按作者计价，后者每题平均少用 11.21 步，少花 4.32 美元。相同的完成率对应不同的资源需求。"
+      },
+      "caveat": {
+        "en": "The cost estimates depend on provider prices, and equal counts can cover different tasks. We would inspect paired failures and reprice cached calls under the intended deployment plan.",
+        "zh": "成本估算取决于服务商定价，同样的完成数也可能来自不同任务。编辑建议逐题核对失败情况，再按实际部署方案重算缓存调用费用。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "WebDevHorizon: Evaluating Coding Agents on Complete Web Feature Delivery",
+        "zh": "WebDevHorizon: Evaluating Coding Agents on Complete Web Feature Delivery"
+      },
+      "byline": "Lishui Fan; Zhiyuan Zhai; Jingyao Li; Michelle Shu; Bingjin Chen; Zheng-Fan Wu; Zhongxin Liu",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "Baidu Inc.",
+            "zh": "百度"
+          },
+          {
+            "en": "Fudan University",
+            "zh": "复旦大学"
+          },
+          {
+            "en": "Cornell University",
+            "zh": "康奈尔大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.50184v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.50184v1#S5.T3",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.50184v1#S5.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.50184",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.50184v1#S5.T4",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        },
+        {
+          "url": "https://github.com/ZJUFLS/WebDevHorizon",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "title": {
+            "en": "Where complexity appears",
+            "zh": "哪些复杂度值得关注"
+          },
+          "caption": {
+            "en": "Read success by reference change size and then by the layers touched, from frontend to database.",
+            "zh": "先按参考改动大小看通过率，再看前端、后端和数据库各层的组合。"
+          },
+          "alt": {
+            "en": "Read success by reference change size and then by the layers touched, from frontend to database.",
+            "zh": "先按参考改动大小看通过率，再看前端、后端和数据库各层的组合。"
+          },
+          "credit": {
+            "en": "Lishui Fan et al., arXiv:2612.50184v1, Fig. 3",
+            "zh": "Lishui Fan 等，arXiv:2612.50184v1，图 3"
+          },
+          "asset": "2612.50184v1-fig3.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Complete delivery in mini-swe-agent",
+            "zh": "mini-swe-agent 下的完整交付"
+          },
+          "caption": {
+            "en": "Table 3. Steps and dollar cost are task means.",
+            "zh": "表 3，步骤和美元费用为每题平均值。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Resolved",
+              "zh": "解题率"
+            },
+            {
+              "en": "Steps",
+              "zh": "步骤"
+            },
+            {
+              "en": "USD",
+              "zh": "美元"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Opus 5.5",
+                "zh": "Opus 5.5"
+              },
+              "values": [
+                "54.39%",
+                "72.58",
+                "6.18"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6.1-Sol",
+                "zh": "GPT-6.1-Sol"
+              },
+              "values": [
+                "54.39%",
+                "61.37",
+                "1.86"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-5.6-Sol",
+                "zh": "GPT-5.6-Sol"
+              },
+              "values": [
+                "48.25%",
+                "87.45",
+                "18.62"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "114 tasks · up to 7,200 s for the agent and 1,800 s for evaluation · max effort for the configurations shown.",
+            "zh": "114 项任务，智能体最多用时 7,200 秒，评测最多 1,800 秒。下列配置均用 max 推理档。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-47838",
+      "work_id": "arxiv:2612.47838",
+      "version": "v1",
+      "published": "2026-12-30",
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "A within-stack comparison tests joint delivery. Score differs from a complete task pass rate.",
+          "zh": "在相同组合内对照能衡量联合交付难度，平均得分不能当作完整解题率。"
+        }
+      },
+      "summary": {
+        "en": "Combining features cut GPT-6.1 Sol’s mean score by 26.88 points on matched feature stacks.",
+        "zh": "在对应的功能组合上，GPT-6.1 Sol 联合实现的平均分低了 26.88 个百分点。"
+      },
+      "problem": {
+        "en": "A model may implement two features separately while missing how they interact in one system. Can repository history supply realistic tasks that expose this integration cost?",
+        "zh": "模型也许能分别实现两项功能，合到一个系统里却处理不好交互。能否利用仓库历史构造真实任务，衡量这部分集成代价？"
+      },
+      "method": {
+        "en": "FIRE assembles features from changes scattered across pull requests. The authors build 186 individual tasks and 33 stacks, then compare each stack with its own component scores, weighting stacks equally.",
+        "zh": "FIRE 从分散在多份拉取请求中的改动重建功能。作者构造 186 个独立任务和 33 个组合任务，把每个组合与自身组件的分数对照，各组合等权。"
+      },
+      "outcome": {
+        "en": "With GPT-6.1 Sol in Copilot, the authors report a drop from 43.22% to 16.34%. The pooled score across three configurations fell from 41.65% to 13.53%. Scoring the same components together exposed a gap across configurations.",
+        "zh": "使用 Copilot 搭配 GPT-6.1 Sol，作者报告均分由 43.22% 降至 16.34%。三种配置的汇总均分由 41.65% 降至 13.53%。多种配置在联合实现相同组件时都出现了差距。"
+      },
+      "caveat": {
+        "en": "Joint work increases both the amount of code and the number of interactions. We would allow a budget proportional to component count and inspect integration failures separately. Scores measure partial credit.",
+        "zh": "联合任务同时增加代码量和交互数量。编辑建议按组件数放宽预算，单独审查集成失败。这里的分数包含部分得分。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Scaling by Stacking: From Repository History to ML System Design Tasks",
+        "zh": "Scaling by Stacking: From Repository History to ML System Design Tasks"
+      },
+      "byline": "Yuqi Mai; Zihan Zhao; Bohan Cui; Haiying Shen; Zhuangzhuang Zhou; Yanqi Zhang",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Cornell University",
+            "zh": "康奈尔大学"
+          },
+          {
+            "en": "University of Virginia",
+            "zh": "弗吉尼亚大学"
+          },
+          {
+            "en": "EPFL",
+            "zh": "洛桑联邦理工学院"
+          },
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.47838v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47838v1#S5.T2",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47838v1#S3.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.47838",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.47838v1#S5.SS3.SSS1",
+          "label": {
+            "en": "Matched stacks, §5.3.1",
+            "zh": "匹配组合，第 5.3.1 节"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.47838v1/sliding-window-pipeline.svg",
+          "source": 2,
+          "title": {
+            "en": "Reconstructing a feature",
+            "zh": "如何重建功能"
+          },
+          "caption": {
+            "en": "Follow the sliding windows across change history until a feature can enter the catalog.",
+            "zh": "沿滑动窗口追踪历史改动，观察一个功能如何进入候选目录。"
+          },
+          "alt": {
+            "en": "Follow the sliding windows across change history until a feature can enter the catalog.",
+            "zh": "沿滑动窗口追踪历史改动，观察一个功能如何进入候选目录。"
+          },
+          "credit": {
+            "en": "Yuqi Mai et al., arXiv:2612.47838v1, Fig. 1",
+            "zh": "Yuqi Mai 等，arXiv:2612.47838v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 4,
+          "title": {
+            "en": "Mean scores on matched stacks",
+            "zh": "匹配组合上的平均得分"
+          },
+          "caption": {
+            "en": "Section 5.3.1. Each stack contributes one paired comparison.",
+            "zh": "第 5.3.1 节，每个组合提供一组配对比较。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Components",
+              "zh": "分开实现"
+            },
+            {
+              "en": "Joint",
+              "zh": "联合实现"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT-6.1 Sol",
+                "zh": "GPT-6.1 Sol"
+              },
+              "values": [
+                "43.22%",
+                "16.34%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pooled",
+                "zh": "三配置汇总"
+              },
+              "values": [
+                "41.65%",
+                "13.53%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "EvoStackBench · three configurations for stacks. The 49.42% reported for GPT-6.1 Sol on all 186 single tasks uses a different denominator.",
+            "zh": "EvoStackBench 的组合实验有三种配置。GPT-6.1 Sol 在全部 186 个单任务上的 49.42% 使用另一分母。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-49163",
+      "work_id": "arxiv:2612.49163",
+      "version": "v1",
+      "published": "2026-12-30",
+      "topics": [
+        "benchmarks",
+        "long-horizon"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Held-out workflows test integrated behavior. Native harnesses complicate model comparisons.",
+          "zh": "留出流程检验端到端行为，原生框架不同使模型比较受限。"
+        }
+      },
+      "summary": {
+        "en": "Agents reconstructed individual behaviors more reliably than complete workflows from silent recordings.",
+        "zh": "根据无声录屏重建应用时，智能体实现单项行为比打通完整流程更可靠。"
+      },
+      "problem": {
+        "en": "Recordings show what the user saw but leave many state transitions implicit. Can an agent infer enough of the hidden rules for a new sequence of actions to work?",
+        "zh": "录屏展示用户看到的界面，很多状态转换规则却没有明说。智能体能否推断出这些规则，让没演示过的操作序列也跑通？"
+      },
+      "method": {
+        "en": "MontageBench supplies recordings and an identity table for controls. Seven models in six native harnesses rebuild applications. Held-out scripts test distinct assertions and score end-to-end tasks requiring all steps to succeed.",
+        "zh": "MontageBench 提供录屏和控件标识表。七种模型在六套原生框架内重建应用。留出脚本分别检验独立功能断言，以及要求所有步骤都成功的端到端任务。"
+      },
+      "outcome": {
+        "en": "Across 57 applications, GPT-6.3 Astra reached 61.9% on distinct assertions and 37.6% on complete tasks. Opus 5.5 reached 51.8% and 30.1%. Both show how a missing behavior can block a longer workflow.",
+        "zh": "在 57 个应用上，GPT-6.3 Astra 的独立断言通过率为 61.9%，完整任务通过率为 37.6%。Opus 5.5 两项分别为 51.8% 和 30.1%。两组结果都说明，缺少一个行为就可能阻断更长的流程。"
+      },
+      "caveat": {
+        "en": "The metrics use different units, so the gap cannot count individual failed steps. Native tools vary too. We would compare identical harnesses and add demonstrations of rare state transitions.",
+        "zh": "两项指标的统计单位不同，差值无法直接换算为失败步骤数。原生工具也有差异。编辑建议固定框架，再增加罕见状态转换的演示。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "MontageBench: Can Agents Recreate Applications from Screen Recordings Alone?",
+        "zh": "MontageBench: Can Agents Recreate Applications from Screen Recordings Alone?"
+      },
+      "byline": "Zhou Xu; Hanlei Li; Bowen Zhou; Wanli Li; Hong Li; Yunyao Yu; Wei Chen; Haoyue Zhang; Jiahao Wang; Jingyu Xiao; Haoqian Wang",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "The Chinese University of Hong Kong",
+            "zh": "香港中文大学"
+          },
+          {
+            "en": "Xidian University",
+            "zh": "西安电子科技大学"
+          },
+          {
+            "en": "South China University of Technology",
+            "zh": "华南理工大学"
+          },
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "Beihang University",
+            "zh": "北京航空航天大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.49163v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49163v1#S4.T2",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49163v1#S4.F4",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.49163",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.49163v1#S4.T3",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        },
+        {
+          "url": "https://github.com/Zeo-Xu/MontageBench",
+          "label": {
+            "en": "Project or artifact",
+            "zh": "项目或复现资料"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.49163v1/fig_main_scores.svg",
+          "source": 2,
+          "title": {
+            "en": "From assertions to whole workflows",
+            "zh": "从独立断言到完整流程"
+          },
+          "caption": {
+            "en": "Compare the two markers per model and their confidence intervals across applications.",
+            "zh": "比较每种模型的两项标记及其跨应用置信区间。"
+          },
+          "alt": {
+            "en": "Compare the two markers per model and their confidence intervals across applications.",
+            "zh": "比较每种模型的两项标记及其跨应用置信区间。"
+          },
+          "credit": {
+            "en": "Zhou Xu et al., arXiv:2612.49163v1, Fig. 4",
+            "zh": "Zhou Xu 等，arXiv:2612.49163v1，图 4"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reconstructed behavior",
+            "zh": "重建行为的通过率"
+          },
+          "caption": {
+            "en": "Table 2. Selected model and native harness pairs.",
+            "zh": "表 2，节选模型及对应原生框架。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "FuncPass",
+              "zh": "功能断言"
+            },
+            {
+              "en": "TaskPass",
+              "zh": "完整任务"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT-6.3 Astra · Codex CLI",
+                "zh": "GPT-6.3 Astra · Codex CLI"
+              },
+              "values": [
+                "61.9%",
+                "37.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Opus 5.5 · Claude Code",
+                "zh": "Opus 5.5 · Claude Code"
+              },
+              "values": [
+                "51.8%",
+                "30.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6.1 Sol · Codex CLI",
+                "zh": "GPT-6.1 Sol · Codex CLI"
+              },
+              "values": [
+                "48.6%",
+                "22.8%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "6,871 recordings · 11,946 held-out tasks · 48-hour budget · macro-average over applications.",
+            "zh": "6,871 段录屏，11,946 个留出任务，预算 48 小时，按应用取宏平均。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-33959",
+      "work_id": "arxiv:2612.33959",
+      "version": "v1",
+      "published": "2026-12-21",
+      "topics": [
+        "review",
+        "code-quality"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Large-scale timelines distinguish feedback from merge activity. Unobserved private review remains a gap.",
+          "zh": "大规模时间线区分了合并和反馈，私下审查不在观测范围。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "Only about one in ten agent-authored pull requests had visible review feedback after filtering.",
+        "zh": "过滤后，约十分之一的智能体拉取请求有可见的评审反馈。"
+      },
+      "problem": {
+        "en": "Merge counts reveal little about who examined an agent’s changes. Even a busy thread can consist mostly of automated status messages. How often is review feedback visible?",
+        "zh": "合并数难以说明谁检查过智能体的改动。热闹的讨论串里也可能大多是自动状态消息。真正能看到评审反馈的请求有多少？"
+      },
+      "method": {
+        "en": "The authors link pull requests to commits, comments and reviewer identities. They count raw thread activity and then filter boilerplate and other noise before identifying the first retained response.",
+        "zh": "作者把拉取请求与提交、评论和评审者身份关联起来。先统计原始讨论活动，再过滤系统模板等噪声，识别剩余反馈的首位发言者。"
+      },
+      "outcome": {
+        "en": "Of 325,523 agent requests, 86,504 had raw interaction and 34,049 retained review feedback, a drop from 26.6% to 10.5%. Among the latter, humans supplied 50.0% of first responses and agents 47.4%. The first visible review was often automated.",
+        "zh": "325,523 份智能体请求中，86,504 份有原始互动，过滤后 34,049 份保留评审反馈，占比从 26.6% 降到 10.5%。在后者中，50.0% 的首次反馈来自人，47.4% 来自智能体。可见的第一轮评审经常由自动化系统承担。"
+      },
+      "caveat": {
+        "en": "Private discussions and silent review leave no thread evidence. The filter can also keep administrative comments. We would compare a sample against maintainer logs before estimating human effort.",
+        "zh": "私下交流和静默检查不会留下讨论记录，过滤后也可能仍有事务性评论。编辑建议抽样对照维护者记录，再评估人工投入。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Characterizing Human-Agent Dynamics in Agent-authored Pull Requests",
+        "zh": "Characterizing Human-Agent Dynamics in Agent-authored Pull Requests"
+      },
+      "byline": "Ziyou Li; Razvan Mihai Popescu; Maliheh Izadi",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Delft University of Technology",
+            "zh": "代尔夫特理工大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.33959v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33959v1#S2.T2",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33959v1#S2.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.33959",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33959v1#S3",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.33959v1/main_figure.png",
+          "source": 2,
+          "title": {
+            "en": "An agent pull request over time",
+            "zh": "一份智能体请求的时间线"
+          },
+          "caption": {
+            "en": "Follow the numbered events and distinguish review messages from later code changes.",
+            "zh": "沿事件编号阅读，区分评审消息和之后的代码修改。"
+          },
+          "alt": {
+            "en": "Follow the numbered events and distinguish review messages from later code changes.",
+            "zh": "沿事件编号阅读，区分评审消息和之后的代码修改。"
+          },
+          "credit": {
+            "en": "Ziyou Li et al., arXiv:2612.33959v1, Fig. 1",
+            "zh": "Ziyou Li 等，arXiv:2612.33959v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Pull request activity by author",
+            "zh": "按作者类型统计活动"
+          },
+          "caption": {
+            "en": "Table II. Raw thread entry precedes filtering.",
+            "zh": "表 II，原始互动为过滤前计数。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Total",
+              "zh": "总数"
+            },
+            {
+              "en": "Merged",
+              "zh": "合并"
+            },
+            {
+              "en": "Raw entry",
+              "zh": "原始互动"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Agent",
+                "zh": "智能体"
+              },
+              "values": [
+                "325,523",
+                "224,269",
+                "86,504"
+              ]
+            },
+            {
+              "label": {
+                "en": "Human",
+                "zh": "人类"
+              },
+              "values": [
+                "29,808",
+                "21,553",
+                "9,989"
+              ]
+            },
+            {
+              "label": {
+                "en": "Bot",
+                "zh": "机器人"
+              },
+              "values": [
+                "1,206",
+                "882",
+                "509"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Observational GitHub timelines. Table II records merges and raw entry separately. Counts may overlap and have no inference budget.",
+            "zh": "观察 GitHub 时间线。表 II 分别记录合并和原始互动，两者可能重叠，不涉及推理预算。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-34761",
+      "work_id": "arxiv:2612.34761",
+      "version": "v1",
+      "published": "2026-12-21",
+      "topics": [
+        "review",
+        "code-quality",
+        "harnesses"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Repository navigation and historical review are directly relevant. Positive-only results need false-alarm context.",
+          "zh": "仓库导航与评审历史直接相关，正例结果需配合误报率解释。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "RAVEN matched more review issues while generating fewer comments in the Claude comparison.",
+        "zh": "在 Claude 对照中，RAVEN 用更少的评论命中了更多评审问题。"
+      },
+      "problem": {
+        "en": "A local diff can hide a contract defined elsewhere. Reviewers must also avoid repeating advice that applied only to an old change. Can a system reuse review knowledge selectively?",
+        "zh": "局部差异可能看不到在别处定义的契约。评审还要避免重复只适用于旧改动的建议。系统能否有选择地复用历史经验？"
+      },
+      "method": {
+        "en": "RAVEN navigates the repository and retrieves patterns distilled from past reviews. With Claude Sonnet 5, the authors compare semantic and line matches against OpenCodeReview, then examine matches to invalid comments on a separate split.",
+        "zh": "RAVEN 在仓库中查找上下文，并检索从历史评审提炼的规则。作者使用 Claude Sonnet 5，对照 OpenCodeReview 的语义匹配和行定位，再到独立分区检查与无效评论的匹配。"
+      },
+      "outcome": {
+        "en": "On positive examples RAVEN gained 9.14 points in semantic F1 and 3.32 in line F1 while producing 270 comments against 469. On negatives it matched 20 invalid comments semantically versus 31, with 126 versus 393 outputs. Fewer outputs change how raw error counts should be read.",
+        "zh": "正例中，RAVEN 的语义 F1 提高 9.14 个百分点，行定位 F1 提高 3.32 个百分点，评论数从 469 降至 270。负例中，语义命中无效评论的次数由 31 降至 20，输出也从 393 条降至 126 条。解读错误总数时需考虑输出量。"
+      },
+      "caveat": {
+        "en": "A match to a recorded issue cannot establish usefulness to the maintainer. We would equalize comment volume and ask reviewers to rate the remaining alerts without knowing their source.",
+        "zh": "命中既有问题仍无法证明对维护者有用。编辑建议匹配评论数量，让评审者在不知道来源的情况下评价留下的提醒。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "RAVEN: Repository-Aware Code Review via Context Navigation and Reusable Review Knowledge",
+        "zh": "RAVEN: Repository-Aware Code Review via Context Navigation and Reusable Review Knowledge"
+      },
+      "byline": "Shuochuan Li; Dong Wang; Patanamon Thongtanunam; Zan Wang; Wentao Zou; Pengnian Qi; Guangtai Liang; Junjie Chen",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tianjin University",
+            "zh": "天津大学"
+          },
+          {
+            "en": "The University of Melbourne",
+            "zh": "墨尔本大学"
+          },
+          {
+            "en": "Huawei Technologies Co., Ltd.",
+            "zh": "华为技术有限公司"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.34761v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34761v1#S5.T4",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34761v1#S3.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.34761",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34761v1#S5.T6",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.34761v1/overview3.png",
+          "source": 2,
+          "title": {
+            "en": "How RAVEN collects evidence",
+            "zh": "RAVEN 如何收集证据"
+          },
+          "caption": {
+            "en": "Trace the paths for repository context and historical review knowledge into the final comment.",
+            "zh": "沿仓库上下文和历史评审知识两条路径看最终评论如何形成。"
+          },
+          "alt": {
+            "en": "Trace the paths for repository context and historical review knowledge into the final comment.",
+            "zh": "沿仓库上下文和历史评审知识两条路径看最终评论如何形成。"
+          },
+          "credit": {
+            "en": "Shuochuan Li et al., arXiv:2612.34761v1, Fig. 1",
+            "zh": "Shuochuan Li 等，arXiv:2612.34761v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Positive partition with Claude",
+            "zh": "Claude 配置的正例结果"
+          },
+          "caption": {
+            "en": "Table 4. Comment counts and two distinct F1 measures.",
+            "zh": "表 4，列出评论数和两种 F1。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Comments",
+              "zh": "评论"
+            },
+            {
+              "en": "Semantic F1",
+              "zh": "语义 F1"
+            },
+            {
+              "en": "Line F1",
+              "zh": "行定位 F1"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "OpenCodeReview",
+                "zh": "OpenCodeReview"
+              },
+              "values": [
+                "469",
+                "18.95%",
+                "38.13%"
+              ]
+            },
+            {
+              "label": {
+                "en": "RAVEN",
+                "zh": "RAVEN"
+              },
+              "values": [
+                "270",
+                "28.09%",
+                "41.45%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "449 positive and 197 negative examples. Table 4 measures positive F1 and Table 6 counts negative matches. Generation volume varies by system.",
+            "zh": "449 个正例、197 个负例。表 4 衡量正例 F1，表 6 统计负例命中。各系统生成量不同。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "post-huggingface-qwen4-harness-adapters",
+      "work_id": "post:huggingface:qwen4-harness-adapters",
+      "version": "2026-12-18",
+      "published": "2026-12-18",
+      "topics": [
+        "training",
+        "harnesses",
+        "cost"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Original chart and model card resolve the earlier media gap. The solved-only subset limits the token comparison.",
+          "zh": "原图和模型卡补齐既有线索，词元对照只涉及共同解出的题目。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "The Qwen4 adapter matched the displayed high-effort solve rate with fewer output tokens on shared successes.",
+        "zh": "Qwen4 适配器在高推理档的显示解题率与基础模型相同，共同解出的任务消耗更少输出词元。"
+      },
+      "problem": {
+        "en": "Shortening an agent’s reasoning can save tokens but derail difficult repairs. Can one adapter preserve useful differences between three effort settings while reducing unnecessary output?",
+        "zh": "缩短推理能节省词元，也可能让困难修复半途失败。一个适配器能否保留三个推理档的不同作用，同时减少冗余输出？"
+      },
+      "method": {
+        "en": "Hugging Face trains a LoRA adapter on the same tasks at three effort levels, averaging separate GRPO losses. The team compares checkpoint 140 with the base model at matching effort and counts tokens on shared successes.",
+        "zh": "Hugging Face 用同一批任务在三个推理档训练 LoRA 适配器，各档分别计算 GRPO 损失后取平均。团队将第 140 步检查点与基础模型同档比较，在共同解出的题上统计词元。"
+      },
+      "outcome": {
+        "en": "On 51 hard SWE-bench Pro tasks, both high settings averaged 69.3% solved over three attempts. Figure 1 shows 28% fewer output tokens at high versus high. The article’s 21% reduction compares the adapter at high with the base at low.",
+        "zh": "在 SWE-bench Pro 的 51 道难题上，双方高档的三次尝试平均解题率均为 69.3%。图 1 的高档同档比较节省 28% 输出词元。正文所说的 21% 则是适配器高档对基础模型低档。"
+      },
+      "caveat": {
+        "en": "The token subset omits failures, which can consume the full timeout. We would include every attempt, input tokens and tool use before estimating a production bill.",
+        "zh": "词元子集排除了可能耗尽时限的失败尝试。编辑建议将全部尝试、输入词元和工具调用一并计入，再估算生产费用。"
+      },
+      "type": "blog",
+      "title": {
+        "en": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "zh": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
+      },
+      "byline": "Younes B; ben burtenshaw; Nathan Habib; Lysandre; Joel Niklaus; Lewis Tunstall",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Hugging Face",
+            "zh": "Hugging Face"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "label": {
+            "en": "Original post and authors",
+            "zh": "原文与作者"
+          }
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters#final-results",
+          "label": {
+            "en": "Evaluation and results",
+            "zh": "评测结果"
+          }
+        },
+        {
+          "url": "https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/pareto-anim.png",
+          "label": {
+            "en": "Original Figure 1",
+            "zh": "原图 1"
+          }
+        },
+        {
+          "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted",
+          "label": {
+            "en": "Model card",
+            "zh": "模型卡"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/pareto-anim.png",
+          "source": 2,
+          "title": {
+            "en": "Accuracy across reasoning levels",
+            "zh": "不同推理档的准确率"
+          },
+          "caption": {
+            "en": "Read the SWE-bench Pro panel and compare matching effort labels along the two curves.",
+            "zh": "在 SWE-bench Pro 面板中沿两条曲线比较相同推理档的标记。"
+          },
+          "alt": {
+            "en": "Read the SWE-bench Pro panel and compare matching effort labels along the two curves.",
+            "zh": "在 SWE-bench Pro 面板中沿两条曲线比较相同推理档的标记。"
+          },
+          "credit": {
+            "en": "Younes B et al., Hugging Face, 2026-12-18, Fig. 1",
+            "zh": "Younes B 等，Hugging Face，2026-12-18，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Adapter versus base model",
+            "zh": "适配器相对基础模型"
+          },
+          "caption": {
+            "en": "Figure 1. Accuracy changes in points and relative output token changes per solved attempt.",
+            "zh": "图 1，解题率变化用百分点，每次成功尝试的输出词元变化用相对百分比。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Accuracy Δ (pp)",
+              "zh": "解题率差（百分点）"
+            },
+            {
+              "en": "Output tokens Δ",
+              "zh": "输出词元变化"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "low",
+                "zh": "low"
+              },
+              "values": [
+                "−1.0",
+                "−29%"
+              ]
+            },
+            {
+              "label": {
+                "en": "high",
+                "zh": "high"
+              },
+              "values": [
+                "0.0",
+                "−28%"
+              ]
+            },
+            {
+              "label": {
+                "en": "xhigh",
+                "zh": "xhigh"
+              },
+              "values": [
+                "0.0",
+                "−19%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "Qwen4-35B-A3B · pi · two hours per attempt · avg@3. Figure 1 restricts token counts to tasks solved by all models shown.",
+            "zh": "Qwen4-35B-A3B，pi 框架，每次限两小时，采用 avg@3。图 1 的词元统计只覆盖图中模型都解决的题。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2612-20535",
+      "work_id": "arxiv:2612.20535",
+      "version": "v1",
+      "published": "2026-12-13",
+      "topics": [
+        "benchmarks",
+        "code-quality",
+        "training"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Matched candidates separate test selection from generation. The task sample is narrow.",
+          "zh": "同池对照区分选测与生成，任务样本有限。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "Choosing eight tests by branch coverage improved patch selection relative to random sampling from the same pool.",
+        "zh": "从同一测试池最多选八个测试，按分支覆盖挑选比随机抽取更容易选中有效补丁。"
+      },
+      "problem": {
+        "en": "Several candidate fixes may pass the same issue check but break unrelated behavior. With room for only a few tests, can a verifier keep regression cases in play after obvious branches are covered?",
+        "zh": "多份补丁都可能通过问题本身的检查，却破坏其他行为。测试名额有限，明显分支都覆盖后，还能否继续保留有价值的回归检查？"
+      },
+      "method": {
+        "en": "Structured Comp-UT separates single, paired and regression tests. Cov-Reset prioritizes additional branch coverage and resets its coverage accounting at saturation. The authors compare it against Random-K on the same three-layer pool.",
+        "zh": "Structured Comp-UT 把测试分为单项、配对和回归三类。Cov-Reset 优先选择能覆盖额外分支的测试，在覆盖饱和时重置计数。作者在相同的三层测试池中对照 Random-K。"
+      },
+      "outcome": {
+        "en": "Across 39 matched tasks, execution-only Pass@1 rose from 0.669 to 0.691 and RegRate fell from 0.077 to 0.065. Both selectors used 7.72 tests on average. The modest gain came with the same mean test count.",
+        "zh": "在 39 道匹配题上，仅用执行结果时 Pass@1 从 0.669 升至 0.691，RegRate 从 0.077 降到 0.065。两组平均都用 7.72 个测试。测试数量相同，选取策略带来小幅收益。"
+      },
+      "caveat": {
+        "en": "The study assumes a reference fix for offline verification. Live issues often lack one. We would repeat the selection exercise without a reference patch and report fallback cases separately.",
+        "zh": "这项离线验证假设已有参考修复，真实待解问题往往没有。编辑建议去掉参考补丁重做选测，并单列需要回退的样本。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Structured Comp-UT: Regression-Aware Compositional Unit Tests and Execution-Gated Verification for Repository-Level Software Engineering",
+        "zh": "Structured Comp-UT: Regression-Aware Compositional Unit Tests and Execution-Gated Verification for Repository-Level Software Engineering"
+      },
+      "byline": "Zizheng Peng",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University College Dublin",
+            "zh": "都柏林大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.20535v1",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20535v1#S4.T1",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20535v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.20535",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20535v1#S4.T2",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.20535v1/fig1_architecture.svg",
+          "source": 2,
+          "title": {
+            "en": "Retaining regression evidence",
+            "zh": "保留回归证据"
+          },
+          "caption": {
+            "en": "Start with the missed regression in the example, then follow each class of tests into the selection step.",
+            "zh": "先看示例漏掉的回归，再追踪三类测试怎样进入选测步骤。"
+          },
+          "alt": {
+            "en": "Start with the missed regression in the example, then follow each class of tests into the selection step.",
+            "zh": "先看示例漏掉的回归，再追踪三类测试怎样进入选测步骤。"
+          },
+          "credit": {
+            "en": "Zizheng Peng, arXiv:2612.20535v1, Fig. 1",
+            "zh": "Zizheng Peng，arXiv:2612.20535v1，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Matched execution-only verification",
+            "zh": "匹配集的纯执行验证"
+          },
+          "caption": {
+            "en": "Table 1. Rates shown as fractions. Lower RegRate is better.",
+            "zh": "表 1，比例以小数表示，RegRate 越低越好。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Pass@1",
+              "zh": "Pass@1"
+            },
+            {
+              "en": "RegRate",
+              "zh": "回归率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Random-K",
+                "zh": "Random-K"
+              },
+              "values": [
+                "0.669",
+                "0.077"
+              ]
+            },
+            {
+              "label": {
+                "en": "StratRandom-K",
+                "zh": "StratRandom-K"
+              },
+              "values": [
+                "0.670",
+                "0.075"
+              ]
+            },
+            {
+              "label": {
+                "en": "Cov-Reset",
+                "zh": "Cov-Reset"
+              },
+              "values": [
+                "0.691",
+                "0.065"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "SWE-bench Pro · K ≤ 8 · 525 fully scored patches on 39 matched tasks. Four more tasks enter the fallback analysis. No model tie-break in these rows.",
+            "zh": "SWE-bench Pro，每题最多八测。匹配集 39 题、525 份完整评分补丁。回退分析另含四题。下列各行未用模型打破平局。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2611-06506",
+      "work_id": "arxiv:2611.06506",
+      "version": "v3",
+      "published": "2026-11-04",
+      "topics": [
+        "long-horizon",
+        "benchmarks"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Before and after scores cover complete artifacts. Extra revision effort and rubric exposure matter.",
+          "zh": "前后对照覆盖完整产物，额外修订预算和接触量表的影响待分离。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "Trace2Eval follows the same artifact from first delivery through rubric-guided revision.",
+        "zh": "Trace2Eval 追踪同一份交付物从初稿到按量表反馈修订的变化。"
+      },
+      "problem": {
+        "en": "A working patch may still leave a confusing interface or an incomplete artifact. How much of that gap can a second round close when the agent learns which criteria it missed?",
+        "zh": "补丁可以运行，交付物却可能不完整，界面也可能难用。告诉智能体漏掉了哪些标准，再给一轮修订机会，能改善多少？"
+      },
+      "method": {
+        "en": "The authors turn usage traces into replayable requests and construct task-specific rubrics. They score the first artifact, give rubric-based feedback, then rescore the revised artifact across accuracy, code and user experience.",
+        "zh": "作者将使用轨迹转化为可回放的请求，为每题构建量表。先评初稿，再提供基于量表的反馈，最后从准确性、代码和用户体验重新评价修订稿。"
+      },
+      "outcome": {
+        "en": "For DeepSeek-V4-Pro in Claude Code the total rose from 76.85% to 96.13% of the maximum, up 19.28 points. User experience gained 23.20 points versus 10.74 for code. These are rubric scores across 129 tasks.",
+        "zh": "在 Claude Code 中运行 DeepSeek-V4-Pro，总分从满分的 76.85% 升至 96.13%，提高 19.28 个百分点。用户体验提高 23.20 个百分点，代码质量提高 10.74 个百分点。这些是 129 题上的量表得分。"
+      },
+      "caveat": {
+        "en": "The second round adds time and reveals evaluation criteria. We would give a control group the same revision budget without rubric hints and ask independent users to assess the outputs.",
+        "zh": "第二轮同时增加了修订时间，也透露了评测标准。编辑建议给对照组同等修订预算但不提示量表，让独立用户评价两组产物。"
+      },
+      "type": "paper",
+      "title": {
+        "en": "Trace2Eval: Contextualized Evaluation of Coding Agents from Real-World Traces",
+        "zh": "Trace2Eval: Contextualized Evaluation of Coding Agents from Real-World Traces"
+      },
+      "byline": "Ji Shi; Lirong Jie; Lexiao Zou; Yaoming Zhu; Yifan Yang; Xuezhi Cao; Xunliang Cai; Miao Zhang",
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Harbin Institute of Technology, Shenzhen",
+            "zh": "哈尔滨工业大学（深圳）"
+          },
+          {
+            "en": "Independent Researcher",
+            "zh": "独立研究者"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.06506v3",
+          "label": {
+            "en": "Paper and byline",
+            "zh": "论文与署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.06506v3#S4.T1",
+          "label": {
+            "en": "Main comparison",
+            "zh": "主要对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.06506v3#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.06506",
+          "label": {
+            "en": "Version history",
+            "zh": "版本历史"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.06506v3#S4.T2",
+          "label": {
+            "en": "Additional evidence",
+            "zh": "补充证据"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2611.06506v3/infograph.png",
+          "source": 2,
+          "title": {
+            "en": "From a trace to a rubric",
+            "zh": "从轨迹到量表"
+          },
+          "caption": {
+            "en": "Follow trace selection and replay into rubric construction and the revision loop.",
+            "zh": "沿轨迹筛选与回放步骤，查看量表如何生成并用于修订。"
+          },
+          "alt": {
+            "en": "Follow trace selection and replay into rubric construction and the revision loop.",
+            "zh": "沿轨迹筛选与回放步骤，查看量表如何生成并用于修订。"
+          },
+          "credit": {
+            "en": "Ji Shi et al., arXiv:2611.06506v3, Fig. 1",
+            "zh": "Ji Shi 等，arXiv:2611.06506v3，图 1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Claude Code with DeepSeek-V4-Pro",
+            "zh": "Claude Code 搭配 DeepSeek-V4-Pro"
+          },
+          "caption": {
+            "en": "Table 1. Percent of maximum available score.",
+            "zh": "表 1，各项数值为满分占比。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "First",
+              "zh": "初稿"
+            },
+            {
+              "en": "Revised",
+              "zh": "修订稿"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Accuracy",
+                "zh": "准确性"
+              },
+              "values": [
+                "75.10%",
+                "97.19%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Code quality",
+                "zh": "代码质量"
+              },
+              "values": [
+                "82.40%",
+                "93.14%"
+              ]
+            },
+            {
+              "label": {
+                "en": "User experience",
+                "zh": "用户体验"
+              },
+              "values": [
+                "66.30%",
+                "89.50%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Total",
+                "zh": "总分"
+              },
+              "values": [
+                "76.85%",
+                "96.13%"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Evaluation setup",
+            "zh": "评测设置"
+          },
+          "detail": {
+            "en": "v3 dated December 30, first submitted November 4. Nineteen model–harness configurations, two rounds. The table isolates one configuration.",
+            "zh": "首稿为 11 月 4 日，本次采用 12 月 30 日的 v3。共 19 种模型和框架组合、两轮评测，下表单列其中一组。"
+          }
+        }
+      ]
+    }
+  ]
+}
